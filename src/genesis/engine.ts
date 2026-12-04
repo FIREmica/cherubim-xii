@@ -81,12 +81,21 @@ export class Engine {
   }
   private taskRows(id: string): TaskRow[] { return this.db.prepare('SELECT id,agent,status,result,digest FROM tasks WHERE mission=? ORDER BY rowid').all(id) as unknown as TaskRow[]; }
   private outputs(id: string): Output[] {
-    return this.taskRows(id).filter(t => t.status === 'done').map(t => {
+    const rows = this.taskRows(id);
+    const completed = this.events().filter(e => e.missionId === id && e.kind === 'task.completed');
+    if (completed.length !== rows.filter(t => t.status === 'done').length || rows.some(t => t.status === 'pending' && (t.result !== null || t.digest !== null))) throw new Error('Estado de tarea alterado');
+    return rows.filter(t => t.status === 'done').map(t => {
       if (!t.result || !t.digest) throw new Error('Resultado ausente');
       const result = JSON.parse(t.result) as Record<string, unknown>;
-      if (digest(result) !== t.digest || !this.events().some(e => e.missionId === id && e.kind === 'task.completed' && e.actor === t.agent && e.detail === t.digest)) throw new Error('Resultado alterado');
+      if (digest(result) !== t.digest || completed.filter(e => e.actor === t.agent && e.detail === t.digest).length !== 1) throw new Error('Resultado alterado');
       return { taskId: t.id, agentId: t.agent, result, digest: t.digest };
     });
+  }
+  private messages(id: string): InternalMessage[] {
+    const messages = this.db.prepare('SELECT * FROM messages WHERE missionId=? ORDER BY rowid').all(id) as unknown as InternalMessage[];
+    const events = this.events().filter(e => e.missionId === id && e.kind === 'message.delivered');
+    if (events.length !== messages.length || messages.some(m => events.filter(e => e.detail === digest(m)).length !== 1)) throw new Error('Mensaje alterado o ausente');
+    return messages;
   }
   create(plan: Plan): void {
     this.guarded(plan?.id ?? 'desconocida', () => {
@@ -131,10 +140,11 @@ export class Engine {
       const rows = this.taskRows(id);
       if (rows.length !== 12 || rows.some((r, i) => r.id !== plan.tasks[i]?.id || r.agent !== plan.tasks[i]?.agentId)) throw new Error('Tareas alteradas');
       const outputs = this.outputs(id);
+      this.messages(id);
       if (['cancelada', 'completada', 'limitada'].includes(mission.status)) return { status: mission.status, completed: outputs.length };
       if (!mission.grant_id || mission.status === 'creada') throw new Error('Misión sin autorización');
       const stored = this.db.prepare('SELECT body,signature,revoked FROM grants WHERE id=?').get(mission.grant_id) as unknown as GrantRow | undefined;
-      if (!stored || stored.revoked) throw new Error('Autorización revocada o ausente');
+      if (!stored || stored.revoked || this.events().some(e => e.missionId === id && e.kind === 'grant.revoked')) throw new Error('Autorización revocada o ausente');
       const grant = this.checkGrant({ payload: JSON.parse(stored.body) as Grant, signature: stored.signature }, mission);
       if (outputs.length >= grant.maxSteps) {
         this.db.prepare('UPDATE missions SET status=? WHERE id=?').run('limitada', id);
@@ -165,9 +175,8 @@ export class Engine {
       if (!this.verifyAudit()) throw new Error('Integridad de auditoría inválida');
       const mission = this.mission(id);
       const outputs = this.outputs(id);
-      const messages = this.db.prepare('SELECT * FROM messages WHERE missionId=? ORDER BY rowid').all(id) as unknown as InternalMessage[];
+      const messages = this.messages(id);
       const events = this.events();
-      if (messages.some(m => !events.some(e => e.kind === 'message.delivered' && e.detail === digest(m)))) throw new Error('Mensaje alterado');
       return { missionId: id, status: mission.status, outputs, messages, events, auditRoot: events.at(-1)?.hash ?? 'ROOT', resultDigest: digest(outputs) };
     });
   }
