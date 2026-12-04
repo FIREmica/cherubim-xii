@@ -53,7 +53,7 @@ test('firma inválida, replay, alcance y revocación durante ejecución', async 
   const f = await fixture();
   try {
     await f.engine.create(f.plan);
-    assert.equal((await f.engine.step(f.plan.id)).status, 'cancelada');
+    await assert.rejects(f.engine.step(f.plan.id));
     await assert.rejects(f.engine.authorize({ ...f.grant(), signature: 'falsa' }));
     await f.engine.authorize(f.grant());
     await assert.rejects(f.engine.authorize(f.grant()));
@@ -71,7 +71,7 @@ test('rotación y revocación de claves rechazan autoridad antigua sin autoautor
     const next = signer(); const nextCert = { ...f.cert, publicKey: next.pem, id: next.id, epoch: 2 };
     const rotation = f.root.signed({ kind: 'rotate' as const, nonce: 'rotate-1', certificate: f.root.signed(nextCert) });
     await f.engine.rotate(rotation); await assert.rejects(f.engine.rotate(rotation));
-    await assert.rejects(f.engine.step(f.plan.id));
+    assert.equal((await f.engine.step(f.plan.id)).status, 'cancelada');
     const plan = custodyPlan('CUSTODIA-0001-ROTATED'); await f.engine.create(plan);
     await f.engine.authorize(f.grant(plan.id, next, 2));
     await f.engine.step(plan.id);

@@ -85,7 +85,11 @@ export class Custody {
       verifySigned(envelope, this.trustedRoot); const r = envelope.payload;
       validateCertificate(r.certificate, this.trustedRoot); const c = r.certificate.payload;
       if (r.kind !== 'rotate' || c.epoch !== state.certificates.length + 1 || c.notBefore > Date.now() || c.notAfter <= Date.now() || c.globalUnits !== state.certificates[0]!.payload.globalUnits || state.certificates.some(cert => cert.payload.id === c.id)) throw new Error('Rotación inválida');
-      nonce(state, r.nonce); state.revokedKeys.push(state.certificates.at(-1)!.payload.id); state.certificates.push(structuredClone(r.certificate));
+      nonce(state, r.nonce); const previous = state.certificates.at(-1)!.payload.id;
+      state.revokedKeys.push(previous); state.certificates.push(structuredClone(r.certificate));
+      for (const m of Object.values(state.missions)) {
+        if (m.grant?.payload.keyId === previous && ['autorizada', 'ejecutando'].includes(m.status)) { m.status = 'cancelada'; m.revoked = true; }
+      }
     });
   }
   async revokeKey(envelope: Signed<KeyRevocation>): Promise<void> {
@@ -93,6 +97,9 @@ export class Custody {
       verifySigned(envelope, this.trustedRoot); const r = envelope.payload;
       if (r.kind !== 'revoke-key' || !state.certificates.some(c => c.payload.id === r.keyId) || state.revokedKeys.includes(r.keyId)) throw new Error('Revocación inválida');
       nonce(state, r.nonce); state.revokedKeys.push(r.keyId);
+      for (const m of Object.values(state.missions)) {
+        if (m.grant?.payload.keyId === r.keyId && ['autorizada', 'ejecutando'].includes(m.status)) { m.status = 'cancelada'; m.revoked = true; }
+      }
     });
   }
   async invalidateCache(envelope: Signed<Invalidation>): Promise<void> {
