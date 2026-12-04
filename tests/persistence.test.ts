@@ -15,6 +15,8 @@ export async function conform(store: DocumentStore, id: string): Promise<void> {
   const before = await store.read(id);
   await assert.rejects(store.transact(id, () => { throw new Error('no commit'); }));
   assert.deepEqual(await store.read(id), before);
+  await assert.rejects(store.transact(id, () => ({ state: { n: 999 }, result: () => 'no serializable' })));
+  assert.deepEqual(await store.read(id), before);
   await assert.rejects(store.transact(id, () => ({ state: { bad: 'x'.repeat(2_100_000) }, result: null })));
   assert.deepEqual(await store.read(id), before);
 }
