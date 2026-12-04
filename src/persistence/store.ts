@@ -1,6 +1,6 @@
 import { DatabaseSync } from 'node:sqlite';
 import { mkdirSync } from 'node:fs';
-import { dirname } from 'node:path';
+import { dirname, resolve } from 'node:path';
 import { Pool } from 'pg';
 
 export interface Versioned<T> { revision: number; state: T }
@@ -16,15 +16,20 @@ function encode(state: unknown): string {
 }
 // Una cola por conexión evita transacciones superpuestas de una misma instancia.
 class Serial {
-  private tail: Promise<unknown> = Promise.resolve();
+  private static readonly tails = new Map<string, Promise<unknown>>();
+  constructor(private readonly lockKey: string) {}
   protected serial<T>(work: () => Promise<T>): Promise<T> {
-    const next = this.tail.then(work, work); this.tail = next.catch(() => undefined); return next;
+    const prior = Serial.tails.get(this.lockKey) ?? Promise.resolve();
+    const next = prior.then(work, work); const tail = next.catch(() => undefined);
+    Serial.tails.set(this.lockKey, tail);
+    void tail.then(() => { if (Serial.tails.get(this.lockKey) === tail) Serial.tails.delete(this.lockKey); });
+    return next;
   }
 }
 export class SQLiteStore extends Serial implements DocumentStore {
   private readonly db: DatabaseSync;
   constructor(path: string) {
-    super(); mkdirSync(dirname(path), { recursive: true });
+    super(resolve(path).toLowerCase()); mkdirSync(dirname(path), { recursive: true });
     this.db = new DatabaseSync(path, { allowExtension: false });
     this.db.exec('PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; PRAGMA trusted_schema=OFF');
     this.db.exec('BEGIN IMMEDIATE');
@@ -46,7 +51,7 @@ export class SQLiteStore extends Serial implements DocumentStore {
       this.db.exec('BEGIN IMMEDIATE');
       try {
         const current = this.get<T>(id);
-        const next = await change(current);
+        const changed = change(current); const next = changed instanceof Promise ? await changed : changed;
         this.db.prepare('INSERT INTO documents VALUES (?,?,?) ON CONFLICT(id) DO UPDATE SET revision=excluded.revision,body=excluded.body').run(id, (current?.revision ?? 0) + 1, encode(next.state));
         this.db.exec('COMMIT'); return structuredClone(next.result);
       } catch (error) { this.db.exec('ROLLBACK'); throw error; }
