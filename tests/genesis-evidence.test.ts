@@ -1,11 +1,18 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { generateKeyPairSync, sign } from 'node:crypto';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, rmSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Engine, canonical, digest, fingerprint, genesisPlan, type Grant } from '../src/genesis/engine.js';
 import { verifyEvidence, type Evidence } from '../src/genesis/evidence.js';
+
+test('evidencia versionada GENESIS-0001 es íntegra, completa y recalculable', () => {
+  const evidence = JSON.parse(readFileSync(new URL('../../docs/evidence/GENESIS-0001.json', import.meta.url), 'utf8')) as Evidence;
+  assert.equal(evidence.report.status, 'completada');
+  assert.equal(verifyEvidence(evidence), true);
+  assert.equal(evidence.report.outputs.length, 12);
+});
 
 test('verificador offline recalcula doce resultados y detecta evidencia alterada', () => {
   const folder = mkdtempSync(join(tmpdir(), 'chx-proof-'));
@@ -30,6 +37,7 @@ test('verificador offline recalcula doce resultados y detecta evidencia alterada
     corrupt(e => { e.plan.tasks[0]!.agentId = 'CHX-13'; });
     corrupt(e => { e.report.resultDigest = 'alterado'; });
     corrupt(e => { e.report.missionId = 'GENESIS-9999'; });
+    corrupt(e => { e.report.status = 'cancelada'; });
     corrupt(e => { e.schema = 'otro' as Evidence['schema']; });
   } finally { engine.close(); rmSync(folder, { recursive: true, force: true }); }
 });
