@@ -7,23 +7,94 @@
   "directory": "C:\\CHERUBIM-XII.C",
   "status": "fundacion_local_verificada_remoto_bloqueado_por_seleccion_de_cuenta",
   "constitutionVersion": "1.0.0",
-  "agents": {"count": 12, "orders": 4, "perOrder": 3, "state": "registrado", "implementation": "contratos_sin_IA"},
-  "implemented": ["registro canonico inmutable", "validacion de identidad", "contratos de misiones propuestas", "estados y transiciones", "politicas denegadas por defecto", "suspension humana local", "eventos JSONL locales", "interfaces de comunicacion, IA y persistencia", "CLI diagnostico y agentes", "documentacion fundacional"],
-  "pending": ["autenticacion humana verificable", "persistencia PostgreSQL real", "proveedores IA", "ejecucion de misiones", "cancelacion durable", "comunicacion real", "aprendizaje validado operativo"],
+  "agents": {
+    "count": 12,
+    "orders": 4,
+    "perOrder": 3,
+    "state": "registrado",
+    "implementation": "contratos_sin_IA"
+  },
+  "implemented": [
+    "registro canonico inmutable",
+    "validacion de identidad",
+    "contratos de misiones propuestas",
+    "estados y transiciones",
+    "politicas denegadas por defecto",
+    "suspension humana local",
+    "eventos JSONL locales",
+    "interfaces de comunicacion, IA y persistencia",
+    "CLI diagnostico y agentes",
+    "documentacion fundacional"
+  ],
+  "pending": [
+    "autenticacion humana verificable",
+    "persistencia PostgreSQL real",
+    "proveedores IA",
+    "ejecucion de misiones",
+    "cancelacion durable",
+    "comunicacion real",
+    "aprendizaje validado operativo"
+  ],
   "verification": {
     "git": "2.54.0.windows.1",
     "githubCLI": "2.92.0",
     "node": "24.15.0",
     "npm": "11.12.1",
     "powershell": "7.6.9",
-    "cleanInstall": {"command": "npm ci --ignore-scripts", "exitCode": 0},
-    "verify": {"command": "npm run verify", "exitCode": 0, "tests": 10, "passed": 10, "failed": 0, "compilation": "correcta"},
-    "audit": {"command": "npm audit --audit-level=low", "exitCode": 0, "vulnerabilities": 0},
-    "cli": {"diagnostico": "12 agentes, registro valido, sin IA, sin autonomia", "agentes": "12 contratos listados"},
-    "evidence": ["tests/foundation.test.ts", "package-lock.json", "docs/SECURITY_MODEL.md", "var/events.jsonl (local excluido de Git)"]
+    "cleanInstall": {
+      "command": "npm ci --ignore-scripts",
+      "exitCode": 0
+    },
+    "verify": {
+      "command": "npm run verify",
+      "exitCode": 0,
+      "tests": 10,
+      "passed": 10,
+      "failed": 0,
+      "compilation": "correcta"
+    },
+    "audit": {
+      "command": "npm audit --audit-level=low",
+      "exitCode": 0,
+      "vulnerabilities": 0
+    },
+    "cli": {
+      "diagnostico": "12 agentes, registro valido, sin IA, sin autonomia",
+      "agentes": "12 contratos listados"
+    },
+    "evidence": [
+      "tests/foundation.test.ts",
+      "package-lock.json",
+      "docs/SECURITY_MODEL.md",
+      "var/events.jsonl (local excluido de Git)"
+    ],
+    "stagedDiffCheck": "git diff --cached --check: correcto",
+    "secretPatternScan": "Sin coincidencias en archivos del proyecto; comprobacion limitada a patrones habituales"
   },
-  "git": {"branch": "main", "foundationCommit": null, "remoteUrl": null, "owner": null, "remoteSha": null, "remoteVerified": false, "localDeliveryReceipt": ".git/chx-delivery.json"},
-  "blockers": ["Seleccion humana de propietario GitHub pendiente: Victoriosas o trabajosrapidosuy-commits. No crear remoto hasta recibirla."],
-  "restrictionsObserved": {"deployments": false, "schedulers": false, "permanentServices": false, "paidInfrastructure": false, "externalDatabases": false, "commercialPublication": false, "CHX001Started": false},
-  "nextOrder": {"id": "CHX-001 — GENESIS", "authorized": false, "proposal": "Mision sintetica supervisada, autorizacion verificable, persistencia aislada y diseno de cancelacion antes de integrar modelos o efectos."}
+  "git": {
+    "branch": "main",
+    "foundationCommit": "4928e4144b0897cc7d9f136d49874c8c1abb8d3c",
+    "remoteUrl": null,
+    "owner": null,
+    "remoteSha": null,
+    "remoteVerified": false,
+    "localDeliveryReceipt": ".git/chx-delivery.json"
+  },
+  "blockers": [
+    "Seleccion humana de propietario GitHub pendiente: Victoriosas o trabajosrapidosuy-commits. No crear remoto hasta recibirla."
+  ],
+  "restrictionsObserved": {
+    "deployments": false,
+    "schedulers": false,
+    "permanentServices": false,
+    "paidInfrastructure": false,
+    "externalDatabases": false,
+    "commercialPublication": false,
+    "CHX001Started": false
+  },
+  "nextOrder": {
+    "id": "CHX-001 — GENESIS",
+    "authorized": false,
+    "proposal": "Mision sintetica supervisada, autorizacion verificable, persistencia aislada y diseno de cancelacion antes de integrar modelos o efectos."
+  }
 }
