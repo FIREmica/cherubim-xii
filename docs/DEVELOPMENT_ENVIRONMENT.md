@@ -36,8 +36,8 @@ El manifiesto ECC declara un MCP chrome-devtools por `npx -y chrome-devtools-mcp
 y un hook SessionStart. Se leyó `hooks/codex-hooks.json` y sus entradas de bootstrap;
 config contiene hashes de confianza para ese hook. Esto demuestra configuración,
 no ejecución correcta en todos los arranques ni revisión completa de todo su código.
-El bootstrap puede cargar contexto y detectar gestor de paquetes. No se ejecutaron
-instaladores, scripts ni hooks ECC durante esta orden y no se activó nada adicional.
+El bootstrap puede cargar contexto y detectar gestor de paquetes. No se invocaron manualmente instaladores, scripts ni hooks ECC durante esta orden;
+no se comprobó su ejecución automática ni se activó nada adicional.
 No copiar perfiles yolo ni configuraciones completas del plugin al proyecto.
 
 ## Selección mínima sin duplicidades
