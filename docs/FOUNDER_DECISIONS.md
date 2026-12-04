@@ -29,3 +29,15 @@ Fecha: 2026-12-04 (America/Montevideo). Orden: CHX-000.
    Un SHA no puede incluirse a sí mismo en su propio archivo; referencias a commits
    previos y un recibo local en .git/chx-delivery.json permiten registrar el HEAD final
    sin ensuciar el árbol. No confundir commit local con publicación remota.
+
+## Cierre de entrega remota — 2026-12-04
+
+El propietario seleccionó la conexión cHERUBIM. El conector confirmó el login FIREmica
+(id 211184647). Tras autenticación humana de esa cuenta en GitHub CLI, se comprobó
+la ausencia del repositorio bajo esa misma cuenta (404) y se creó
+https://github.com/FIREmica/cherubim-xii como privado mediante gh repo create.
+Se configuró origin y se subió main sin forzar ni reescribir historial.
+El SHA remoto inicial 7efa3e8356c752118b970c8160d51c75b9c75c72 coincidió con el local.
+El bloqueo de selección/autenticación queda resuelto. El recibo .git/chx-delivery.json
+registra el SHA final tras este cierre y su comparación remota. CHX-001 no se inició.
+La creación se completó por CLI sin conectar Azure Pipelines desde el formulario web.

@@ -5,7 +5,7 @@
   "date": "2026-12-04",
   "timezone": "America/Montevideo",
   "directory": "C:\\CHERUBIM-XII.C",
-  "status": "fundacion_local_verificada_remoto_bloqueado_por_seleccion_de_cuenta",
+  "status": "CHX-000_completada_entrega_privada_verificada",
   "constitutionVersion": "1.0.0",
   "agents": {
     "count": 12,
@@ -74,15 +74,15 @@
   "git": {
     "branch": "main",
     "foundationCommit": "4928e4144b0897cc7d9f136d49874c8c1abb8d3c",
-    "remoteUrl": null,
-    "owner": null,
-    "remoteSha": null,
-    "remoteVerified": false,
-    "localDeliveryReceipt": ".git/chx-delivery.json"
+    "remoteUrl": "https://github.com/FIREmica/cherubim-xii",
+    "owner": "FIREmica",
+    "remoteSha": "7efa3e8356c752118b970c8160d51c75b9c75c72",
+    "remoteVerified": true,
+    "localDeliveryReceipt": ".git/chx-delivery.json",
+    "remoteShaScope": "SHA de entrega previa comprobado; HEAD final y comparacion remota registrados en .git/chx-delivery.json para evitar autorreferencia",
+    "visibility": "private"
   },
-  "blockers": [
-    "Seleccion humana de propietario GitHub pendiente: Victoriosas o trabajosrapidosuy-commits. No crear remoto hasta recibirla."
-  ],
+  "blockers": [],
   "restrictionsObserved": {
     "deployments": false,
     "schedulers": false,
