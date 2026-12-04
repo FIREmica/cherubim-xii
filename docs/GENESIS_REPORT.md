@@ -77,3 +77,14 @@ abierta en borrador, sin fusionar. main verificada en
 `.git/chx001-delivery.json` para evitar autorreferencia del commit en el checkpoint.
 Los archivos ajenos claves.zip y supabase.txt permanecen sin abrir, sin modificar y
 fuera de Git; su presencia impide describir el directorio completo como limpio.
+
+## Check externo detectado al entregar
+
+Una integración preexistente de Vercel reaccionó automáticamente a los pushes. En el
+SHA fa3e5c60e3f9a17fcac54ce712388416ddd5d484, el contexto Vercel informó FAILURE,
+descripción `Deployment was blocked`; el endpoint GitHub de deployments devolvió [].
+No se ejecutó una orden de despliegue ni se habilitó infraestructura durante GÉNESIS.
+Se incorpora vercel.json con git.deploymentEnabled=false para impedir despliegues
+automáticos de este código según la [guía oficial](https://vercel.com/docs/project-configuration/git-configuration).
+No se modifican integraciones de cuenta ni otros proyectos. No presentar los checks
+externos como aprobados: el recibo local conserva su estado observado al cierre.

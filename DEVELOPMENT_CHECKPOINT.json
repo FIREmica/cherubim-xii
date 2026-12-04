@@ -138,5 +138,15 @@
   "preservedUntrackedFiles": [
     "claves.zip",
     "supabase.txt"
-  ]
+  ],
+  "externalIntegrationFinding": {
+    "context": "Vercel",
+    "mitigation": "vercel.json git.deploymentEnabled=false en rama; main intacta",
+    "origin": "integracion existente reacciono a pushes",
+    "description": "Deployment was blocked",
+    "state": "FAILURE",
+    "githubDeployments": [],
+    "observedCommit": "fa3e5c60e3f9a17fcac54ce712388416ddd5d484",
+    "limits": "no afirmar exito de checks externos o modificacion de instalaciones de cuenta"
+  }
 }

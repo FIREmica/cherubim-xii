@@ -61,3 +61,7 @@ físico: se probó terminación abrupta de proceso y rollback SQLite.
 La instrumentación de efectos no equivale a un sandbox de seguridad para código
 hostil. La auditoría no tiene anclaje externo ni reloj confiable. Los modelos y bases
 externas no están conectados y no se evaluaron.
+
+Checks remotos: se detectó un contexto Vercel fallido (`Deployment was blocked`)
+de una integración existente. No es una prueba del motor ni un CI verde. Se añadió
+git.deploymentEnabled=false en vercel.json; no se hicieron despliegues manuales.
