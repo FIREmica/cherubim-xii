@@ -1,0 +1,71 @@
+
+> cherubim-xii@0.1.0-alpha test:coverage
+> node --test --experimental-test-coverage --test-coverage-include=dist/src/genesis/*.js --test-coverage-lines=80 --test-coverage-branches=80 --test-coverage-functions=80 dist/tests/*.test.js
+
+✔ coordinador usa el puerto SQLite con operaciones concurrentes e idempotentes (318.1809ms)
+﹣ coordinador PostgreSQL real y restauración cruzada desde SQLite (0.3032ms) # SKIP
+✔ checkpoint CUSTODIA-0001 firmado, anclado, sin alteración ni rollback admitido (51.9457ms)
+✔ economía: referencia independiente recalcula bytes reales y conserva doce resultados (10.3021ms)
+✔ CUSTODIA: doce agentes, firma raíz, checkpoint independiente y restauración (244.3274ms)
+✔ firma inválida, replay, alcance y revocación durante ejecución (79.8268ms)
+✔ rotación y revocación de claves rechazan autoridad antigua sin autoautorización (113.3422ms)
+✔ presupuestos cancelan, selección mínima y métricas no inventan tokens (81.9703ms)
+✔ límite global, caducidad, caché reutilizable e invalidación firmada (454.9813ms)
+✔ existen exactamente las doce identidades canónicas, únicas, en cuatro órdenes (6.5374ms)
+✔ cada contrato define propósito, responsabilidades, permisos, prohibiciones, estados y capacidades (0.4459ms)
+✔ identidades inválidas y núcleo rechazados (0.6471ms)
+✔ políticas deniegan permisos desconocidos, sin concesión, ajenos y estado no listo (0.7997ms)
+✔ transiciones inválidas no modifican estado y ciclo válido funciona (0.4403ms)
+✔ suspensión global bloquea políticas, misiones y reactivación (0.709ms)
+✔ misiones verificadas son propuestas inmutables y no conceden permisos (1.0047ms)
+✔ JSONL audita acciones relevantes sin copiar objetivos ni concesiones (15.122ms)
+✔ fallo de auditoría impide cambio de estado y autorización (0.6219ms)
+✔ CLI diagnostica, lista doce agentes y rechaza comandos desconocidos (447.8727ms)
+✔ CLI separa preparar/autorizar/ejecutar, recupera y verifica evidencia reproducible sin red (2764.1409ms)
+✔ CLI cancelación y revocación en otra invocación detienen el trabajo iniciado (1678.4269ms)
+✔ concesión transaccional recuperable aunque grant.json exista o desaparezca (655.1649ms)
+✔ evidencia versionada GENESIS-0001 es íntegra, completa y recalculable (13.5673ms)
+✔ verificador offline recalcula doce resultados y detecta evidencia alterada (164.3505ms)
+✔ una denegación de otra misión conserva verificabilidad de la cadena global (137.0323ms)
+✔ recuperación entre procesos después de salida abrupta y rollback de transacción inconclusa (496.0962ms)
+✔ supervisor cancela mientras el proceso ejecutor sigue vivo y este no confirma más tareas (251.7946ms)
+✔ dos procesos concurrentes confirman solo doce tareas y doce eventos (413.3901ms)
+✔ alterar estado de tarea o borrar mensaje no habilita continuar (139.4084ms)
+✔ GENESIS: doce contribuciones verificables, mensajes por dependencia e informe reproducible (159.3687ms)
+✔ denegacion por defecto, firma falsa, plan alterado y autoridad ajena (69.4417ms)
+✔ rechaza identidades inválidas, competencias ajenas, ciclos y tareas duplicadas (60.6629ms)
+✔ cancelación persistente tras pasos iniciados impide todos los pasos posteriores (100.4037ms)
+✔ revocación persistente, replay de concesión/control y caducidad se rechazan (90.7434ms)
+✔ cancelación persistida no puede eludirse alterando estado, y caducidad detiene al alcanzar el límite temporal (118.2434ms)
+✔ límite firmado termina automáticamente y no permite reautorizar misión finalizada (94.9301ms)
+✔ recuperación con nueva conexión y dos coordinadores conserva resultados únicos (138.5915ms)
+✔ integridad: alterar un evento, resultado o concesión impide continuar (182.3181ms)
+✔ conformidad SQLite: migración, rollback, concurrencia, reapertura y revisión (70.9744ms)
+✔ PostgreSQL rechaza destinos externos antes de conectar (0.5609ms)
+✔ dos conexiones SQLite al mismo archivo no bloquean el event loop entre sí (42.7066ms)
+﹣ conformidad PostgreSQL local aislado (0.2306ms) # SKIP
+✔ vault cifra claves, exige passphrase, no sobrescribe y separa raíz de supervisor (30.9306ms)
+ℹ tests 43
+ℹ suites 0
+ℹ pass 41
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 2
+ℹ todo 0
+ℹ duration_ms 5901.1001
+ℹ start of coverage report
+ℹ ----------------------------------------------------------------
+ℹ file            | line % | branch % | funcs % | uncovered lines
+ℹ ----------------------------------------------------------------
+ℹ dist            |        |          |         |
+ℹ  src            |        |          |         |
+ℹ   genesis       |        |          |         |
+ℹ    cli.js       |  93.98 |    35.71 |  100.00 | 19-23
+ℹ    engine.js    |  98.79 |    90.80 |  100.00 | 36-38
+ℹ    evidence.js  |  93.06 |    85.94 |   90.00 | 42-46
+ℹ    model.js     | 100.00 |    90.48 |  100.00 |
+ℹ    synthetic.js | 100.00 |    88.46 |  100.00 |
+ℹ ----------------------------------------------------------------
+ℹ all files       |  97.44 |    87.19 |   98.04 |
+ℹ ----------------------------------------------------------------
+ℹ end of coverage report

@@ -1,152 +1,124 @@
 {
-  "order": "CHX-001",
   "project": "CHERUBIM XII",
-  "version": "0.1.0-alpha",
+  "order": "CHX-002 — CUSTODIA",
+  "policy": "CHX-POL-001 permanente",
   "date": "2026-12-04",
   "timezone": "America/Montevideo",
   "directory": "C:\\CHERUBIM-XII.C",
-  "status": "CHX-001_completada_GENESIS-0001_verificada_PR_draft_abierta_sin_merge",
-  "constitutionVersion": "1.0.0",
+  "status": "local_verificado_entrega_PR_draft_pendiente",
+  "git": {
+    "finalReceipt": ".git/chx002-delivery.json",
+    "expectedMain": "25428bcc9208a9d39a3c1984421a86f808d9e46b",
+    "pullRequest": null,
+    "dependsOn": "https://github.com/FIREmica/cherubim-xii/pull/1",
+    "branch": "feat/chx-002-custodia",
+    "remoteVerified": false,
+    "genesisCandidate": "212e8f722abb141503f4bf6b0db64c9c16b69862"
+  },
+  "constitution": {
+    "changed": false,
+    "version": "1.0.0"
+  },
   "agents": {
-    "count": 12,
+    "modelsConnected": false,
+    "identitiesChanged": false,
     "orders": 4,
-    "perOrder": 3,
-    "state": "registrado",
-    "implementation": "12 adaptadores sinteticos deterministas; contratos canonicos preservados; sin IA"
+    "canonical": 12,
+    "implementation": "adaptadores sinteticos; seleccion determinista de 1 o 12"
   },
   "implemented": [
-    "registro y contratos canonicos",
-    "coordinador local de misiones",
-    "autoridad Ed25519 local con clave publica fijada",
-    "concesiones por mision y plan, revocables y con caducidad",
-    "estados, dependencias y mensajes internos",
-    "SQLite transaccional WAL y FULL",
-    "auditoria encadenada y comprobacion de artefactos",
-    "cancelacion persistente y limites automaticos",
-    "recuperacion entre procesos y prevencion de duplicados confirmados",
-    "12 adaptadores deterministas",
-    "CLI supervisada y verificacion offline",
-    "evidencia versionada de GENESIS-0001"
+    "tres defectos Genesis corregidos en PR #1",
+    "nueve skills locales validadas",
+    "puerto transaccional DocumentStore",
+    "SQLite y PostgreSQL local real",
+    "vault cifrado y certificados humanos con rotacion/revocacion",
+    "concesiones con alcance vigencia y replay protegido",
+    "cancelacion atomica al retirar claves",
+    "checkpoints firmados con ancla y revision minima externa",
+    "presupuestos global/mision/agente en unidades deterministas",
+    "contexto minimo cache invalidable y deduplicacion"
   ],
-  "pending": [
-    "custodia de claves y autenticacion humana externa",
-    "anclaje externo de auditoria y reloj confiable",
-    "backend PostgreSQL probado",
-    "proveedores IA",
-    "planificacion dinamica",
-    "aislamiento para codigo hostil",
-    "efectos externos e idempotencia de integraciones reales"
-  ],
-  "verification": {
-    "git": "2.54.0.windows.1",
-    "githubCLI": "2.92.0",
-    "node": "24.15.0",
-    "npm": "11.12.1",
-    "powershell": "7.6.9",
-    "cleanInstall": {
-      "command": "npm ci --ignore-scripts",
-      "exitCode": 0
-    },
-    "verify": {
-      "command": "npm run verify",
-      "exitCode": 0,
-      "tests": 27,
-      "passed": 27,
-      "failed": 0,
-      "compilation": "correcta"
-    },
-    "audit": {
-      "command": "npm audit --audit-level=low",
-      "exitCode": 0,
-      "vulnerabilities": 0
-    },
-    "cli": {
-      "diagnostico": "12 agentes, registro valido, sin IA, sin autonomia",
-      "agentes": "12 contratos listados"
-    },
-    "evidence": [
-      "docs/evidence/GENESIS-0001.json",
-      "docs/evidence/verify.txt",
-      "docs/evidence/coverage.txt",
-      "docs/evidence/npm-audit.txt",
-      "docs/TEST_EVIDENCE.md",
-      "tests/genesis*.test.ts"
-    ],
-    "stagedDiffCheck": "git diff --cached --check: correcto",
-    "secretPatternScan": "Sin coincidencias en archivos del proyecto; comprobacion limitada a patrones habituales",
-    "coverage": {
-      "lines": 98.33,
-      "thresholds": 80,
-      "functions": 98.9,
-      "scope": "dist/src/genesis/*.js",
-      "cliBranches": 35.71,
-      "branches": 87.37
-    }
-  },
-  "git": {
-    "branch": "feat/chx-001-genesis",
-    "foundationCommit": "4928e4144b0897cc7d9f136d49874c8c1abb8d3c",
-    "remoteUrl": "https://github.com/FIREmica/cherubim-xii",
-    "owner": "FIREmica",
-    "remoteSha": "873051285aef5884bf6c4e7c218960597afc3cc2",
-    "remoteVerified": true,
-    "localDeliveryReceipt": ".git/chx001-delivery.json",
-    "remoteShaScope": "SHA de entrega comprobado antes del cierre documental; HEAD final comparado en .git/chx001-delivery.json, sin autorreferencia",
-    "visibility": "private",
-    "expectedMainSha": "25428bcc9208a9d39a3c1984421a86f808d9e46b",
-    "pullRequest": "https://github.com/FIREmica/cherubim-xii/pull/1",
-    "pullRequestDraft": true,
-    "mainShaVerified": "25428bcc9208a9d39a3c1984421a86f808d9e46b"
-  },
-  "blockers": [],
-  "restrictionsObserved": {
-    "deployments": false,
-    "schedulers": false,
-    "permanentServices": false,
-    "paidInfrastructure": false,
-    "externalDatabases": false,
-    "commercialPublication": false,
-    "CHX001Started": true,
-    "CHX002Started": false
-  },
-  "nextOrder": {
-    "proposal": "Mas fixtures, interfaz de persistencia y conformidad, custodia/rotacion de claves y anclaje de auditoria; sin IA o autonomia por inferencia",
-    "id": "CHX-002 — Consolidacion del motor supervisado",
-    "authorized": false
-  },
-  "mission": {
-    "id": "GENESIS-0001",
-    "authorityLimit": "posesion de clave del supervisor local; no identidad civil verificada",
-    "messages": 11,
-    "privateState": "var/genesis-0001 (excluido de Git)",
-    "authorityFingerprint": "a2e4465f556bd631c0f81df4e5c6f4407923ddf787d224d1881418f4dd370824",
-    "aiConnected": false,
-    "outputs": 12,
-    "status": "completada",
-    "events": 26,
-    "synthetic": true,
+  "demonstration": {
     "resultDigest": "6239a731a1f1bf22685fc318905680ebf1453ae25dd30c011283e5a77240da58",
-    "auditRoot": "818e1b2d841a452bd406b78ace49623d1015855c6058a59e411a0a82ed9503d9"
+    "passed": 8,
+    "id": "CUSTODIA-0001",
+    "evidence": "docs/evidence/CUSTODIA-0001.json",
+    "root": "docs/evidence/CUSTODIA_ROOT.public.pem",
+    "scenarios": 8,
+    "checkpointRevision": 152,
+    "trustedRootFingerprint": "8a614c41778b543fc9b4621d7b33efe386f5d2ab8453c5728e16f53541dd37c9"
   },
-  "environmentPreparation": {
-    "globalChanges": false,
-    "skillCreator": "disponible y leido",
-    "ecc": "2.2.3 instalado y habilitado; skills seleccionadas leidas, hooks no ejecutados manualmente",
-    "superpowers": "no detectado en rutas examinadas",
-    "skillsProposal": "docs/PROJECT_SKILLS_PROPOSAL.md"
+  "verification": {
+    "remoteCI": "inactivo; propuesta manual no desplegable en docs/ci",
+    "finalTests": 43,
+    "coreCoverage": {
+      "branches": 82.45,
+      "lines": 96.85,
+      "functions": 100,
+      "scope": "custody engine/verify/vault + persistence/store"
+    },
+    "passed": 43,
+    "auditVulnerabilities": 0,
+    "postgres": {
+      "external": false,
+      "stopped": true,
+      "port": 55492,
+      "isolated": true,
+      "version": 18
+    },
+    "baseline": 27,
+    "cleanInstall": true,
+    "genesisAfterFixes": 29,
+    "skipped": 0,
+    "skillsValidated": 9,
+    "secretScan": "patrones comunes de historial: cero hallazgos; no garantia absoluta",
+    "command": "npm run verify:postgres",
+    "failed": 0
   },
-  "preservedUntrackedFiles": [
-    "claves.zip",
-    "supabase.txt"
+  "economy": {
+    "savedBytes": 118076,
+    "reference": "reference-full-context-v1",
+    "modelTokens": 0,
+    "minimalBytes": 5701,
+    "tokensSaved": null,
+    "referenceBytes": 123777,
+    "policyDoc": "docs/TOKEN_ECONOMY.md"
+  },
+  "limits": [
+    "sin identidad civil o HSM",
+    "raiz y revision minima requieren custodia externa",
+    "ledger completo limitado a 2 MB",
+    "clave raiz no rota automaticamente",
+    "claves demo desechables sin passphrase retenida",
+    "no pruebas de corte electrico o disco fisico",
+    "CI remoto no habilitado; no runner creado",
+    "routing semantico y presupuestos tokens pendientes sin proveedores"
   ],
-  "externalIntegrationFinding": {
-    "context": "Vercel",
-    "mitigation": "vercel.json git.deploymentEnabled=false en rama; main intacta",
-    "origin": "integracion existente reacciono a pushes",
-    "description": "Deployment was blocked",
-    "state": "FAILURE",
-    "githubDeployments": [],
-    "observedCommit": "fa3e5c60e3f9a17fcac54ce712388416ddd5d484",
-    "limits": "no afirmar exito de checks externos o modificacion de instalaciones de cuenta"
-  }
+  "protections": {
+    "costs": false,
+    "CHX003Started": false,
+    "deployments": false,
+    "excludedWithoutOpening": [
+      "claves.zip",
+      "supabase.txt"
+    ],
+    "permissionExpansion": false,
+    "permanentService": false,
+    "globalInstall": false
+  },
+  "next": {
+    "authorized": false,
+    "order": "CHX-003 — CONSCIENCIA",
+    "proposal": "Diseño y evaluación controlada de contratos IA, custodia externa y presupuestos de tokens con nueva autorización; no conectar proveedores por inferencia"
+  },
+  "documents": [
+    "docs/CUSTODIA_REPORT.md",
+    "docs/PERSISTENCE_ARCHITECTURE.md",
+    "docs/KEY_MANAGEMENT.md",
+    "docs/AUDIT_INTEGRITY.md",
+    "docs/AI_PROVIDER_CONTRACT.md",
+    "docs/TOKEN_ECONOMY.md",
+    "docs/TEST_EVIDENCE.md"
+  ],
+  "blockers": []
 }

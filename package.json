@@ -14,7 +14,9 @@
     "diagnostico": "node dist/src/cli.js diagnostico",
     "agentes": "node dist/src/cli.js agentes",
     "genesis": "node dist/src/genesis/cli.js",
-    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=dist/src/genesis/*.js --test-coverage-lines=80 --test-coverage-branches=80 --test-coverage-functions=80 dist/tests/*.test.js"
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=dist/src/genesis/*.js --test-coverage-lines=80 --test-coverage-branches=80 --test-coverage-functions=80 dist/tests/*.test.js",
+    "custodia:demo": "node dist/src/custody/demo.js",
+    "verify:postgres": "pwsh -NoProfile -File scripts/verify-local.ps1"
   },
   "devDependencies": {
     "@types/node": "24.19.4",

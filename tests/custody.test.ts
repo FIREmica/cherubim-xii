@@ -96,3 +96,25 @@ test('presupuestos cancelan, selección mínima y métricas no inventan tokens',
     assert.equal(result.metrics.tokensSaved, null);
   } finally { await f.cleanup(); }
 });
+
+test('límite global, caducidad, caché reutilizable e invalidación firmada', async () => {
+  const f = await fixture();
+  try {
+    const small = new Custody(f.store, 'limited-ledger', f.root.pem);
+    await small.initialize(f.root.signed({ ...f.cert, globalUnits: 1 }));
+    await small.create(f.plan); await small.authorize(f.grant());
+    await small.step(f.plan.id); assert.equal((await small.step(f.plan.id)).status, 'cancelada');
+    await f.engine.create(f.plan);
+    await assert.rejects(f.engine.authorize(f.human.signed({ ...f.grant().payload, issuedAt: Date.now() - 5000, expiresAt: Date.now() - 1 })));
+    await f.engine.authorize(f.grant()); for (let i = 0; i < 12; i++) await f.engine.step(f.plan.id);
+    const cached = custodyPlan('CUSTODIA-CACHED'); await f.engine.create(cached); await f.engine.authorize(f.grant(cached.id));
+    for (let i = 0; i < 12; i++) await f.engine.step(cached.id);
+    assert.equal((await f.engine.report(cached.id)).metrics.cacheHits, 12);
+    assert.equal((await f.engine.report(cached.id)).metrics.units, 0);
+    await assert.rejects(f.engine.invalidateCache(f.human.signed({ kind: 'invalidate-cache', nonce: 'bad-invalidation' })));
+    await f.engine.invalidateCache(f.root.signed({ kind: 'invalidate-cache', nonce: 'good-invalidation' }));
+    const cold = custodyPlan('CUSTODIA-COLD'); await f.engine.create(cold); await f.engine.authorize(f.grant(cold.id)); await f.engine.step(cold.id);
+    assert.equal((await f.engine.report(cold.id)).metrics.cacheHits, 0);
+    assert.equal((await f.engine.report(cold.id)).metrics.units, 1);
+  } finally { await f.cleanup(); }
+});

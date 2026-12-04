@@ -24,5 +24,6 @@ pendientes y no se habilitaron en GÉNESIS.
    un ejecutor. No activar autonomía permanente en esta propuesta.
 
 Las fases posteriores deberán justificar integración real, observabilidad y seguridad
-con evidencias. CHX-002 — Consolidación del motor supervisado queda propuesta en el
-informe y requiere nueva autorización; este documento no habilita ninguna fase futura.
+con evidencias. CHX-002 — CUSTODIA fue autorizada y ejecutada en rama dependiente:
+ver docs/CUSTODIA_REPORT.md. CHX-POL-001 rige permanentemente desde esa fase.
+CHX-003 — CONSCIENCIA queda propuesta y requiere nueva orden; no fue iniciada.
