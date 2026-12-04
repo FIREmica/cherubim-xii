@@ -32,6 +32,11 @@ export function verifyEvidence(e: Evidence): boolean {
     }
     const taskEvents = e.report.events.filter(event => event.kind === 'task.completed');
     if (taskEvents.length !== recomputed.length || taskEvents.some((event, i) => event.actor !== recomputed[i]?.agentId || event.detail !== recomputed[i]?.digest)) return false;
+    const expectedState = e.report.events.some(event => event.kind === 'mission.cancelled') ? 'cancelada'
+      : e.report.events.some(event => event.kind === 'mission.completada') ? 'completada'
+      : e.report.events.some(event => ['mission.limited', 'mission.limitada'].includes(event.kind)) ? 'limitada'
+      : recomputed.length ? 'ejecutando' : 'autorizada';
+    if (e.report.status !== expectedState) return false;
     const expectedMessages = recomputed.flatMap(output => e.plan.tasks.find(t => t.id === output.taskId)!.dependencies.map(dep => {
       const source = recomputed.find(o => o.taskId === dep)!;
       return { id: digest([e.plan.id, dep, output.taskId]), missionId: e.plan.id, sender: source.agentId, recipient: output.agentId, dependency: dep, resultDigest: source.digest };
