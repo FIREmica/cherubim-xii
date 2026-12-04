@@ -77,6 +77,14 @@ export class Engine {
     const plan = JSON.parse(row.plan) as Plan;
     validatePlan(plan);
     if (digest(plan) !== row.plan_hash) throw new Error('Plan alterado');
+    const events = this.events().filter(e => e.missionId === id);
+    if (events.filter(e => e.kind === 'mission.created' && e.detail === row.plan_hash).length !== 1) throw new Error('Creación de misión alterada');
+    const expected = events.some(e => e.kind === 'mission.cancelled') ? 'cancelada'
+      : events.some(e => e.kind === 'mission.completada') ? 'completada'
+      : events.some(e => ['mission.limited', 'mission.limitada'].includes(e.kind)) ? 'limitada'
+      : events.some(e => e.kind === 'task.completed') ? 'ejecutando'
+      : events.some(e => e.kind === 'mission.authorized') ? 'autorizada' : 'creada';
+    if (row.status !== expected) throw new Error('Estado de misión alterado');
     return row;
   }
   private taskRows(id: string): TaskRow[] { return this.db.prepare('SELECT id,agent,status,result,digest FROM tasks WHERE mission=? ORDER BY rowid').all(id) as unknown as TaskRow[]; }
@@ -105,10 +113,10 @@ export class Engine {
       this.event(plan.id, 'mission.created', 'supervisor', digest(plan));
     });
   }
-  private checkGrant(envelope: Signed<Grant>, mission: MissionRow): Grant {
+  private checkGrant(envelope: Signed<Grant>, mission: MissionRow, requireCurrent = true): Grant {
     verifySigned(envelope, this.publicKey);
     const g = envelope.payload;
-    if (g.kind !== 'grant' || typeof g.id !== 'string' || !/^[a-zA-Z0-9-]{1,80}$/.test(g.id) || g.authority !== this.authority || g.missionId !== mission.id || g.planHash !== mission.plan_hash || !Number.isSafeInteger(g.expiresAt) || g.expiresAt <= Date.now() || !Number.isSafeInteger(g.maxSteps) || g.maxSteps < 1 || g.maxSteps > 12) throw new Error('Autorización fuera de alcance o caducada');
+    if (g.kind !== 'grant' || typeof g.id !== 'string' || !/^[a-zA-Z0-9-]{1,80}$/.test(g.id) || g.authority !== this.authority || g.missionId !== mission.id || g.planHash !== mission.plan_hash || !Number.isSafeInteger(g.expiresAt) || (requireCurrent && g.expiresAt <= Date.now()) || !Number.isSafeInteger(g.maxSteps) || g.maxSteps < 1 || g.maxSteps > 12) throw new Error('Autorización fuera de alcance o caducada');
     return g;
   }
   authorize(envelope: Signed<Grant>): void {
@@ -145,8 +153,8 @@ export class Engine {
       if (!mission.grant_id || mission.status === 'creada') throw new Error('Misión sin autorización');
       const stored = this.db.prepare('SELECT body,signature,revoked FROM grants WHERE id=?').get(mission.grant_id) as unknown as GrantRow | undefined;
       if (!stored || stored.revoked || this.events().some(e => e.missionId === id && e.kind === 'grant.revoked')) throw new Error('Autorización revocada o ausente');
-      const grant = this.checkGrant({ payload: JSON.parse(stored.body) as Grant, signature: stored.signature }, mission);
-      if (outputs.length >= grant.maxSteps) {
+      const grant = this.checkGrant({ payload: JSON.parse(stored.body) as Grant, signature: stored.signature }, mission, false);
+      if (outputs.length >= grant.maxSteps || grant.expiresAt <= Date.now()) {
         this.db.prepare('UPDATE missions SET status=? WHERE id=?').run('limitada', id);
         this.event(id, 'mission.limited', 'nucleo', 'Límite firmado alcanzado');
         return { status: 'limitada', completed: outputs.length };
