@@ -53,7 +53,7 @@ test('firma inválida, replay, alcance y revocación durante ejecución', async 
   const f = await fixture();
   try {
     await f.engine.create(f.plan);
-    await assert.rejects(f.engine.step(f.plan.id));
+    assert.equal((await f.engine.step(f.plan.id)).status, 'cancelada');
     await assert.rejects(f.engine.authorize({ ...f.grant(), signature: 'falsa' }));
     await f.engine.authorize(f.grant());
     await assert.rejects(f.engine.authorize(f.grant()));
@@ -76,7 +76,7 @@ test('rotación y revocación de claves rechazan autoridad antigua sin autoautor
     await f.engine.authorize(f.grant(plan.id, next, 2));
     await f.engine.step(plan.id);
     await f.engine.revokeKey(f.root.signed({ kind: 'revoke-key' as const, keyId: next.id, nonce: 'key-revoke' }));
-    await assert.rejects(f.engine.step(plan.id));
+    assert.equal((await f.engine.step(plan.id)).status, 'cancelada');
     await assert.rejects(f.engine.rotate(f.human.signed({ ...rotation.payload, nonce: 'agent-cannot-rotate' })));
   } finally { await f.cleanup(); }
 });
