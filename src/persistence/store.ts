@@ -52,8 +52,9 @@ export class SQLiteStore extends Serial implements DocumentStore {
       try {
         const current = this.get<T>(id);
         const changed = change(current); const next = changed instanceof Promise ? await changed : changed;
+        const result = structuredClone(next.result);
         this.db.prepare('INSERT INTO documents VALUES (?,?,?) ON CONFLICT(id) DO UPDATE SET revision=excluded.revision,body=excluded.body').run(id, (current?.revision ?? 0) + 1, encode(next.state));
-        this.db.exec('COMMIT'); return structuredClone(next.result);
+        this.db.exec('COMMIT'); return result;
       } catch (error) { this.db.exec('ROLLBACK'); throw error; }
     });
   }
@@ -95,8 +96,9 @@ export class PostgresStore implements DocumentStore {
       const row = (await client.query<{ revision: number; body: string }>('SELECT revision,body FROM chx_documents WHERE id=$1 FOR UPDATE', [id])).rows[0];
       const current = row ? { revision: row.revision, state: JSON.parse(row.body) as T } : undefined;
       const next = await change(current);
+      const result = structuredClone(next.result);
       await client.query('INSERT INTO chx_documents VALUES ($1,$2,$3) ON CONFLICT(id) DO UPDATE SET revision=excluded.revision,body=excluded.body', [id, (current?.revision ?? 0) + 1, encode(next.state)]);
-      await client.query('COMMIT'); return structuredClone(next.result);
+      await client.query('COMMIT'); return result;
     } catch (error) { await client.query('ROLLBACK'); throw error; }
     finally { client.release(); }
   }
