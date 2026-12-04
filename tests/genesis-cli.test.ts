@@ -9,8 +9,10 @@ import { join } from 'node:path';
 const cli = fileURLToPath(new URL('../src/genesis/cli.js', import.meta.url));
 test('CLI separa preparar/autorizar/ejecutar, recupera y verifica evidencia reproducible sin red', () => {
   const folder = mkdtempSync(join(tmpdir(), 'chx-cli-genesis-'));
-  // El proceso del motor carece de permisos de red y de subprocesos.
-  const run = (command: string, root: string, ...args: string[]) => spawnSync(process.execPath, ['--permission', `--allow-fs-read=${folder}`, `--allow-fs-read=${fileURLToPath(new URL('../src', import.meta.url))}`, `--allow-fs-write=${folder}`, cli, command, root, ...args], { encoding: 'utf8' });
+  // Node limita archivos/subprocesos; el preload instrumenta la ausencia de red.
+  // El modelo de permisos Node 24 no ofrece aislamiento de red.
+  const guard = fileURLToPath(new URL('./helpers/no-external.js', import.meta.url));
+  const run = (command: string, root: string, ...args: string[]) => spawnSync(process.execPath, ['--permission', `--allow-fs-read=${folder}`, `--allow-fs-read=${fileURLToPath(new URL('../src', import.meta.url))}`, `--allow-fs-read=${guard}`, `--allow-fs-write=${folder}`, '--import', new URL('./helpers/no-external.js', import.meta.url).href, cli, command, root, ...args], { encoding: 'utf8' });
   try {
     const root = join(folder, 'run1');
     assert.equal(run('preparar', root).status, 0);

@@ -18,7 +18,11 @@ function fixture() {
   const plan = genesisPlan();
   const grant: Grant = { kind: 'grant', id: 'grant-process', missionId: plan.id, authority: fingerprint(pem), planHash: digest(plan), maxSteps: 12, expiresAt: Date.now() + 60000 };
   engine.create(plan); engine.authorize({ payload: grant, signature: sign(null, Buffer.from(canonical(grant)), privateKey).toString('base64') });
-  return { engine, path, pem, folder };
+  const cancel = () => {
+    const payload = { kind: 'cancel' as const, missionId: plan.id, grantId: grant.id, nonce: 'live-cancel' };
+    engine.control({ payload, signature: sign(null, Buffer.from(canonical(payload)), privateKey).toString('base64') });
+  };
+  return { engine, path, pem, folder, cancel };
 }
 test('recuperación entre procesos después de salida abrupta y rollback de transacción inconclusa', () => {
   const f = fixture();
@@ -43,6 +47,30 @@ test('recuperación entre procesos después de salida abrupta y rollback de tran
     assert.equal(resume.status, 0, resume.stderr);
     assert.equal(f.engine.report('GENESIS-0001').outputs.length, 12);
     assert.equal(f.engine.report('GENESIS-0001').status, 'completada');
+  } finally { f.engine.close(); rmSync(f.folder, { recursive: true, force: true }); }
+});
+
+test('supervisor cancela mientras el proceso ejecutor sigue vivo y este no confirma más tareas', async () => {
+  const f = fixture();
+  try {
+    await new Promise<void>((resolve, reject) => {
+      const child = spawn(process.execPath, ['--input-type=module', '-e', `
+        import { Engine } from ${JSON.stringify(moduleUrl)};
+        const e=new Engine(process.argv[1],process.argv[2]);
+        e.step('GENESIS-0001'); e.step('GENESIS-0001');
+        await new Promise(resolve=>{process.once('message',resolve);process.send('started');});
+        const outcome=e.step('GENESIS-0001');
+        e.close(); process.disconnect();
+        if(outcome.status!=='cancelada')process.exitCode=2;
+      `, f.path, f.pem], { stdio: ['ignore', 'ignore', 'pipe', 'ipc'] });
+      let stderr = '';
+      child.stderr!.on('data', chunk => { stderr += String(chunk); });
+      child.once('message', () => { try { f.cancel(); child.send('continue'); } catch (error) { child.kill(); reject(error); } });
+      child.once('error', reject);
+      child.once('exit', code => code === 0 ? resolve() : reject(new Error(stderr)));
+    });
+    assert.equal(f.engine.report('GENESIS-0001').status, 'cancelada');
+    assert.equal(f.engine.report('GENESIS-0001').outputs.length, 2);
   } finally { f.engine.close(); rmSync(f.folder, { recursive: true, force: true }); }
 });
 
