@@ -12,7 +12,6 @@ async function main(): Promise<void> {
   const root = resolve(folder);
   const privatePath = join(root, 'authority.private.pem');
   const publicPath = join(root, 'authority.public.pem');
-  const grantPath = join(root, 'grant.json');
   const evidencePath = join(root, 'evidence.json');
   const dbPath = join(root, 'mission.sqlite');
   const plan = genesisPlan();
@@ -40,9 +39,9 @@ async function main(): Promise<void> {
       if (command === 'autorizar') {
         const grant = envelope<Grant>({ kind: 'grant', id: randomUUID(), missionId: plan.id, authority: fingerprint(publicKey), planHash: digest(plan), expiresAt: Date.now() + 3600000, maxSteps: 12 });
         engine.authorize(grant);
-        writeFileSync(grantPath, JSON.stringify(grant, null, 2) + '\n', { flag: 'wx' });
       } else {
-        const grant = JSON.parse(readFileSync(grantPath, 'utf8')) as { payload: Grant };
+        const grant = engine.signedGrant(plan.id);
+        if (!grant) throw new Error('Concesión ausente');
         engine.control(envelope<Control>({ kind: command === 'cancelar' ? 'cancel' : 'revoke', missionId: plan.id, grantId: grant.payload.id, nonce: randomUUID() }));
       }
     } else if (command === 'ejecutar') {
@@ -54,7 +53,7 @@ async function main(): Promise<void> {
         await setImmediate(); // Permite control humano entre transacciones, sin scheduler.
       }
     }
-    const evidence: Evidence = { schema: 'CHX-GENESIS-1', implementation: 'sintetica-determinista', publicKey, plan, grant: existsSync(grantPath) ? JSON.parse(readFileSync(grantPath, 'utf8')) as Evidence['grant'] : null, report: engine.report(plan.id) };
+    const evidence: Evidence = { schema: 'CHX-GENESIS-1', implementation: 'sintetica-determinista', publicKey, plan, grant: engine.signedGrant(plan.id), controls: engine.signedControls(plan.id), report: engine.report(plan.id) };
     const temporary = evidencePath + '.' + randomUUID() + '.tmp';
     writeFileSync(temporary, JSON.stringify(evidence, null, 2) + '\n');
     renameSync(temporary, evidencePath);

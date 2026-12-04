@@ -1,9 +1,10 @@
-import { canonical, digest, fingerprint, validatePlan, verifySigned, type Plan, type Grant, type Signed, type Report, type Output } from './model.js';
+import { canonical, digest, fingerprint, validatePlan, verifySigned, type Plan, type Grant, type Signed, type Report, type Output, type Control } from './model.js';
 import { executeSynthetic } from './synthetic.js';
 
 export interface Evidence {
   schema: 'CHX-GENESIS-1'; implementation: 'sintetica-determinista';
   publicKey: string; plan: Plan; grant: Signed<Grant> | null; report: Report;
+  controls?: Signed<Control>[];
 }
 // Verificación offline: no ejecuta código recibido, no utiliza claves privadas ni DB.
 export function verifyEvidence(e: Evidence): boolean {
@@ -16,7 +17,7 @@ export function verifyEvidence(e: Evidence): boolean {
     if (g.kind !== 'grant' || g.missionId !== e.plan.id || g.planHash !== digest(e.plan) || g.authority !== fingerprint(e.publicKey)) return false;
     let previous = 'ROOT'; let seq = 0;
     for (const { hash, ...body } of e.report.events) {
-      if (body.seq !== ++seq || body.previous !== previous || hash !== digest(body) || body.missionId !== e.plan.id) return false;
+      if (body.seq !== ++seq || body.previous !== previous || hash !== digest(body)) return false;
       previous = hash;
     }
     if (previous !== e.report.auditRoot || !e.report.events.some(event => event.kind === 'mission.authorized' && event.detail === digest(g))) return false;
@@ -30,11 +31,19 @@ export function verifyEvidence(e: Evidence): boolean {
       if (digest(result) !== output.digest || canonical(result) !== canonical(output.result)) return false;
       recomputed.push(output);
     }
-    const taskEvents = e.report.events.filter(event => event.kind === 'task.completed');
+    const missionEvents = e.report.events.filter(event => event.missionId === e.plan.id);
+    const terminals = missionEvents.filter(event => ['mission.cancelled', 'mission.completada', 'mission.limited', 'mission.limitada'].includes(event.kind));
+    if (terminals.length > 1 || (terminals[0] && missionEvents.some(event => event.seq > terminals[0]!.seq && event.kind !== 'decision.denied'))) return false;
+    for (const event of missionEvents.filter(event => ['mission.cancelled', 'grant.revoked'].includes(event.kind))) {
+      const control = e.controls?.find(c => digest(c.payload) === event.detail);
+      if (!control || control.payload.missionId !== e.plan.id || control.payload.grantId !== g.id || control.payload.kind !== (event.kind === 'mission.cancelled' ? 'cancel' : 'revoke')) return false;
+      verifySigned(control, e.publicKey);
+    }
+    const taskEvents = missionEvents.filter(event => event.kind === 'task.completed');
     if (taskEvents.length !== recomputed.length || taskEvents.some((event, i) => event.actor !== recomputed[i]?.agentId || event.detail !== recomputed[i]?.digest)) return false;
-    const expectedState = e.report.events.some(event => event.kind === 'mission.cancelled') ? 'cancelada'
-      : e.report.events.some(event => event.kind === 'mission.completada') ? 'completada'
-      : e.report.events.some(event => ['mission.limited', 'mission.limitada'].includes(event.kind)) ? 'limitada'
+    const expectedState = missionEvents.some(event => event.kind === 'mission.cancelled') ? 'cancelada'
+      : missionEvents.some(event => event.kind === 'mission.completada') ? 'completada'
+      : missionEvents.some(event => ['mission.limited', 'mission.limitada'].includes(event.kind)) ? 'limitada'
       : recomputed.length ? 'ejecutando' : 'autorizada';
     if (e.report.status !== expectedState) return false;
     const expectedMessages = recomputed.flatMap(output => e.plan.tasks.find(t => t.id === output.taskId)!.dependencies.map(dep => {

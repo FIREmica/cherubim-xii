@@ -35,6 +35,22 @@ export class Engine {
     } catch (error) { this.db.close(); throw error; }
   }
   close(): void { if (this.db.isOpen) this.db.close(); }
+  signedGrant(id: string): Signed<Grant> | null {
+    return this.transaction(() => {
+      if (!this.verifyAudit()) throw new Error('Auditoría inválida');
+      const mission = this.mission(id);
+      if (!mission.grant_id) return null;
+      const row = this.db.prepare('SELECT body,signature FROM grants WHERE id=?').get(mission.grant_id) as { body: string; signature: string };
+      const grant = { payload: JSON.parse(row.body) as Grant, signature: row.signature };
+      this.checkGrant(grant, mission, false);
+      if (!this.events().some(e => e.missionId === id && e.kind === 'mission.authorized' && e.detail === digest(grant.payload))) throw new Error('Concesión no coincide con auditoría');
+      return grant;
+    });
+  }
+  signedControls(id: string): Signed<Control>[] {
+    return (this.db.prepare('SELECT body,signature FROM controls').all() as { body: string; signature: string }[])
+      .map(row => ({ payload: JSON.parse(row.body) as Control, signature: row.signature })).filter(c => c.payload.missionId === id);
+  }
 
   private transaction<T>(operation: () => T): T {
     this.db.exec('BEGIN IMMEDIATE');
