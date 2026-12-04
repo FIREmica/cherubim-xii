@@ -54,3 +54,19 @@ test('CLI cancelación y revocación en otra invocación detienen el trabajo ini
     } finally { rmSync(root, { recursive: true, force: true }); }
   }
 });
+
+test('concesión transaccional recuperable aunque grant.json exista o desaparezca', () => {
+  const root = mkdtempSync(join(tmpdir(), 'chx-grant-recovery-'));
+  const run = (...args: string[]) => spawnSync(process.execPath, [cli, args[0]!, root, ...args.slice(1)], { encoding: 'utf8' });
+  try {
+    assert.equal(run('preparar').status, 0);
+    writeFileSync(join(root, 'grant.json'), 'archivo previo no confiable');
+    const authorized = run('autorizar', '--confirmar', 'GENESIS-0001');
+    assert.equal(authorized.status, 0, authorized.stderr);
+    assert.equal(run('ejecutar', '--pasos', '1').status, 0);
+    assert.equal(run('cancelar', '--confirmar', 'GENESIS-0001').status, 0);
+    const evidence = JSON.parse(readFileSync(join(root, 'evidence.json'), 'utf8'));
+    assert.equal(evidence.report.status, 'cancelada');
+    assert.ok(evidence.grant.signature);
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
