@@ -6,7 +6,12 @@ Registro canónico, contratos, políticas denegadas por defecto, estados, suspen
 local, auditoría JSONL, interfaces y CLI. Sin operación autónoma. Consultar el checkpoint
 para resultados y bloqueos reales de entrega.
 
-## Propuesta CHX-001 — GÉNESIS (no autorizada ni iniciada)
+## CHX-001 — GÉNESIS (autorizada y ejecutada en rama)
+
+La orden posterior autorizó adaptación sintética, persistencia local y entrega draft.
+GENESIS-0001 se completó con doce resultados; ver docs/GENESIS_REPORT.md. La lista
+siguiente conserva el planteo fundacional: PostgreSQL y proveedores reales siguen
+pendientes y no se habilitaron en GÉNESIS.
 
 1. Definir una misión sintética sin efectos externos y criterios de aceptación humanos.
 2. Diseñar autorización humana verificable, identificadores de concesión, expiración,
@@ -19,4 +24,5 @@ para resultados y bloqueos reales de entrega.
    un ejecutor. No activar autonomía permanente en esta propuesta.
 
 Las fases posteriores deberán justificar integración real, observabilidad y seguridad
-con evidencias. Ninguna fase futura está autorizada por este documento.
+con evidencias. CHX-002 — Consolidación del motor supervisado queda propuesta en el
+informe y requiere nueva autorización; este documento no habilita ninguna fase futura.

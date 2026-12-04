@@ -1,0 +1,47 @@
+
+> cherubim-xii@0.1.0-alpha verify
+> npm run build && npm test
+
+
+> cherubim-xii@0.1.0-alpha build
+> tsc -p tsconfig.json
+
+
+> cherubim-xii@0.1.0-alpha test
+> node --test dist/tests/*.test.js
+
+✔ existen exactamente las doce identidades canónicas, únicas, en cuatro órdenes (3.0201ms)
+✔ cada contrato define propósito, responsabilidades, permisos, prohibiciones, estados y capacidades (0.3937ms)
+✔ identidades inválidas y núcleo rechazados (0.6072ms)
+✔ políticas deniegan permisos desconocidos, sin concesión, ajenos y estado no listo (0.7619ms)
+✔ transiciones inválidas no modifican estado y ciclo válido funciona (1.5275ms)
+✔ suspensión global bloquea políticas, misiones y reactivación (0.7682ms)
+✔ misiones verificadas son propuestas inmutables y no conceden permisos (0.8751ms)
+✔ JSONL audita acciones relevantes sin copiar objetivos ni concesiones (11.3255ms)
+✔ fallo de auditoría impide cambio de estado y autorización (0.6479ms)
+✔ CLI diagnostica, lista doce agentes y rechaza comandos desconocidos (321.9754ms)
+✔ CLI separa preparar/autorizar/ejecutar, recupera y verifica evidencia reproducible sin red (2534.9809ms)
+✔ CLI cancelación y revocación en otra invocación detienen el trabajo iniciado (1447.4789ms)
+✔ evidencia versionada GENESIS-0001 es íntegra, completa y recalculable (13.1279ms)
+✔ verificador offline recalcula doce resultados y detecta evidencia alterada (142.5088ms)
+✔ recuperación entre procesos después de salida abrupta y rollback de transacción inconclusa (444.0277ms)
+✔ supervisor cancela mientras el proceso ejecutor sigue vivo y este no confirma más tareas (223.4539ms)
+✔ dos procesos concurrentes confirman solo doce tareas y doce eventos (374.5565ms)
+✔ alterar estado de tarea o borrar mensaje no habilita continuar (189.3292ms)
+✔ GENESIS: doce contribuciones verificables, mensajes por dependencia e informe reproducible (155.7376ms)
+✔ denegacion por defecto, firma falsa, plan alterado y autoridad ajena (68.4687ms)
+✔ rechaza identidades inválidas, competencias ajenas, ciclos y tareas duplicadas (77.1664ms)
+✔ cancelación persistente tras pasos iniciados impide todos los pasos posteriores (86.6824ms)
+✔ revocación persistente, replay de concesión/control y caducidad se rechazan (73.5146ms)
+✔ cancelación persistida no puede eludirse alterando estado, y caducidad detiene al alcanzar el límite temporal (130.1793ms)
+✔ límite firmado termina automáticamente y no permite reautorizar misión finalizada (60.7472ms)
+✔ recuperación con nueva conexión y dos coordinadores conserva resultados únicos (149.2318ms)
+✔ integridad: alterar un evento, resultado o concesión impide continuar (264.8546ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4126.447

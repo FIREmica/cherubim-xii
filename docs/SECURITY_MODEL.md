@@ -1,5 +1,9 @@
 # Modelo de seguridad
 
+Este documento describe el prototipo CHX-000 conservado. El coordinador operativo de
+CHX-001 usa autoridad firmada y cancelación persistente según GENESIS_ARCHITECTURE.md;
+las concesiones simples de Kernel no pueden autorizar el nuevo ejecutor.
+
 La frontera actual es un proceso local invocado por su propietario. `identify` valida
 pertenencia al registro, no autentica personas o procesos remotos. No existe API de red.
 
