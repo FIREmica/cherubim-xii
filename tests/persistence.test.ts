@@ -30,6 +30,17 @@ test('conformidad SQLite: migración, rollback, concurrencia, reapertura y revis
 test('PostgreSQL rechaza destinos externos antes de conectar', async () => {
   await assert.rejects(PostgresStore.open('postgres://user:password@example.invalid/db'));
 });
+test('dos conexiones SQLite al mismo archivo no bloquean el event loop entre sí', async () => {
+  const folder = mkdtempSync(join(tmpdir(), 'chx-store-two-')); const path = join(folder, 'state.sqlite');
+  const a = new SQLiteStore(path); const b = new SQLiteStore(path);
+  try {
+    await Promise.all([a, b].map(store => store.transact<{ n: number }, void>('shared', async current => {
+      await new Promise(resolve => setImmediate(resolve));
+      return { state: { n: (current?.state.n ?? 0) + 1 }, result: undefined };
+    })));
+    assert.equal((await a.read<{ n: number }>('shared'))!.state.n, 2);
+  } finally { await a.close(); await b.close(); rmSync(folder, { recursive: true, force: true }); }
+});
 test('conformidad PostgreSQL local aislado', { skip: !process.env['CHX_TEST_PG_URL'] }, async () => {
   const store = await PostgresStore.open(process.env['CHX_TEST_PG_URL']!);
   try { await conform(store, 'conform-' + crypto.randomUUID()); } finally { await store.close(); }
