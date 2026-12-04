@@ -68,7 +68,7 @@ test('dos procesos concurrentes confirman solo doce tareas y doce eventos', asyn
   } finally { f.engine.close(); rmSync(f.folder, { recursive: true, force: true }); }
 });
 
-test('alterar estado de tarea, borrar mensaje o revertir revocación no habilita continuar', () => {
+test('alterar estado de tarea o borrar mensaje no habilita continuar', () => {
   for (const sql of ["UPDATE tasks SET status='pending',result=NULL,digest=NULL WHERE id='CHX-01'", 'DELETE FROM messages']) {
     const f = fixture();
     try {

@@ -87,12 +87,32 @@ test('revocación persistente, replay de concesión/control y caducidad se recha
     f.authorize();
     assert.throws(() => f.engine.authorize(f.envelope(f.grant)));
     f.engine.control(f.control('revoke'));
+    const db = new DatabaseSync(f.path); db.exec('UPDATE grants SET revoked=0'); db.close();
     assert.throws(() => f.engine.control(f.control('revoke')));
     assert.throws(() => f.engine.step(f.plan.id), /revoc/i);
     assert.throws(() => f.engine.authorize(f.envelope({ ...f.grant, id: 'expired', expiresAt: 1 })));
     assert.throws(() => f.engine.control({ payload: f.control('cancel').payload, signature: 'falsa' }));
     assert.equal(f.engine.report(f.plan.id).outputs.length, 0);
   } finally { f.cleanup(); }
+});
+
+test('cancelación persistida no puede eludirse alterando estado, y caducidad detiene al alcanzar el límite temporal', () => {
+  const f = fixture();
+  try {
+    f.authorize(); f.engine.step(f.plan.id);
+    f.engine.control(f.control('cancel'));
+    const db = new DatabaseSync(f.path); db.exec("UPDATE missions SET status='ejecutando'"); db.close();
+    assert.throws(() => f.engine.step(f.plan.id));
+  } finally { f.cleanup(); }
+  const expired = fixture();
+  try {
+    expired.authorize();
+    const original = Date.now;
+    Date.now = () => expired.grant.expiresAt + 1;
+    try { assert.equal(expired.engine.step(expired.plan.id).status, 'limitada'); }
+    finally { Date.now = original; }
+    assert.equal(expired.engine.report(expired.plan.id).outputs.length, 0);
+  } finally { expired.cleanup(); }
 });
 
 test('límite firmado termina automáticamente y no permite reautorizar misión finalizada', () => {
