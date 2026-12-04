@@ -5,15 +5,17 @@
   "date": "2026-12-04",
   "timezone": "America/Montevideo",
   "directory": "C:\\CHERUBIM-XII.C",
-  "status": "local_verificado_entrega_PR_draft_pendiente",
+  "status": "CHX-002_completada_CUSTODIA-0001_verificada_PR2_draft_sin_merge",
   "git": {
     "finalReceipt": ".git/chx002-delivery.json",
     "expectedMain": "25428bcc9208a9d39a3c1984421a86f808d9e46b",
-    "pullRequest": null,
+    "pullRequest": "https://github.com/FIREmica/cherubim-xii/pull/2",
     "dependsOn": "https://github.com/FIREmica/cherubim-xii/pull/1",
     "branch": "feat/chx-002-custodia",
-    "remoteVerified": false,
-    "genesisCandidate": "212e8f722abb141503f4bf6b0db64c9c16b69862"
+    "remoteVerified": true,
+    "genesisCandidate": "212e8f722abb141503f4bf6b0db64c9c16b69862",
+    "verifiedDeliverySha": "8a86d85360b199b7297e357d75663ad5806b0c34",
+    "shaScope": "SHA de entrega anterior al cierre documental; HEAD final en .git/chx002-delivery.json"
   },
   "constitution": {
     "changed": false,

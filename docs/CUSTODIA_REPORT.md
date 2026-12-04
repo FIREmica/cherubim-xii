@@ -83,3 +83,7 @@ No hay CI remoto activo. Se entrega docs/ci/validate.workflow.yml.example inacti
 manual, para runner Windows aislado ya existente; no se instaló ninguno ni se activó
 GitHub Actions privado o facturable. vercel.json mantiene autodespliegues deshabilitados.
 La suite reproducible local es npm run verify:postgres; no confundirla con checks remotos.
+
+Entrega: https://github.com/FIREmica/cherubim-xii/pull/2, PR única CUSTODIA en borrador
+con base feat/chx-001-genesis, dependiente de PR #1. Sin merge. Recibo final local
+.git/chx002-delivery.json contiene el SHA local/remoto y verificaciones de cierre.
