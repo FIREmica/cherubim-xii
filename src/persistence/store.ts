@@ -1,0 +1,99 @@
+import { DatabaseSync } from 'node:sqlite';
+import { mkdirSync } from 'node:fs';
+import { dirname } from 'node:path';
+import { Pool } from 'pg';
+
+export interface Versioned<T> { revision: number; state: T }
+export interface DocumentStore {
+  read<T>(id: string): Promise<Versioned<T> | undefined>;
+  transact<T, R>(id: string, change: (current: Versioned<T> | undefined) => { state: T; result: R } | Promise<{ state: T; result: R }>): Promise<R>;
+  close(): Promise<void>;
+}
+function encode(state: unknown): string {
+  const body = JSON.stringify(state);
+  if (!body || Buffer.byteLength(body) > 2_000_000) throw new Error('Documento excede límite de persistencia');
+  return body;
+}
+// Una cola por conexión evita transacciones superpuestas de una misma instancia.
+class Serial {
+  private tail: Promise<unknown> = Promise.resolve();
+  protected serial<T>(work: () => Promise<T>): Promise<T> {
+    const next = this.tail.then(work, work); this.tail = next.catch(() => undefined); return next;
+  }
+}
+export class SQLiteStore extends Serial implements DocumentStore {
+  private readonly db: DatabaseSync;
+  constructor(path: string) {
+    super(); mkdirSync(dirname(path), { recursive: true });
+    this.db = new DatabaseSync(path, { allowExtension: false });
+    this.db.exec('PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; PRAGMA trusted_schema=OFF');
+    this.db.exec('BEGIN IMMEDIATE');
+    try {
+      const version = (this.db.prepare('PRAGMA user_version').get() as { user_version: number }).user_version;
+      if (version > 1) throw new Error('Migración futura desconocida');
+      this.db.exec('CREATE TABLE IF NOT EXISTS documents(id TEXT PRIMARY KEY, revision INTEGER NOT NULL CHECK(revision>0), body TEXT NOT NULL); PRAGMA user_version=1; COMMIT');
+    } catch (error) { this.db.exec('ROLLBACK'); this.db.close(); throw error; }
+  }
+  async read<T>(id: string): Promise<Versioned<T> | undefined> {
+    return this.serial(async () => this.get<T>(id));
+  }
+  private get<T>(id: string): Versioned<T> | undefined {
+    const row = this.db.prepare('SELECT revision,body FROM documents WHERE id=?').get(id) as { revision: number; body: string } | undefined;
+    return row ? { revision: row.revision, state: JSON.parse(row.body) as T } : undefined;
+  }
+  async transact<T, R>(id: string, change: (current: Versioned<T> | undefined) => { state: T; result: R } | Promise<{ state: T; result: R }>): Promise<R> {
+    return this.serial(async () => {
+      this.db.exec('BEGIN IMMEDIATE');
+      try {
+        const current = this.get<T>(id);
+        const next = await change(current);
+        this.db.prepare('INSERT INTO documents VALUES (?,?,?) ON CONFLICT(id) DO UPDATE SET revision=excluded.revision,body=excluded.body').run(id, (current?.revision ?? 0) + 1, encode(next.state));
+        this.db.exec('COMMIT'); return structuredClone(next.result);
+      } catch (error) { this.db.exec('ROLLBACK'); throw error; }
+    });
+  }
+  async close(): Promise<void> { return this.serial(async () => { this.db.close(); }); }
+}
+export class PostgresStore implements DocumentStore {
+  private constructor(private readonly pool: Pool) {}
+  static async open(url: string): Promise<PostgresStore> {
+    const target = new URL(url);
+    // Esta fase SOLO permite el clúster temporal dedicado. No leer PG* del entorno.
+    if (!['postgres:', 'postgresql:'].includes(target.protocol) || target.hostname !== '127.0.0.1' || target.port !== '55492' || target.pathname !== '/chx_custodia' || target.username !== 'chx_custodia' || target.search) throw new Error('Destino PostgreSQL fuera del aislamiento autorizado');
+    const pool = new Pool({ connectionString: url, max: 4, connectionTimeoutMillis: 3000, idleTimeoutMillis: 1000, ssl: false });
+    try {
+      const client = await pool.connect();
+      try {
+        await client.query('BEGIN');
+        await client.query('SELECT pg_advisory_xact_lock(68002001)');
+        await client.query('CREATE TABLE IF NOT EXISTS chx_schema(version INTEGER PRIMARY KEY)');
+        const version = await client.query<{ version: number }>('SELECT version FROM chx_schema');
+        if (version.rows.some(r => r.version !== 1)) throw new Error('Migración futura desconocida');
+        await client.query('CREATE TABLE IF NOT EXISTS chx_documents(id TEXT PRIMARY KEY, revision INTEGER NOT NULL CHECK(revision>0), body TEXT NOT NULL)');
+        await client.query('INSERT INTO chx_schema VALUES (1) ON CONFLICT DO NOTHING');
+        await client.query('COMMIT');
+      } catch (error) { await client.query('ROLLBACK'); throw error; }
+      finally { client.release(); }
+      return new PostgresStore(pool);
+    } catch (error) { await pool.end(); throw error; }
+  }
+  async read<T>(id: string): Promise<Versioned<T> | undefined> {
+    const row = (await this.pool.query<{ revision: number; body: string }>('SELECT revision,body FROM chx_documents WHERE id=$1', [id])).rows[0];
+    return row ? { revision: row.revision, state: JSON.parse(row.body) as T } : undefined;
+  }
+  async transact<T, R>(id: string, change: (current: Versioned<T> | undefined) => { state: T; result: R } | Promise<{ state: T; result: R }>): Promise<R> {
+    const client = await this.pool.connect();
+    try {
+      await client.query('BEGIN');
+      // También serializa la creación de documentos todavía inexistentes.
+      await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))', [id]);
+      const row = (await client.query<{ revision: number; body: string }>('SELECT revision,body FROM chx_documents WHERE id=$1 FOR UPDATE', [id])).rows[0];
+      const current = row ? { revision: row.revision, state: JSON.parse(row.body) as T } : undefined;
+      const next = await change(current);
+      await client.query('INSERT INTO chx_documents VALUES ($1,$2,$3) ON CONFLICT(id) DO UPDATE SET revision=excluded.revision,body=excluded.body', [id, (current?.revision ?? 0) + 1, encode(next.state)]);
+      await client.query('COMMIT'); return structuredClone(next.result);
+    } catch (error) { await client.query('ROLLBACK'); throw error; }
+    finally { client.release(); }
+  }
+  async close(): Promise<void> { await this.pool.end(); }
+}
