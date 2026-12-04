@@ -5,7 +5,7 @@
   "date": "2026-12-04",
   "timezone": "America/Montevideo",
   "directory": "C:\\CHERUBIM-XII.C",
-  "status": "GENESIS-0001_completada_localmente_entrega_draft_pendiente",
+  "status": "CHX-001_completada_GENESIS-0001_verificada_PR_draft_abierta_sin_merge",
   "constitutionVersion": "1.0.0",
   "agents": {
     "count": 12,
@@ -88,13 +88,15 @@
     "foundationCommit": "4928e4144b0897cc7d9f136d49874c8c1abb8d3c",
     "remoteUrl": "https://github.com/FIREmica/cherubim-xii",
     "owner": "FIREmica",
-    "remoteSha": null,
-    "remoteVerified": false,
+    "remoteSha": "873051285aef5884bf6c4e7c218960597afc3cc2",
+    "remoteVerified": true,
     "localDeliveryReceipt": ".git/chx001-delivery.json",
-    "remoteShaScope": "Se completara tras push y verificacion; HEAD final en recibo .git/chx001-delivery.json",
+    "remoteShaScope": "SHA de entrega comprobado antes del cierre documental; HEAD final comparado en .git/chx001-delivery.json, sin autorreferencia",
     "visibility": "private",
     "expectedMainSha": "25428bcc9208a9d39a3c1984421a86f808d9e46b",
-    "pullRequest": null
+    "pullRequest": "https://github.com/FIREmica/cherubim-xii/pull/1",
+    "pullRequestDraft": true,
+    "mainShaVerified": "25428bcc9208a9d39a3c1984421a86f808d9e46b"
   },
   "blockers": [],
   "restrictionsObserved": {

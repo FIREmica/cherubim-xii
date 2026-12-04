@@ -68,3 +68,12 @@ Se propone **CHX-002 — Consolidación del motor supervisado**: más fixtures, 
 persistencia extraída con pruebas de conformidad, diseño de custodia/rotación de claves
 y anclaje de auditoría, y límites de ejecución más amplios bajo revisión. No se propone
 conectar IA o activar autonomía sin una orden específica. CHX-002 no se inició.
+
+## Entrega para revisión
+
+Rama: feat/chx-001-genesis. PR única: https://github.com/FIREmica/cherubim-xii/pull/1,
+abierta en borrador, sin fusionar. main verificada en
+25428bcc9208a9d39a3c1984421a86f808d9e46b. El SHA final local/remoto queda en el recibo
+`.git/chx001-delivery.json` para evitar autorreferencia del commit en el checkpoint.
+Los archivos ajenos claves.zip y supabase.txt permanecen sin abrir, sin modificar y
+fuera de Git; su presencia impide describir el directorio completo como limpio.
