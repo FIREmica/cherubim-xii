@@ -1,3 +1,11 @@
+# Estado vigente: CHX-003 local
+
+Implementados Conscience y LocalProvider en src/conscience: firmas, reservas atomicas,
+limites, respuestas cerradas y recuperacion sin reintentos. Conexion real llama.cpp/Qwen;
+Ollama solo probado con mocks. Ver CONSCIENCIA_REPORT.md y MODEL_CONNECTION.md.
+Lo siguiente conserva el diseno previo de CHX-002; sus referencias a ausencia de IA
+son historicas, no describen la conexion local actual. Nube y herramientas pendientes.
+
 # CONSCIENCIA — diseño sin activar
 
 No hay adaptador IA real, clave API, SDK de modelos, llamada LLM o gasto autorizado.

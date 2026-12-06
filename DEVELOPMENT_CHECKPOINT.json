@@ -1,126 +1,102 @@
 {
   "project": "CHERUBIM XII",
-  "order": "CHX-002 — CUSTODIA",
-  "policy": "CHX-POL-001 permanente",
-  "date": "2026-12-04",
+  "order": "CHX-003 - CONSCIENCIA",
+  "date": "2026-12-06",
   "timezone": "America/Montevideo",
-  "directory": "C:\\CHERUBIM-XII.C",
-  "status": "CHX-002_completada_CUSTODIA-0001_verificada_PR2_draft_sin_merge",
+  "policy": "CHX-POL-001 permanente",
+  "status": "CHX003_verificada_PR3_draft_sin_merge",
   "git": {
-    "finalReceipt": ".git/chx002-delivery.json",
+    "branch": "feat/chx-003-consciencia",
+    "base": "a650f8b575cec0ab2b273c7800f62b82ab5dff82",
     "expectedMain": "25428bcc9208a9d39a3c1984421a86f808d9e46b",
-    "pullRequest": "https://github.com/FIREmica/cherubim-xii/pull/2",
-    "dependsOn": "https://github.com/FIREmica/cherubim-xii/pull/1",
-    "branch": "feat/chx-002-custodia",
-    "remoteVerified": true,
-    "genesisCandidate": "212e8f722abb141503f4bf6b0db64c9c16b69862",
-    "verifiedDeliverySha": "8a86d85360b199b7297e357d75663ad5806b0c34",
-    "shaScope": "SHA de entrega anterior al cierre documental; HEAD final en .git/chx002-delivery.json"
+    "dependsOn": "https://github.com/FIREmica/cherubim-xii/pull/2",
+    "pullRequest": "https://github.com/FIREmica/cherubim-xii/pull/3",
+    "finalReceipt": ".git/chx003-delivery.json",
+    "verifiedImplementationSha": "6dfafc2dae9c9aed161afdc0e8d82f754b38a0bc",
+    "shaScope": "SHA previo al cierre; SHA final verificado en .git/chx003-delivery.json"
   },
   "constitution": {
     "changed": false,
     "version": "1.0.0"
   },
   "agents": {
-    "modelsConnected": false,
-    "identitiesChanged": false,
-    "orders": 4,
     "canonical": 12,
-    "implementation": "adaptadores sinteticos; seleccion determinista de 1 o 12"
-  },
-  "implemented": [
-    "tres defectos Genesis corregidos en PR #1",
-    "nueve skills locales validadas",
-    "puerto transaccional DocumentStore",
-    "SQLite y PostgreSQL local real",
-    "vault cifrado y certificados humanos con rotacion/revocacion",
-    "concesiones con alcance vigencia y replay protegido",
-    "cancelacion atomica al retirar claves",
-    "checkpoints firmados con ancla y revision minima externa",
-    "presupuestos global/mision/agente en unidades deterministas",
-    "contexto minimo cache invalidable y deduplicacion"
-  ],
-  "demonstration": {
-    "resultDigest": "6239a731a1f1bf22685fc318905680ebf1453ae25dd30c011283e5a77240da58",
-    "passed": 8,
-    "id": "CUSTODIA-0001",
-    "evidence": "docs/evidence/CUSTODIA-0001.json",
-    "root": "docs/evidence/CUSTODIA_ROOT.public.pem",
-    "scenarios": 8,
-    "checkpointRevision": 152,
-    "trustedRootFingerprint": "8a614c41778b543fc9b4621d7b33efe386f5d2ab8453c5728e16f53541dd37c9"
+    "identitiesChanged": false,
+    "realDemo": [
+      "CHX11",
+      "CHX08",
+      "CHX03"
+    ]
   },
   "verification": {
-    "remoteCI": "inactivo; propuesta manual no desplegable en docs/ci",
-    "finalTests": 43,
-    "coreCoverage": {
-      "branches": 82.45,
-      "lines": 96.85,
-      "functions": 100,
-      "scope": "custody engine/verify/vault + persistence/store"
-    },
-    "passed": 43,
-    "auditVulnerabilities": 0,
-    "postgres": {
-      "external": false,
-      "stopped": true,
-      "port": 55492,
-      "isolated": true,
-      "version": 18
-    },
-    "baseline": 27,
-    "cleanInstall": true,
-    "genesisAfterFixes": 29,
+    "tests": 58,
+    "passed": 58,
     "skipped": 0,
-    "skillsValidated": 9,
-    "secretScan": "patrones comunes de historial: cero hallazgos; no garantia absoluta",
+    "failed": 0,
     "command": "npm run verify:postgres",
-    "failed": 0
+    "coreCoverage": {
+      "lines": 98.09,
+      "branches": 85.13,
+      "functions": 90.24,
+      "scope": "conscience engine/rules/providers"
+    },
+    "auditVulnerabilities": 0,
+    "postgresStopped": true,
+    "remoteCI": false
   },
-  "economy": {
-    "savedBytes": 118076,
-    "reference": "reference-full-context-v1",
-    "modelTokens": 0,
-    "minimalBytes": 5701,
+  "demonstration": {
+    "id": "CONSCIENCIA-0001",
+    "provider": "llama-cpp b13024",
+    "model": "Qwen2.5-0.5B-Instruct Q4_K_M",
+    "calls": 3,
+    "inputOutputTokens": 590,
+    "individualTokens": 184,
+    "collectiveTokens": 406,
     "tokensSaved": null,
-    "referenceBytes": 123777,
-    "policyDoc": "docs/TOKEN_ECONOMY.md"
+    "serverStopped": true,
+    "events": 11,
+    "evidence": "docs/evidence/CONSCIENCIA-0001.json",
+    "root": "docs/evidence/CONSCIENCIA_ROOT.public.pem",
+    "rootFingerprint": "d9975e6d1362c94deb359ffbb22e81e44ec73ee38aa9ed662f94ea734435f935"
   },
+  "implemented": [
+    "firma de politica y concesiones con raiz separada",
+    "endpoint local vinculado a politica",
+    "reservas global/mision/agente transaccionales",
+    "deduplicacion sin reintentos automaticos",
+    "cancelacion recuperacion y caducidad",
+    "validacion cerrada sin herramientas de modelos",
+    "verificador independiente de evidencia"
+  ],
   "limits": [
-    "sin identidad civil o HSM",
-    "raiz y revision minima requieren custodia externa",
-    "ledger completo limitado a 2 MB",
-    "clave raiz no rota automaticamente",
-    "claves demo desechables sin passphrase retenida",
-    "no pruebas de corte electrico o disco fisico",
-    "CI remoto no habilitado; no runner creado",
-    "routing semantico y presupuestos tokens pendientes sin proveedores"
+    "Ollama solo mocks; conexion real llama.cpp",
+    "fixture unico no demuestra superioridad colectiva",
+    "raiz demo local no acredita identidad civil",
+    "sin preempcion atomica entre procesos",
+    "uso desconocido conserva reserva",
+    "inferencia real anterior al ultimo refuerzo probado offline",
+    "Codex tokens no medidos"
   ],
   "protections": {
-    "costs": false,
-    "CHX003Started": false,
+    "paidAPI": false,
+    "globalInstall": false,
+    "permanentService": false,
     "deployments": false,
+    "mainModified": false,
     "excludedWithoutOpening": [
       "claves.zip",
       "supabase.txt"
-    ],
-    "permissionExpansion": false,
-    "permanentService": false,
-    "globalInstall": false
+    ]
   },
   "next": {
+    "order": "CHX-004",
     "authorized": false,
-    "order": "CHX-003 — CONSCIENCIA",
-    "proposal": "Diseño y evaluación controlada de contratos IA, custodia externa y presupuestos de tokens con nueva autorización; no conectar proveedores por inferencia"
+    "proposal": "evaluacion ampliada y tokenizacion previa bajo limites locales"
   },
   "documents": [
-    "docs/CUSTODIA_REPORT.md",
-    "docs/PERSISTENCE_ARCHITECTURE.md",
-    "docs/KEY_MANAGEMENT.md",
-    "docs/AUDIT_INTEGRITY.md",
-    "docs/AI_PROVIDER_CONTRACT.md",
-    "docs/TOKEN_ECONOMY.md",
-    "docs/TEST_EVIDENCE.md"
-  ],
-  "blockers": []
+    "docs/CONSCIENCIA_REPORT.md",
+    "docs/MODEL_CONNECTION.md",
+    "docs/TEST_EVIDENCE.md",
+    "docs/TOKEN_ECONOMY.md"
+  ]
 }

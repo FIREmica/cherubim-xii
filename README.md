@@ -1,3 +1,14 @@
+# Estado actual: CONSCIENCIA local supervisada
+
+CHX-003 incorpora inferencia real llama.cpp/Qwen bajo demanda y adaptador Ollama
+probado con mocks. Sin servicios permanentes ni API paga. Las doce identidades siguen
+intactas; tres participaron en la prueba real. Ver [informe](docs/CONSCIENCIA_REPORT.md)
+y [conexion y reproduccion](docs/MODEL_CONNECTION.md).
+
+Verificacion offline: `npm run verify`; con PostgreSQL aislado: `npm run verify:postgres`.
+La verificacion no descarga modelos ni inicia inferencia. El texto fundacional inferior
+describe las fases previas.
+
 # CHERUBIM XII
 
 Versión **0.1.0-alpha**. Motor de organizaciones artificiales con fundación CHX-000

@@ -29,3 +29,6 @@
   Recuperar mediante checkpoint compacto. No ahorrar a costa de seguridad o calidad.
   Consultar docs/TOKEN_ECONOMY.md; los doce agentes solo son obligatorios si la prueba
   lo requiere. No inventar tokens, ahorro o porcentajes ni habilitar modelos por esto.
+
+- CHX-003 autorizada expresamente: inferencia local gratuita bajo demanda, sin API paga.
+  Ver docs/CONSCIENCIA_REPORT.md. No fusionar PRs ni iniciar CHX-004 sin nueva orden.

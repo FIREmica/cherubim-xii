@@ -1,3 +1,17 @@
+# CHX-003: cierre 2026-12-06
+
+- `npm run verify:postgres`: 58/58, cero fallos u omisiones; PostgreSQL detenido.
+- Cobertura engine/rules/providers: lineas 98.09%, ramas 85.13%, funciones 90.24%.
+  rules individual: ramas 74.51%; no se afirma cobertura completa.
+- npm audit: cero vulnerabilidades. Instalacion limpia npm ci --ignore-scripts
+  verificada durante desarrollo; sin cambios de dependencias posteriores.
+- RED/GREEN: uso nulo, identidad de endpoint, recuperacion, mutabilidad del request,
+  caducidad antes/despues de despacho y uso cero inconsistente.
+- 15 pruebas nuevas: mocks/offline. Evidencia real separada: tres llamadas, 590 tokens;
+  demostracion anterior al ultimo refuerzo, prueba offline valida firma y contenido.
+- Logs: evidence/consciencia-verify.txt, consciencia-coverage.txt, consciencia-audit.json.
+- CI remoto no habilitado. Pruebas locales no equivalen a checks GitHub.
+
 # Evidencia de pruebas CHX-001
 
 ## CHX-002 — cierre vigente
