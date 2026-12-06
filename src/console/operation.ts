@@ -10,7 +10,8 @@ import type{Keys}from'./service.js';
 import type{Certificate}from'../custody/types.js';
 import{OperationQueue,type Policy}from'../operation/queue.js';
 import{FileStop}from'../operation/stop.js';
-import{makeSpec,type TaskKind}from'../operation/tasks.js';
+import{makeCollectiveSpec,makeSpec,type StaticTaskKind}from'../operation/tasks.js';
+import type{CollectivePlan}from'../collective/planner.js';
 import{launchWorker}from'../operation/runtime.js';
 interface Pointer{queueId:string}
 export class ConsoleOperation{
@@ -28,7 +29,8 @@ export class ConsoleOperation{
   await queue.initialize(initial,keys.human.signed(p));writeFileSync(join(this.directory,'operation-root.public.pem'),this.root);
   await this.store.transact<Signed<Pointer>,void>('operation-pointer',()=>({state:keys.root.signed({queueId}),result:undefined}));
  }
- async propose(keys:Keys,id:string,kind:TaskKind){const q=await this.current();if(!q)throw new Error('Abrir ventana primero');const s=await q.snapshot();await q.propose(keys.human.signed({kind:'propose-job',spec:makeSpec(id,kind,s.policy.payload.repository),nonce:randomUUID()}));}
+ async propose(keys:Keys,id:string,kind:StaticTaskKind){const q=await this.current();if(!q)throw new Error('Abrir ventana primero');const s=await q.snapshot();await q.propose(keys.human.signed({kind:'propose-job',spec:makeSpec(id,kind,s.policy.payload.repository),nonce:randomUUID()}));}
+ async proposeCollective(keys:Keys,plan:CollectivePlan){const q=await this.current();if(!q)throw new Error('Abrir ventana primero');await q.propose(keys.human.signed({kind:'propose-job',spec:makeCollectiveSpec(plan),nonce:randomUUID()}));}
  async authorize(keys:Keys,id:string){const q=await this.current();if(!q)throw new Error('Cola inexistente');const s=await q.snapshot(),j=s.jobs[id];if(!j)throw new Error();await q.authorize(keys.human.signed({kind:'authorize-job',jobId:id,specHash:digest(j.spec),epoch:s.certificates.at(-1)!.payload.epoch,expiresAt:Math.min(Date.now()+600000,s.policy.payload.endsAt,s.certificates.at(-1)!.payload.notAfter),maxAttempts:2,nonce:randomUUID()}));}
  async start(keys:Keys){const q=await this.current();if(!q||freemem()<128_000_000)throw new Error('Sin cola o RAM');this.workers=this.workers.filter(w=>w.alive);if(this.workers.length>=2)throw new Error('Dos procesos máximo');const s=await q.snapshot();const workerId='worker-'+randomUUID(),passphrase=randomBytes(32).toString('hex'),k=KeyVault.create(join(this.directory,'workers',workerId+'.pem'),passphrase);await q.register(keys.human.signed({kind:'register-worker',workerId,agentId:'CHX-05',publicKey:k.publicKey,nonce:randomUUID()}));const w=launchWorker({directory:this.directory,database:'console.sqlite',queueId:s.policy.payload.storeId,workerId,passphrase});this.workers.push(w);return w.pid;}
  private latchAll(){const parent=join(this.directory,'operation-stop');if(existsSync(parent))for(const entry of readdirSync(parent,{withFileTypes:true}))if(entry.isDirectory()&&/^console-operation-[a-f0-9-]{36}$/.test(entry.name))new FileStop(join(parent,entry.name)).trigger();}

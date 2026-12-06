@@ -9,7 +9,7 @@ import type{Certificate}from'../custody/types.js';
 import{digest}from'../genesis/model.js';
 import{OperationQueue,type Policy,type Grant,type WorkerCommand}from'./queue.js';
 import{FileStop}from'./stop.js';
-import{makeSpec,executeSpec,type TaskKind}from'./tasks.js';
+import{makeSpec,executeSpec,type StaticTaskKind}from'./tasks.js';
 import{launchWorker}from'./runtime.js';
 const targetState=()=>['CONSTITUTION.md','package.json'].map(path=>({path,sha256:createHash('sha256').update(readFileSync(path)).digest('hex'),bytes:statSync(path).size,mtimeMs:statSync(path).mtimeMs}));
 async function main(){
@@ -21,7 +21,7 @@ async function main(){
  const policy:Policy={kind:'operation-policy',id:'OPERACION-0001',storeId:'operation-0001',repository:resolve('.'),opensAt:startedAt,endsAt:startedAt+180000,leaseMs:600,unitLimit:8,maxJobs:8,maxAttempts:8,maxTokens:0,testMode:true};
  await queue.initialize(root.signed(cert),human.signed(policy));for(const[id,key]of[['a',a],['b',b]] as const)await queue.register(human.signed({kind:'register-worker',workerId:id,agentId:'CHX-05',publicKey:key.publicKey,nonce:randomUUID()}));
  const processes:ReturnType<typeof launchWorker>[]=[];const spawn=(workerId:'a'|'b',holdMs=0)=>{const p=launchWorker({directory,database:'operation.sqlite',queueId:'operation-0001',workerId,passphrase:pass,holdMs});processes.push(p);return p;};
- const authorize=async(id:string,kind:TaskKind,expiresAt=Date.now()+30000)=>{const spec=makeSpec(id,kind,policy.repository);await queue.propose(human.signed({kind:'propose-job',spec,nonce:randomUUID()}));const grant:Grant={kind:'authorize-job',jobId:id,specHash:digest(spec),epoch:1,expiresAt,maxAttempts:2,nonce:randomUUID()};await queue.authorize(human.signed(grant));return spec;};
+ const authorize=async(id:string,kind:StaticTaskKind,expiresAt=Date.now()+30000)=>{const spec=makeSpec(id,kind,policy.repository);await queue.propose(human.signed({kind:'propose-job',spec,nonce:randomUUID()}));const grant:Grant={kind:'authorize-job',jobId:id,specHash:digest(spec),epoch:1,expiresAt,maxAttempts:2,nonce:randomUUID()};await queue.authorize(human.signed(grant));return spec;};
  const cycles:{id:string;jobId:string;passed:boolean;detail:unknown}[]=[];const processReceipts:unknown[]=[];let runError:string|null=null,expiredAttempt:unknown=null,expiredCertificateRejected=false,targetsBefore:ReturnType<typeof targetState>=[],targetsAfter:ReturnType<typeof targetState>=[],staleRejected=false;
  try{
   // Ciclo 1: dos procesos compiten por una sola misión; una sola publicación.

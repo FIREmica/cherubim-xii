@@ -1,13 +1,22 @@
 from pathlib import Path
-import json,urllib.request,hashlib,zipfile,shutil
+import json,urllib.request,hashlib,zipfile,tarfile,shutil,platform
 root=Path(__file__).resolve().parents[1]
 target=root/'var'/'consciencia-runtime'
 target.mkdir(parents=True,exist_ok=True)
 if shutil.disk_usage(target).free < 1500000000: raise RuntimeError('Menos de 1.5 GB libres; no descargar')
 request=urllib.request.Request('https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=5',headers={'User-Agent':'CHERUBIM-XII/CHX-003'})
 releases=json.load(urllib.request.urlopen(request,timeout=40))
-chosen=next(((r,a) for r in releases for a in r['assets'] if a['name'].endswith('-bin-win-cpu-x64.zip') and not r.get('draft')),None)
-if not chosen: raise RuntimeError('No se encontro binario CPU oficial en las cinco versiones recientes')
+system=platform.system().lower()
+machine=platform.machine().lower()
+def is_runtime_asset(name):
+    lower=name.lower()
+    if system=='windows':
+        return lower.endswith('-bin-win-cpu-x64.zip')
+    if system=='linux' and machine in ('x86_64','amd64'):
+        return (lower.endswith('-bin-linux-x64.zip') or lower.endswith('-bin-linux-x64.tar.gz') or lower.endswith('-bin-ubuntu-x64.tar.gz') or lower.endswith('-bin-ubuntu-x64.zip'))
+    return False
+chosen=next(((r,a) for r in releases for a in r['assets'] if is_runtime_asset(a['name']) and not r.get('draft')),None)
+if not chosen: raise RuntimeError('No se encontro binario CPU oficial para el sistema actual')
 release,asset=chosen
 expected=asset.get('digest','')
 if not expected.startswith('sha256:'): raise RuntimeError('Release sin digest SHA256: no ejecutar')
@@ -33,10 +42,22 @@ for url,path,sha,size in files:
     print(json.dumps({'verifiedFile':path.name,'bytes':size,'sha256':actual}),flush=True)
 binary=target/'bin'
 if not binary.exists():
-    with zipfile.ZipFile(target/'runtime.zip') as archive:
-        for item in archive.infolist():
-            resolved=(binary/item.filename).resolve()
-            if not resolved.is_relative_to(binary.resolve()): raise RuntimeError('Zip fuera de destino')
-        archive.extractall(binary)
+    archive_path=target/'runtime.zip'
+    archive_name=asset['name'].lower()
+    if archive_name.endswith('.zip'):
+        with zipfile.ZipFile(archive_path) as archive:
+            for item in archive.infolist():
+                resolved=(binary/item.filename).resolve()
+                if not resolved.is_relative_to(binary.resolve()): raise RuntimeError('Zip fuera de destino')
+            archive.extractall(binary)
+    elif archive_name.endswith('.tar.gz'):
+        with tarfile.open(archive_path,'r:gz') as archive:
+            for item in archive.getmembers():
+                resolved=(binary/item.name).resolve()
+                if not resolved.is_relative_to(binary.resolve()): raise RuntimeError('Archivo fuera de destino')
+            archive.extractall(binary)
+    else:
+        raise RuntimeError('Formato de runtime no reconocido')
 (target/'download-receipt.json').write_text(json.dumps(receipt,indent=2)+chr(10),encoding='utf-8')
-print(json.dumps({'runtimeTag':release['tag_name'],'servers':[str(p.relative_to(root)) for p in binary.rglob('llama-server.exe')]}),flush=True)
+servers=list(binary.rglob('llama-server'))+list(binary.rglob('llama-server.exe'))
+print(json.dumps({'runtimeTag':release['tag_name'],'servers':[str(p.relative_to(root)) for p in servers]}),flush=True)
