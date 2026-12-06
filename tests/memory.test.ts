@@ -76,6 +76,18 @@ test('otro agente no puede reemplazar una versión ni cambiar su ACL; admisión 
   await assert.rejects(f.memory.admin(f.human.signed({kind:'admit',id:'fact-1',version:2,contentHash:'fake',confidence:'verified',nonce:'wrong-content'})));
  }finally{await f.close();}
 });
+test('caducidad real de conocimiento y caché bloquea reutilización; firma y ancla se mantienen al reabrir',async t=>{
+ const f=await local();try{
+  await f.memory.propose(f.agent.signed(f.proposal()));await f.approve();
+  const key={agentId:'CHX-11',missionId:'MEMORIA-0001',model:'qwen',prompt:'v1',schema:'v1',inputHash:digest('same')};
+  await f.memory.admin(f.human.signed({kind:'cache',key,label:'urgent',dependencies:[{id:'fact-1',version:1}],expiresAt:Date.now()+60000,nonce:'cache-ttl'}));
+  const resumed=new Memory(f.store,'memory',f.human.key);assert.equal((await resumed.query(f.agent.signed(f.query()))).length,1);
+  const now=Date.now();const clock=t.mock.method(Date,'now',()=>now+310000);
+  assert.equal((await resumed.query(f.agent.signed(f.query()))).length,0);assert.equal(await resumed.cached(f.agent.signed({...f.query(),kind:'cached',key})),null);
+  clock.mock.restore();
+  await assert.rejects(new Memory(f.store,'memory',f.other.key).snapshot());
+ }finally{await f.close();}
+});
 test('memoria comparte contrato PostgreSQL local con persistencia y recuperación', {skip:!process.env['CHX_TEST_PG_URL']},async()=>{
  const store=await PostgresStore.open(process.env['CHX_TEST_PG_URL']!);try{
   const id='memory-'+crypto.randomUUID();const f=await setup(store,id);await f.memory.propose(f.agent.signed(f.proposal()));await f.approve();

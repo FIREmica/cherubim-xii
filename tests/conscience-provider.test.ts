@@ -16,6 +16,7 @@ test('Ollama conserva contadores y no transforma null en consumo cero',async t=>
  t.mock.method(globalThis,'fetch',async()=>new Response(JSON.stringify({model:request.model,message:{content:'{}'},done:true,done_reason:'stop',prompt_eval_count:null,eval_count:20})));
  const result=await new LocalProvider('ollama','http://127.0.0.1:11434').generate(request,new AbortController().signal);
  assert.equal(Number.isSafeInteger(result.inputTokens),false);
+ assert.equal(await new LocalProvider('ollama','http://127.0.0.1:11434').countInputTokens(request,new AbortController().signal),null);
 });
 test('respuesta con tool_calls, HTTP fallido y tamaño excesivo se rechaza',async t=>{
  for(const response of [
