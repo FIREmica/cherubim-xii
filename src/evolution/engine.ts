@@ -46,7 +46,7 @@ export class Evolution {
  async control(input:Signed<Control>):Promise<void>{
   const command=structuredClone(input);verifySigned(command,this.authority);if(command.payload.kind==='suspend')this.stopped=true;
   await this.change('human.'+command.payload.kind,digest(command),s=>{
-   const p=command.payload;this.nonce(s,p.nonce);if(p.kind==='suspend'){s.suspended=true;return;}this.active(s);const c=s.candidates[p.candidateId];
+   const p=command.payload;this.nonce(s,p.nonce);if(p.kind==='suspend'){s.suspended=true;return;}if(p.kind!=='recover'&&p.kind!=='reject')this.active(s);const c=s.candidates[p.candidateId];
    if(!c||c.proposal.payload.patchHash!==p.patchHash)throw new Error('Candidato o hash desconocido');
    if(p.kind==='approve-experiment'){if(c.status!=='proposed')throw new Error('Estado inválido');c.status='approved';}
    else if(p.kind==='approve-incorporation'){if(c.status!=='recommended'||!c.evaluation||!c.evaluation.payload.restored||c.incorporation)throw new Error('No incorporar candidato fallido');c.incorporation=command;}
