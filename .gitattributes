@@ -1,1 +1,4 @@
 * text=auto eol=lf
+
+# Recibo firmado: preservar bytes originales incluidos CRLF del proceso Windows.
+docs/evidence/evolution-candidate-suite.txt -text
