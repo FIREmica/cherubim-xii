@@ -3,13 +3,15 @@
   "order": "CHX-006 - MANIFESTACIÓN",
   "date": "2026-12-06",
   "policy": "CHX-POL-001",
-  "status": "verificada_PR_draft_pendiente",
+  "status": "CHX006_verificada_PR6_draft_sin_merge",
   "git": {
     "branch": "feat/chx-006-manifestacion",
     "baseMain": "b155c0469603bdfe497e8b7acb9d541d36b066fb",
     "priorPR5": "auditada 83/83, ya fusionada al consolidar",
-    "pullRequest": null,
-    "finalReceipt": ".git/chx006-delivery.json"
+    "pullRequest": "https://github.com/FIREmica/cherubim-xii/pull/6",
+    "finalReceipt": ".git/chx006-delivery.json",
+    "verifiedImplementationSha": "dc9b2671f322f1814b3b0a7012e24ba71660f7eb",
+    "shaScope": "SHA previo al cierre documental; SHA final en .git/chx006-delivery.json"
   },
   "incorporation": {
     "candidate": "alias-normalizer",
