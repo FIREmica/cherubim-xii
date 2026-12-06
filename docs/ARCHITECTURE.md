@@ -2,6 +2,8 @@
 
 Descripción histórica CHX-000. Para la ampliación local autorizada CHX-001 consultar
 GENESIS_ARCHITECTURE.md: SQLite transaccional, concesiones firmadas y recuperación.
+CHX-002 separa persistencia mediante DocumentStore y añade custodia y checkpoints;
+ver PERSISTENCE_ARCHITECTURE.md, KEY_MANAGEMENT.md y AUDIT_INTEGRITY.md.
 
 El núcleo es infraestructura independiente. No tiene identidad CHX ni se agrega al
 registro. Sus módulos no dependen de Codex ni de un SDK de modelos.

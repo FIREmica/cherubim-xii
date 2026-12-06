@@ -14,10 +14,18 @@
     "diagnostico": "node dist/src/cli.js diagnostico",
     "agentes": "node dist/src/cli.js agentes",
     "genesis": "node dist/src/genesis/cli.js",
-    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=dist/src/genesis/*.js --test-coverage-lines=80 --test-coverage-branches=80 --test-coverage-functions=80 dist/tests/*.test.js"
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=dist/src/genesis/*.js --test-coverage-lines=80 --test-coverage-branches=80 --test-coverage-functions=80 dist/tests/*.test.js",
+    "custodia:demo": "node dist/src/custody/demo.js",
+    "verify:postgres": "pwsh -NoProfile -File scripts/verify-local.ps1",
+    "consciencia:live": "node dist/src/conscience/demo.js",
+    "consciencia:verify": "node dist/src/conscience/verify-cli.js"
   },
   "devDependencies": {
-    "typescript": "7.0.2",
-    "@types/node": "24.19.4"
+    "@types/node": "24.19.4",
+    "@types/pg": "8.23.1",
+    "typescript": "7.0.2"
+  },
+  "dependencies": {
+    "pg": "8.23.1"
   }
 }

@@ -21,4 +21,14 @@
 - CHX-001 fue autorizada para misiones sintéticas locales supervisadas, persistencia
   local, firmas, cancelación y una PR draft. Consultar docs/GENESIS_ARCHITECTURE.md,
   docs/GENESIS_REPORT.md y docs/TEST_EVIDENCE.md; no ampliar ese alcance por inferencia.
-- No iniciar CHX-002 sin nueva orden humana. No fusionar la PR de CHX-001 por esta orden.
+- CHX-002 autoriza CUSTODIA sintética local, PostgreSQL aislado y PR draft dependiente
+  de #1. No fusionar ninguna PR ni iniciar CHX-003 sin orden expresa.
+- CHX-POL-001 permanente: máximo resultado verificable con consumo razonable mínimo.
+  Buscar y leer fragmentos dirigidos; evitar repetición y agentes redundantes. ECC y
+  Skill Creator bajo demanda; pruebas focalizadas al desarrollar y suite al cerrar.
+  Recuperar mediante checkpoint compacto. No ahorrar a costa de seguridad o calidad.
+  Consultar docs/TOKEN_ECONOMY.md; los doce agentes solo son obligatorios si la prueba
+  lo requiere. No inventar tokens, ahorro o porcentajes ni habilitar modelos por esto.
+
+- CHX-003 autorizada expresamente: inferencia local gratuita bajo demanda, sin API paga.
+  Ver docs/CONSCIENCIA_REPORT.md. No fusionar PRs ni iniciar CHX-004 sin nueva orden.

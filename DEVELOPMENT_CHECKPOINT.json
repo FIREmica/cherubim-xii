@@ -1,152 +1,102 @@
 {
-  "order": "CHX-001",
   "project": "CHERUBIM XII",
-  "version": "0.1.0-alpha",
-  "date": "2026-12-04",
+  "order": "CHX-003 - CONSCIENCIA",
+  "date": "2026-12-06",
   "timezone": "America/Montevideo",
-  "directory": "C:\\CHERUBIM-XII.C",
-  "status": "CHX-001_completada_GENESIS-0001_verificada_PR_draft_abierta_sin_merge",
-  "constitutionVersion": "1.0.0",
+  "policy": "CHX-POL-001 permanente",
+  "status": "CHX003_verificada_PR3_draft_sin_merge",
+  "git": {
+    "branch": "feat/chx-003-consciencia",
+    "base": "a650f8b575cec0ab2b273c7800f62b82ab5dff82",
+    "expectedMain": "25428bcc9208a9d39a3c1984421a86f808d9e46b",
+    "dependsOn": "https://github.com/FIREmica/cherubim-xii/pull/2",
+    "pullRequest": "https://github.com/FIREmica/cherubim-xii/pull/3",
+    "finalReceipt": ".git/chx003-delivery.json",
+    "verifiedImplementationSha": "6dfafc2dae9c9aed161afdc0e8d82f754b38a0bc",
+    "shaScope": "SHA previo al cierre; SHA final verificado en .git/chx003-delivery.json"
+  },
+  "constitution": {
+    "changed": false,
+    "version": "1.0.0"
+  },
   "agents": {
-    "count": 12,
-    "orders": 4,
-    "perOrder": 3,
-    "state": "registrado",
-    "implementation": "12 adaptadores sinteticos deterministas; contratos canonicos preservados; sin IA"
+    "canonical": 12,
+    "identitiesChanged": false,
+    "realDemo": [
+      "CHX11",
+      "CHX08",
+      "CHX03"
+    ]
+  },
+  "verification": {
+    "tests": 58,
+    "passed": 58,
+    "skipped": 0,
+    "failed": 0,
+    "command": "npm run verify:postgres",
+    "coreCoverage": {
+      "lines": 98.09,
+      "branches": 85.13,
+      "functions": 90.24,
+      "scope": "conscience engine/rules/providers"
+    },
+    "auditVulnerabilities": 0,
+    "postgresStopped": true,
+    "remoteCI": false
+  },
+  "demonstration": {
+    "id": "CONSCIENCIA-0001",
+    "provider": "llama-cpp b13024",
+    "model": "Qwen2.5-0.5B-Instruct Q4_K_M",
+    "calls": 3,
+    "inputOutputTokens": 590,
+    "individualTokens": 184,
+    "collectiveTokens": 406,
+    "tokensSaved": null,
+    "serverStopped": true,
+    "events": 11,
+    "evidence": "docs/evidence/CONSCIENCIA-0001.json",
+    "root": "docs/evidence/CONSCIENCIA_ROOT.public.pem",
+    "rootFingerprint": "d9975e6d1362c94deb359ffbb22e81e44ec73ee38aa9ed662f94ea734435f935"
   },
   "implemented": [
-    "registro y contratos canonicos",
-    "coordinador local de misiones",
-    "autoridad Ed25519 local con clave publica fijada",
-    "concesiones por mision y plan, revocables y con caducidad",
-    "estados, dependencias y mensajes internos",
-    "SQLite transaccional WAL y FULL",
-    "auditoria encadenada y comprobacion de artefactos",
-    "cancelacion persistente y limites automaticos",
-    "recuperacion entre procesos y prevencion de duplicados confirmados",
-    "12 adaptadores deterministas",
-    "CLI supervisada y verificacion offline",
-    "evidencia versionada de GENESIS-0001"
+    "firma de politica y concesiones con raiz separada",
+    "endpoint local vinculado a politica",
+    "reservas global/mision/agente transaccionales",
+    "deduplicacion sin reintentos automaticos",
+    "cancelacion recuperacion y caducidad",
+    "validacion cerrada sin herramientas de modelos",
+    "verificador independiente de evidencia"
   ],
-  "pending": [
-    "custodia de claves y autenticacion humana externa",
-    "anclaje externo de auditoria y reloj confiable",
-    "backend PostgreSQL probado",
-    "proveedores IA",
-    "planificacion dinamica",
-    "aislamiento para codigo hostil",
-    "efectos externos e idempotencia de integraciones reales"
+  "limits": [
+    "Ollama solo mocks; conexion real llama.cpp",
+    "fixture unico no demuestra superioridad colectiva",
+    "raiz demo local no acredita identidad civil",
+    "sin preempcion atomica entre procesos",
+    "uso desconocido conserva reserva",
+    "inferencia real anterior al ultimo refuerzo probado offline",
+    "Codex tokens no medidos"
   ],
-  "verification": {
-    "git": "2.54.0.windows.1",
-    "githubCLI": "2.92.0",
-    "node": "24.15.0",
-    "npm": "11.12.1",
-    "powershell": "7.6.9",
-    "cleanInstall": {
-      "command": "npm ci --ignore-scripts",
-      "exitCode": 0
-    },
-    "verify": {
-      "command": "npm run verify",
-      "exitCode": 0,
-      "tests": 27,
-      "passed": 27,
-      "failed": 0,
-      "compilation": "correcta"
-    },
-    "audit": {
-      "command": "npm audit --audit-level=low",
-      "exitCode": 0,
-      "vulnerabilities": 0
-    },
-    "cli": {
-      "diagnostico": "12 agentes, registro valido, sin IA, sin autonomia",
-      "agentes": "12 contratos listados"
-    },
-    "evidence": [
-      "docs/evidence/GENESIS-0001.json",
-      "docs/evidence/verify.txt",
-      "docs/evidence/coverage.txt",
-      "docs/evidence/npm-audit.txt",
-      "docs/TEST_EVIDENCE.md",
-      "tests/genesis*.test.ts"
-    ],
-    "stagedDiffCheck": "git diff --cached --check: correcto",
-    "secretPatternScan": "Sin coincidencias en archivos del proyecto; comprobacion limitada a patrones habituales",
-    "coverage": {
-      "lines": 98.33,
-      "thresholds": 80,
-      "functions": 98.9,
-      "scope": "dist/src/genesis/*.js",
-      "cliBranches": 35.71,
-      "branches": 87.37
-    }
-  },
-  "git": {
-    "branch": "feat/chx-001-genesis",
-    "foundationCommit": "4928e4144b0897cc7d9f136d49874c8c1abb8d3c",
-    "remoteUrl": "https://github.com/FIREmica/cherubim-xii",
-    "owner": "FIREmica",
-    "remoteSha": "873051285aef5884bf6c4e7c218960597afc3cc2",
-    "remoteVerified": true,
-    "localDeliveryReceipt": ".git/chx001-delivery.json",
-    "remoteShaScope": "SHA de entrega comprobado antes del cierre documental; HEAD final comparado en .git/chx001-delivery.json, sin autorreferencia",
-    "visibility": "private",
-    "expectedMainSha": "25428bcc9208a9d39a3c1984421a86f808d9e46b",
-    "pullRequest": "https://github.com/FIREmica/cherubim-xii/pull/1",
-    "pullRequestDraft": true,
-    "mainShaVerified": "25428bcc9208a9d39a3c1984421a86f808d9e46b"
-  },
-  "blockers": [],
-  "restrictionsObserved": {
+  "protections": {
+    "paidAPI": false,
+    "globalInstall": false,
+    "permanentService": false,
     "deployments": false,
-    "schedulers": false,
-    "permanentServices": false,
-    "paidInfrastructure": false,
-    "externalDatabases": false,
-    "commercialPublication": false,
-    "CHX001Started": true,
-    "CHX002Started": false
+    "mainModified": false,
+    "excludedWithoutOpening": [
+      "claves.zip",
+      "supabase.txt"
+    ]
   },
-  "nextOrder": {
-    "proposal": "Mas fixtures, interfaz de persistencia y conformidad, custodia/rotacion de claves y anclaje de auditoria; sin IA o autonomia por inferencia",
-    "id": "CHX-002 — Consolidacion del motor supervisado",
-    "authorized": false
+  "next": {
+    "order": "CHX-004",
+    "authorized": false,
+    "proposal": "evaluacion ampliada y tokenizacion previa bajo limites locales"
   },
-  "mission": {
-    "id": "GENESIS-0001",
-    "authorityLimit": "posesion de clave del supervisor local; no identidad civil verificada",
-    "messages": 11,
-    "privateState": "var/genesis-0001 (excluido de Git)",
-    "authorityFingerprint": "a2e4465f556bd631c0f81df4e5c6f4407923ddf787d224d1881418f4dd370824",
-    "aiConnected": false,
-    "outputs": 12,
-    "status": "completada",
-    "events": 26,
-    "synthetic": true,
-    "resultDigest": "6239a731a1f1bf22685fc318905680ebf1453ae25dd30c011283e5a77240da58",
-    "auditRoot": "818e1b2d841a452bd406b78ace49623d1015855c6058a59e411a0a82ed9503d9"
-  },
-  "environmentPreparation": {
-    "globalChanges": false,
-    "skillCreator": "disponible y leido",
-    "ecc": "2.2.3 instalado y habilitado; skills seleccionadas leidas, hooks no ejecutados manualmente",
-    "superpowers": "no detectado en rutas examinadas",
-    "skillsProposal": "docs/PROJECT_SKILLS_PROPOSAL.md"
-  },
-  "preservedUntrackedFiles": [
-    "claves.zip",
-    "supabase.txt"
-  ],
-  "externalIntegrationFinding": {
-    "context": "Vercel",
-    "mitigation": "vercel.json git.deploymentEnabled=false en rama; main intacta",
-    "origin": "integracion existente reacciono a pushes",
-    "description": "Deployment was blocked",
-    "state": "FAILURE",
-    "githubDeployments": [],
-    "observedCommit": "fa3e5c60e3f9a17fcac54ce712388416ddd5d484",
-    "limits": "no afirmar exito de checks externos o modificacion de instalaciones de cuenta"
-  }
+  "documents": [
+    "docs/CONSCIENCIA_REPORT.md",
+    "docs/MODEL_CONNECTION.md",
+    "docs/TEST_EVIDENCE.md",
+    "docs/TOKEN_ECONOMY.md"
+  ]
 }

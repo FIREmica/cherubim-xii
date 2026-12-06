@@ -1,0 +1,69 @@
+
+> cherubim-xii@0.1.0-alpha verify:postgres
+> pwsh -NoProfile -File scripts/verify-local.ps1
+
+
+> cherubim-xii@0.1.0-alpha verify
+> npm run build && npm test
+
+
+> cherubim-xii@0.1.0-alpha build
+> tsc -p tsconfig.json
+
+
+> cherubim-xii@0.1.0-alpha test
+> node --test dist/tests/*.test.js
+
+✔ coordinador usa el puerto SQLite con operaciones concurrentes e idempotentes (309.5983ms)
+✔ coordinador PostgreSQL real y restauración cruzada desde SQLite (905.4925ms)
+✔ checkpoint CUSTODIA-0001 firmado, anclado, sin alteración ni rollback admitido (41.6261ms)
+✔ economía: referencia independiente recalcula bytes reales y conserva doce resultados (9.1932ms)
+✔ CUSTODIA: doce agentes, firma raíz, checkpoint independiente y restauración (232.9935ms)
+✔ firma inválida, replay, alcance y revocación durante ejecución (82.0896ms)
+✔ rotación y revocación de claves rechazan autoridad antigua sin autoautorización (127.7268ms)
+✔ presupuestos cancelan, selección mínima y métricas no inventan tokens (96.3703ms)
+✔ límite global, caducidad, caché reutilizable e invalidación firmada (463.2036ms)
+✔ existen exactamente las doce identidades canónicas, únicas, en cuatro órdenes (3.2804ms)
+✔ cada contrato define propósito, responsabilidades, permisos, prohibiciones, estados y capacidades (0.462ms)
+✔ identidades inválidas y núcleo rechazados (0.6124ms)
+✔ políticas deniegan permisos desconocidos, sin concesión, ajenos y estado no listo (0.7179ms)
+✔ transiciones inválidas no modifican estado y ciclo válido funciona (1.485ms)
+✔ suspensión global bloquea políticas, misiones y reactivación (3.51ms)
+✔ misiones verificadas son propuestas inmutables y no conceden permisos (0.8849ms)
+✔ JSONL audita acciones relevantes sin copiar objetivos ni concesiones (8.2231ms)
+✔ fallo de auditoría impide cambio de estado y autorización (0.6723ms)
+✔ CLI diagnostica, lista doce agentes y rechaza comandos desconocidos (376.3426ms)
+✔ CLI separa preparar/autorizar/ejecutar, recupera y verifica evidencia reproducible sin red (3898.9667ms)
+✔ CLI cancelación y revocación en otra invocación detienen el trabajo iniciado (1454.4561ms)
+✔ concesión transaccional recuperable aunque grant.json exista o desaparezca (925.1542ms)
+✔ evidencia versionada GENESIS-0001 es íntegra, completa y recalculable (23.57ms)
+✔ verificador offline recalcula doce resultados y detecta evidencia alterada (160.3767ms)
+✔ una denegación de otra misión conserva verificabilidad de la cadena global (139.6577ms)
+✔ recuperación entre procesos después de salida abrupta y rollback de transacción inconclusa (445.0679ms)
+✔ supervisor cancela mientras el proceso ejecutor sigue vivo y este no confirma más tareas (230.6759ms)
+✔ dos procesos concurrentes confirman solo doce tareas y doce eventos (357.4119ms)
+✔ alterar estado de tarea o borrar mensaje no habilita continuar (211.2005ms)
+✔ GENESIS: doce contribuciones verificables, mensajes por dependencia e informe reproducible (151.7559ms)
+✔ denegacion por defecto, firma falsa, plan alterado y autoridad ajena (76.1176ms)
+✔ rechaza identidades inválidas, competencias ajenas, ciclos y tareas duplicadas (64.4472ms)
+✔ cancelación persistente tras pasos iniciados impide todos los pasos posteriores (100.1858ms)
+✔ revocación persistente, replay de concesión/control y caducidad se rechazan (76.5271ms)
+✔ cancelación persistida no puede eludirse alterando estado, y caducidad detiene al alcanzar el límite temporal (138.4488ms)
+✔ límite firmado termina automáticamente y no permite reautorizar misión finalizada (63.9098ms)
+✔ recuperación con nueva conexión y dos coordinadores conserva resultados únicos (136.6539ms)
+✔ integridad: alterar un evento, resultado o concesión impide continuar (262.5598ms)
+✔ conformidad SQLite: migración, rollback, concurrencia, reapertura y revisión (1384.1879ms)
+✔ PostgreSQL rechaza destinos externos antes de conectar (0.5926ms)
+✔ dos conexiones SQLite al mismo archivo no bloquean el event loop entre sí (46.1415ms)
+✔ conformidad PostgreSQL local aislado (255.9245ms)
+✔ vault cifra claves, exige passphrase, no sobrescribe y separa raíz de supervisor (26.9432ms)
+ℹ tests 43
+ℹ suites 0
+ℹ pass 43
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7207.8885
+waiting for server to shut down.... done
+server stopped

@@ -1,3 +1,14 @@
+# Estado actual: CONSCIENCIA local supervisada
+
+CHX-003 incorpora inferencia real llama.cpp/Qwen bajo demanda y adaptador Ollama
+probado con mocks. Sin servicios permanentes ni API paga. Las doce identidades siguen
+intactas; tres participaron en la prueba real. Ver [informe](docs/CONSCIENCIA_REPORT.md)
+y [conexion y reproduccion](docs/MODEL_CONNECTION.md).
+
+Verificacion offline: `npm run verify`; con PostgreSQL aislado: `npm run verify:postgres`.
+La verificacion no descarga modelos ni inicia inferencia. El texto fundacional inferior
+describe las fases previas.
+
 # CHERUBIM XII
 
 Versión **0.1.0-alpha**. Motor de organizaciones artificiales con fundación CHX-000
@@ -54,4 +65,14 @@ su CLI de diagnóstico efímero; no habilita el ejecutor GÉNESIS.
 - [Diagnóstico del entorno](docs/DEVELOPMENT_ENVIRONMENT.md).
 - [Propuestas de skills](docs/PROJECT_SKILLS_PROPOSAL.md), sin instalación.
 
-CHX-002 necesita nueva autorización. La rama se entrega mediante PR draft, sin modificar main.
+## CUSTODIA y economía permanente
+
+CHX-002 autorizada y ejecutada localmente: [informe](docs/CUSTODIA_REPORT.md),
+[persistencia](docs/PERSISTENCE_ARCHITECTURE.md), [claves](docs/KEY_MANAGEMENT.md),
+[auditoría](docs/AUDIT_INTEGRITY.md) y [política CHX-POL-001](docs/TOKEN_ECONOMY.md).
+Nueve skills locales guían desarrollo; el motor conserva independencia de Codex/ECC.
+
+`npm run verify:postgres` usa solo el clúster temporal propio preparado y lo detiene.
+El verificador independiente y el mínimo de revisión están en AUDIT_INTEGRITY.md.
+La demo rechaza reiniciar un directorio existente; la evidencia firmada se verifica
+sin volver a ejecutarla. CHX-003 requiere nueva autorización. Ninguna PR se fusiona.
