@@ -10,7 +10,8 @@ colectiva.
 - `origin/main` y el ancla local coinciden en
   `9119b0ba00afdbd23f9c0fbb6927118f64751484`; el trabajo parte de esa base.
 - PR #7 consta fusionada en el historial consultado.
-- No se creó commit, push ni PR #8. La rama contiene cambios sin confirmar.
+- PR #8 existe como borrador, no fusionada. La rama remota coincide con el commit
+  local `8eead5f8d39150e078fc692a7d62465c1aea1361`.
 - La ventana de operación sigue bajo autoridad humana; el trabajador no depende de
   Codex y no hay scheduler ni servicio permanente.
 
@@ -84,7 +85,8 @@ colectiva.
 9. No se ejecutó el contrato PostgreSQL aislado ni existe un recibo de inferencia real;
    las pruebas generales de seguridad del repositorio sí pasaron dentro de `npm run
    verify`.
-10. No hay una PR #8; no se declara entrega completa.
+10. Existe PR #8 en borrador y no se declara entrega remota completa hasta su revisión
+    humana.
 
 ## Seguridad y límites
 

@@ -2,13 +2,15 @@
   "project": "CHERUBIM XII",
   "order": "CHX-008 - INTELIGENCIA COLECTIVA APLICADA",
   "date": "2026-12-06",
-  "status": "implementación CHX-008 completa; pendiente commit y PR borrador",
+  "status": "entrega técnica completada; PR #8 borrador, sin fusión",
   "git": {
     "branch": "feat/chx-008-inteligencia-colectiva",
     "base": "9119b0ba00afdbd23f9c0fbb6927118f64751484",
-    "localHead": "9119b0ba00afdbd23f9c0fbb6927118f64751484",
     "originMain": "9119b0ba00afdbd23f9c0fbb6927118f64751484",
-    "pullRequest": null
+    "pullRequest": 8,
+    "localHead": "8eead5f8d39150e078fc692a7d62465c1aea1361",
+    "remoteHead": "8eead5f8d39150e078fc692a7d62465c1aea1361",
+    "remoteRepository": "private"
   },
   "implemented": [
     "Planificacion determinista de diagnosis, conocimiento e ingenieria; objetivos desconocidos bloqueados",
