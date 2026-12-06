@@ -1,0 +1,91 @@
+[
+  {
+    "id": "Q-EN-01",
+    "terms": "storage server",
+    "agent": "CHX-11",
+    "expected": [
+      "F-PRIVATE",
+      "F-STORE"
+    ]
+  },
+  {
+    "id": "Q-EN-02",
+    "terms": "web server",
+    "agent": "CHX-11",
+    "expected": [
+      "F-WEB"
+    ]
+  },
+  {
+    "id": "Q-EN-03",
+    "terms": "notice",
+    "agent": "CHX-11",
+    "expected": [
+      "F-NOTICE"
+    ]
+  },
+  {
+    "id": "Q-ES-01",
+    "terms": "servidor de almacenamiento",
+    "agent": "CHX-11",
+    "expected": [
+      "F-PRIVATE",
+      "F-STORE"
+    ]
+  },
+  {
+    "id": "Q-ES-02",
+    "terms": "servidor web",
+    "agent": "CHX-11",
+    "expected": [
+      "F-WEB"
+    ]
+  },
+  {
+    "id": "Q-ES-03",
+    "terms": "aviso",
+    "agent": "CHX-11",
+    "expected": [
+      "F-NOTICE"
+    ]
+  },
+  {
+    "id": "Q-PARTIAL",
+    "terms": "storage",
+    "agent": "CHX-11",
+    "expected": [
+      "F-PRIVATE",
+      "F-STORE"
+    ]
+  },
+  {
+    "id": "Q-MISSING",
+    "terms": "database",
+    "agent": "CHX-11",
+    "expected": []
+  },
+  {
+    "id": "Q-NEGATIVE",
+    "terms": "not storage server",
+    "agent": "CHX-11",
+    "expected": []
+  },
+  {
+    "id": "Q-ACL",
+    "terms": "storage server",
+    "agent": "CHX-03",
+    "expected": []
+  },
+  {
+    "id": "Q-ACL-ES",
+    "terms": "servidor de almacenamiento",
+    "agent": "CHX-03",
+    "expected": []
+  },
+  {
+    "id": "Q-PRIVATE",
+    "terms": "storage server",
+    "agent": "CHX-08",
+    "expected": []
+  }
+]

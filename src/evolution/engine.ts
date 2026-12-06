@@ -1,6 +1,7 @@
 import type { DocumentStore } from '../persistence/store.js';
 import { identify } from '../core/registry.js';
 import { digest, fingerprint, verifySigned, type Signed } from '../genesis/model.js';
+import { contentHash, verifyMemorySnapshot, type Memory } from '../memory/engine.js';
 export interface Mandate {kind:'evolution-mandate';id:string;storeId:string;baseSha:string;proposerId:string;proposerKey:string;reviewerId:string;reviewerKey:string;allowedFiles:string[];maxExperiments:number;maxTokens:number;expiresAt:number;nonce:string}
 export interface Proposal {kind:'improvement';id:string;missionId:string;baseSha:string;patchHash:string;files:string[];deficiency:'query-alias-miss';impact:number;risk:number;effort:number;nonce:string}
 export interface Metrics {correct:number;total:number;errors:number;latencyMs:number;tokens:number}
@@ -67,8 +68,12 @@ export class Evolution {
   if(e.before.tokens+e.after.tokens>c.reservedTokens)throw new Error('Consumo excede reserva');this.nonce(s,e.nonce);c.evaluation=command;c.reservedTokens=0;
   c.status=!this.stopped&&!s.suspended&&s.mandate.payload.expiresAt>Date.now()&&e.before.total===e.after.total&&e.after.correct>e.before.correct&&e.after.errors<=e.before.errors&&!e.regressions.length&&e.suitePassed&&e.restored&&e.worktreeClean?'recommended':'rejected';
  });}
- async learn(input:Signed<Learning>,validatedMemory:{id:string;version:number;contentHash:string}):Promise<void>{
-  const command=structuredClone(input),reference=structuredClone(validatedMemory);verifySigned(command,this.authority);
+ async learn(input:Signed<Learning>,memory:Memory):Promise<void>{
+  const command=structuredClone(input);verifySigned(command,this.authority);
+  const snapshot=await memory.snapshot(),l=command.payload;
+  const record=snapshot.records.find(r=>r.id===l.memoryRef.id&&r.version===l.memoryRef.version);
+  if(!verifyMemorySnapshot(snapshot,this.authority)||!record||record.status!=='valid'||record.confidence!=='verified'||record.expiresAt<=Date.now()||snapshot.versions[record.id]!==record.version||record.source.digest!==l.evaluationHash)throw new Error('Memoria de aprendizaje no validada');
+  const reference={id:record.id,version:record.version,contentHash:contentHash(record)};
   await this.change('learning.validated',digest(command),s=>{this.active(s);const l=command.payload,c=s.candidates[l.candidateId];
    if(l.kind!=='validated-learning'||!c?.evaluation||c.learning||l.evaluationHash!==digest(c.evaluation)||digest(l.memoryRef)!==digest(reference)||!token(reference.id)||!Number.isSafeInteger(reference.version)||reference.version<1||!hash(reference.contentHash)||l.conclusion!==(c.status==='recommended'?'query-alias-recommended':c.status==='rejected'?'regression-rejected':''))throw new Error('Aprendizaje no validado');
    this.nonce(s,l.nonce);c.learning=command;
