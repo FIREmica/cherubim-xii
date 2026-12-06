@@ -1,3 +1,11 @@
+# Estado vigente — CHX-005
+
+Autodesarrollo supervisado determinista: [informe](docs/EVOLUTION_REPORT.md) y
+[arquitectura](docs/EVOLUTION_ARCHITECTURE.md). EVOLUCION-0001: mejora aislada 9→12
+de 12 comprobaciones y regresión rechazada 9→8. 0 tokens de inferencia.
+El parche permanece separado; la consulta principal conserva su comportamiento.
+`npm run evolucion:verify` verifica evidencia offline. Historia previa a continuación.
+
 # Estado vigente — CHX-004
 
 Memoria con permisos, conocimiento validado y caché versionada: [sistema](docs/MEMORY_SYSTEM.md).

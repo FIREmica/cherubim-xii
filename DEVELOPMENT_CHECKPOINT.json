@@ -1,95 +1,73 @@
 {
   "project": "CHERUBIM XII",
-  "order": "CHX-004 - MEMORIA Y EFICIENCIA COGNITIVA",
+  "order": "CHX-005 - EVOLUCIÓN",
   "date": "2026-12-06",
-  "policy": "CHX-POL-001 permanente",
-  "status": "CHX004_verificada_PR4_draft_sin_merge",
+  "policy": "CHX-POL-001",
+  "status": "verificada_PR_draft_pendiente",
   "git": {
-    "branch": "feat/chx-004-memoria",
-    "baseMain": "5f793b50773e512417b220b1cbac468b129c9756",
-    "consolidation": "main actualizado con autorización expresa tras comprobar PRs apiladas",
-    "pullRequest": "https://github.com/FIREmica/cherubim-xii/pull/4",
-    "finalReceipt": ".git/chx004-delivery.json",
-    "verifiedImplementationSha": "51da3abe2b804011cce01db40bb9b5e50db87c6b",
-    "shaScope": "SHA previo a cierre documental; SHA final en .git/chx004-delivery.json"
+    "branch": "feat/chx-005-evolucion",
+    "baseMain": "b8159a883e6953fbd39e695f222668f36a1ebaec",
+    "priorPR4": "ya fusionada antes del inicio; auditada 71/71",
+    "pullRequest": null,
+    "finalReceipt": ".git/chx005-delivery.json"
   },
-  "constitutionChanged": false,
-  "canonicalAgents": 12,
-  "memory": {
-    "scopes": [
-      "individual",
-      "collective",
-      "episode"
-    ],
-    "validation": "humana firmada con hash de contenido",
-    "storage": [
-      "SQLite",
-      "PostgreSQL local aislado"
-    ],
-    "semanticDedup": "vocabulario cerrado + hash, no embeddings",
-    "maxRecords": 128,
-    "maxOperations": 2048
-  },
-  "experiment": {
-    "id": "MEMORIA-0001",
-    "knownTokens": 920,
-    "heldTokens": 0,
-    "ceiling": 5000,
-    "calls": 5,
-    "A": {
-      "correct": 3,
-      "total": 3,
-      "tokens": 0
-    },
-    "B": {
-      "correct": 1,
-      "total": 3,
-      "tokens": 550
-    },
-    "C": {
-      "correct": 3,
-      "total": 3,
-      "tokens": 370,
-      "deterministicCases": 2
-    },
-    "generalSuperiority": false,
-    "evidence": "docs/evidence/MEMORIA-0001.json",
-    "rootFingerprint": "c5608788546a5e146ee92eabb23a6ec14b50d8f86f1f95596b7552d7318464a0",
-    "serverStopped": true,
-    "noAutomaticRepeat": true
+  "demonstration": {
+    "id": "EVOLUCION-0001",
+    "baseCorrect": 9,
+    "usefulCorrect": 12,
+    "regressiveCorrect": 8,
+    "totalCases": 12,
+    "mainCandidateApplied": false,
+    "usefulStatus": "recommended",
+    "badStatus": "rejected",
+    "worktreeRestored": true,
+    "validatedLearning": 2,
+    "inferenceTokens": 0,
+    "inferenceCeiling": 3000,
+    "demoMandateTokens": 0,
+    "evidence": "docs/evidence/EVOLUCION-0001.json",
+    "rootFingerprint": "e68dbaa60dd68eeddd18a0577b299081dd8b0719f6e438a053df577639819082",
+    "candidatePatch": "docs/candidates/EVOLUCION-0001-alias.patch"
   },
   "verification": {
-    "tests": 71,
-    "passed": 71,
+    "finalTests": 83,
+    "passed": 83,
     "skipped": 0,
+    "candidateTests": 78,
     "coverage": {
-      "lines": 98.18,
-      "branches": 88.43,
-      "functions": 98.11,
-      "scope": "memory engine/efficiency/evidence"
+      "lines": 95.9,
+      "branches": 84.73,
+      "functions": 100,
+      "scope": "evolution engine/benchmark/evidence"
     },
     "auditVulnerabilities": 0,
-    "cleanInstall": true,
     "postgresStopped": true,
     "remoteCI": false
   },
+  "invariants": {
+    "constitutionChanged": false,
+    "canonicalIdentitiesChanged": false,
+    "automaticIncorporation": false,
+    "paidAPI": false,
+    "permanentService": false
+  },
   "limits": [
-    "dominio sintético cerrado",
-    "tres fixtures sin repeticiones",
-    "C híbrida no demuestra superioridad multiagente",
-    "memoria no resistente al propietario hostil",
-    "ancla externa requiere custodia humana",
-    "RSS de servidor compartido; pico acumulado no atribuible por modalidad",
+    "aislamiento Git, no sandbox OS",
+    "firmas demo, no identidad civil",
+    "evaluador declara resultados, no atestación física",
+    "latencia de una ejecución no acredita rendimiento",
+    "no preempción atómica de procesos de prueba",
+    "contexto de aprendizaje puede caducar; no autoriza acciones",
     "Codex tokens no medidos"
   ],
-  "next": {
-    "order": "CHX-005",
-    "authorized": false,
-    "proposal": "docs/CHX005_PROPOSAL.md"
-  },
   "documents": [
-    "docs/MEMORY_SYSTEM.md",
-    "docs/MEMORY_EFFICIENCY_REPORT.md",
+    "docs/EVOLUTION_REPORT.md",
+    "docs/EVOLUTION_ARCHITECTURE.md",
     "docs/TEST_EVIDENCE.md"
-  ]
+  ],
+  "next": {
+    "order": "CHX-006",
+    "authorized": false,
+    "proposal": "revisión humana del parche y eventual incorporación explícita por hash"
+  }
 }

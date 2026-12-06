@@ -1,3 +1,11 @@
+# CHX-005 — cero inferencia
+
+EVOLUCION-0001 usa código convencional, 0 tokens reales y 0 llamadas a modelos.
+Mandato de demo limita inferencia a 0; techo humano máximo de fase 3000 sin utilizar.
+No convertir consultas, bytes o milisegundos en ahorro de tokens. Codex no medido.
+Una reproducción inicial, dos candidatos y pruebas focalizadas; suite completa del
+candidato útil y cierre final. Ver EVOLUTION_REPORT.md.
+
 # CHX-004 — medición vigente
 
 MEMORIA-0001: 920 tokens reales de techo 5000; cinco llamadas. Referencia A: cero tokens

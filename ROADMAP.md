@@ -1,3 +1,9 @@
+# CHX-005 — ejecución supervisada
+
+Autorizada y ejecutada en feat/chx-005-evolucion, sin incorporar candidatos. Ver
+docs/EVOLUTION_REPORT.md. CHX-006 propuesta, no autorizada: revisión humana del parche,
+evaluación ampliada y eventual incorporación explícita por hash. Historia abajo.
+
 # Fase vigente
 
 CHX-004 autorizada y ejecutada en rama feat/chx-004-memoria. Ver
