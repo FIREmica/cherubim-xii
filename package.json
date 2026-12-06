@@ -16,7 +16,9 @@
     "genesis": "node dist/src/genesis/cli.js",
     "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=dist/src/genesis/*.js --test-coverage-lines=80 --test-coverage-branches=80 --test-coverage-functions=80 dist/tests/*.test.js",
     "custodia:demo": "node dist/src/custody/demo.js",
-    "verify:postgres": "pwsh -NoProfile -File scripts/verify-local.ps1"
+    "verify:postgres": "pwsh -NoProfile -File scripts/verify-local.ps1",
+    "consciencia:live": "node dist/src/conscience/demo.js",
+    "consciencia:verify": "node dist/src/conscience/verify-cli.js"
   },
   "devDependencies": {
     "@types/node": "24.19.4",
