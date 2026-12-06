@@ -11,7 +11,7 @@ export interface Query extends Access { kind: 'query'; terms: string; limit: num
 export interface CacheKey { agentId: string; missionId: string; model: string; prompt: string; schema: string; inputHash: string }
 interface CacheQuery extends Access { kind: 'cached'; key: CacheKey }
 interface Dependency { id: string; version: number }
-type Admin = { kind: 'admit'; id: string; version: number; confidence: 'verified' | 'reviewed'; nonce: string }
+type Admin = { kind: 'admit'; id: string; version: number; contentHash: string; confidence: 'verified' | 'reviewed'; nonce: string }
  | { kind: 'invalidate'; id: string; version: number; nonce: string }
  | { kind: 'revoke'; leaseHash: string; nonce: string }
  | { kind: 'compact'; nonce: string }
@@ -21,6 +21,7 @@ interface Event { seq: number; kind: string; subjectHash: string; previous: stri
 interface Cache { command: Signed<Admin>; key: CacheKey; label: 'urgent' | 'routine'; dependencies: Dependency[]; expiresAt: number }
 export interface MemoryState { schema: 1; authority: string; leases: Record<string, Signed<Lease>>; revoked: string[]; nonces: string[]; records: RecordEntry[]; versions: Record<string, number>; cache: Record<string, Cache>; events: Event[]; anchor: string; archived: number; stateHash: string }
 const SCOPES: Scope[] = ['individual', 'collective', 'episode'];
+export function contentHash(record: RecordEntry): string { const { admission: _admission, status: _status, confidence: _confidence, ...content } = record; return digest(content); }
 const token = (s: string): boolean => typeof s === 'string' && /^[A-Za-z0-9-]{1,80}$/.test(s);
 function normalizeSubject(value: string): string {
  const text = value.normalize('NFKC').toLowerCase().trim().replace(/\s+/g, ' ');
@@ -43,8 +44,8 @@ function valid(s: MemoryState, authority: string): boolean {
   let previous = s.anchor;
   for (const { hash, ...event } of s.events) { if (event.previous !== previous || hash !== digest(event)) return false; previous = hash; }
   for (const lease of Object.values(s.leases)) verifySigned(lease, authority);
-  for (const record of s.records) if (record.admission) { verifySigned(record.admission, authority); const a = record.admission.payload; if (a.kind !== 'admit' || a.id !== record.id || a.version !== record.version) return false; }
-  for (const cache of Object.values(s.cache)) { verifySigned(cache.command, authority); if (cache.command.payload.kind !== 'cache' || digest(cache.command.payload.key) !== digest(cache.key)) return false; }
+  for (const record of s.records) if (record.admission) { verifySigned(record.admission, authority); const a = record.admission.payload; if (a.kind !== 'admit' || a.id !== record.id || a.version !== record.version || a.contentHash !== contentHash(record)) return false; }
+  for (const cache of Object.values(s.cache)) { verifySigned(cache.command, authority); const c = cache.command.payload; if (c.kind !== 'cache' || digest([c.key,c.label,c.dependencies,c.expiresAt]) !== digest([cache.key,cache.label,cache.dependencies,cache.expiresAt])) return false; }
   return true;
  } catch { return false; }
 }
@@ -92,6 +93,8 @@ export class Memory {
    const l = this.access(s, command), p = command.payload, fact = normalizeFact(p.fact);
    if (p.kind !== 'propose' || !token(p.id) || !l.scopes.includes(p.scope) || !SCOPES.includes(p.scope) || !Number.isSafeInteger(p.expectedVersion) || p.expectedVersion < 0 || p.expectedVersion !== (s.versions[p.id] ?? 0) || !p.readers.length || p.readers.length > 12 || new Set(p.readers).size !== p.readers.length || !p.readers.includes(l.agentId) || !Number.isSafeInteger(p.expiresAt) || p.expiresAt <= Date.now() || p.expiresAt > l.expiresAt || !token(p.source.id) || !/^[a-f0-9]{64}$/.test(p.source.digest)) throw new Error('Propuesta fuera de alcance');
    p.readers.forEach(identify);
+   const previous = s.records.find(r => r.id === p.id && r.version === p.expectedVersion);
+   if (p.expectedVersion > 0 && (!previous || previous.owner !== l.agentId || previous.scope !== p.scope || previous.missionId !== l.missionId || digest(previous.readers) !== digest([...p.readers].sort()))) throw new Error('No reemplazar memoria ajena o cambiar ACL');
    // ACL, propietario y misión forman parte de la deduplicación, nunca se amplían.
    const semanticHash = digest([fact, p.scope, l.agentId, p.scope === 'episode' ? l.missionId : '', [...p.readers].sort(), p.source]);
    const duplicate = s.records.find(r => r.semanticHash === semanticHash && r.expiresAt > Date.now() && r.status !== 'invalid' && r.version === s.versions[r.id]);
@@ -110,7 +113,7 @@ export class Memory {
    else if (c.kind === 'admit' || c.kind === 'invalidate') {
     const r = s.records.find(x => x.id === c.id && x.version === c.version);
     if (!r || r.version !== s.versions[r.id] || r.expiresAt <= Date.now()) throw new Error('Versión desconocida o caducada');
-    if (c.kind === 'admit') { if (r.status !== 'quarantine' || !['reviewed', 'verified'].includes(c.confidence)) throw new Error('Admisión inválida'); r.status = 'valid'; r.confidence = c.confidence; r.admission = command; }
+    if (c.kind === 'admit') { if (r.status !== 'quarantine' || c.contentHash !== contentHash(r) || !['reviewed', 'verified'].includes(c.confidence)) throw new Error('Admisión inválida'); r.status = 'valid'; r.confidence = c.confidence; r.admission = command; }
     else r.status = 'invalid';
    } else if (c.kind === 'cache') {
     identify(c.key.agentId);
