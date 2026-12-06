@@ -3,13 +3,15 @@
   "order": "CHX-004 - MEMORIA Y EFICIENCIA COGNITIVA",
   "date": "2026-12-06",
   "policy": "CHX-POL-001 permanente",
-  "status": "verificada_entrega_draft_pendiente",
+  "status": "CHX004_verificada_PR4_draft_sin_merge",
   "git": {
     "branch": "feat/chx-004-memoria",
     "baseMain": "5f793b50773e512417b220b1cbac468b129c9756",
     "consolidation": "main actualizado con autorización expresa tras comprobar PRs apiladas",
-    "pullRequest": null,
-    "finalReceipt": ".git/chx004-delivery.json"
+    "pullRequest": "https://github.com/FIREmica/cherubim-xii/pull/4",
+    "finalReceipt": ".git/chx004-delivery.json",
+    "verifiedImplementationSha": "51da3abe2b804011cce01db40bb9b5e50db87c6b",
+    "shaScope": "SHA previo a cierre documental; SHA final en .git/chx004-delivery.json"
   },
   "constitutionChanged": false,
   "canonicalAgents": 12,
