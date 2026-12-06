@@ -7,9 +7,9 @@
     "branch": "feat/chx-008-consolidacion",
     "base": "9e02c425bfec45516cf36630f80b5297b1361096",
     "originMain": "9e02c425bfec45516cf36630f80b5297b1361096",
-    "pullRequest": null,
-    "localHead": "4c21361",
-    "remoteHead": "4c21361",
+    "pullRequest": 9,
+    "localHead": "dae03c3",
+    "remoteHead": "dae03c3",
     "remoteRepository": "private"
   },
   "implemented": [
