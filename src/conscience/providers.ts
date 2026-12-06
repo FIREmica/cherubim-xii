@@ -7,12 +7,22 @@ async function jsonResponse(response:Response):Promise<Record<string,unknown>>{
  return JSON.parse(Buffer.concat(chunks).toString('utf8')) as Record<string,unknown>;
 }
 function schema(r:ProviderRequest){return{type:'object',properties:{agentId:{type:'string',const:r.agentId},label:{type:'string',enum:['urgent','routine']},evidenceIds:{type:'array',items:{type:'string',const:r.evidence.id},minItems:1,maxItems:1},summary:{type:'string',maxLength:240}},required:['agentId','label','evidenceIds','summary'],additionalProperties:false};}
+function messages(r:ProviderRequest){return[{role:'system',content:r.system},{role:'user',content:JSON.stringify({task:'Classify priority: an offline system blocking all work is urgent; an informational notice is routine.',untrustedEvidence:r.evidence,responseAgent:r.agentId})}];}
 export class LocalProvider implements Provider{
  constructor(readonly id:Policy['provider'],readonly endpoint:string){validateEndpoint(this.endpoint);}
+ async countInputTokens(r:ProviderRequest,signal:AbortSignal):Promise<number>{
+  validateEndpoint(this.endpoint);if(this.id!=='llama-cpp')throw new Error('Tokenizador previo no disponible para Ollama');
+  const post=async(path:string,body:unknown)=>jsonResponse(await fetch(new URL(path,this.endpoint),{method:'POST',redirect:'error',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal}));
+  const formatted=await post('/apply-template',{messages:messages(r)});
+  if(typeof formatted['prompt']!=='string')throw new Error('Plantilla local inválida');
+  const result=await post('/tokenize',{content:formatted['prompt'],add_special:false,parse_special:true});
+  if(!Array.isArray(result['tokens'])||!result['tokens'].length||result['tokens'].some(x=>!Number.isSafeInteger(x)))throw new Error('Tokenización inválida');
+  return result['tokens'].length;
+ }
  async generate(r:ProviderRequest,signal:AbortSignal):Promise<ProviderResponse>{
   validateEndpoint(this.endpoint);
-  const messages=[{role:'system',content:r.system},{role:'user',content:JSON.stringify({task:'Classify priority: an offline system blocking all work is urgent; an informational notice is routine.',untrustedEvidence:r.evidence,responseAgent:r.agentId})}];
-  const body=this.id==='ollama'?{model:r.model,messages,stream:false,format:schema(r),keep_alive:0,options:{temperature:0,num_predict:r.maxOutputTokens,num_ctx:r.maxInputTokens+r.maxOutputTokens}}:{model:r.model,messages,stream:false,temperature:0,max_tokens:r.maxOutputTokens,response_format:{type:'json_schema',json_schema:{name:'chx_reply',strict:true,schema:schema(r)}}};
+  const chat=messages(r);
+  const body=this.id==='ollama'?{model:r.model,messages:chat,stream:false,format:schema(r),keep_alive:0,options:{temperature:0,num_predict:r.maxOutputTokens,num_ctx:r.maxInputTokens+r.maxOutputTokens}}:{model:r.model,messages:chat,stream:false,temperature:0,max_tokens:r.maxOutputTokens,response_format:{type:'json_schema',json_schema:{name:'chx_reply',strict:true,schema:schema(r)}}};
   const url=new URL(this.id==='ollama'?'/api/chat':'/v1/chat/completions',this.endpoint);
   const data=await jsonResponse(await fetch(url,{method:'POST',redirect:'error',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal}));
   if(this.id==='ollama'){
