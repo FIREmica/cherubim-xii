@@ -58,6 +58,21 @@ test('corrupción de ledger y autoridad equivocada bloquean recuperación',async
   await f.store.transact<Ledger,void>('evolution',r=>{r!.state.suspended=true;return{state:r!.state,result:undefined};});await assert.rejects(f.engine.snapshot());
  }finally{await f.cleanup();}
 });
+test('recuperación restrictiva sigue permitida tras caducidad y suspensión humana',async t=>{
+ const f=await local();try{
+  await f.engine.propose(f.proposer.signed(f.proposal));await f.engine.control(f.human.signed({kind:'approve-experiment',candidateId:f.proposal.id,patchHash:f.proposal.patchHash,nonce:'approve'}));await f.engine.start(f.proposal.id);
+  const clock=t.mock.method(Date,'now',()=>f.mandate.expiresAt+1);
+  await f.engine.control(f.human.signed({kind:'recover',candidateId:f.proposal.id,patchHash:f.proposal.patchHash,nonce:'late-recovery'}));assert.equal((await f.engine.snapshot()).candidates[f.proposal.id]!.status,'rejected');
+  await assert.rejects(f.engine.start(f.proposal.id));clock.mock.restore();
+ }finally{await f.cleanup();}
+});
+test('suspensión humana local prevalece aunque falle la escritura de auditoría',async()=>{
+ const f=await local();let fail=true;try{
+  const wrapped:DocumentStore={read:id=>f.store.read(id),transact:async(id,change)=>{if(fail)throw new Error('disco no disponible');return f.store.transact(id,change);},close:async()=>{}};
+  const stopped=new Evolution(wrapped,'evolution',f.human.key);await assert.rejects(stopped.control(f.human.signed({kind:'suspend',candidateId:'all',patchHash:'',nonce:'stop'})));fail=false;
+  await assert.rejects(stopped.propose(f.proposer.signed(f.proposal)));
+ }finally{await f.cleanup();}
+});
 test('aprendizaje requiere validación humana y referencia a memoria verificada de la evaluación',async()=>{
  const f=await local();try{
   await f.engine.propose(f.proposer.signed(f.proposal));await f.engine.control(f.human.signed({kind:'approve-experiment',candidateId:f.proposal.id,patchHash:f.proposal.patchHash,nonce:'approve'}));await f.engine.start(f.proposal.id);await f.engine.evaluate(f.reviewer.signed(f.evaluation));
