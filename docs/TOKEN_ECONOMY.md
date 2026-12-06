@@ -1,3 +1,12 @@
+# Medicion CHX-003 (2026-12-06)
+
+CONSCIENCIA-0001: tres llamadas reales locales, 590 tokens del backend. Individual:
+184; colectivo: 406. No ahorro probado. Codex no medido. Firma y datos en
+evidence/CONSCIENCIA-0001.json. Reservas atomicas global/mision/agente, deduplicacion,
+contexto minimo, cero reintentos y cancelacion implementados en src/conscience.
+Las cifras de cero tokens de CUSTODIA abajo corresponden exclusivamente a su fixture
+sintetico historico. Routing semantico, cache IA y comparativa amplia siguen pendientes.
+
 # CHX-POL-001 — Economía permanente
 
 Máximo resultado verificable con consumo razonable mínimo. Política transversal desde

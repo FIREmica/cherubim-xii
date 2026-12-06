@@ -1,0 +1,37 @@
+✔ evidencia real CONSCIENCIA conserva firma raiz, tres respuestas y uso medido (13.3419ms)
+✔ respuesta o contador alterado invalida firma y no se admite otra autoridad (1.8118ms)
+✔ adaptadores locales rechazan endpoints externos, credenciales y redirecciones (2.2966ms)
+✔ llama.cpp usa schema estricto sin herramientas y preserva contadores del backend (63.7764ms)
+✔ Ollama conserva contadores y no transforma null en consumo cero (0.8612ms)
+✔ respuesta con tool_calls, HTTP fallido y tamaño excesivo se rechaza (3.8083ms)
+✔ modelo requiere firma y alcance; recibo estructurado conserva uso real e idempotencia (74.947ms)
+✔ reserva concurrente es unica; agotamiento impide llamadas antes de efectos (86.1236ms)
+✔ cancelacion persistente descarta respuesta tardia y no ejecuta herramientas (53.6471ms)
+✔ fallo incierto mantiene presupuesto reservado; schema e identidad falsas se rechazan (139.2988ms)
+✔ entrada de inyeccion se transporta como datos y la evidencia exige ancla raiz (47.8213ms)
+✔ politica firmada liga el endpoint real; recuperacion cancela sin repetir inferencia (121.0139ms)
+✔ request mutable no cambia texto o identidad despues de validar y reservar (43.9794ms)
+✔ contadores cero inconsistentes retienen reserva y caducidad evita efectos tardios (89.2789ms)
+✔ una respuesta posterior a caducidad se contabiliza pero no se acepta (42.2145ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1001.8845
+ℹ start of coverage report
+ℹ ----------------------------------------------------------------
+ℹ file            | line % | branch % | funcs % | uncovered lines
+ℹ ----------------------------------------------------------------
+ℹ dist            |        |          |         | 
+ℹ  src            |        |          |         | 
+ℹ   conscience    |        |          |         | 
+ℹ    engine.js    |  97.80 |    89.29 |   85.71 | 141-144
+ℹ    providers.js | 100.00 |    87.50 |  100.00 | 
+ℹ    rules.js     |  97.53 |    74.51 |  100.00 | 71-72
+ℹ ----------------------------------------------------------------
+ℹ all files       |  98.09 |    85.13 |   90.24 | 
+ℹ ----------------------------------------------------------------
+ℹ end of coverage report
