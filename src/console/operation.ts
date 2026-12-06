@@ -1,0 +1,40 @@
+import{writeFileSync,readdirSync,existsSync}from'node:fs';
+import{join}from'node:path';
+import{randomBytes,randomUUID}from'node:crypto';
+import{cpus,freemem,totalmem}from'node:os';
+import{performance}from'node:perf_hooks';
+import type{DocumentStore}from'../persistence/store.js';
+import{KeyVault}from'../custody/vault.js';
+import{digest,verifySigned,type Signed}from'../genesis/model.js';
+import type{Keys}from'./service.js';
+import type{Certificate}from'../custody/types.js';
+import{OperationQueue,type Policy}from'../operation/queue.js';
+import{FileStop}from'../operation/stop.js';
+import{makeSpec,type TaskKind}from'../operation/tasks.js';
+import{launchWorker}from'../operation/runtime.js';
+interface Pointer{queueId:string}
+export class ConsoleOperation{
+ private workers:ReturnType<typeof launchWorker>[]=[];
+ constructor(private readonly store:DocumentStore,private readonly directory:string,private readonly root:string){}
+ private async pointer(){const row=await this.store.read<Signed<Pointer>>('operation-pointer');if(!row)return undefined;verifySigned(row.state,this.root);return row.state.payload;}
+ async current(){const p=await this.pointer();return p?new OperationQueue(this.store,p.queueId,this.root,new FileStop(join(this.directory,'operation-stop',p.queueId))):undefined;}
+ async view(){const queue=await this.current();return{queue:queue?await queue.snapshot():null,processes:this.workers.map(w=>({pid:w.pid,alive:w.alive,failed:w.failed})),resources:{cpus:cpus().length,totalRam:totalmem(),freeRam:freemem(),nodeRss:process.memoryUsage().rss},workerIndependent:true};}
+ async open(keys:Keys,cert:Signed<Certificate>){
+  const old=await this.current();if(old)await old.emergencyStop(keys.root.signed({kind:'emergency-stop',nonce:randomUUID()}));for(const w of this.workers)w.stop();await Promise.all(this.workers.map(w=>w.done));
+  const queueId='console-operation-'+randomUUID(),queue=new OperationQueue(this.store,queueId,this.root,new FileStop(join(this.directory,'operation-stop',queueId))),now=Date.now();
+  // Nueva cola comienza en época 1, con misma clave/rol/presupuesto: no hereda grants anteriores.
+  const initial=keys.root.signed({...cert.payload,epoch:1});
+  const p:Policy={kind:'operation-policy',id:'OPERACION-VENTANA-'+randomUUID().toUpperCase(),storeId:queueId,repository:process.cwd(),opensAt:now-1,endsAt:Math.min(now+1799999,cert.payload.notAfter),leaseMs:1500,unitLimit:12,maxJobs:12,maxAttempts:12,maxTokens:0,testMode:false};
+  await queue.initialize(initial,keys.human.signed(p));writeFileSync(join(this.directory,'operation-root.public.pem'),this.root);
+  await this.store.transact<Signed<Pointer>,void>('operation-pointer',()=>({state:keys.root.signed({queueId}),result:undefined}));
+ }
+ async propose(keys:Keys,id:string,kind:TaskKind){const q=await this.current();if(!q)throw new Error('Abrir ventana primero');const s=await q.snapshot();await q.propose(keys.human.signed({kind:'propose-job',spec:makeSpec(id,kind,s.policy.payload.repository),nonce:randomUUID()}));}
+ async authorize(keys:Keys,id:string){const q=await this.current();if(!q)throw new Error('Cola inexistente');const s=await q.snapshot(),j=s.jobs[id];if(!j)throw new Error();await q.authorize(keys.human.signed({kind:'authorize-job',jobId:id,specHash:digest(j.spec),epoch:s.certificates.at(-1)!.payload.epoch,expiresAt:Math.min(Date.now()+600000,s.policy.payload.endsAt,s.certificates.at(-1)!.payload.notAfter),maxAttempts:2,nonce:randomUUID()}));}
+ async start(keys:Keys){const q=await this.current();if(!q||freemem()<128_000_000)throw new Error('Sin cola o RAM');this.workers=this.workers.filter(w=>w.alive);if(this.workers.length>=2)throw new Error('Dos procesos máximo');const s=await q.snapshot();const workerId='worker-'+randomUUID(),passphrase=randomBytes(32).toString('hex'),k=KeyVault.create(join(this.directory,'workers',workerId+'.pem'),passphrase);await q.register(keys.human.signed({kind:'register-worker',workerId,agentId:'CHX-05',publicKey:k.publicKey,nonce:randomUUID()}));const w=launchWorker({directory:this.directory,database:'console.sqlite',queueId:s.policy.payload.storeId,workerId,passphrase});this.workers.push(w);return w.pid;}
+ private latchAll(){const parent=join(this.directory,'operation-stop');if(existsSync(parent))for(const entry of readdirSync(parent,{withFileTypes:true}))if(entry.isDirectory()&&/^console-operation-[a-f0-9-]{36}$/.test(entry.name))new FileStop(join(parent,entry.name)).trigger();}
+ async stop(keys:Keys){this.latchAll();const q=await this.current();if(q)await q.emergencyStop(keys.root.signed({kind:'emergency-stop',nonce:randomUUID()}));for(const w of this.workers)w.stop();await Promise.all(this.workers.map(w=>w.done));}
+ async resume(keys:Keys){const q=await this.current();if(q)await q.control(keys.human.signed({kind:'resume',nonce:randomUUID()}));}
+ async cancel(keys:Keys,id:string){const q=await this.current();if(!q)throw new Error();await q.control(keys.human.signed({kind:'cancel',jobId:id,nonce:randomUUID()}));}
+ async renew(keys:Keys,certificate:Certificate){const q=await this.current();if(q){const s=await q.snapshot();await q.renew(keys.root.signed({kind:'renew-certificate',nonce:randomUUID(),certificate:keys.root.signed({...certificate,epoch:s.certificates.length+1})}));}}
+ async close(){this.latchAll();for(const w of this.workers)w.stop();const start=performance.now();await Promise.race([Promise.all(this.workers.map(w=>w.done)),new Promise<void>(r=>{setTimeout(r,5000).unref();})]);return performance.now()-start<5000;}
+}
