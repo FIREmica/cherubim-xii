@@ -1,5 +1,5 @@
 import { identify } from '../core/registry.js';
-import { digest, fingerprint, verifySigned, type Signed } from '../genesis/model.js';
+import { digest, fingerprint, verifySigned } from '../genesis/model.js';
 import type { Policy, Reply, Request, State, SignedAIProof } from './types.js';
 export function endpoint(value:string):URL {
  const u=new URL(value);
@@ -42,4 +42,4 @@ export function verifyState(s:State,root:string):boolean {
  }catch{return false;}
 }
 export function verifyAIProof(proof:SignedAIProof,root:string):boolean {try{verifySigned(proof,root);return proof.payload.schema==='CHX-AI-EVIDENCE-1'&&verifyState(proof.payload.state,root);}catch{return false;}}
-export function signable<T>(payload:T):Signed<T>|T{return payload;}
+

@@ -17,11 +17,11 @@ export class LocalProvider implements Provider{
   if(this.id==='ollama'){
    const message=data['message'] as {content?:string;tool_calls?:unknown[]}|undefined;
    if(!message||typeof message.content!=='string'||message.tool_calls?.length||data['done']!==true)throw new Error('Respuesta Ollama invalida');
-   return{model:String(data['model']),text:message.content,inputTokens:Number(data['prompt_eval_count']),outputTokens:Number(data['eval_count']),finishReason:data['done_reason']==='stop'?'stop':String(data['done_reason'])};
+   return{model:String(data['model']),text:message.content,inputTokens:data['prompt_eval_count'] as number,outputTokens:data['eval_count'] as number,finishReason:data['done_reason']==='stop'?'stop':String(data['done_reason'])};
   }
   const choice=(data['choices'] as {message?:{content?:string;tool_calls?:unknown[]};finish_reason?:string}[]|undefined)?.[0];
   const usage=data['usage'] as {prompt_tokens?:number;completion_tokens?:number}|undefined;
   if(!choice?.message||typeof choice.message.content!=='string'||choice.message.tool_calls?.length||!usage)throw new Error('Respuesta local compatible invalida');
-  return{model:String(data['model']),text:choice.message.content,inputTokens:Number(usage.prompt_tokens),outputTokens:Number(usage.completion_tokens),finishReason:String(choice.finish_reason)};
+  return{model:String(data['model']),text:choice.message.content,inputTokens:usage.prompt_tokens as number,outputTokens:usage.completion_tokens as number,finishReason:String(choice.finish_reason)};
  }
 }
