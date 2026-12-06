@@ -15,8 +15,8 @@ import { verifyAIProof } from '../conscience/rules.js';
 import type { Provider, Receipt, SignedAIProof } from '../conscience/types.js';
 import { Memory, contentHash, type Lease, type Proposal } from './engine.js';
 import { FIXTURES, deterministicAnswer, route } from './efficiency.js';
+import type { Row } from './evidence.js';
 
-export interface Row {fixtureId:string;mode:'A'|'B'|'C';agents:string[];calls:string[];label:string|null;correct:boolean;errors:number;tokens:number|null;latencyMs:number;nodeRssBytes:number;serverRssBytes:number;serverLifetimePeakBytes:number}
 async function hash(path:string){const h=createHash('sha256');for await(const c of createReadStream(path))h.update(c);return h.digest('hex');}
 async function main(){
  const folder=resolve('var/memoria-0001');mkdirSync(folder,{recursive:true});

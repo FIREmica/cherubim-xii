@@ -49,6 +49,7 @@ function valid(s: MemoryState, authority: string): boolean {
   return true;
  } catch { return false; }
 }
+export const verifyMemorySnapshot = valid;
 export class Memory {
  constructor(private readonly store: DocumentStore, private readonly id: string, private readonly authority: string) {}
  async initialize(): Promise<void> {
