@@ -27,3 +27,9 @@ test('respuesta con tool_calls, HTTP fallido y tamaño excesivo se rechaza',asyn
   await assert.rejects(new LocalProvider('llama-cpp','http://127.0.0.1:11435').generate(request,new AbortController().signal));mocked.mock.restore();
  }
 });
+test('tokenización local previa usa la misma plantilla, sin generar respuestas',async t=>{
+ const urls:string[]=[];
+ t.mock.method(globalThis,'fetch',async(url:URL,init:RequestInit)=>{urls.push(url.pathname);const body=JSON.parse(String(init.body));return new Response(JSON.stringify(url.pathname==='/apply-template'?{prompt:'formatted chat'}:{tokens:body.content==='formatted chat'?[1,2,3]:[]}));});
+ const provider=new LocalProvider('llama-cpp','http://127.0.0.1:11435');
+ assert.equal(await provider.countInputTokens(request,new AbortController().signal),3);assert.deepEqual(urls,['/apply-template','/tokenize']);
+});
