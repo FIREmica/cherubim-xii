@@ -1,0 +1,16 @@
+diff --git a/src/memory/engine.ts b/src/memory/engine.ts
+index 624f31f..b1506c8 100644
+--- a/src/memory/engine.ts
++++ b/src/memory/engine.ts
+@@ -134,7 +134,10 @@ export class Memory {
+   return this.change('context.selected', digest(command), s => {
+    const l = this.access(s, command), q = command.payload;
+    if (q.kind !== 'query' || typeof q.terms !== 'string' || q.terms.length > 80 || !Number.isSafeInteger(q.limit) || q.limit < 1 || q.limit > 8) throw new Error('Consulta excede límite');
+-   const terms = q.terms.normalize('NFKC').toLowerCase().trim().split(/\s+/).filter(Boolean);
++   const normalized = q.terms.normalize('NFKC').toLowerCase().trim().replace(/\s+/g, ' ');
++   let search = normalized;
++   try { search = normalizeSubject(normalized); } catch { /* Conservar búsquedas parciales o desconocidas. */ }
++   const terms = search.split(/\s+/).filter(Boolean);
+    return s.records.filter(r => this.visible(s, r, l) && terms.every(t => [r.fact.subject, r.fact.state, r.source.id.toLowerCase()].join(' ').includes(t))).sort((a, b) => a.id.localeCompare(b.id)).slice(0, q.limit);
+   });
+  }

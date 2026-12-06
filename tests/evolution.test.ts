@@ -58,6 +58,15 @@ test('corrupción de ledger y autoridad equivocada bloquean recuperación',async
   await f.store.transact<Ledger,void>('evolution',r=>{r!.state.suspended=true;return{state:r!.state,result:undefined};});await assert.rejects(f.engine.snapshot());
  }finally{await f.cleanup();}
 });
+test('presupuesto global de intentos persiste y un tercer candidato no puede ejecutarse',async()=>{
+ const f=await local();try{
+  for(let i=1;i<=3;i++){
+   const id='candidate-'+i;await f.engine.propose(f.proposer.signed({...f.proposal,id,nonce:'proposal-'+i}));await f.engine.control(f.human.signed({kind:'approve-experiment',candidateId:id,patchHash:f.proposal.patchHash,nonce:'approve-'+i}));
+   if(i===3)await assert.rejects(f.engine.start(id));else{await f.engine.start(id);await f.engine.evaluate(f.reviewer.signed({...f.evaluation,candidateId:id,attempt:i,nonce:'evaluation-'+i}));}
+  }
+  assert.equal((await f.engine.snapshot()).attempts,2);
+ }finally{await f.cleanup();}
+});
 test('recuperación restrictiva sigue permitida tras caducidad y suspensión humana',async t=>{
  const f=await local();try{
   await f.engine.propose(f.proposer.signed(f.proposal));await f.engine.control(f.human.signed({kind:'approve-experiment',candidateId:f.proposal.id,patchHash:f.proposal.patchHash,nonce:'approve'}));await f.engine.start(f.proposal.id);
