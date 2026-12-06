@@ -1,12 +1,21 @@
+param([string]$VerificationDirectory = '')
 $ErrorActionPreference = 'Stop'
 $chxRepo = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
+$chxVerify = $chxRepo
+if ($VerificationDirectory) {
+  $chxVerify = [IO.Path]::GetFullPath($VerificationDirectory)
+  $chxAllowed = [IO.Path]::GetFullPath('C:\Users\micahael\.codex\worktrees\chx005-experiment\cherubim-xii')
+  if ($chxVerify -ne $chxRepo -and $chxVerify -ne $chxAllowed) { throw 'Destino de verificación no autorizado' }
+  $chxCommon = git -C $chxVerify rev-parse --path-format=absolute --git-common-dir
+  if ($LASTEXITCODE -ne 0 -or [IO.Path]::GetFullPath($chxCommon) -ne (Join-Path $chxRepo '.git')) { throw 'Worktree ajeno al repositorio' }
+}
 $chxCluster = Join-Path $chxRepo 'var/custodia-postgres'
 $chxData = Join-Path $chxCluster 'data'
 $chxReceipt = Join-Path $chxCluster 'ownership.json'
 if (-not (Test-Path -LiteralPath $chxReceipt)) { throw 'Preparar un clúster nuevo aislado según docs/PERSISTENCE_ARCHITECTURE.md; no adoptar bases existentes.' }
 $chxOwner = Get-Content -LiteralPath $chxReceipt -Raw | ConvertFrom-Json
 if ($chxOwner.project -ne 'CHERUBIM XII' -or $chxOwner.directory -ne $chxCluster -or $chxOwner.port -ne 55492) { throw 'Propiedad del clúster no confirmada' }
-Push-Location $chxRepo
+Push-Location $chxVerify
 $chxPreviousUrl = $env:CHX_TEST_PG_URL
 try {
   pg_ctl -D $chxData status *> $null
