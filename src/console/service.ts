@@ -12,6 +12,8 @@ import { digest, verifySigned, type Signed } from '../genesis/model.js';
 import { verifyEvolutionEvidence, type EvolutionProof } from '../evolution/evidence.js';
 import { readIncorporation } from './evidence.js';
 import {ConsoleOperation} from './operation.js';
+import {planObjective}from'../collective/planner.js';
+import {verifyAIProof}from'../conscience/rules.js';
 interface Config {rootPublic:string;humanPublic:string;certificate:Signed<Certificate>}
 export interface Keys {root:KeyVault;human:KeyVault;agents:Map<string,KeyVault>}
 interface Event {at:number;kind:string;reference:string}
@@ -52,12 +54,60 @@ export class ConsoleService {
  private proposals(){const proof=JSON.parse(readFileSync('docs/evidence/EVOLUCION-0001.json','utf8')) as EvolutionProof;const key=readFileSync('docs/evidence/EVOLUCION_ROOT.public.pem','utf8');if(!verifyEvolutionEvidence(proof,key))throw new Error('Evidencia de evolución inválida');return Object.entries(proof.payload.state.candidates).map(([id,c])=>({id,status:c.status,patchHash:c.proposal.payload.patchHash,score:c.score,before:c.evaluation?.payload.before.correct,after:c.evaluation?.payload.after.correct,total:c.evaluation?.payload.after.total,source:'EVOLUCION-0001',historical:true}));}
  async state(readOnly:boolean){
   const ledger=await this.ledger(),meta=await this.meta(),memory=await this.memory().snapshot();
+  const operation=await this.operation().view();
+  let liveTokens=0,liveEvidence=false;
+  if(existsSync('docs/evidence/CHX008-LIVE-0001.json')&&existsSync('docs/evidence/CHX008_LIVE_ROOT.public.pem')){
+   try{
+    const proof=JSON.parse(readFileSync('docs/evidence/CHX008-LIVE-0001.json','utf8')) as Parameters<typeof verifyAIProof>[0];
+    const key=readFileSync('docs/evidence/CHX008_LIVE_ROOT.public.pem','utf8');
+    if(verifyAIProof(proof,key)){
+     liveEvidence=true;
+     liveTokens=Object.values(proof.payload.state.calls).reduce((sum,call)=>sum+(call.usage?call.usage.inputTokens+call.usage.outputTokens:0),0);
+    }
+   }catch{}
+  }
   const missions=Object.values(ledger.missions).map(m=>({id:m.plan.id.replace(/^CUSTODIA-/,''),engineId:m.plan.id,status:m.status,route:m.plan.tasks.length===12?'all':'identity',outputs:m.outputs,grant:m.grant?{id:m.grant.payload.id,expiresAt:m.grant.payload.expiresAt}:null,metrics:m.metrics,resultDigest:digest(m.outputs)}));
-  return{operation:await this.operation().view(),role:readOnly?'observer':'supervisor',suspended:this.stopped||meta.payload.suspended,missions,agents:AGENTS.map(a=>({id:a.id,name:a.name,order:a.order,purpose:a.purpose,completed:missions.reduce((n,m)=>n+m.outputs.filter(o=>o.agentId===a.id).length,0),implementation:'synthetic-adapter',modelConnected:false})),memory:memory.records.filter(r=>!readOnly||r.scope==='collective').map(r=>({id:r.id,version:r.version,scope:r.scope,owner:r.owner,fact:r.fact,status:r.status,confidence:r.confidence,expiresAt:r.expiresAt,source:r.source.id})),proposals:this.proposals(),incorporation:readIncorporation(),reviews:meta.payload.reviews.map(({signature:_signature,...r})=>r),approvals:missions.filter(m=>m.grant).map(m=>({missionId:m.id,...m.grant})),budget:{modelTokens:0,inferenceEnabled:false,phaseCeiling:1000,units:ledger.globalUnits,unitLimit:ledger.certificates[0]!.payload.globalUnits},audit:ledger.events,consoleAudit:meta.payload.events,securityAudit:(await this.store.read<{events:Event[]}>('console-security'))?.state.events??[],diagnostics:{integrity:true,sqlite:true,externalConnections:false,certificateExpiresAt:ledger.certificates.at(-1)!.payload.notAfter}};
+  const activity=new Map<string,{status:string;task:string|null;tools:string[]}>();
+  for(const job of Object.values(operation.queue?.jobs??{})){
+   const plan=job.spec.kind==='collective-mission'?job.spec.collectivePlan:null;if(!plan)continue;
+   for(const task of plan.tasks){
+    const completed=job.result?.collective?.tasks.some(result=>result.taskId===task.id)??false;
+    const status=completed?'completed':job.status==='cancelled'||job.status==='expired'?'stopped':job.status==='proposed'&&!plan.executable?'blocked':job.status==='proposed'||job.status==='queued'||job.status==='running'?'pending':'available';
+    activity.set(task.agentId,{status,task:task.title,tools:[...task.tools]});
+   }
+  }
+  return{
+   operation,
+   role:readOnly?'observer':'supervisor',
+   suspended:this.stopped||meta.payload.suspended,
+   missions,
+   agents:AGENTS.map(a=>{
+    const current=activity.get(a.id);
+    return{
+     id:a.id,name:a.name,order:a.order,purpose:a.purpose,
+     completed:missions.reduce((n,m)=>n+m.outputs.filter(o=>o.agentId===a.id).length,0),
+     implementation:'synthetic-adapter',
+     modelConnected:liveEvidence&&['CHX-10','CHX-11','CHX-04'].includes(a.id),
+     status:current?.status??'available',
+     task:current?.task??null,
+     tools:current?.tools??[],
+    };
+   }),
+   memory:memory.records.filter(r=>!readOnly||r.scope==='collective').map(r=>({id:r.id,version:r.version,scope:r.scope,owner:r.owner,fact:r.fact,status:r.status,confidence:r.confidence,expiresAt:r.expiresAt,source:r.source.id})),
+   proposals:this.proposals(),
+   incorporation:readIncorporation(),
+   reviews:meta.payload.reviews.map(({signature:_signature,...r})=>r),
+   approvals:missions.filter(m=>m.grant).map(m=>({missionId:m.id,...m.grant})),
+   budget:{modelTokens:liveTokens,inferenceEnabled:false,providerStatus:liveEvidence?'stopped-with-verified-evidence':'not-connected',phaseCeiling:3000,units:ledger.globalUnits,unitLimit:ledger.certificates[0]!.payload.globalUnits},
+   audit:ledger.events,
+   consoleAudit:meta.payload.events,
+   securityAudit:(await this.store.read<{events:Event[]}>('console-security'))?.state.events??[],
+   diagnostics:{integrity:true,sqlite:true,externalConnections:false,certificateExpiresAt:ledger.certificates.at(-1)!.payload.notAfter},
+  };
  }
  async action(input:Record<string,unknown>,keys:Keys){
   const kind=input['kind'];if(typeof kind!=='string')throw new TypeError('Acción inválida');
-  const allowed:Record<string,string[]>={create:['kind','id','route'],authorize:['kind','id'],execute:['kind','id'],cancel:['kind','id'],suspend:['kind'],recover:['kind'],'memory-propose':['kind','id','agentId','scope','shared','subject','state','impact'],'memory-admit':['kind','id'],review:['kind','id'],'operation-open':['kind'],'operation-propose':['kind','id','taskKind'],'operation-authorize':['kind','id'],'operation-start':['kind'],'operation-cancel':['kind','id'],'operation-stop':['kind'],'operation-resume':['kind'],'certificate-renew':['kind']};
+  const allowed:Record<string,string[]>={create:['kind','id','route'],authorize:['kind','id'],execute:['kind','id'],cancel:['kind','id'],suspend:['kind'],recover:['kind'],'memory-propose':['kind','id','agentId','scope','shared','subject','state','impact'],'memory-admit':['kind','id'],review:['kind','id'],'operation-open':['kind'],'operation-propose':['kind','id','taskKind'],'operation-collective-propose':['kind','id','objective'],'operation-authorize':['kind','id'],'operation-start':['kind'],'operation-cancel':['kind','id'],'operation-stop':['kind'],'operation-resume':['kind'],'certificate-renew':['kind']};
   if(!Object.hasOwn(allowed,kind)||Object.keys(input).some(k=>!allowed[kind]!.includes(k)))throw new TypeError('Acción fuera de alcance');
   const id=typeof input['id']==='string'?input['id']:'';
   if(kind==='suspend'){this.stopped=true;await this.operation().stop(keys);await this.change(keys,'console.suspended','human',m=>{m.suspended=true;});return;}
@@ -72,6 +122,10 @@ export class ConsoleService {
    const op=this.operation();
    if(kind==='operation-open')await op.open(keys,(await this.ledger()).certificates.at(-1)!);
    else if(kind==='operation-propose'){if(!['synthetic-priority','local-doc-inventory'].includes(String(input['taskKind'])))throw new TypeError('Tarea fuera de alcance');await op.propose(keys,id,input['taskKind'] as 'synthetic-priority'|'local-doc-inventory');}
+   else if(kind==='operation-collective-propose'){
+    if(typeof input['objective']!=='string')throw new TypeError('Objetivo inválido');
+    await op.proposeCollective(keys,planObjective(input['objective'],id));
+   }
    else if(kind==='operation-authorize')await op.authorize(keys,id);
    else if(kind==='operation-start')await op.start(keys);
    else if(kind==='operation-cancel')await op.cancel(keys,id);

@@ -1,0 +1,4 @@
+.mission-goal{min-height:120px;resize:vertical;font:inherit;line-height:1.55;border:1px solid #c5d1c9;border-radius:6px;padding:11px 12px;color:#132b31}
+.mission-goal:focus-visible{outline:3px solid #92722a;outline-offset:3px}
+.agent-status{overflow-wrap:anywhere}
+@media(max-width:700px){.mission-goal{min-height:150px}}

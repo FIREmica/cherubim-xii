@@ -23,6 +23,8 @@
     "evolucion:verify": "node dist/src/evolution/verify-cli.js",
     "console": "node dist/src/console/cli.js",
     "test:ui": "playwright test",
+    "chx008:live": "node dist/src/collective/live-demo.js",
+    "chx008:knowledge": "node dist/src/collective/knowledge-admission.js",
     "manifestacion:verify": "node dist/src/console/verify-cli.js"
   },
   "devDependencies": {

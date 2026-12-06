@@ -1,32 +1,55 @@
 {
   "project": "CHERUBIM XII",
-  "order": "CHX-007 - OPERACIÓN",
+  "order": "CHX-008 - INTELIGENCIA COLECTIVA APLICADA",
   "date": "2026-12-06",
-  "status": "validada para entrega en PR borrador sin fusión",
-  "policy": "CHX-POL-001",
+  "status": "implementación CHX-008 completa; pendiente commit y PR borrador",
   "git": {
-    "base": "69088eca902e9f0c240d1f66a662a4d68097714b",
-    "branch": "feat/chx-007-operacion",
-    "previousPR": 6
+    "branch": "feat/chx-008-inteligencia-colectiva",
+    "base": "9119b0ba00afdbd23f9c0fbb6927118f64751484",
+    "localHead": "9119b0ba00afdbd23f9c0fbb6927118f64751484",
+    "originMain": "9119b0ba00afdbd23f9c0fbb6927118f64751484",
+    "pullRequest": null
   },
-  "validation": {
-    "motorWithPostgreSQL": 98,
-    "skipped": 0,
-    "browser": 4,
-    "evidence": "docs/evidence/OPERACION-0001.json",
-    "verifier": "node scripts/verify-operation.mjs",
-    "cycles": 3,
-    "originalElapsedMs": 3150.4358,
-    "inferenceTokens": 0,
-    "originalEvidenceReused": true,
-    "testServicesStopped": true
+  "implemented": [
+    "Planificacion determinista de diagnosis, conocimiento e ingenieria; objetivos desconocidos bloqueados",
+    "Registro cerrado de diez herramientas locales, permisos por identidad, limites y auditoria por hashes",
+    "Ejecucion en trabajador independiente, colaboracion acotada y resultados deterministas verificables",
+    "Formulario de objetivos, revision humana y panel ES/EN con estado de modelo no conectado"
+  ],
+  "verification": {
+    "build": "passed",
+    "focusedNodeTests": "10 passed, 1 skipped (PostgreSQL aislado)",
+    "fullVerify": "101 passed, 5 skipped (PostgreSQL aislado)",
+    "consoleBrowser": "5 passed; A/B/C deterministic routes, unknown-goal denial, human authorization, EN/mobile and shutdown checks",
+    "realInferenceTokens": 0,
+    "provider": "not connected",
+    "liveProvider": "verified CHX008-LIVE-0001: 3 calls, 514 known tokens, server stopped",
+    "knowledgeAdmission": "CHX008-LIVE-KNOWLEDGE-0001 reviewed collective record, 0 inference tokens",
+    "consoleMissionRoutes": "A/B/C deterministic routes completed; reports test-cleaned",
+    "knowledgeAndEngineeringBrowserRuns": "deterministic routes completed through UI; no validated memory admission or isolated patch",
+    "modelServer": "not started"
   },
-  "report": "docs/OPERATION_REPORT.md",
+  "blockingGaps": [
+    "Conscience/llama.cpp live receipt exists, but no persistent worker/provider integration",
+    "The live provider is delivered as a supervised script, not as an always-available shared worker provider",
+    "Memory admission is separate and deterministic; the mission worker does not yet admit facts automatically",
+    "Engineering mission returns patch=null; no isolated patch application/test",
+    "Per-task persisted progress is not a separate persisted event stream; task results are persisted in the queue",
+    "PostgreSQL-isolated integration tests remain environment-skipped; commit, push and PR #8 remain"
+  ],
+  "next": [
+    "Integrate the shared provider through Conscience with explicit human grants, 3000-token ceiling and emergency cancellation",
+    "Complete knowledge admission and isolated engineering proposal/verification without auto-applying changes",
+    "Run all three console demonstrations with truthful activity, signed evidence and actual metrics",
+    "Run PostgreSQL-isolated tests and rerun npm run verify plus the browser suite after integration; stop all workers and model processes",
+    "Update evidence/report, compare local and remote SHAs, then create exactly one draft PR without merging"
+  ],
   "limits": {
-    "production": false,
-    "permanentService": false,
-    "autostart": false,
     "paidApi": false,
-    "phase008Started": false
+    "permanentService": false,
+    "scheduler": false,
+    "autonomousPermissions": false,
+    "merge": false,
+    "chx009": false
   }
 }

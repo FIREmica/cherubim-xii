@@ -3,10 +3,16 @@ import{join,resolve}from'node:path';
 import{createHash}from'node:crypto';
 import{digest}from'../genesis/model.js';
 import{classify}from'../memory/engine.js';
-export type TaskKind='synthetic-priority'|'local-doc-inventory';
-export interface Spec{id:string;kind:TaskKind;expectedResultHash:string}
-export interface Result{synthetic:boolean;label?:'urgent'|'routine';files?:{path:string;bytes:number;sha256:string}[]}
-function calculate(kind:TaskKind,repository:string):Result{
+import{executeCollectiveMission,verifyCollectiveExecution,type CollectiveExecution}from'../collective/engine.js';
+import{validatePlan,type CollectivePlan}from'../collective/planner.js';
+import type{CollectiveMemoryFact}from'../collective/tools.js';
+export type StaticTaskKind='synthetic-priority'|'local-doc-inventory';
+export type TaskKind=StaticTaskKind|'collective-mission';
+export type Spec=
+ |{id:string;kind:StaticTaskKind;expectedResultHash:string}
+ |{id:string;kind:'collective-mission';expectedResultHash:string;collectivePlan:CollectivePlan};
+export interface Result{synthetic:boolean;label?:'urgent'|'routine';files?:{path:string;bytes:number;sha256:string}[];collective?:CollectiveExecution}
+function calculate(kind:StaticTaskKind,repository:string):Result{
  if(kind==='synthetic-priority')return{synthetic:true,label:classify({subject:'storage server',state:'offline',impact:'blocked'})};
  if(kind!=='local-doc-inventory')throw new Error('Tarea fuera del alcance');
  const root=realpathSync(repository);const files=['CONSTITUTION.md','package.json'].map(path=>{
@@ -14,5 +20,24 @@ function calculate(kind:TaskKind,repository:string):Result{
   const bytes=readFileSync(file);return{path,bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')};
  });return{synthetic:false,files};
 }
-export function makeSpec(id:string,kind:TaskKind,repository:string):Spec{if(!/^OPERACION-[A-Z0-9-]{1,50}$/.test(id))throw new Error('ID inválida');return{id,kind,expectedResultHash:digest(calculate(kind,repository))};}
-export function executeSpec(spec:Spec,repository:string):Result{if(Object.keys(spec).sort().join(',')!=='expectedResultHash,id,kind'||!/^OPERACION-[A-Z0-9-]{1,50}$/.test(spec.id))throw new Error('Spec inválida');const result=calculate(spec.kind,repository);if(digest(result)!==spec.expectedResultHash)throw new Error('Entrada modificada desde aprobación');return result;}
+export function makeSpec(id:string,kind:StaticTaskKind,repository:string):Extract<Spec,{kind:StaticTaskKind}>{if(!/^OPERACION-[A-Z0-9-]{1,50}$/.test(id))throw new Error('ID inválida');return{id,kind,expectedResultHash:digest(calculate(kind,repository))};}
+export function makeCollectiveSpec(plan:CollectivePlan):Spec{if(!validatePlan(plan)||!/^CHX008-[A-Z0-9-]{1,60}$/.test(plan.missionId))throw new Error('Plan inválido');return{id:plan.missionId,kind:'collective-mission',expectedResultHash:digest(plan),collectivePlan:structuredClone(plan)};}
+export function validateSpec(spec:Spec):boolean{
+ if(!spec||typeof spec!=='object'||typeof spec.id!=='string'||typeof spec.expectedResultHash!=='string'||!/^[a-f0-9]{64}$/.test(spec.expectedResultHash))return false;
+ if(spec.kind==='collective-mission')return Object.keys(spec).sort().join(',')==='collectivePlan,expectedResultHash,id,kind'&&!!spec.collectivePlan&&spec.collectivePlan.missionId===spec.id&&validatePlan(spec.collectivePlan)&&spec.expectedResultHash===digest(spec.collectivePlan);
+ return Object.keys(spec).sort().join(',')==='expectedResultHash,id,kind'&&/^OPERACION-[A-Z0-9-]{1,50}$/.test(spec.id)&&['synthetic-priority','local-doc-inventory'].includes(spec.kind);
+}
+export function canExecuteSpec(spec:Spec):boolean{return validateSpec(spec)&&(spec.kind!=='collective-mission'||!!spec.collectivePlan?.executable);}
+export function verifySpecResult(spec:Spec,result:Result):boolean{
+ if(!canExecuteSpec(spec))return false;
+ if(spec.kind==='collective-mission')return !!spec.collectivePlan&&!!result.collective&&verifyCollectiveExecution(spec.collectivePlan,result.collective);
+ return digest(result)===spec.expectedResultHash;
+}
+export function executeSpec(spec:Extract<Spec,{kind:StaticTaskKind}>,repository:string):Result{
+ if(!validateSpec(spec))throw new Error('Spec inválida');
+ const result=calculate(spec.kind,repository);if(digest(result)!==spec.expectedResultHash)throw new Error('Entrada modificada desde aprobación');return result;
+}
+export async function executeCollectiveSpec(spec:Extract<Spec,{kind:'collective-mission'}>,repository:string,memory:readonly CollectiveMemoryFact[]=[],liveEvidence:{evidence:string;tokens:number}|null=null):Promise<Result>{
+ if(!canExecuteSpec(spec))throw new Error('Spec inválida o pendiente de revisión');
+ return{synthetic:false,collective:await executeCollectiveMission(spec.collectivePlan,repository,memory,undefined,liveEvidence)};
+}

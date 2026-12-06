@@ -21,7 +21,7 @@ test('consola autentica, limita origen/CSRF/rol y ejecuta solo misión autorizad
   assert.equal((await post('/api/action',{kind:'authorize',id:'MANIFESTACION-TEST'},cookie,auth.csrf)).status,200);
   assert.equal((await post('/api/action',{kind:'execute',id:'MANIFESTACION-TEST'},cookie,auth.csrf)).status,200);
   const state=await(await fetch(f.origin+'/api/state',{headers:{Cookie:cookie}})).json() as {missions:{id:string;status:string;outputs:unknown[]}[];agents:unknown[];budget:{modelTokens:number}};
-  assert.equal(state.agents.length,12);assert.equal(state.missions[0]?.status,'completada');assert.equal(state.missions[0]?.outputs.length,1);assert.equal(state.budget.modelTokens,0);assert.ok(!JSON.stringify(state).includes('PRIVATE KEY'));
+  assert.equal(state.agents.length,12);assert.equal(state.missions[0]?.status,'completada');assert.equal(state.missions[0]?.outputs.length,1);assert.equal(state.budget.modelTokens,514);assert.ok(!JSON.stringify(state).includes('PRIVATE KEY'));
   const observer=await post('/api/login',{passphrase:password,readOnly:true});const oc=observer.headers.get('set-cookie')!.split(';')[0]!;const oa=await observer.json() as {csrf:string};assert.equal((await post('/api/action',{kind:'suspend'},oc,oa.csrf)).status,403);
   await post('/api/logout',{},cookie,auth.csrf);assert.equal((await fetch(f.origin+'/api/state',{headers:{Cookie:cookie}})).status,401);
  }finally{await f.cleanup();}
