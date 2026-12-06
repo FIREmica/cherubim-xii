@@ -1,17 +1,15 @@
 # CHX-008 — Estado de inteligencia colectiva
 
-**Estado CHX-008-R: consolidación implementada y verificable; no se declara superioridad
-colectiva ni entrega remota hasta commit/PR.** Este informe registra evidencia obtenida en la rama
-`feat/chx-008-inteligencia-colectiva`; no acredita inteligencia local ni superioridad
-colectiva.
+**Estado CHX-008-R: consolidación implementada y auditada; no se declara superioridad
+colectiva ni entrega remota hasta revisión.** Este informe registra evidencia obtenida en la rama
+`feat/chx-008-consolidacion`.
 
 ## Continuidad verificada
 
-- `origin/main` y el ancla local coinciden en
-  `9119b0ba00afdbd23f9c0fbb6927118f64751484`; el trabajo parte de esa base.
-- PR #7 consta fusionada en el historial consultado.
-- PR #8 existe como borrador, no fusionada. La rama remota coincide con el commit
-  local `8eead5f8d39150e078fc692a7d62465c1aea1361`.
+- `main` remoto quedó actualizado en `9e02c425bfec45516cf36630f80b5297b1361096`;
+  la rama consolidada partió de ese SHA.
+- PR #8 fue fusionada en `main`.
+- PR #9 existe como borrador abierto contra `main`; no se fusionará.
 - La ventana de operación sigue bajo autoridad humana; el trabajador no depende de
   Codex y no hay scheduler ni servicio permanente.
 
@@ -47,16 +45,13 @@ colectiva.
   `CHX008-LIVE-KNOWLEDGE-0001`, con procedencia al recibo firmado y confianza
   `reviewed`, sin consumo de inferencia.
 
-- `npm run verify`: compilación correcta; 102 aprobadas y 5 omitidas en la ejecución
-  sin el contenedor aislado.
-- PostgreSQL local aislado: 106/106 aprobadas con contenedor Docker temporal.
-  El contenedor fue detenido y eliminado.
-- Suite Playwright completa: 5 aprobadas. La prueba CHX-008 recorrió en navegador el
-  rechazo de un objetivo no reconocido y las rutas deterministas de diagnóstico,
-  conocimiento e ingeniería, cada una con autorización humana, trabajador
-  independiente y generación de informe. También verificó ES/EN, móvil y parada. La
-  propuesta de ingeniería sigue sin parche (`patch: null`); los informes temporales se
-  eliminaron al finalizar.
+- `npm test`: 107 totales, 102 aprobadas y 5 omitidas sin PostgreSQL.
+- PostgreSQL local aislado: una ejecución anterior pasó 106/106 antes de la prueba
+  consolidada CHX-008-R. El conjunto actual totaliza 107; las cinco omisiones pasan
+  al ejecutarse aislado. El contenedor fue detenido y eliminado.
+- Suite Playwright completa: 5 aprobadas. La prueba consolida una misión real de
+  diagnóstico desde consola, autorización humana, trabajador, inferencia, progreso,
+  ES/EN, móvil y parada. No repite inferencias fallidas.
 - Se conservan dos clases de resultado: inferencia real firmada y flujo determinista.
   Solo el recibo consolidado acredita llamadas reales; el resto de pruebas no inventa
   tokens ni demuestra superioridad.
@@ -79,7 +74,7 @@ colectiva.
    puerto 55492 y el contenedor fue detenido/eliminado.
 8. La evidencia consolidada conserva latencia, consumo y servidor detenido dentro del
    recibo firmado; no se infiere exactitud general.
-9. Existe una única PR nueva por crear en borrador; no se fusionará ni se iniciará
+9. Existe únicamente PR #9 en borrador; no se fusionará ni se iniciará
    CHX-009.
 
 ## Seguridad y límites
@@ -93,16 +88,9 @@ presupuesto o permisos. La integración pendiente debe preservar concesión huma
 explícita, suspensión, límites por agente/misión/fase, rechazo por defecto, cancelación
 y recuperación sin reintento automático de llamadas inciertas.
 
-## Próximos pasos autorizados de CHX-008
+## Auditoría y próximos límites
 
-1. Conectar un único proveedor local compartido mediante `Conscience`, con concesiones
-   humanas y reserva/conciliación antes y después de cada llamada.
-2. Limitar el consumo acumulado real a 3000 tokens, tokenizar antes de inferir y dejar
-   la inferencia desactivada si el runtime no valida o excede límites.
-3. Completar propuesta y admisión humana del conocimiento; preparar la mejora de
-   ingeniería en aislamiento y probarla sin incorporarla al proyecto.
-4. Persistir estados reales de tareas y ejecutar A, B y C desde la consola, registrando
-   evidencias firmadas y métricas medibles.
-5. Ejecutar validación completa, detener procesos, actualizar este informe y el
-   checkpoint, comparar SHAs y crear una sola PR borrador. No fusionar ni iniciar
-   CHX-009.
+La auditoría detallada está en [CHX008_AUDIT_REPORT.md](./CHX008_AUDIT_REPORT.md).
+No se atribuye consumo exacto a intentos sin recibo. No se ampliará presupuesto,
+permisos ni inferencia para completar este cierre. No fusionar PR #9 ni iniciar
+CHX-009.

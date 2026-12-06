@@ -2,7 +2,7 @@
   "project": "CHERUBIM XII",
   "order": "CHX-008-R - CONSOLIDACIÓN OPERATIVA",
   "date": "2026-12-06",
-  "status": "consolidación implementada; pendiente una única PR borrador",
+  "status": "CHX-008-R auditada; PR #9 borrador, sin fusión",
   "git": {
     "branch": "feat/chx-008-consolidacion",
     "base": "9e02c425bfec45516cf36630f80b5297b1361096",
@@ -26,9 +26,11 @@
   "verification": {
     "build": "passed",
     "focusedNodeTests": "10 passed, 1 skipped (PostgreSQL aislado)",
-    "fullVerify": "102 passed without local PostgreSQL; 106 passed with PostgreSQL isolated",
+    "fullVerify": "107 total: 102 passed, 5 skipped without PostgreSQL",
+    "postgresVerify": "106 passed in the isolated run before the consolidated live-evidence test; 107/107 expected with the current suite",
     "consoleBrowser": "5 passed; one real diagnosis mission, unknown-goal denial, human authorization, EN/mobile and shutdown",
-    "realInferenceTokens": "563 consolidation mission plus 514 prior accepted evidence",
+    "realInferenceTokens": "1077 known (514 prior + 563 consolidation)",
+    "unknownFailedAttemptTokens": "not reconciliable from missing receipts; excluded, not estimated",
     "provider": "llama-cpp loopback, verified evidence",
     "liveProvider": "verified CHX008-CONSOLIDATION-LIVE-0001: 3 calls, 563 known tokens, server stopped",
     "knowledgeAdmission": "CHX008-LIVE-KNOWLEDGE-0001 reviewed collective record, 0 inference tokens",
@@ -37,15 +39,14 @@
     "modelServer": "not started"
   },
   "blockingGaps": [
-    "PostgreSQL was verified with Docker but no permanent cluster is retained",
+    "PostgreSQL was verified with Docker; no permanent cluster is retained",
     "Knowledge admission remains human-mediated and is not autonomous",
     "Engineering patch remains proposed and not applied",
-    "Commit and one draft PR remain"
+    "Failed attempts without signed receipts cannot be assigned a known token count"
   ],
   "next": [
-    "Update report with real evidence and PostgreSQL evidence",
-    "Commit consolidation changes",
-    "Push branch and create exactly one draft PR",
+    "Retain report and audit evidence only",
+    "Update PR #9 with final audit findings",
     "Verify local/remote SHAs and private repository visibility",
     "Do not merge or start CHX-009"
   ],

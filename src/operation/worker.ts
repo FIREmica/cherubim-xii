@@ -16,11 +16,12 @@ import{once}from'node:events';
 import{Conscience}from'../conscience/engine.js';
 import{LocalProvider}from'../conscience/providers.js';
 import{digest}from'../genesis/model.js';
+import{collectiveProviderCandidates}from'../collective/provider.js';
 export interface Bootstrap{directory:string;database:'operation.sqlite'|'console.sqlite';queueId:string;workerId:string;passphrase:string;holdMs?:number}
 async function startCollectiveProvider(directory:string){
  const runtime=join(process.cwd(),'var','consciencia-runtime');
  const model=join(runtime,'qwen2.5-0.5b-instruct-q4_k_m.gguf');
- const candidates=[join(runtime,'bin','llama-b13024','llama-server'),join(runtime,'bin','llama-server')].filter(existsSync);
+ const candidates=collectiveProviderCandidates(runtime);
  if(!candidates[0]||!existsSync(model))return null;
  const log=openSync(join(directory,'llama-chx008.log'),'a');
  const child=spawn(candidates[0]!,['--model',model,'--alias','chx-qwen-local','--host','127.0.0.1','--port','11435','--ctx-size','512','--parallel','1','--threads','2','--threads-batch','2','--n-gpu-layers','0','--batch-size','32','--ubatch-size','32','--no-webui','--offline'],{stdio:['ignore',log,log]});
