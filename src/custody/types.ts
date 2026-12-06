@@ -3,6 +3,7 @@ export interface Certificate { kind: 'human-key'; id: string; role: 'human-super
 export interface MissionGrant { kind: 'mission-grant'; id: string; missionId: string; planHash: string; keyId: string; epoch: number; issuedAt: number; expiresAt: number; maxUnits: number; agentUnits: number; nonce: string }
 export interface MissionControl { kind: 'cancel-mission' | 'revoke-mission'; missionId: string; keyId: string; nonce: string }
 export interface Rotation { kind: 'rotate'; nonce: string; certificate: Signed<Certificate> }
+export interface Renewal { kind: 'renew-certificate'; nonce: string; certificate: Signed<Certificate> }
 export interface KeyRevocation { kind: 'revoke-key'; keyId: string; nonce: string }
 export interface Invalidation { kind: 'invalidate-cache'; nonce: string }
 export interface CustodyPlan { id: string; scope: 'synthetic-v1'; tasks: Task[]; budget: number; agentBudget: number; contextMode: 'minimal' | 'reference' }

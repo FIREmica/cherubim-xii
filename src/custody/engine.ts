@@ -2,8 +2,8 @@ import type { DocumentStore } from '../persistence/store.js';
 import { AGENTS, identify } from '../core/registry.js';
 import { canonical, digest, fingerprint, genesisPlan, verifySigned, type Signed, type Output } from '../genesis/model.js';
 import { executeSynthetic } from '../genesis/synthetic.js';
-import { projection, validateCertificate, verifyCheckpoint, verifyLedger } from './verify.js';
-import type { Certificate, Checkpoint, CustodyPlan, Invalidation, KeyRevocation, Ledger, Metrics, MissionControl, MissionGrant, MissionRecord, Rotation, SignedCheckpoint } from './types.js';
+import { projection, validateCertificate, validateRenewal, verifyCheckpoint, verifyLedger } from './verify.js';
+import type { Certificate, Checkpoint, CustodyPlan, Invalidation, KeyRevocation, Ledger, Metrics, MissionControl, MissionGrant, MissionRecord, Rotation, Renewal, SignedCheckpoint } from './types.js';
 export type { Certificate, MissionGrant, SignedCheckpoint } from './types.js';
 
 const metrics = (): Metrics => ({ units: 0, perAgent: {}, contextBytes: 0, referenceBytes: 0, cacheHits: 0, modelTokens: 0, tokensSaved: null });
@@ -100,6 +100,14 @@ export class Custody {
       for (const m of Object.values(state.missions)) {
         if (m.grant?.payload.keyId === r.keyId && ['autorizada', 'ejecutando'].includes(m.status)) { m.status = 'cancelada'; m.revoked = true; }
       }
+    });
+  }
+  async renew(input:Signed<Renewal>):Promise<void>{
+    const envelope=structuredClone(input);verifySigned(envelope,this.trustedRoot);
+    await this.change('certificate.renewed','','root',state=>{
+      const previous=state.certificates.at(-1)!.payload;
+      if(envelope.payload.kind!=='renew-certificate'||state.revokedKeys.includes(previous.id))throw new Error('Renovación denegada');
+      validateRenewal(previous,envelope.payload.certificate,this.trustedRoot);nonce(state,envelope.payload.nonce);state.certificates.push(envelope.payload.certificate);
     });
   }
   async invalidateCache(envelope: Signed<Invalidation>): Promise<void> {
