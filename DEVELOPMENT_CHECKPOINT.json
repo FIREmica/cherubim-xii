@@ -8,8 +8,8 @@
     "base": "9119b0ba00afdbd23f9c0fbb6927118f64751484",
     "originMain": "9119b0ba00afdbd23f9c0fbb6927118f64751484",
     "pullRequest": 8,
-    "localHead": "8eead5f8d39150e078fc692a7d62465c1aea1361",
-    "remoteHead": "8eead5f8d39150e078fc692a7d62465c1aea1361",
+    "localHead": "48455e6",
+    "remoteHead": "48455e6",
     "remoteRepository": "private"
   },
   "implemented": [
