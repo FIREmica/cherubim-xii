@@ -15,7 +15,7 @@ function signer() {
 async function fixture(providerOverride?: Provider) {
   const root=signer(), human=signer(); let calls=0;
   const folder=mkdtempSync(join(tmpdir(),'chx-ai-')); const store=new SQLiteStore(join(folder,'state.sqlite'));
-  const policy:Policy={kind:'ai-policy',version:1,provider:'llama-cpp',endpoint:'http://127.0.0.1:11435',model:'chx-qwen-local',authorityPublicKey:human.pem,maxInputTokens:768,maxOutputTokens:96,globalTokens:4096,missionTokens:2048,agentTokens:1024,maxCalls:4,timeoutMs:30000,expiresAt:Date.now()+600000};
+  const policy:Policy={kind:'ai-policy',version:1,ledgerId:'ai',provider:'llama-cpp',endpoint:'http://127.0.0.1:11435',model:'chx-qwen-local',authorityPublicKey:human.pem,maxInputTokens:768,maxOutputTokens:96,globalTokens:4096,missionTokens:2048,agentTokens:1024,maxCalls:4,timeoutMs:30000,expiresAt:Date.now()+600000};
   const provider:Provider=providerOverride??{id:'llama-cpp',async generate(request){calls++;return {model:request.model,text:JSON.stringify({agentId:request.agentId,label:'urgent',evidenceIds:[request.evidence.id],summary:'Fixture observado'}),inputTokens:100,outputTokens:30,finishReason:'stop'};}};
   const engine=new Conscience(store,'ai',root.pem,provider); await engine.initialize(root.signed(policy));
   const grant:Grant={kind:'ai-grant',missionId:'CONSCIENCIA-0001',policyHash:digest(policy),agents:['CHX-11','CHX-08','CHX-03'],tokenLimit:2048,perAgentLimit:1024,expiresAt:Date.now()+300000,nonce:'grant-1'};
