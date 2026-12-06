@@ -1,3 +1,11 @@
+# Estado vigente — CHX-004
+
+Memoria con permisos, conocimiento validado y caché versionada: [sistema](docs/MEMORY_SYSTEM.md).
+[Evaluación real](docs/MEMORY_EFFICIENCY_REPORT.md): 920/5000 tokens; código 3/3, individual
+1/3, selectiva 3/3 (dos por código). Sin superioridad colectiva demostrada.
+`npm run memoria:verify` verifica evidencia offline; no inicia inferencia.
+Los apartados siguientes conservan el contexto de fases anteriores.
+
 # Estado actual: CONSCIENCIA local supervisada
 
 CHX-003 incorpora inferencia real llama.cpp/Qwen bajo demanda y adaptador Ollama

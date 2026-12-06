@@ -1,3 +1,11 @@
+# CHX-004 — medición vigente
+
+MEMORIA-0001: 920 tokens reales de techo 5000; cinco llamadas. Referencia A: cero tokens
+y 3/3 aciertos; B: 550 y 1/3; C híbrida: 370 y 3/3. Preferir A en este dominio.
+Pre-tokenización local coincidió con backend; caché de etiqueta validada sin llamada
+adicional, contexto mínimo y compactación medidos en bytes. No se convierten bytes
+a tokens ni se extrapolan ahorros. Codex no medido. Ver MEMORY_EFFICIENCY_REPORT.md.
+
 # Medicion CHX-003 (2026-12-06)
 
 CONSCIENCIA-0001: tres llamadas reales locales, 590 tokens del backend. Individual:

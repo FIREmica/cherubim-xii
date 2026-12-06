@@ -34,6 +34,10 @@ test('modelo requiere firma y alcance; recibo estructurado conserva uso real e i
     const report=await f.engine.report(f.grant.missionId);assert.equal(report.knownTokens,130);assert.equal(report.heldTokens,0);
   }finally{await f.cleanup();}
 });
+test('pretokenización sobre techo bloquea generación antes del efecto',async()=>{
+ let calls=0;const f=await fixture({id:'llama-cpp',endpoint:'http://127.0.0.1:11435',async countInputTokens(){return 999;},async generate(){calls++;throw new Error('no llamar');}});
+ try{await f.engine.authorize(f.human.signed(f.grant));assert.equal((await f.engine.infer(f.request)).status,'cancelled');assert.equal(calls,0);assert.equal((await f.engine.report(f.grant.missionId)).modelTokens,0);}finally{await f.cleanup();}
+});
 test('reserva concurrente es unica; agotamiento impide llamadas antes de efectos',async()=>{
   let release!:()=>void;let seen=0;
   const blocked:Provider={id:'llama-cpp',endpoint:'http://127.0.0.1:11435',async generate(r){seen++;await new Promise<void>(resolve=>{release=resolve;});return{model:r.model,text:JSON.stringify({agentId:r.agentId,label:'urgent',evidenceIds:[r.evidence.id],summary:'ok'}),inputTokens:100,outputTokens:30,finishReason:'stop'};}};

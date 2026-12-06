@@ -1,3 +1,9 @@
+# Fase vigente
+
+CHX-004 autorizada y ejecutada en rama feat/chx-004-memoria. Ver
+docs/MEMORY_EFFICIENCY_REPORT.md. CHX-005 solo propuesta en docs/CHX005_PROPOSAL.md,
+no autorizada. Las secciones siguientes conservan la historia de fases anteriores.
+
 # Hoja de ruta
 
 ## CHX-000 — Fundación

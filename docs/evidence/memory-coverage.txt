@@ -1,0 +1,32 @@
+✔ código convencional resuelve sin llamadas y solo experimento permite comparación IA (3.7609ms)
+✔ evaluación real firmada reproduce A/B/C, presupuesto y procedencia de memoria (21.5709ms)
+✔ evidencia alterada no permite inventar consumo ni superioridad experimental (4.5883ms)
+✔ memoria autentica acceso, cuarentena, ACL, misión y revocación sin autoaprobación (83.7553ms)
+✔ normalización semántica acotada, deduplicación concurrente y separación de ámbitos (96.0458ms)
+✔ versionado, invalidación de caché y compactación impiden conocimiento obsoleto (82.6426ms)
+✔ caducidad, límites, contaminación e integridad deniegan sin ampliar permisos (46.8591ms)
+✔ otro agente no puede reemplazar una versión ni cambiar su ACL; admisión liga el contenido (49.3201ms)
+✔ caducidad real de conocimiento y caché bloquea reutilización; firma y ancla se mantienen al reabrir (56.5715ms)
+﹣ memoria comparte contrato PostgreSQL local con persistencia y recuperación (0.1598ms) # SKIP
+ℹ tests 10
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 699.0532
+ℹ start of coverage report
+ℹ -----------------------------------------------------------------
+ℹ file             | line % | branch % | funcs % | uncovered lines
+ℹ -----------------------------------------------------------------
+ℹ dist             |        |          |         |
+ℹ  src             |        |          |         |
+ℹ   memory         |        |          |         |
+ℹ    efficiency.js |  95.00 |    91.67 |  100.00 | 18
+ℹ    engine.js     |  98.10 |    90.80 |   97.73 | 52-53 180-181
+ℹ    evidence.js   | 100.00 |    78.05 |  100.00 |
+ℹ -----------------------------------------------------------------
+ℹ all files        |  98.18 |    88.43 |   98.11 |
+ℹ -----------------------------------------------------------------
+ℹ end of coverage report

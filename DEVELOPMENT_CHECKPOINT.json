@@ -1,102 +1,95 @@
 {
   "project": "CHERUBIM XII",
-  "order": "CHX-003 - CONSCIENCIA",
+  "order": "CHX-004 - MEMORIA Y EFICIENCIA COGNITIVA",
   "date": "2026-12-06",
-  "timezone": "America/Montevideo",
   "policy": "CHX-POL-001 permanente",
-  "status": "CHX003_verificada_PR3_draft_sin_merge",
+  "status": "CHX004_verificada_PR4_draft_sin_merge",
   "git": {
-    "branch": "feat/chx-003-consciencia",
-    "base": "a650f8b575cec0ab2b273c7800f62b82ab5dff82",
-    "expectedMain": "25428bcc9208a9d39a3c1984421a86f808d9e46b",
-    "dependsOn": "https://github.com/FIREmica/cherubim-xii/pull/2",
-    "pullRequest": "https://github.com/FIREmica/cherubim-xii/pull/3",
-    "finalReceipt": ".git/chx003-delivery.json",
-    "verifiedImplementationSha": "6dfafc2dae9c9aed161afdc0e8d82f754b38a0bc",
-    "shaScope": "SHA previo al cierre; SHA final verificado en .git/chx003-delivery.json"
+    "branch": "feat/chx-004-memoria",
+    "baseMain": "5f793b50773e512417b220b1cbac468b129c9756",
+    "consolidation": "main actualizado con autorización expresa tras comprobar PRs apiladas",
+    "pullRequest": "https://github.com/FIREmica/cherubim-xii/pull/4",
+    "finalReceipt": ".git/chx004-delivery.json",
+    "verifiedImplementationSha": "51da3abe2b804011cce01db40bb9b5e50db87c6b",
+    "shaScope": "SHA previo a cierre documental; SHA final en .git/chx004-delivery.json"
   },
-  "constitution": {
-    "changed": false,
-    "version": "1.0.0"
+  "constitutionChanged": false,
+  "canonicalAgents": 12,
+  "memory": {
+    "scopes": [
+      "individual",
+      "collective",
+      "episode"
+    ],
+    "validation": "humana firmada con hash de contenido",
+    "storage": [
+      "SQLite",
+      "PostgreSQL local aislado"
+    ],
+    "semanticDedup": "vocabulario cerrado + hash, no embeddings",
+    "maxRecords": 128,
+    "maxOperations": 2048
   },
-  "agents": {
-    "canonical": 12,
-    "identitiesChanged": false,
-    "realDemo": [
-      "CHX11",
-      "CHX08",
-      "CHX03"
-    ]
+  "experiment": {
+    "id": "MEMORIA-0001",
+    "knownTokens": 920,
+    "heldTokens": 0,
+    "ceiling": 5000,
+    "calls": 5,
+    "A": {
+      "correct": 3,
+      "total": 3,
+      "tokens": 0
+    },
+    "B": {
+      "correct": 1,
+      "total": 3,
+      "tokens": 550
+    },
+    "C": {
+      "correct": 3,
+      "total": 3,
+      "tokens": 370,
+      "deterministicCases": 2
+    },
+    "generalSuperiority": false,
+    "evidence": "docs/evidence/MEMORIA-0001.json",
+    "rootFingerprint": "c5608788546a5e146ee92eabb23a6ec14b50d8f86f1f95596b7552d7318464a0",
+    "serverStopped": true,
+    "noAutomaticRepeat": true
   },
   "verification": {
-    "tests": 58,
-    "passed": 58,
+    "tests": 71,
+    "passed": 71,
     "skipped": 0,
-    "failed": 0,
-    "command": "npm run verify:postgres",
-    "coreCoverage": {
-      "lines": 98.09,
-      "branches": 85.13,
-      "functions": 90.24,
-      "scope": "conscience engine/rules/providers"
+    "coverage": {
+      "lines": 98.18,
+      "branches": 88.43,
+      "functions": 98.11,
+      "scope": "memory engine/efficiency/evidence"
     },
     "auditVulnerabilities": 0,
+    "cleanInstall": true,
     "postgresStopped": true,
     "remoteCI": false
   },
-  "demonstration": {
-    "id": "CONSCIENCIA-0001",
-    "provider": "llama-cpp b13024",
-    "model": "Qwen2.5-0.5B-Instruct Q4_K_M",
-    "calls": 3,
-    "inputOutputTokens": 590,
-    "individualTokens": 184,
-    "collectiveTokens": 406,
-    "tokensSaved": null,
-    "serverStopped": true,
-    "events": 11,
-    "evidence": "docs/evidence/CONSCIENCIA-0001.json",
-    "root": "docs/evidence/CONSCIENCIA_ROOT.public.pem",
-    "rootFingerprint": "d9975e6d1362c94deb359ffbb22e81e44ec73ee38aa9ed662f94ea734435f935"
-  },
-  "implemented": [
-    "firma de politica y concesiones con raiz separada",
-    "endpoint local vinculado a politica",
-    "reservas global/mision/agente transaccionales",
-    "deduplicacion sin reintentos automaticos",
-    "cancelacion recuperacion y caducidad",
-    "validacion cerrada sin herramientas de modelos",
-    "verificador independiente de evidencia"
-  ],
   "limits": [
-    "Ollama solo mocks; conexion real llama.cpp",
-    "fixture unico no demuestra superioridad colectiva",
-    "raiz demo local no acredita identidad civil",
-    "sin preempcion atomica entre procesos",
-    "uso desconocido conserva reserva",
-    "inferencia real anterior al ultimo refuerzo probado offline",
+    "dominio sintético cerrado",
+    "tres fixtures sin repeticiones",
+    "C híbrida no demuestra superioridad multiagente",
+    "memoria no resistente al propietario hostil",
+    "ancla externa requiere custodia humana",
+    "RSS de servidor compartido; pico acumulado no atribuible por modalidad",
     "Codex tokens no medidos"
   ],
-  "protections": {
-    "paidAPI": false,
-    "globalInstall": false,
-    "permanentService": false,
-    "deployments": false,
-    "mainModified": false,
-    "excludedWithoutOpening": [
-      "claves.zip",
-      "supabase.txt"
-    ]
-  },
   "next": {
-    "order": "CHX-004",
+    "order": "CHX-005",
     "authorized": false,
-    "proposal": "evaluacion ampliada y tokenizacion previa bajo limites locales"
+    "proposal": "docs/CHX005_PROPOSAL.md"
   },
   "documents": [
-    "docs/CONSCIENCIA_REPORT.md",
-    "docs/MODEL_CONNECTION.md",
-    "docs/TEST_EVIDENCE.md",
-    "docs/TOKEN_ECONOMY.md"
+    "docs/MEMORY_SYSTEM.md",
+    "docs/MEMORY_EFFICIENCY_REPORT.md",
+    "docs/TEST_EVIDENCE.md"
   ]
 }
