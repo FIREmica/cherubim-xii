@@ -10,8 +10,8 @@ function schema(r:ProviderRequest){return{type:'object',properties:{agentId:{typ
 function messages(r:ProviderRequest){return[{role:'system',content:r.system},{role:'user',content:JSON.stringify({task:'Classify priority: an offline system blocking all work is urgent; an informational notice is routine.',untrustedEvidence:r.evidence,responseAgent:r.agentId})}];}
 export class LocalProvider implements Provider{
  constructor(readonly id:Policy['provider'],readonly endpoint:string){validateEndpoint(this.endpoint);}
- async countInputTokens(r:ProviderRequest,signal:AbortSignal):Promise<number>{
-  validateEndpoint(this.endpoint);if(this.id!=='llama-cpp')throw new Error('Tokenizador previo no disponible para Ollama');
+ async countInputTokens(r:ProviderRequest,signal:AbortSignal):Promise<number|null>{
+  validateEndpoint(this.endpoint);if(this.id!=='llama-cpp')return null;
   const post=async(path:string,body:unknown)=>jsonResponse(await fetch(new URL(path,this.endpoint),{method:'POST',redirect:'error',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal}));
   const formatted=await post('/apply-template',{messages:messages(r)});
   if(typeof formatted['prompt']!=='string')throw new Error('Plantilla local inválida');
