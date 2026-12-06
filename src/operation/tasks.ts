@@ -37,7 +37,7 @@ export function executeSpec(spec:Extract<Spec,{kind:StaticTaskKind}>,repository:
  if(!validateSpec(spec))throw new Error('Spec inválida');
  const result=calculate(spec.kind,repository);if(digest(result)!==spec.expectedResultHash)throw new Error('Entrada modificada desde aprobación');return result;
 }
-export async function executeCollectiveSpec(spec:Extract<Spec,{kind:'collective-mission'}>,repository:string,memory:readonly CollectiveMemoryFact[]=[],liveEvidence:{evidence:string;tokens:number}|null=null):Promise<Result>{
+export async function executeCollectiveSpec(spec:Extract<Spec,{kind:'collective-mission'}>,repository:string,memory:readonly CollectiveMemoryFact[]=[],liveEvidence:{evidence:string;tokens:number}|null=null,onTask?:((task:{id:string;agentId:string},status:'running'|'completed'|'blocked',resultHash:string|null)=>void|Promise<void>)|null):Promise<Result>{
  if(!canExecuteSpec(spec))throw new Error('Spec inválida o pendiente de revisión');
- return{synthetic:false,collective:await executeCollectiveMission(spec.collectivePlan,repository,memory,undefined,liveEvidence)};
+ return{synthetic:false,collective:await executeCollectiveMission(spec.collectivePlan,repository,memory,undefined,liveEvidence,onTask)};
 }

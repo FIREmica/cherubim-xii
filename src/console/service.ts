@@ -71,8 +71,11 @@ export class ConsoleService {
   for(const job of Object.values(operation.queue?.jobs??{})){
    const plan=job.spec.kind==='collective-mission'?job.spec.collectivePlan:null;if(!plan)continue;
    for(const task of plan.tasks){
-    const completed=job.result?.collective?.tasks.some(result=>result.taskId===task.id)??false;
-    const status=completed?'completed':job.status==='cancelled'||job.status==='expired'?'stopped':job.status==='proposed'&&!plan.executable?'blocked':job.status==='proposed'||job.status==='queued'||job.status==='running'?'pending':'available';
+    const progress=job.progress?.[task.id];
+    const status=progress?.status==='completed'||job.result?.collective?.tasks.some(result=>result.taskId===task.id) ? 'completed'
+     :progress?.status==='running'?'active'
+     :progress?.status==='blocked'||job.status==='cancelled'||job.status==='expired'?'stopped'
+     :job.status==='proposed'&&!plan.executable?'blocked':'pending';
     activity.set(task.agentId,{status,task:task.title,tools:[...task.tools]});
    }
   }

@@ -1,50 +1,53 @@
 {
   "project": "CHERUBIM XII",
-  "order": "CHX-008 - INTELIGENCIA COLECTIVA APLICADA",
+  "order": "CHX-008-R - CONSOLIDACIÓN OPERATIVA",
   "date": "2026-12-06",
-  "status": "entrega técnica completada; PR #8 borrador, sin fusión",
+  "status": "consolidación implementada; pendiente una única PR borrador",
   "git": {
-    "branch": "feat/chx-008-inteligencia-colectiva",
-    "base": "9119b0ba00afdbd23f9c0fbb6927118f64751484",
-    "originMain": "9119b0ba00afdbd23f9c0fbb6927118f64751484",
-    "pullRequest": 8,
-    "localHead": "48455e6",
-    "remoteHead": "48455e6",
+    "branch": "feat/chx-008-consolidacion",
+    "base": "9e02c425bfec45516cf36630f80b5297b1361096",
+    "originMain": "9e02c425bfec45516cf36630f80b5297b1361096",
+    "pullRequest": null,
+    "localHead": "pending",
+    "remoteHead": "pending",
     "remoteRepository": "private"
   },
   "implemented": [
     "Planificacion determinista de diagnosis, conocimiento e ingenieria; objetivos desconocidos bloqueados",
     "Registro cerrado de diez herramientas locales, permisos por identidad, limites y auditoria por hashes",
     "Ejecucion en trabajador independiente, colaboracion acotada y resultados deterministas verificables",
-    "Formulario de objetivos, revision humana y panel ES/EN con estado de modelo no conectado"
+    "Formulario de objetivos, revision humana y panel ES/EN",
+    "Proveedor Qwen/llama.cpp compartido bajo Conscience en el trabajador",
+    "Progreso persistido por tarea y agente",
+    "Cuarentena y admisión humana de conocimiento",
+    "Propuesta de ingeniería validada sintácticamente en aislamiento",
+    "Cinco pruebas PostgreSQL ejecutadas contra un contenedor local aislado"
   ],
   "verification": {
     "build": "passed",
     "focusedNodeTests": "10 passed, 1 skipped (PostgreSQL aislado)",
-    "fullVerify": "101 passed, 5 skipped (PostgreSQL aislado)",
-    "consoleBrowser": "5 passed; A/B/C deterministic routes, unknown-goal denial, human authorization, EN/mobile and shutdown checks",
-    "realInferenceTokens": 0,
-    "provider": "not connected",
-    "liveProvider": "verified CHX008-LIVE-0001: 3 calls, 514 known tokens, server stopped",
+    "fullVerify": "102 passed without local PostgreSQL; 106 passed with PostgreSQL isolated",
+    "consoleBrowser": "5 passed; one real diagnosis mission, unknown-goal denial, human authorization, EN/mobile and shutdown",
+    "realInferenceTokens": "563 consolidation mission plus 514 prior accepted evidence",
+    "provider": "llama-cpp loopback, verified evidence",
+    "liveProvider": "verified CHX008-CONSOLIDATION-LIVE-0001: 3 calls, 563 known tokens, server stopped",
     "knowledgeAdmission": "CHX008-LIVE-KNOWLEDGE-0001 reviewed collective record, 0 inference tokens",
     "consoleMissionRoutes": "A/B/C deterministic routes completed; reports test-cleaned",
     "knowledgeAndEngineeringBrowserRuns": "deterministic routes completed through UI; no validated memory admission or isolated patch",
     "modelServer": "not started"
   },
   "blockingGaps": [
-    "Conscience/llama.cpp live receipt exists, but no persistent worker/provider integration",
-    "The live provider is delivered as a supervised script, not as an always-available shared worker provider",
-    "Memory admission is separate and deterministic; the mission worker does not yet admit facts automatically",
-    "Engineering mission returns patch=null; no isolated patch application/test",
-    "Per-task persisted progress is not a separate persisted event stream; task results are persisted in the queue",
-    "PostgreSQL-isolated integration tests remain environment-skipped; commit, push and PR #8 remain"
+    "PostgreSQL was verified with Docker but no permanent cluster is retained",
+    "Knowledge admission remains human-mediated and is not autonomous",
+    "Engineering patch remains proposed and not applied",
+    "Commit and one draft PR remain"
   ],
   "next": [
-    "Integrate the shared provider through Conscience with explicit human grants, 3000-token ceiling and emergency cancellation",
-    "Complete knowledge admission and isolated engineering proposal/verification without auto-applying changes",
-    "Run all three console demonstrations with truthful activity, signed evidence and actual metrics",
-    "Run PostgreSQL-isolated tests and rerun npm run verify plus the browser suite after integration; stop all workers and model processes",
-    "Update evidence/report, compare local and remote SHAs, then create exactly one draft PR without merging"
+    "Update report with real evidence and PostgreSQL evidence",
+    "Commit consolidation changes",
+    "Push branch and create exactly one draft PR",
+    "Verify local/remote SHAs and private repository visibility",
+    "Do not merge or start CHX-009"
   ],
   "limits": {
     "paidApi": false,

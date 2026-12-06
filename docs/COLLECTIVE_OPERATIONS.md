@@ -47,10 +47,9 @@ secretos ni rutas fuera de la lista permitida.
 ## Límites importantes
 
 - Los resultados disponibles son deterministas; no son respuestas de un modelo.
-- La interfaz declara el proveedor local no conectado y el consumo de inferencia en
-  cero. No hay proceso Qwen/llama.cpp iniciado por esta versión.
-- El presupuesto de 3000 tokens aún no está aplicado a un proveedor; el número del
-  plan no equivale a reserva o medición real.
+- Una misión autorizada inicia el runtime local temporal y lo detiene al terminar.
+  El presupuesto consolidado usa el ledger Conscience y el saldo real documentado.
+- El recibo consolidado se conserva en `docs/evidence/CHX008-CONSOLIDATION-LIVE-0001.json`.
 - La misión de conocimiento consulta memoria, pero no incorpora nuevos hechos por sí
   sola. La misión de ingeniería no aplica sus propuestas.
 - No habilitar servicios permanentes, schedulers, APIs pagas, despliegues ni acceso a

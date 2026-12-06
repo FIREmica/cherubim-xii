@@ -114,6 +114,21 @@ test('CHX-008 live evidence is signed, stopped, bounded and accounts exactly thr
   assert.equal(proof.payload.metadata.runError, null);
 });
 
+test('CHX-008-R live console evidence is signed and bounded by the remaining phase ceiling', () => {
+  if (!existsSync('docs/evidence/CHX008-CONSOLIDATION-LIVE-0001.json') || !existsSync('docs/evidence/CHX008_CONSOLIDATION_ROOT.public.pem')) return;
+  const proof = JSON.parse(readFileSync('docs/evidence/CHX008-CONSOLIDATION-LIVE-0001.json', 'utf8'));
+  const key = readFileSync('docs/evidence/CHX008_CONSOLIDATION_ROOT.public.pem', 'utf8');
+  assert.equal(verifyAIProof(proof, key), true);
+  const calls = Object.values(proof.payload.state.calls) as {status:string;usage:{inputTokens:number;outputTokens:number}}[];
+  assert.equal(calls.length, 3);
+  assert.ok(calls.every(call => call.status === 'completed'));
+  const knownTokens = calls.reduce((sum, call) => sum + call.usage.inputTokens + call.usage.outputTokens, 0);
+  assert.equal(knownTokens, 563);
+  assert.ok(514 + knownTokens <= 3000);
+  assert.equal(proof.payload.metadata.order, 'CHX-008-R');
+  assert.equal(proof.payload.metadata.serverStopped, true);
+});
+
 test('CHX-008 collective knowledge is reviewed, sourced and admitted with a human signature', () => {
   if (!existsSync('docs/evidence/CHX008-KNOWLEDGE-ADMISSION.json') || !existsSync('docs/evidence/CHX008_KNOWLEDGE_ROOT.public.pem')) {
     return;
