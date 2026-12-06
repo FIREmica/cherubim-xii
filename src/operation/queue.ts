@@ -75,5 +75,6 @@ export class OperationQueue{
   });if(c.payload.kind==='resume'){this.stop.clear(captured);this.stopped=false;}
  }
  async renew(input:Signed<Renewal>){const c=structuredClone(input);verifySigned(c,this.root);await this.change('certificate.renewed',digest(c),s=>{if(c.payload.kind!=='renew-certificate')throw new Error();validateRenewal(s.certificates.at(-1)!.payload,c.payload.certificate,this.root);this.nonce(s,c.payload.nonce);s.certificates.push(c.payload.certificate);});}
+ async emergencyStop(input:Signed<{kind:'emergency-stop';nonce:string}>){const c=structuredClone(input);verifySigned(c,this.root);if(c.payload.kind!=='emergency-stop'||!token(c.payload.nonce))throw new Error('Parada inválida');this.stopped=true;this.stop.trigger();await this.change('root.emergency-stop',digest(c),s=>{this.nonce(s,c.payload.nonce);s.emergency=true;s.paused=true;for(const j of Object.values(s.jobs))if(j.status==='running'){j.status='queued';j.lease=null;j.fence=++s.nextFence;}});}
  async snapshot(){const row=await this.store.read<QueueState>(this.id);if(!row||!verifyQueue(row.state,this.root)||row.state.policy.payload.storeId!==this.id)throw new Error('Cola inválida');return row.state;}
 }

@@ -11,12 +11,15 @@ import { AGENTS, identify } from '../core/registry.js';
 import { digest, verifySigned, type Signed } from '../genesis/model.js';
 import { verifyEvolutionEvidence, type EvolutionProof } from '../evolution/evidence.js';
 import { readIncorporation } from './evidence.js';
+import {ConsoleOperation} from './operation.js';
 interface Config {rootPublic:string;humanPublic:string;certificate:Signed<Certificate>}
 export interface Keys {root:KeyVault;human:KeyVault;agents:Map<string,KeyVault>}
 interface Event {at:number;kind:string;reference:string}
 interface Meta {suspended:boolean;events:Event[];reviews:{id:string;patchHash:string;at:number;signature:Signed<{kind:string;id:string;patchHash:string;at:number}>}[]}
 export class ConsoleService {
  readonly store:SQLiteStore;private config:Config|undefined;private settingUp=false;private stopped=false;
+ private operationController:ConsoleOperation|undefined;
+ private operation(){if(!this.config)throw new Error('Configurar primero');return this.operationController??=new ConsoleOperation(this.store,this.directory,this.config.rootPublic);}
  constructor(readonly directory:string){mkdirSync(directory,{recursive:true});this.store=new SQLiteStore(join(directory,'console.sqlite'));if(existsSync(join(directory,'public.json')))this.config=JSON.parse(readFileSync(join(directory,'public.json'),'utf8')) as Config;}
  configured(){return !!this.config&&!this.settingUp;}
  private custody(){if(!this.config)throw new Error('Sin configurar');return new Custody(this.store,'console-custody',this.config.rootPublic);}
@@ -50,20 +53,35 @@ export class ConsoleService {
  async state(readOnly:boolean){
   const ledger=await this.ledger(),meta=await this.meta(),memory=await this.memory().snapshot();
   const missions=Object.values(ledger.missions).map(m=>({id:m.plan.id.replace(/^CUSTODIA-/,''),engineId:m.plan.id,status:m.status,route:m.plan.tasks.length===12?'all':'identity',outputs:m.outputs,grant:m.grant?{id:m.grant.payload.id,expiresAt:m.grant.payload.expiresAt}:null,metrics:m.metrics,resultDigest:digest(m.outputs)}));
-  return{role:readOnly?'observer':'supervisor',suspended:this.stopped||meta.payload.suspended,missions,agents:AGENTS.map(a=>({id:a.id,name:a.name,order:a.order,purpose:a.purpose,completed:missions.reduce((n,m)=>n+m.outputs.filter(o=>o.agentId===a.id).length,0),implementation:'synthetic-adapter',modelConnected:false})),memory:memory.records.filter(r=>!readOnly||r.scope==='collective').map(r=>({id:r.id,version:r.version,scope:r.scope,owner:r.owner,fact:r.fact,status:r.status,confidence:r.confidence,expiresAt:r.expiresAt,source:r.source.id})),proposals:this.proposals(),incorporation:readIncorporation(),reviews:meta.payload.reviews.map(({signature:_signature,...r})=>r),approvals:missions.filter(m=>m.grant).map(m=>({missionId:m.id,...m.grant})),budget:{modelTokens:0,inferenceEnabled:false,phaseCeiling:1000,units:ledger.globalUnits,unitLimit:ledger.certificates[0]!.payload.globalUnits},audit:ledger.events,consoleAudit:meta.payload.events,securityAudit:(await this.store.read<{events:Event[]}>('console-security'))?.state.events??[],diagnostics:{integrity:true,sqlite:true,externalConnections:false,certificateExpiresAt:this.config!.certificate.payload.notAfter}};
+  return{operation:await this.operation().view(),role:readOnly?'observer':'supervisor',suspended:this.stopped||meta.payload.suspended,missions,agents:AGENTS.map(a=>({id:a.id,name:a.name,order:a.order,purpose:a.purpose,completed:missions.reduce((n,m)=>n+m.outputs.filter(o=>o.agentId===a.id).length,0),implementation:'synthetic-adapter',modelConnected:false})),memory:memory.records.filter(r=>!readOnly||r.scope==='collective').map(r=>({id:r.id,version:r.version,scope:r.scope,owner:r.owner,fact:r.fact,status:r.status,confidence:r.confidence,expiresAt:r.expiresAt,source:r.source.id})),proposals:this.proposals(),incorporation:readIncorporation(),reviews:meta.payload.reviews.map(({signature:_signature,...r})=>r),approvals:missions.filter(m=>m.grant).map(m=>({missionId:m.id,...m.grant})),budget:{modelTokens:0,inferenceEnabled:false,phaseCeiling:1000,units:ledger.globalUnits,unitLimit:ledger.certificates[0]!.payload.globalUnits},audit:ledger.events,consoleAudit:meta.payload.events,securityAudit:(await this.store.read<{events:Event[]}>('console-security'))?.state.events??[],diagnostics:{integrity:true,sqlite:true,externalConnections:false,certificateExpiresAt:ledger.certificates.at(-1)!.payload.notAfter}};
  }
  async action(input:Record<string,unknown>,keys:Keys){
   const kind=input['kind'];if(typeof kind!=='string')throw new TypeError('Acción inválida');
-  const allowed:Record<string,string[]>={create:['kind','id','route'],authorize:['kind','id'],execute:['kind','id'],cancel:['kind','id'],suspend:['kind'],recover:['kind'],'memory-propose':['kind','id','agentId','scope','shared','subject','state','impact'],'memory-admit':['kind','id'],review:['kind','id']};
+  const allowed:Record<string,string[]>={create:['kind','id','route'],authorize:['kind','id'],execute:['kind','id'],cancel:['kind','id'],suspend:['kind'],recover:['kind'],'memory-propose':['kind','id','agentId','scope','shared','subject','state','impact'],'memory-admit':['kind','id'],review:['kind','id'],'operation-open':['kind'],'operation-propose':['kind','id','taskKind'],'operation-authorize':['kind','id'],'operation-start':['kind'],'operation-cancel':['kind','id'],'operation-stop':['kind'],'operation-resume':['kind'],'certificate-renew':['kind']};
   if(!Object.hasOwn(allowed,kind)||Object.keys(input).some(k=>!allowed[kind]!.includes(k)))throw new TypeError('Acción fuera de alcance');
   const id=typeof input['id']==='string'?input['id']:'';
-  if(kind==='suspend'){this.stopped=true;await this.change(keys,'console.suspended','human',m=>{m.suspended=true;});return;}
+  if(kind==='suspend'){this.stopped=true;await this.operation().stop(keys);await this.change(keys,'console.suspended','human',m=>{m.suspended=true;});return;}
   if(kind==='recover'){await this.ledger();await this.memory().snapshot();await this.change(keys,'console.recovered','human',m=>{m.suspended=false;});this.stopped=false;return;}
+  if(kind==='operation-stop'){await this.operation().stop(keys);await this.change(keys,'operation.stopped','human');return;}
+  if(kind==='certificate-renew'){
+   const cert=(await this.ledger()).certificates.at(-1)!.payload;const next={...cert,epoch:cert.epoch+1,notBefore:Date.now()-1000,notAfter:Date.now()+86400000};
+   await this.custody().renew(keys.root.signed({kind:'renew-certificate',nonce:randomUUID(),certificate:keys.root.signed(next)}));await this.operation().renew(keys,next);await this.change(keys,'certificate.renewed','same-key-scope-budget');return;
+  }
   await this.active();const engine=this.custody();
+  if(kind.startsWith('operation-')){
+   const op=this.operation();
+   if(kind==='operation-open')await op.open(keys,(await this.ledger()).certificates.at(-1)!);
+   else if(kind==='operation-propose'){if(!['synthetic-priority','local-doc-inventory'].includes(String(input['taskKind'])))throw new TypeError('Tarea fuera de alcance');await op.propose(keys,id,input['taskKind'] as 'synthetic-priority'|'local-doc-inventory');}
+   else if(kind==='operation-authorize')await op.authorize(keys,id);
+   else if(kind==='operation-start')await op.start(keys);
+   else if(kind==='operation-cancel')await op.cancel(keys,id);
+   else if(kind==='operation-resume')await op.resume(keys);
+   await this.change(keys,kind,id||'human');return;
+  }
   if(kind==='create'){
    if(!['all','identity'].includes(String(input['route']))||Object.keys((await this.ledger()).missions).length>=16)throw new Error('Límite de misión');await engine.create(custodyPlan(this.missionId(id),input['route'] as 'all'|'identity'));
   }else if(kind==='authorize'){
-   const report=await engine.report(this.missionId(id));const now=Date.now(),cert=this.config!.certificate.payload;
+   const report=await engine.report(this.missionId(id));const now=Date.now(),cert=(await this.ledger()).certificates.at(-1)!.payload;
    await engine.authorize(keys.human.signed<MissionGrant>({kind:'mission-grant',id:'grant-'+randomUUID(),missionId:report.plan.id,planHash:digest(report.plan),keyId:keys.human.id,epoch:cert.epoch,issuedAt:now,expiresAt:Math.min(now+600000,cert.notAfter),maxUnits:report.plan.budget,agentUnits:1,nonce:randomUUID()}));
   }else if(kind==='execute'){
    for(let n=0;n<12;n++){await this.active();const step=await engine.step(this.missionId(id));if(['completada','cancelada'].includes(step.status))break;}
@@ -81,5 +99,5 @@ export class ConsoleService {
   await this.change(keys,'action.'+kind,id);
  }
  async evidence(keys:Keys){return keys.root.signed({schema:'CHX-MANIFESTATION-1',checkpoint:await this.custody().checkpoint(p=>keys.root.signed(p)),memory:keys.human.signed(await this.memory().snapshot()),meta:await this.meta(),humanPublic:this.config!.humanPublic,rootPublic:this.config!.rootPublic,security:(await this.store.read('console-security'))?.state??null,tokens:0});}
- async close(){await this.store.close();}
+ async close(){await this.operationController?.close();await this.store.close();}
 }
