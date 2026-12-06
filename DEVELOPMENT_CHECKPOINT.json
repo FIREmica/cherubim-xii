@@ -4,14 +4,16 @@
   "date": "2026-12-06",
   "timezone": "America/Montevideo",
   "policy": "CHX-POL-001 permanente",
-  "status": "implementada_y_verificada_entrega_draft_pendiente",
+  "status": "CHX003_verificada_PR3_draft_sin_merge",
   "git": {
     "branch": "feat/chx-003-consciencia",
     "base": "a650f8b575cec0ab2b273c7800f62b82ab5dff82",
     "expectedMain": "25428bcc9208a9d39a3c1984421a86f808d9e46b",
     "dependsOn": "https://github.com/FIREmica/cherubim-xii/pull/2",
-    "pullRequest": null,
-    "finalReceipt": ".git/chx003-delivery.json"
+    "pullRequest": "https://github.com/FIREmica/cherubim-xii/pull/3",
+    "finalReceipt": ".git/chx003-delivery.json",
+    "verifiedImplementationSha": "6dfafc2dae9c9aed161afdc0e8d82f754b38a0bc",
+    "shaScope": "SHA previo al cierre; SHA final verificado en .git/chx003-delivery.json"
   },
   "constitution": {
     "changed": false,
