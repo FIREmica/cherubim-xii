@@ -1,0 +1,10 @@
+✔ parche autorizado coincide exactamente y resuelve el oráculo bilingüe sin regresiones (202.3237ms)
+✔ alias ampliados conservan Unicode, búsquedas parciales, negativos y ACL actuales (82.2662ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 504.288

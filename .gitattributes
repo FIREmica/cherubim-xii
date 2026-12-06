@@ -2,3 +2,6 @@
 
 # Recibo firmado: preservar bytes originales incluidos CRLF del proceso Windows.
 docs/evidence/evolution-candidate-suite.txt -text
+
+# Evidencia de incorporación firmada: bytes originales del runner.
+docs/evidence/alias-expanded-tests.txt -text

@@ -20,9 +20,13 @@
     "consciencia:live": "node dist/src/conscience/demo.js",
     "consciencia:verify": "node dist/src/conscience/verify-cli.js",
     "memoria:verify": "node dist/src/memory/verify-cli.js",
-    "evolucion:verify": "node dist/src/evolution/verify-cli.js"
+    "evolucion:verify": "node dist/src/evolution/verify-cli.js",
+    "console": "node dist/src/console/cli.js",
+    "test:ui": "playwright test",
+    "manifestacion:verify": "node dist/src/console/verify-cli.js"
   },
   "devDependencies": {
+    "@playwright/test": "1.65.2",
     "@types/node": "24.19.4",
     "@types/pg": "8.23.1",
     "typescript": "7.0.2"

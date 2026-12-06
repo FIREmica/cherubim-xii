@@ -1,0 +1,29 @@
+✔ consola autentica, limita origen/CSRF/rol y ejecuta solo misión autorizada (278.4931ms)
+✔ suspensión persistente, recuperación explícita y memoria requieren controles humanos (168.0591ms)
+✔ fronteras HTTP rechazan tamaño, formato, CSRF Unicode, atributos de rol y fuerza bruta (143.5855ms)
+✔ reinicio conserva suspensión y misiones y exige nuevo desbloqueo humano (171.1641ms)
+✔ evidencia protegida, cancelación, JSON inválido y caducidad de sesión fallan de forma cerrada (192.4082ms)
+✔ MANIFESTACION verifica misión real sintética, auditoría, revisión y parche exclusivo (21.2518ms)
+✔ evidencia manipulada o raíz equivocada no acredita manifestación (4.3805ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1251.4035
+ℹ start of coverage report
+ℹ -----------------------------------------------------------------------------------------------
+ℹ file           | line % | branch % | funcs % | uncovered lines
+ℹ -----------------------------------------------------------------------------------------------
+ℹ dist           |        |          |         |
+ℹ  src           |        |          |         |
+ℹ   console      |        |          |         |
+ℹ    evidence.js | 100.00 |    76.47 |  100.00 |
+ℹ    server.js   |  86.63 |    87.10 |  100.00 | 32-34 68-70 76-78 91-93 114-116 130-132 159-163
+ℹ    service.js  |  98.04 |    81.90 |   90.24 | 48-50
+ℹ -----------------------------------------------------------------------------------------------
+ℹ all files      |  92.99 |    83.19 |   93.10 |
+ℹ -----------------------------------------------------------------------------------------------
+ℹ end of coverage report

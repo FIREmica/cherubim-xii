@@ -1,3 +1,14 @@
+# CHX-006 — cierre 2026-12-06
+
+Base PR #5: 83/83 y evidencia firmada válidas. RED de alias ampliados y consola antes
+de implementación; GREEN después. Suite final PostgreSQL/motor/API: 92/92, sin omisiones.
+Playwright Chrome: 3/3. Cobertura Node server/service/evidence: 92.99% líneas, 83.19%
+ramas, 93.10% funciones; no incluye frontend. Logs evidence/manifestacion-*.
+Instalación limpia sin scripts y npm audit sin vulnerabilidades. No CI remoto habilitado.
+Parche exacto autorizado y rollback dry-run verificados; ningún otro candidato aplicado.
+MANIFESTACION-0001 desde UI: creación, rechazo no autorizado, concesión humana, doce
+resultados, auditoría, memoria validada y revisión. Tokens de inferencia 0.
+
 # CHX-005 — cierre 2026-12-06
 
 Auditoría base PR #4 ya fusionada: 71/71. Candidato aislado: 78/78. Cierre rama:

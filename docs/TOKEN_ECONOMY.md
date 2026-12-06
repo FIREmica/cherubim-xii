@@ -1,3 +1,10 @@
+# CHX-006 — ejecución sin inferencia
+
+Parche determinista y consola de datos reales: 0 tokens de inferencia, techo humano
+1000 no utilizado. No hay endpoint IA habilitado. Estado leído bajo demanda, sin polling
+o scheduler. Reutilizados coordinador, memoria, persistencia y firmas. Test UI es la
+única dependencia nueva de desarrollo; runtime sin dependencias nuevas. Codex no medido.
+
 # CHX-005 — cero inferencia
 
 EVOLUCION-0001 usa código convencional, 0 tokens reales y 0 llamadas a modelos.
