@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { canonical, digest } from '../src/genesis/model.js';
 import { SQLiteStore, PostgresStore, type DocumentStore } from '../src/persistence/store.js';
 import { Evolution, priority, type Mandate, type Proposal, type Evaluation, type Ledger } from '../src/evolution/engine.js';
+import { Memory, contentHash, type Lease, type Proposal as MemoryProposal } from '../src/memory/engine.js';
 function signer(){const p=generateKeyPairSync('ed25519');return{key:p.publicKey.export({type:'spki',format:'pem'}).toString(),signed:<T>(payload:T)=>({payload,signature:sign(null,Buffer.from(canonical(payload)),p.privateKey).toString('base64')})};}
 async function fixture(store:DocumentStore,id='evolution'){
  const human=signer(),proposer=signer(),reviewer=signer();const engine=new Evolution(store,id,human.key);
@@ -55,6 +56,17 @@ test('corrupción de ledger y autoridad equivocada bloquean recuperación',async
  const f=await local();try{
   await assert.rejects(new Evolution(f.store,'evolution',f.reviewer.key).snapshot());
   await f.store.transact<Ledger,void>('evolution',r=>{r!.state.suspended=true;return{state:r!.state,result:undefined};});await assert.rejects(f.engine.snapshot());
+ }finally{await f.cleanup();}
+});
+test('aprendizaje requiere validación humana y referencia a memoria verificada de la evaluación',async()=>{
+ const f=await local();try{
+  await f.engine.propose(f.proposer.signed(f.proposal));await f.engine.control(f.human.signed({kind:'approve-experiment',candidateId:f.proposal.id,patchHash:f.proposal.patchHash,nonce:'approve'}));await f.engine.start(f.proposal.id);await f.engine.evaluate(f.reviewer.signed(f.evaluation));
+  const memory=new Memory(f.store,'learning-memory',f.human.key);await memory.initialize();const lease=f.human.signed<Lease>({kind:'memory-lease',storeId:'learning-memory',agentId:'CHX-12',publicKey:f.proposer.key,missionId:'EVOLUCION-0001',scopes:['individual'],expiresAt:Date.now()+600000,nonce:'lease'});await memory.grant(lease);
+  await memory.propose(f.proposer.signed<MemoryProposal>({kind:'propose',leaseHash:digest(lease),nonce:'fact',id:'learning-context',expectedVersion:0,scope:'individual',readers:['CHX-12'],fact:{subject:'storage server',state:'offline',impact:'blocked'},source:{id:'EVOLUCION-0001',digest:digest(f.reviewer.signed(f.evaluation))},expiresAt:Date.now()+300000}));
+  const r=(await memory.snapshot()).records[0]!;const learning={kind:'validated-learning' as const,candidateId:f.proposal.id,evaluationHash:digest(f.reviewer.signed(f.evaluation)),conclusion:'query-alias-recommended' as const,memoryRef:{id:r.id,version:r.version,contentHash:contentHash(r)},nonce:'learn'};
+  await assert.rejects(f.engine.learn(f.human.signed(learning),memory));
+  await memory.admin(f.human.signed({kind:'admit',id:r.id,version:r.version,contentHash:contentHash(r),confidence:'verified',nonce:'admit'}));
+  await assert.rejects(f.engine.learn(f.proposer.signed(learning),memory));await f.engine.learn(f.human.signed(learning),memory);assert.ok((await f.engine.snapshot()).candidates[f.proposal.id]!.learning);
  }finally{await f.cleanup();}
 });
 test('evolución conserva contrato PostgreSQL local', {skip:!process.env['CHX_TEST_PG_URL']},async()=>{
