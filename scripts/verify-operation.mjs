@@ -1,0 +1,52 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {digest, fingerprint, verifySigned} from '../dist/src/genesis/model.js';
+import {verifyQueue} from '../dist/src/operation/queue.js';
+
+const [evidence='docs/evidence/OPERACION-0001.json', publicKey='docs/evidence/OPERACION_ROOT.public.pem'] = process.argv.slice(2);
+try {
+  const root=readFileSync(publicKey,'utf8');
+  const signed=JSON.parse(readFileSync(evidence,'utf8'));
+  verifySigned(signed,root);
+  const p=signed.payload, q=p.queue;
+  assert.equal(p.schema,'CHX-OPERATION-1');
+  assert.equal(p.maxWindowMs,1_800_000);
+  assert.ok(p.elapsedMs>0 && p.elapsedMs<=p.maxWindowMs);
+  assert.ok(p.startedAt<=p.endedAt && p.endedAt-p.startedAt<=p.maxWindowMs);
+  assert.equal(p.tokens,0);
+  assert.equal(p.runError,null);
+  assert.equal(p.persisted,true);
+  assert.equal(p.allProcessesStopped,true);
+  assert.ok(verifyQueue(q,root));
+  assert.equal(q.policy.payload.id,'OPERACION-0001');
+  assert.equal(q.policy.payload.maxTokens,0);
+  assert.ok(q.emergency && p.stopMarkers.length>0);
+  assert.equal(q.certificates.length,2);
+  assert.deepEqual(p.cycles.map(c=>[c.id,c.passed]),[['cycle-1',true],['cycle-2',true],['cycle-3',true]]);
+  const [one,two,three]=p.cycles.map(c=>q.jobs[c.jobId]);
+  assert.ok(one.status==='completed' && one.attempts===1 && one.result);
+  assert.ok(two.status==='completed' && two.attempts===2 && two.result);
+  assert.ok(three.status==='cancelled' && three.result===null);
+  assert.equal(p.staleRejected,true);
+  assert.deepEqual(p.targetsBefore.map(t=>t.path),['CONSTITUTION.md','package.json']);
+  assert.equal(digest(p.targetsBefore),digest(p.targetsAfter));
+  assert.equal(p.expiredCertificateRejected,true);
+  verifySigned(p.expiredAttempt.attempt,q.certificates[0].payload.publicKey);
+  assert.ok(p.expiredAttempt.rejected && p.expiredAttempt.attempt.payload.expiresAt < p.expiredAttempt.at);
+  assert.equal(q.jobs[p.expiredAttempt.attempt.payload.jobId].status,'expired');
+  const receipts=p.processReceipts;
+  assert.equal(receipts.length,5);
+  assert.equal(new Set(receipts.map(r=>r.pid)).size,5);
+  assert.ok(receipts.every(r=>Number.isInteger(r.code) || typeof r.signal==='string'));
+  const atCycle=n=>receipts.filter(r=>r.cycle===n);
+  assert.equal(atCycle(1).length,2);
+  assert.equal(atCycle(1).flatMap(r=>r.events).filter(e=>e.completed===one.spec.id).length,1);
+  const old=atCycle(2).find(r=>r.interrupted).events.find(e=>e.claimed===two.spec.id);
+  const reborn=atCycle(2).find(r=>r.recovered).events.find(e=>e.completed===two.spec.id);
+  assert.ok(old.fence<reborn.fence && reborn.fence===two.fence);
+  assert.ok(atCycle(3).some(r=>r.events.some(e=>e.discarded===three.spec.id)));
+  console.log(JSON.stringify({mission:q.policy.payload.id,cycles:p.cycles.length,elapsedMs:p.elapsedMs,tokens:p.tokens,auditEvents:q.events.length,rootFingerprint:fingerprint(root),result:'verified'}));
+} catch (error) {
+  console.error('OPERACIÓN: evidencia no válida:',error instanceof Error?error.message:'error desconocido');
+  process.exitCode=1;
+}

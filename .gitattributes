@@ -5,3 +5,7 @@ docs/evidence/evolution-candidate-suite.txt -text
 
 # Evidencia de incorporación firmada: bytes originales del runner.
 docs/evidence/alias-expanded-tests.txt -text
+
+# CHX-007: preservar evidencia y huella de la clave original.
+docs/evidence/OPERACION-0001.json -text
+docs/evidence/OPERACION_ROOT.public.pem -text
