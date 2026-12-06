@@ -20,7 +20,9 @@
     "consciencia:live": "node dist/src/conscience/demo.js",
     "consciencia:verify": "node dist/src/conscience/verify-cli.js",
     "memoria:verify": "node dist/src/memory/verify-cli.js",
-    "evolucion:verify": "node dist/src/evolution/verify-cli.js"
+    "evolucion:verify": "node dist/src/evolution/verify-cli.js",
+    "console": "node dist/src/console/cli.js",
+    "test:ui": "playwright test"
   },
   "devDependencies": {
     "@playwright/test": "1.65.2",

@@ -8,3 +8,7 @@ var/
 coverage/
 /claves.zip
 /supabase.txt
+
+output/
+test-results/
+playwright-report/

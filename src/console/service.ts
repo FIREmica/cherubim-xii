@@ -29,7 +29,7 @@ export class ConsoleService {
    this.config={rootPublic:root.publicKey,humanPublic:human.publicKey,certificate};await this.custody().initialize(certificate);await this.memory().initialize();
    await this.store.transact<Signed<Meta>,void>('console-meta',current=>{if(current)throw new Error('No sobrescribir');return{state:root.signed<Meta>({suspended:false,events:[{at:Date.now(),kind:'console.initialized',reference:'local'}],reviews:[]}),result:undefined};});
    writeFileSync(join(this.directory,'public.json'),JSON.stringify(this.config)+'\n',{flag:'wx'});
-  }finally{this.settingUp=false;}
+  }catch(error){this.config=undefined;throw error;}finally{this.settingUp=false;}
  }
  unlock(passphrase:string):Keys{
   if(!this.config||this.settingUp||passphrase.length>128)throw new Error('Autenticación denegada');

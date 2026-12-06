@@ -40,3 +40,25 @@ test('suspensión persistente, recuperación explícita y memoria requieren cont
   const hostStatus=await new Promise<number>((resolve,reject)=>{const req=request(f.origin+'/api/state',{headers:{Cookie:cookie,Host:'evil.invalid'}},res=>{res.resume();resolve(res.statusCode!);});req.on('error',reject);req.end();});assert.equal(hostStatus,403);
  }finally{await f.cleanup();}
 });
+test('fronteras HTTP rechazan tamaño, formato, CSRF Unicode, atributos de rol y fuerza bruta',async()=>{
+ const f=await fixture();try{
+  const post=(path:string,body:unknown,headers:Record<string,string>={})=>fetch(f.origin+path,{method:'POST',headers:{Origin:f.origin,'Content-Type':'application/json',...headers},body:JSON.stringify(body)});
+  await post('/api/setup',{passphrase:password});const r=await post('/api/login',{passphrase:password});const cookie=r.headers.get('set-cookie')!.split(';')[0]!;const a=await r.json() as {csrf:string};
+  assert.equal((await post('/api/action',{kind:'suspend'},{Cookie:cookie,'X-CSRF-Token':'ñ'.repeat(64)})).status,403);
+  assert.equal((await post('/api/action',{kind:'suspend',role:'supervisor'},{Cookie:cookie,'X-CSRF-Token':a.csrf})).status,400);
+  assert.equal((await post('/api/action',{padding:'x'.repeat(9000)},{Cookie:cookie,'X-CSRF-Token':a.csrf})).status,413);
+  assert.equal((await post('/api/login',{passphrase:password},{'Content-Type':'text/plain'})).status,403);
+  for(let n=0;n<5;n++)assert.equal((await post('/api/login',{passphrase:'invalid'})).status,401);
+  assert.equal((await post('/api/login',{passphrase:password})).status,429);
+ }finally{await f.cleanup();}
+});
+test('reinicio conserva suspensión y misiones y exige nuevo desbloqueo humano',async()=>{
+ const folder=mkdtempSync(join(tmpdir(),'chx-console-reopen-'));let app=await startConsole({directory:folder,port:0});
+ const send=(path:string,body:unknown,cookie='',csrf='')=>fetch(app.origin+path,{method:'POST',headers:{Origin:app.origin,'Content-Type':'application/json',Cookie:cookie,'X-CSRF-Token':csrf},body:JSON.stringify(body)});
+ try{
+  await send('/api/setup',{passphrase:password});let r=await send('/api/login',{passphrase:password});let cookie=r.headers.get('set-cookie')!.split(';')[0]!,auth=await r.json() as {csrf:string};
+  await send('/api/action',{kind:'create',id:'MANIFESTACION-PERSISTENT',route:'identity'},cookie,auth.csrf);await send('/api/action',{kind:'suspend'},cookie,auth.csrf);await app.close();app=await startConsole({directory:folder,port:0});
+  assert.equal((await fetch(app.origin+'/api/state',{headers:{Cookie:cookie}})).status,401);r=await send('/api/login',{passphrase:password});cookie=r.headers.get('set-cookie')!.split(';')[0]!;auth=await r.json() as {csrf:string};
+  const s=await(await fetch(app.origin+'/api/state',{headers:{Cookie:cookie}})).json() as {suspended:boolean;missions:unknown[]};assert.equal(s.suspended,true);assert.equal(s.missions.length,1);await send('/api/action',{kind:'recover'},cookie,auth.csrf);
+ }finally{await app.close();rmSync(folder,{recursive:true,force:true});}
+});
