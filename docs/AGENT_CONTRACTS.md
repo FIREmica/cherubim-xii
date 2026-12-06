@@ -29,3 +29,11 @@ identidad canónica, acciones compatibles y estado propuesta. No se ejecuta.
 
 CommunicationPort, AIProvider y PersistencePort solo describen interfaces futuras.
 No hay mensajería, investigación, reparación ni aprendizaje automáticos implementados.
+
+## Actualización CHX-001
+
+Las identidades y permisos anteriores se preservan. Se implementaron doce ramas de
+adaptación sintética conforme a estos contratos, documentadas en AGENT_INTERACTIONS.md.
+Las limitaciones de CHX-000 anteriores describen aquella fase; GÉNESIS añade ejecución
+local determinista, mensajería interna, SQLite, cancelación y recuperación supervisadas.
+No hay modelos, comunicación externa, investigación real o aprendizaje automático.

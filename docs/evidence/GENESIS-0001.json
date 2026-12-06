@@ -1,0 +1,714 @@
+{
+  "schema": "CHX-GENESIS-1",
+  "implementation": "sintetica-determinista",
+  "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA6u1tAiEtmkYLVeMw7outw4otig6tkpYal2jQZ/H6TSs=\n-----END PUBLIC KEY-----\n",
+  "plan": {
+    "id": "GENESIS-0001",
+    "synthetic": true,
+    "problem": "cola-sintetica-v1",
+    "tasks": [
+      {
+        "id": "CHX-01",
+        "agentId": "CHX-01",
+        "action": "registro.leer",
+        "dependencies": []
+      },
+      {
+        "id": "CHX-02",
+        "agentId": "CHX-02",
+        "action": "sistema.diagnosticar",
+        "dependencies": [
+          "CHX-01"
+        ]
+      },
+      {
+        "id": "CHX-03",
+        "agentId": "CHX-03",
+        "action": "evento.leer",
+        "dependencies": [
+          "CHX-02"
+        ]
+      },
+      {
+        "id": "CHX-11",
+        "agentId": "CHX-11",
+        "action": "registro.leer",
+        "dependencies": [
+          "CHX-03"
+        ]
+      },
+      {
+        "id": "CHX-07",
+        "agentId": "CHX-07",
+        "action": "conocimiento.validar",
+        "dependencies": [
+          "CHX-11"
+        ]
+      },
+      {
+        "id": "CHX-08",
+        "agentId": "CHX-08",
+        "action": "mision.planificar",
+        "dependencies": [
+          "CHX-07"
+        ]
+      },
+      {
+        "id": "CHX-04",
+        "agentId": "CHX-04",
+        "action": "mision.planificar",
+        "dependencies": [
+          "CHX-08"
+        ]
+      },
+      {
+        "id": "CHX-05",
+        "agentId": "CHX-05",
+        "action": "mision.ejecutar",
+        "dependencies": [
+          "CHX-04"
+        ]
+      },
+      {
+        "id": "CHX-06",
+        "agentId": "CHX-06",
+        "action": "sistema.diagnosticar",
+        "dependencies": [
+          "CHX-05"
+        ]
+      },
+      {
+        "id": "CHX-09",
+        "agentId": "CHX-09",
+        "action": "mensaje.enviar",
+        "dependencies": [
+          "CHX-06"
+        ]
+      },
+      {
+        "id": "CHX-10",
+        "agentId": "CHX-10",
+        "action": "sistema.diagnosticar",
+        "dependencies": [
+          "CHX-09"
+        ]
+      },
+      {
+        "id": "CHX-12",
+        "agentId": "CHX-12",
+        "action": "evento.leer",
+        "dependencies": [
+          "CHX-10"
+        ]
+      }
+    ]
+  },
+  "grant": {
+    "payload": {
+      "kind": "grant",
+      "id": "d5eadd66-0fe5-4641-83a6-2991f6d58e7c",
+      "missionId": "GENESIS-0001",
+      "authority": "a2e4465f556bd631c0f81df4e5c6f4407923ddf787d224d1881418f4dd370824",
+      "planHash": "0234169548d89b2c2cc6cf914310fa351e8c43fec098d8168f77d3d430c7c117",
+      "expiresAt": 1796421369107,
+      "maxSteps": 12
+    },
+    "signature": "t3MQk7IElGaM1MVfg+xVGcp3hbq7aBOjFGmZ0UuSGVWaKFD3mrjd49Cpmqv3bty/Nuw/cpCEHUqV4d+izozLAw=="
+  },
+  "report": {
+    "missionId": "GENESIS-0001",
+    "status": "completada",
+    "outputs": [
+      {
+        "taskId": "CHX-01",
+        "agentId": "CHX-01",
+        "result": {
+          "agent": "CUSTODIO",
+          "authorityScope": "solo misión sintética firmada",
+          "decision": "Validar identidades",
+          "identitiesVerified": 12,
+          "inputDigests": [],
+          "synthetic": true
+        },
+        "digest": "fc442cf70f70d9c0d12e2c86327de87af350cd89e601304353bcb2ce3017903f"
+      },
+      {
+        "taskId": "CHX-02",
+        "agentId": "CHX-02",
+        "result": {
+          "agent": "ESCUDO",
+          "containment": "adaptadores puros sin puertos externos",
+          "decision": "Detectar amenazas",
+          "externalEffectsAllowed": false,
+          "inputDigests": [
+            "fc442cf70f70d9c0d12e2c86327de87af350cd89e601304353bcb2ce3017903f"
+          ],
+          "synthetic": true,
+          "threats": []
+        },
+        "digest": "df5e17862c9843361154a510785742a05df3f9cfe15961605fbe5cf679c9a846"
+      },
+      {
+        "taskId": "CHX-03",
+        "agentId": "CHX-03",
+        "result": {
+          "agent": "JUSTICIA",
+          "constitutionVersion": "1.0.0",
+          "decision": "Verificar cumplimiento",
+          "evidencePolicy": "solo resultados calculados",
+          "governanceChecked": true,
+          "inputDigests": [
+            "df5e17862c9843361154a510785742a05df3f9cfe15961605fbe5cf679c9a846"
+          ],
+          "synthetic": true
+        },
+        "digest": "7b07f85d611b497b81681fe35523b3c047b579a8c10a0fccb5f57db54b44d550"
+      },
+      {
+        "taskId": "CHX-11",
+        "agentId": "CHX-11",
+        "result": {
+          "agent": "EXPLORADOR",
+          "decision": "Investigar fuentes",
+          "discovered": [
+            {
+              "id": "SOL-01",
+              "priority": 3
+            },
+            {
+              "id": "SOL-02",
+              "priority": 1
+            },
+            {
+              "id": "SOL-01",
+              "priority": 3
+            },
+            {
+              "id": "SOL-03",
+              "priority": 2
+            }
+          ],
+          "inputDigests": [
+            "7b07f85d611b497b81681fe35523b3c047b579a8c10a0fccb5f57db54b44d550"
+          ],
+          "source": "fixture cola-sintetica-v1",
+          "synthetic": true
+        },
+        "digest": "0bf4ec714eee7193a6278858631ae9c159557859887b0d0e105576874172482e"
+      },
+      {
+        "taskId": "CHX-07",
+        "agentId": "CHX-07",
+        "result": {
+          "agent": "SABIO",
+          "decision": "Validar conocimiento",
+          "duplicatesRemoved": 1,
+          "inputDigests": [
+            "0bf4ec714eee7193a6278858631ae9c159557859887b0d0e105576874172482e"
+          ],
+          "synthetic": true,
+          "unique": [
+            {
+              "id": "SOL-01",
+              "priority": 3
+            },
+            {
+              "id": "SOL-02",
+              "priority": 1
+            },
+            {
+              "id": "SOL-03",
+              "priority": 2
+            }
+          ],
+          "validated": true
+        },
+        "digest": "4ad7c45167d3c127406b9acf2e97ae4397db330c6675ea0b1068b08c19f5c46c"
+      },
+      {
+        "taskId": "CHX-08",
+        "agentId": "CHX-08",
+        "result": {
+          "agent": "ARQUITECTO",
+          "decision": "Descomponer objetivos",
+          "inputDigests": [
+            "4ad7c45167d3c127406b9acf2e97ae4397db330c6675ea0b1068b08c19f5c46c"
+          ],
+          "queue": [
+            {
+              "id": "SOL-02",
+              "priority": 1
+            },
+            {
+              "id": "SOL-03",
+              "priority": 2
+            },
+            {
+              "id": "SOL-01",
+              "priority": 3
+            }
+          ],
+          "strategy": "deduplicar y ordenar por prioridad ascendente",
+          "synthetic": true
+        },
+        "digest": "d4b2f8c0de05f65ea98fa0468981125591b10d4a127531c83c3335afd2e3a5c5"
+      },
+      {
+        "taskId": "CHX-04",
+        "agentId": "CHX-04",
+        "result": {
+          "agent": "FORJADOR",
+          "artifact": {
+            "queue": [
+              {
+                "id": "SOL-02",
+                "priority": 1
+              },
+              {
+                "id": "SOL-03",
+                "priority": 2
+              },
+              {
+                "id": "SOL-01",
+                "priority": 3
+              }
+            ],
+            "type": "plan de operación sintética"
+          },
+          "artifactDigest": "31bcde70a6b3b2faf7970cfe65fd7fa2da16e48f916f14b338d40b8789fea7c1",
+          "decision": "Diseñar componentes",
+          "inputDigests": [
+            "d4b2f8c0de05f65ea98fa0468981125591b10d4a127531c83c3335afd2e3a5c5"
+          ],
+          "synthetic": true
+        },
+        "digest": "10f8a57d3cfb647b8397cfdda0955235dae4d82c828689478fb3bb80d285091a"
+      },
+      {
+        "taskId": "CHX-05",
+        "agentId": "CHX-05",
+        "result": {
+          "agent": "EJECUTOR",
+          "decision": "Interpretar misiones",
+          "externalEffects": 0,
+          "inputDigests": [
+            "10f8a57d3cfb647b8397cfdda0955235dae4d82c828689478fb3bb80d285091a"
+          ],
+          "orderedIds": [
+            "SOL-02",
+            "SOL-03",
+            "SOL-01"
+          ],
+          "processed": 3,
+          "synthetic": true
+        },
+        "digest": "1ba647b2d86703ec8d7beca3d0d7eb30db4131cff2b5aff4f1d4e06df67e9fef"
+      },
+      {
+        "taskId": "CHX-06",
+        "agentId": "CHX-06",
+        "result": {
+          "agent": "SANADOR",
+          "decision": "Diagnosticar fallos",
+          "healthy": true,
+          "inputDigests": [
+            "1ba647b2d86703ec8d7beca3d0d7eb30db4131cff2b5aff4f1d4e06df67e9fef"
+          ],
+          "orderedIds": [
+            "SOL-02",
+            "SOL-03",
+            "SOL-01"
+          ],
+          "recovery": "recalcular función pura si no hubo commit",
+          "synthetic": true
+        },
+        "digest": "cba8002fa2c8e4c70e3eb6ec653558a54f2701f0aadfd3115cb3009d806f00c3"
+      },
+      {
+        "taskId": "CHX-09",
+        "agentId": "CHX-09",
+        "result": {
+          "agent": "MENSAJERO",
+          "consolidated": true,
+          "decision": "Coordinar interfaces",
+          "inputDigests": [
+            "cba8002fa2c8e4c70e3eb6ec653558a54f2701f0aadfd3115cb3009d806f00c3"
+          ],
+          "internalOnly": true,
+          "orderedIds": [
+            "SOL-02",
+            "SOL-03",
+            "SOL-01"
+          ],
+          "summary": "Tres solicitudes únicas ordenadas; cero operaciones externas",
+          "synthetic": true
+        },
+        "digest": "e7b03370ac2eb2828633b51fb574b492725024cdffa4b6286828a7de95dbbf36"
+      },
+      {
+        "taskId": "CHX-10",
+        "agentId": "CHX-10",
+        "result": {
+          "agent": "VIGÍA",
+          "anomalies": 0,
+          "decision": "Observar señales",
+          "inputDigests": [
+            "e7b03370ac2eb2828633b51fb574b492725024cdffa4b6286828a7de95dbbf36"
+          ],
+          "observedHealthy": true,
+          "observedResult": [
+            "SOL-02",
+            "SOL-03",
+            "SOL-01"
+          ],
+          "synthetic": true
+        },
+        "digest": "0916ef478f73b401c0e9201586bea9fa6b8935da8917d885e9eb099c726467e2"
+      },
+      {
+        "taskId": "CHX-12",
+        "agentId": "CHX-12",
+        "result": {
+          "accepted": true,
+          "agent": "EVOLUCIÓN",
+          "decision": "Evaluar resultados",
+          "evidenceType": "simulación determinista; sin inteligencia artificial real",
+          "improvement": "Probar más fixtures bajo nueva orden",
+          "inputDigests": [
+            "0916ef478f73b401c0e9201586bea9fa6b8935da8917d885e9eb099c726467e2"
+          ],
+          "synthetic": true
+        },
+        "digest": "f5341da61a77dec8b17eeeeb4012aae86a443b095548dafe83376b8cbe971e2f"
+      }
+    ],
+    "messages": [
+      {
+        "id": "04d80ca23fd1e1b4e928e3d103dda49b56365e98b049e061ef023501962a99cf",
+        "missionId": "GENESIS-0001",
+        "sender": "CHX-01",
+        "recipient": "CHX-02",
+        "dependency": "CHX-01",
+        "resultDigest": "fc442cf70f70d9c0d12e2c86327de87af350cd89e601304353bcb2ce3017903f"
+      },
+      {
+        "id": "5fc3eb45b39216db71f1e12cfcfdece51c01d8cdd6cae6af9e067d7e3356fae3",
+        "missionId": "GENESIS-0001",
+        "sender": "CHX-02",
+        "recipient": "CHX-03",
+        "dependency": "CHX-02",
+        "resultDigest": "df5e17862c9843361154a510785742a05df3f9cfe15961605fbe5cf679c9a846"
+      },
+      {
+        "id": "48dd9dd30a09367507d858b82e6edb2595c3d26d1b63c6d50713f9451bc31b0e",
+        "missionId": "GENESIS-0001",
+        "sender": "CHX-03",
+        "recipient": "CHX-11",
+        "dependency": "CHX-03",
+        "resultDigest": "7b07f85d611b497b81681fe35523b3c047b579a8c10a0fccb5f57db54b44d550"
+      },
+      {
+        "id": "3191fa66a66fce197297ecc01bd7a43680446a031e5d4d98025982bc1495e37a",
+        "missionId": "GENESIS-0001",
+        "sender": "CHX-11",
+        "recipient": "CHX-07",
+        "dependency": "CHX-11",
+        "resultDigest": "0bf4ec714eee7193a6278858631ae9c159557859887b0d0e105576874172482e"
+      },
+      {
+        "id": "813d653db76f15108c451aa7175cd5bfbe0a3890a72e48e9120e769fa98cca83",
+        "missionId": "GENESIS-0001",
+        "sender": "CHX-07",
+        "recipient": "CHX-08",
+        "dependency": "CHX-07",
+        "resultDigest": "4ad7c45167d3c127406b9acf2e97ae4397db330c6675ea0b1068b08c19f5c46c"
+      },
+      {
+        "id": "bc63f3a36aca468a2f14b8d26f8215417d7a3a86fa055543af01ae3e8347b334",
+        "missionId": "GENESIS-0001",
+        "sender": "CHX-08",
+        "recipient": "CHX-04",
+        "dependency": "CHX-08",
+        "resultDigest": "d4b2f8c0de05f65ea98fa0468981125591b10d4a127531c83c3335afd2e3a5c5"
+      },
+      {
+        "id": "fabd4e5f8b036b9a1e3e48c0311e13efa5fdabcb221a460786a17bd88f322c7d",
+        "missionId": "GENESIS-0001",
+        "sender": "CHX-04",
+        "recipient": "CHX-05",
+        "dependency": "CHX-04",
+        "resultDigest": "10f8a57d3cfb647b8397cfdda0955235dae4d82c828689478fb3bb80d285091a"
+      },
+      {
+        "id": "68f17f8a047edee67345f89b394ce5482d9fe1c39c9624c4a3cd63baf3583917",
+        "missionId": "GENESIS-0001",
+        "sender": "CHX-05",
+        "recipient": "CHX-06",
+        "dependency": "CHX-05",
+        "resultDigest": "1ba647b2d86703ec8d7beca3d0d7eb30db4131cff2b5aff4f1d4e06df67e9fef"
+      },
+      {
+        "id": "1ef8dc91e969d9e504caeb16884f8802a4db5ed7478e1d5a7e2bdbc524571f06",
+        "missionId": "GENESIS-0001",
+        "sender": "CHX-06",
+        "recipient": "CHX-09",
+        "dependency": "CHX-06",
+        "resultDigest": "cba8002fa2c8e4c70e3eb6ec653558a54f2701f0aadfd3115cb3009d806f00c3"
+      },
+      {
+        "id": "16c55ebfe64c7fef6a392e41ddcbcfd8a72f2168a0d7a5a98621516005ebc2f1",
+        "missionId": "GENESIS-0001",
+        "sender": "CHX-09",
+        "recipient": "CHX-10",
+        "dependency": "CHX-09",
+        "resultDigest": "e7b03370ac2eb2828633b51fb574b492725024cdffa4b6286828a7de95dbbf36"
+      },
+      {
+        "id": "d8b6d86fbd89822adc919504c4ec6450534a15076a60726230a167759abc9f5d",
+        "missionId": "GENESIS-0001",
+        "sender": "CHX-10",
+        "recipient": "CHX-12",
+        "dependency": "CHX-10",
+        "resultDigest": "0916ef478f73b401c0e9201586bea9fa6b8935da8917d885e9eb099c726467e2"
+      }
+    ],
+    "events": [
+      {
+        "seq": 1,
+        "missionId": "GENESIS-0001",
+        "kind": "mission.created",
+        "actor": "supervisor",
+        "detail": "0234169548d89b2c2cc6cf914310fa351e8c43fec098d8168f77d3d430c7c117",
+        "previous": "ROOT",
+        "hash": "902913582bfa0fbb437e0b352f2bb9952a4643f5a6b906c1c115107b65e86381"
+      },
+      {
+        "seq": 2,
+        "missionId": "GENESIS-0001",
+        "kind": "mission.authorized",
+        "actor": "humano-local",
+        "detail": "c1e280407986e6b9cde6f843e4aabb8b8fb7ba295739e0ba34e4daf0de23fd4f",
+        "previous": "902913582bfa0fbb437e0b352f2bb9952a4643f5a6b906c1c115107b65e86381",
+        "hash": "8691f036be8acdaa6ef555b93682ca7f883b6aca461976a6438bd61193a8c121"
+      },
+      {
+        "seq": 3,
+        "missionId": "GENESIS-0001",
+        "kind": "task.completed",
+        "actor": "CHX-01",
+        "detail": "fc442cf70f70d9c0d12e2c86327de87af350cd89e601304353bcb2ce3017903f",
+        "previous": "8691f036be8acdaa6ef555b93682ca7f883b6aca461976a6438bd61193a8c121",
+        "hash": "86a191a8b25701af6d9a1d094fcbe5dc9c9dd00ae590c3f969be1f5b9aea981f"
+      },
+      {
+        "seq": 4,
+        "missionId": "GENESIS-0001",
+        "kind": "message.delivered",
+        "actor": "nucleo",
+        "detail": "ea70ebce868de6250e0138214a0abbda72fbe58e607e9d43e4c26ad2b5a78f07",
+        "previous": "86a191a8b25701af6d9a1d094fcbe5dc9c9dd00ae590c3f969be1f5b9aea981f",
+        "hash": "91182e59c0a7483ccf37a860d0d74912188d58b7461f0d2f873fc54e49c259e6"
+      },
+      {
+        "seq": 5,
+        "missionId": "GENESIS-0001",
+        "kind": "task.completed",
+        "actor": "CHX-02",
+        "detail": "df5e17862c9843361154a510785742a05df3f9cfe15961605fbe5cf679c9a846",
+        "previous": "91182e59c0a7483ccf37a860d0d74912188d58b7461f0d2f873fc54e49c259e6",
+        "hash": "356d6ea46114c8c0e1ea15d83f9f202bba9b4dd3bca27b073c1834d691818e78"
+      },
+      {
+        "seq": 6,
+        "missionId": "GENESIS-0001",
+        "kind": "message.delivered",
+        "actor": "nucleo",
+        "detail": "07118ac96d6219ed5fdca9cfbaa41b2979b8ca5bea8a8601921cb1924ac718f4",
+        "previous": "356d6ea46114c8c0e1ea15d83f9f202bba9b4dd3bca27b073c1834d691818e78",
+        "hash": "5381ab09b8695d2fc92f30af680abd944d1761048320db54e380bd79183de370"
+      },
+      {
+        "seq": 7,
+        "missionId": "GENESIS-0001",
+        "kind": "task.completed",
+        "actor": "CHX-03",
+        "detail": "7b07f85d611b497b81681fe35523b3c047b579a8c10a0fccb5f57db54b44d550",
+        "previous": "5381ab09b8695d2fc92f30af680abd944d1761048320db54e380bd79183de370",
+        "hash": "4b323a0defb2d505c68349d4c2cf79ea8af9ca00ab16cd26f2532da5b7a39080"
+      },
+      {
+        "seq": 8,
+        "missionId": "GENESIS-0001",
+        "kind": "message.delivered",
+        "actor": "nucleo",
+        "detail": "79dff711d756dd13e3979e4406598fffd81aa4c815bf79371098bf94fd08b672",
+        "previous": "4b323a0defb2d505c68349d4c2cf79ea8af9ca00ab16cd26f2532da5b7a39080",
+        "hash": "5e1c2cdefde289cf822fe0543f7d632ffce3bbf4730da1a2e232a759a3f2a94c"
+      },
+      {
+        "seq": 9,
+        "missionId": "GENESIS-0001",
+        "kind": "task.completed",
+        "actor": "CHX-11",
+        "detail": "0bf4ec714eee7193a6278858631ae9c159557859887b0d0e105576874172482e",
+        "previous": "5e1c2cdefde289cf822fe0543f7d632ffce3bbf4730da1a2e232a759a3f2a94c",
+        "hash": "9992b382ece30223a0f8c314a7811942c55f462520822c6ed8a6f98e90b1aa90"
+      },
+      {
+        "seq": 10,
+        "missionId": "GENESIS-0001",
+        "kind": "message.delivered",
+        "actor": "nucleo",
+        "detail": "c4a1ec194ac9cdd945d37113e13ea05565699f710e38ffacc6de6f2426e386df",
+        "previous": "9992b382ece30223a0f8c314a7811942c55f462520822c6ed8a6f98e90b1aa90",
+        "hash": "193a3d32b2e50130b76626f7e17abfe2421f7c295993cb51b02b992d3a170d58"
+      },
+      {
+        "seq": 11,
+        "missionId": "GENESIS-0001",
+        "kind": "task.completed",
+        "actor": "CHX-07",
+        "detail": "4ad7c45167d3c127406b9acf2e97ae4397db330c6675ea0b1068b08c19f5c46c",
+        "previous": "193a3d32b2e50130b76626f7e17abfe2421f7c295993cb51b02b992d3a170d58",
+        "hash": "ee4708fd252523dd39279c3f09066bffaff6dd0da793ae6fe37b631640e56051"
+      },
+      {
+        "seq": 12,
+        "missionId": "GENESIS-0001",
+        "kind": "message.delivered",
+        "actor": "nucleo",
+        "detail": "1c27f83d88b94e2faa527af8967b672e5f1ecc8477b5522bb8a4d08aa2625848",
+        "previous": "ee4708fd252523dd39279c3f09066bffaff6dd0da793ae6fe37b631640e56051",
+        "hash": "0e29f9e1f90b599c561c8d7d57da22cb0ff32ea606dcc16c2c77c88262ec6fd4"
+      },
+      {
+        "seq": 13,
+        "missionId": "GENESIS-0001",
+        "kind": "task.completed",
+        "actor": "CHX-08",
+        "detail": "d4b2f8c0de05f65ea98fa0468981125591b10d4a127531c83c3335afd2e3a5c5",
+        "previous": "0e29f9e1f90b599c561c8d7d57da22cb0ff32ea606dcc16c2c77c88262ec6fd4",
+        "hash": "fdab70313e17d7acb3a7ff2502becd936147f73d446073c22704e0c2e37d8be8"
+      },
+      {
+        "seq": 14,
+        "missionId": "GENESIS-0001",
+        "kind": "message.delivered",
+        "actor": "nucleo",
+        "detail": "d42eeb5df0e8e34522e917df3c24af8b75e05956e24cbb438d09ee5e1c6dc825",
+        "previous": "fdab70313e17d7acb3a7ff2502becd936147f73d446073c22704e0c2e37d8be8",
+        "hash": "3c2c75511f68980b21f2108af3c8ed48b7ba467a78dd6fa7c61fdede1b4028c6"
+      },
+      {
+        "seq": 15,
+        "missionId": "GENESIS-0001",
+        "kind": "task.completed",
+        "actor": "CHX-04",
+        "detail": "10f8a57d3cfb647b8397cfdda0955235dae4d82c828689478fb3bb80d285091a",
+        "previous": "3c2c75511f68980b21f2108af3c8ed48b7ba467a78dd6fa7c61fdede1b4028c6",
+        "hash": "98895dd41db2fe251db5c495f900acca07e875f1aadcce5fd0d1f1ebca51e87f"
+      },
+      {
+        "seq": 16,
+        "missionId": "GENESIS-0001",
+        "kind": "message.delivered",
+        "actor": "nucleo",
+        "detail": "f255cde2c7e742aba4c6869c24208b39e53ffa1062a73600c2089f94bcf6b22f",
+        "previous": "98895dd41db2fe251db5c495f900acca07e875f1aadcce5fd0d1f1ebca51e87f",
+        "hash": "6c0075339f54fc1a87dbdc15b4cfcbf4fcef18a7014bd0b262f89c1fcfdc6b4e"
+      },
+      {
+        "seq": 17,
+        "missionId": "GENESIS-0001",
+        "kind": "task.completed",
+        "actor": "CHX-05",
+        "detail": "1ba647b2d86703ec8d7beca3d0d7eb30db4131cff2b5aff4f1d4e06df67e9fef",
+        "previous": "6c0075339f54fc1a87dbdc15b4cfcbf4fcef18a7014bd0b262f89c1fcfdc6b4e",
+        "hash": "ef83a127144bcd3aed3eee3ceba1ede41a0464e2be4f82b9dbc3e69728469e5d"
+      },
+      {
+        "seq": 18,
+        "missionId": "GENESIS-0001",
+        "kind": "message.delivered",
+        "actor": "nucleo",
+        "detail": "205502cb093565ca7e74b71c066b0e846d210d1aa68f9ff1c30bcb3178296a66",
+        "previous": "ef83a127144bcd3aed3eee3ceba1ede41a0464e2be4f82b9dbc3e69728469e5d",
+        "hash": "3d799f7b8fbe82d04bdba6085afc37a7e45fba0bb7f071199792b99b6966c0cf"
+      },
+      {
+        "seq": 19,
+        "missionId": "GENESIS-0001",
+        "kind": "task.completed",
+        "actor": "CHX-06",
+        "detail": "cba8002fa2c8e4c70e3eb6ec653558a54f2701f0aadfd3115cb3009d806f00c3",
+        "previous": "3d799f7b8fbe82d04bdba6085afc37a7e45fba0bb7f071199792b99b6966c0cf",
+        "hash": "1133e5b27e88b2070d1fa40f387bcf27bde7303c9fa8e8affb2685949a0def77"
+      },
+      {
+        "seq": 20,
+        "missionId": "GENESIS-0001",
+        "kind": "message.delivered",
+        "actor": "nucleo",
+        "detail": "9cb079ef65c595e0a85d854730b78a0ad88ec8146f5bfe505a68415a63793fb8",
+        "previous": "1133e5b27e88b2070d1fa40f387bcf27bde7303c9fa8e8affb2685949a0def77",
+        "hash": "e8afff98ff325a8186bec8d6f50c3c5b164f94709032a0de6c039180ff46a536"
+      },
+      {
+        "seq": 21,
+        "missionId": "GENESIS-0001",
+        "kind": "task.completed",
+        "actor": "CHX-09",
+        "detail": "e7b03370ac2eb2828633b51fb574b492725024cdffa4b6286828a7de95dbbf36",
+        "previous": "e8afff98ff325a8186bec8d6f50c3c5b164f94709032a0de6c039180ff46a536",
+        "hash": "9bc72f2b4e1097a2248d2ddc01adbb2a2855823da74a83a2b21a98ffc64a8b6e"
+      },
+      {
+        "seq": 22,
+        "missionId": "GENESIS-0001",
+        "kind": "message.delivered",
+        "actor": "nucleo",
+        "detail": "65e3bdc20ee3aa7ce6bcd5e4e4e11aec6957c7939a8dcf19e1ebaef06f95cf62",
+        "previous": "9bc72f2b4e1097a2248d2ddc01adbb2a2855823da74a83a2b21a98ffc64a8b6e",
+        "hash": "bfb7b3f7d0240a6a748e525be47a2ccaeae56d9ce97150e11d0aea595172a2c8"
+      },
+      {
+        "seq": 23,
+        "missionId": "GENESIS-0001",
+        "kind": "task.completed",
+        "actor": "CHX-10",
+        "detail": "0916ef478f73b401c0e9201586bea9fa6b8935da8917d885e9eb099c726467e2",
+        "previous": "bfb7b3f7d0240a6a748e525be47a2ccaeae56d9ce97150e11d0aea595172a2c8",
+        "hash": "01d27d5c49e2019093d8ddf495df766fc56d7e687acda4efb1adedd7b1fdeb38"
+      },
+      {
+        "seq": 24,
+        "missionId": "GENESIS-0001",
+        "kind": "message.delivered",
+        "actor": "nucleo",
+        "detail": "f7f32fcd7902be897dc501a9cc98c79b540bcb32c070b0ae1d0684e8dce75c8b",
+        "previous": "01d27d5c49e2019093d8ddf495df766fc56d7e687acda4efb1adedd7b1fdeb38",
+        "hash": "e26515a43d7d26024377edb0286321592429c3680cc44598cc6888a0e129ae28"
+      },
+      {
+        "seq": 25,
+        "missionId": "GENESIS-0001",
+        "kind": "task.completed",
+        "actor": "CHX-12",
+        "detail": "f5341da61a77dec8b17eeeeb4012aae86a443b095548dafe83376b8cbe971e2f",
+        "previous": "e26515a43d7d26024377edb0286321592429c3680cc44598cc6888a0e129ae28",
+        "hash": "11d0a20882673c20a19f17a538cf483ac06581949b5aa24315f7e25639b4ab1a"
+      },
+      {
+        "seq": 26,
+        "missionId": "GENESIS-0001",
+        "kind": "mission.completada",
+        "actor": "nucleo",
+        "detail": "Objetivo o límite alcanzado",
+        "previous": "11d0a20882673c20a19f17a538cf483ac06581949b5aa24315f7e25639b4ab1a",
+        "hash": "818e1b2d841a452bd406b78ace49623d1015855c6058a59e411a0a82ed9503d9"
+      }
+    ],
+    "auditRoot": "818e1b2d841a452bd406b78ace49623d1015855c6058a59e411a0a82ed9503d9",
+    "resultDigest": "6239a731a1f1bf22685fc318905680ebf1453ae25dd30c011283e5a77240da58"
+  }
+}

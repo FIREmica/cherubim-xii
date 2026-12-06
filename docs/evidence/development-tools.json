@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-04",
+  "scope": "Herramientas anunciadas a esta sesion; no prueba de salud de cada servicio",
+  "total": 1363,
+  "groups": {
+    "apply_patch": 1,
+    "clock__curr_time": 1,
+    "create_goal": 1,
+    "exec_command": 1,
+    "get_goal": 1,
+    "image_gen__imagegen": 1,
+    "list_mcp_resource_templates": 1,
+    "list_mcp_resources": 1,
+    "mcp__artifact_session": 3,
+    "mcp__chrome_devtools": 30,
+    "mcp__codex_app": 52,
+    "mcp__codex_apps": 857,
+    "mcp__creative_production_mcp": 1,
+    "mcp__dsers": 65,
+    "mcp__node_repl": 3,
+    "mcp__tinyfish": 43,
+    "mcp__vercel": 296,
+    "read_mcp_resource": 1,
+    "update_goal": 1,
+    "view_image": 1,
+    "web__run": 1,
+    "write_stdin": 1
+  },
+  "usedForProject": [
+    "exec_command",
+    "apply_patch",
+    "mcp__codex_app__update_running_summary",
+    "gh CLI"
+  ],
+  "notActivated": [
+    "hooks adicionales",
+    "MCP nuevos",
+    "schedulers",
+    "agentes delegados"
+  ],
+  "ecc": {
+    "version": "2.2.3",
+    "skillDirectories": 327,
+    "configEnabled": true,
+    "selectedSkills": [
+      "tdd-workflow",
+      "security-review"
+    ]
+  },
+  "skillCreator": {
+    "available": true,
+    "source": ".codex/skills/.system/skill-creator/SKILL.md"
+  }
+}

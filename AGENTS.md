@@ -18,4 +18,7 @@
 - Validar cambios con npm run verify; para dependencias, verificar también npm ci
   --ignore-scripts y npm audit. Actualizar documentación y checkpoint con hechos.
 - No afirmar éxito remoto sin comparar SHA local/remoto y privacidad del repositorio.
-- No iniciar CHX-001 sin nueva orden humana.
+- CHX-001 fue autorizada para misiones sintéticas locales supervisadas, persistencia
+  local, firmas, cancelación y una PR draft. Consultar docs/GENESIS_ARCHITECTURE.md,
+  docs/GENESIS_REPORT.md y docs/TEST_EVIDENCE.md; no ampliar ese alcance por inferencia.
+- No iniciar CHX-002 sin nueva orden humana. No fusionar la PR de CHX-001 por esta orden.

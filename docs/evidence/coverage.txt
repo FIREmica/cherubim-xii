@@ -1,0 +1,55 @@
+
+> cherubim-xii@0.1.0-alpha test:coverage
+> node --test --experimental-test-coverage --test-coverage-include=dist/src/genesis/*.js --test-coverage-lines=80 --test-coverage-branches=80 --test-coverage-functions=80 dist/tests/*.test.js
+
+✔ existen exactamente las doce identidades canónicas, únicas, en cuatro órdenes (3.976ms)
+✔ cada contrato define propósito, responsabilidades, permisos, prohibiciones, estados y capacidades (0.4371ms)
+✔ identidades inválidas y núcleo rechazados (0.6462ms)
+✔ políticas deniegan permisos desconocidos, sin concesión, ajenos y estado no listo (0.8132ms)
+✔ transiciones inválidas no modifican estado y ciclo válido funciona (0.368ms)
+✔ suspensión global bloquea políticas, misiones y reactivación (0.9305ms)
+✔ misiones verificadas son propuestas inmutables y no conceden permisos (0.9484ms)
+✔ JSONL audita acciones relevantes sin copiar objetivos ni concesiones (13.4517ms)
+✔ fallo de auditoría impide cambio de estado y autorización (0.7273ms)
+✔ CLI diagnostica, lista doce agentes y rechaza comandos desconocidos (649.0176ms)
+✔ CLI separa preparar/autorizar/ejecutar, recupera y verifica evidencia reproducible sin red (3059.7305ms)
+✔ CLI cancelación y revocación en otra invocación detienen el trabajo iniciado (1935.2528ms)
+✔ evidencia versionada GENESIS-0001 es íntegra, completa y recalculable (19.2209ms)
+✔ verificador offline recalcula doce resultados y detecta evidencia alterada (154.129ms)
+✔ recuperación entre procesos después de salida abrupta y rollback de transacción inconclusa (605.1821ms)
+✔ supervisor cancela mientras el proceso ejecutor sigue vivo y este no confirma más tareas (295.327ms)
+✔ dos procesos concurrentes confirman solo doce tareas y doce eventos (434.2844ms)
+✔ alterar estado de tarea o borrar mensaje no habilita continuar (158.7519ms)
+✔ GENESIS: doce contribuciones verificables, mensajes por dependencia e informe reproducible (169.2655ms)
+✔ denegacion por defecto, firma falsa, plan alterado y autoridad ajena (65.1354ms)
+✔ rechaza identidades inválidas, competencias ajenas, ciclos y tareas duplicadas (75.2191ms)
+✔ cancelación persistente tras pasos iniciados impide todos los pasos posteriores (110.3512ms)
+✔ revocación persistente, replay de concesión/control y caducidad se rechazan (79.7265ms)
+✔ cancelación persistida no puede eludirse alterando estado, y caducidad detiene al alcanzar el límite temporal (149.0062ms)
+✔ límite firmado termina automáticamente y no permite reautorizar misión finalizada (66.69ms)
+✔ recuperación con nueva conexión y dos coordinadores conserva resultados únicos (149.9764ms)
+✔ integridad: alterar un evento, resultado o concesión impide continuar (209.812ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5185.7904
+ℹ start of coverage report
+ℹ ----------------------------------------------------------------
+ℹ file            | line % | branch % | funcs % | uncovered lines
+ℹ ----------------------------------------------------------------
+ℹ dist            |        |          |         |
+ℹ  src            |        |          |         |
+ℹ   genesis       |        |          |         |
+ℹ    cli.js       |  93.98 |    35.71 |  100.00 | 20-24
+ℹ    engine.js    |  98.68 |    91.14 |  100.00 | 36-38
+ℹ    evidence.js  | 100.00 |    87.04 |   93.33 |
+ℹ    model.js     | 100.00 |    90.24 |  100.00 |
+ℹ    synthetic.js | 100.00 |    88.46 |  100.00 |
+ℹ ----------------------------------------------------------------
+ℹ all files       |  98.33 |    87.37 |   98.90 |
+ℹ ----------------------------------------------------------------
+ℹ end of coverage report
