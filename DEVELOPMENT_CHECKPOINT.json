@@ -3,13 +3,15 @@
   "order": "CHX-005 - EVOLUCIÓN",
   "date": "2026-12-06",
   "policy": "CHX-POL-001",
-  "status": "verificada_PR_draft_pendiente",
+  "status": "CHX005_verificada_PR5_draft_sin_merge_candidato_no_incorporado",
   "git": {
     "branch": "feat/chx-005-evolucion",
     "baseMain": "b8159a883e6953fbd39e695f222668f36a1ebaec",
     "priorPR4": "ya fusionada antes del inicio; auditada 71/71",
-    "pullRequest": null,
-    "finalReceipt": ".git/chx005-delivery.json"
+    "pullRequest": "https://github.com/FIREmica/cherubim-xii/pull/5",
+    "finalReceipt": ".git/chx005-delivery.json",
+    "verifiedImplementationSha": "21ac3747b5c93dc85a3558d541abc601fcb0f1b5",
+    "shaScope": "SHA anterior al cierre; SHA final en .git/chx005-delivery.json"
   },
   "demonstration": {
     "id": "EVOLUCION-0001",
