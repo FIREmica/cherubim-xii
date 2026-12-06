@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { request } from 'node:http';
 import { startConsole } from '../src/console/server.js';
 async function fixture(){const folder=mkdtempSync(join(tmpdir(),'chx-console-'));const app=await startConsole({directory:folder,port:0});return{...app,folder,cleanup:async()=>{await app.close();rmSync(folder,{recursive:true,force:true});}};}
 const password='synthetic-console-test-passphrase-only';
@@ -36,6 +37,6 @@ test('suspensión persistente, recuperación explícita y memoria requieren cont
   assert.equal((await send('/api/action',{kind:'review',id:'alias-normalizer'},cookie,csrf)).status,200);
   assert.equal((await send('/api/action',{kind:'apply-patch',id:'fixture-regression'},cookie,csrf)).status,400);
   assert.equal((await fetch(f.origin+'/var/root.pem')).status,404);assert.equal((await fetch(f.origin+'/')).headers.get('content-security-policy')?.includes("default-src 'self'"),true);
-  assert.equal((await fetch(f.origin+'/api/state',{headers:{Cookie:cookie,Host:'evil.invalid'}})).status,403);
+  const hostStatus=await new Promise<number>((resolve,reject)=>{const req=request(f.origin+'/api/state',{headers:{Cookie:cookie,Host:'evil.invalid'}},res=>{res.resume();resolve(res.statusCode!);});req.on('error',reject);req.end();});assert.equal(hostStatus,403);
  }finally{await f.cleanup();}
 });

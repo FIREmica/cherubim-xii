@@ -1,0 +1,84 @@
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { randomUUID } from 'node:crypto';
+import { SQLiteStore } from '../persistence/store.js';
+import { KeyVault } from '../custody/vault.js';
+import { Custody, custodyPlan, type Certificate, type MissionGrant } from '../custody/engine.js';
+import { verifyLedger } from '../custody/verify.js';
+import type { Ledger } from '../custody/types.js';
+import { Memory, contentHash, type Lease, type Proposal } from '../memory/engine.js';
+import { AGENTS, identify } from '../core/registry.js';
+import { digest, verifySigned, type Signed } from '../genesis/model.js';
+import { verifyEvolutionEvidence, type EvolutionProof } from '../evolution/evidence.js';
+interface Config {rootPublic:string;humanPublic:string;certificate:Signed<Certificate>}
+export interface Keys {root:KeyVault;human:KeyVault;agents:Map<string,KeyVault>}
+interface Event {at:number;kind:string;reference:string}
+interface Meta {suspended:boolean;events:Event[];reviews:{id:string;patchHash:string;at:number;signature:Signed<{kind:string;id:string;patchHash:string;at:number}>}[]}
+export class ConsoleService {
+ readonly store:SQLiteStore;private config:Config|undefined;private settingUp=false;private stopped=false;
+ constructor(readonly directory:string){mkdirSync(directory,{recursive:true});this.store=new SQLiteStore(join(directory,'console.sqlite'));if(existsSync(join(directory,'public.json')))this.config=JSON.parse(readFileSync(join(directory,'public.json'),'utf8')) as Config;}
+ configured(){return !!this.config&&!this.settingUp;}
+ private custody(){if(!this.config)throw new Error('Sin configurar');return new Custody(this.store,'console-custody',this.config.rootPublic);}
+ private memory(){if(!this.config)throw new Error('Sin configurar');return new Memory(this.store,'console-memory',this.config.humanPublic);}
+ async setup(passphrase:string){
+  if(this.config||this.settingUp||passphrase.length<24||passphrase.length>128)throw new Error('Configuración denegada');this.settingUp=true;
+  try{
+   const root=KeyVault.create(join(this.directory,'root.pem'),passphrase),human=KeyVault.create(join(this.directory,'human.pem'),passphrase);
+   for(const agent of AGENTS)KeyVault.create(join(this.directory,agent.id+'.pem'),passphrase);
+   const certificate=root.signed<Certificate>({kind:'human-key',id:human.id,role:'human-supervisor',publicKey:human.publicKey,epoch:1,notBefore:Date.now()-1000,notAfter:Date.now()+86400000,globalUnits:128});
+   this.config={rootPublic:root.publicKey,humanPublic:human.publicKey,certificate};await this.custody().initialize(certificate);await this.memory().initialize();
+   await this.store.transact<Signed<Meta>,void>('console-meta',current=>{if(current)throw new Error('No sobrescribir');return{state:root.signed<Meta>({suspended:false,events:[{at:Date.now(),kind:'console.initialized',reference:'local'}],reviews:[]}),result:undefined};});
+   writeFileSync(join(this.directory,'public.json'),JSON.stringify(this.config)+'\n',{flag:'wx'});
+  }finally{this.settingUp=false;}
+ }
+ unlock(passphrase:string):Keys{
+  if(!this.config||this.settingUp||passphrase.length>128)throw new Error('Autenticación denegada');
+  const root=KeyVault.open(join(this.directory,'root.pem'),passphrase),human=KeyVault.open(join(this.directory,'human.pem'),passphrase);
+  if(root.publicKey!==this.config.rootPublic||human.publicKey!==this.config.humanPublic)throw new Error('Ancla incorrecta');
+  return{root,human,agents:new Map(AGENTS.map(a=>[a.id,KeyVault.open(join(this.directory,a.id+'.pem'),passphrase)]))};
+ }
+ private async meta(){const row=await this.store.read<Signed<Meta>>('console-meta');if(!row||!this.config)throw new Error('Estado no inicializado');verifySigned(row.state,this.config.rootPublic);return row.state;}
+ private async change(keys:Keys,kind:string,reference:string,fn:(m:Meta)=>void=()=>{}){
+  await this.store.transact<Signed<Meta>,void>('console-meta',row=>{if(!row||!this.config)throw new Error('Estado inválido');verifySigned(row.state,this.config.rootPublic);const m=row.state.payload;if(m.events.length>=256)throw new Error('Límite de consola');fn(m);m.events.push({at:Date.now(),kind,reference});return{state:keys.root.signed(m),result:undefined};});
+ }
+ async security(kind:string){await this.store.transact<{events:{kind:string;at:number}[]},void>('console-security',row=>({state:{events:[...(row?.state.events??[]).slice(-127),{kind,at:Date.now()}]},result:undefined}));}
+ private async active(){if(this.stopped||(await this.meta()).payload.suspended)throw new Error('Consola suspendida');}
+ private missionId(id:string){if(!/^MANIFESTACION-[A-Z0-9-]{1,40}$/.test(id))throw new Error('Identificador fuera de alcance');return 'CUSTODIA-'+id;}
+ private async ledger(){const row=await this.store.read<Ledger>('console-custody');if(!row||!this.config||!verifyLedger(row.state,this.config.rootPublic))throw new Error('Integridad de motor inválida');return row.state;}
+ private proposals(){const proof=JSON.parse(readFileSync('docs/evidence/EVOLUCION-0001.json','utf8')) as EvolutionProof;const key=readFileSync('docs/evidence/EVOLUCION_ROOT.public.pem','utf8');if(!verifyEvolutionEvidence(proof,key))throw new Error('Evidencia de evolución inválida');return Object.entries(proof.payload.state.candidates).map(([id,c])=>({id,status:c.status,patchHash:c.proposal.payload.patchHash,score:c.score,before:c.evaluation?.payload.before.correct,after:c.evaluation?.payload.after.correct,total:c.evaluation?.payload.after.total,source:'EVOLUCION-0001',historical:true}));}
+ async state(readOnly:boolean){
+  const ledger=await this.ledger(),meta=await this.meta(),memory=await this.memory().snapshot();
+  const missions=Object.values(ledger.missions).map(m=>({id:m.plan.id.replace(/^CUSTODIA-/,''),engineId:m.plan.id,status:m.status,route:m.plan.tasks.length===12?'all':'identity',outputs:m.outputs,grant:m.grant?{id:m.grant.payload.id,expiresAt:m.grant.payload.expiresAt}:null,metrics:m.metrics,resultDigest:digest(m.outputs)}));
+  return{role:readOnly?'observer':'supervisor',suspended:this.stopped||meta.payload.suspended,missions,agents:AGENTS.map(a=>({id:a.id,name:a.name,order:a.order,purpose:a.purpose,completed:missions.reduce((n,m)=>n+m.outputs.filter(o=>o.agentId===a.id).length,0),implementation:'synthetic-adapter',modelConnected:false})),memory:memory.records.filter(r=>!readOnly||r.scope==='collective').map(r=>({id:r.id,version:r.version,scope:r.scope,owner:r.owner,fact:r.fact,status:r.status,confidence:r.confidence,expiresAt:r.expiresAt,source:r.source.id})),proposals:this.proposals(),reviews:meta.payload.reviews.map(({signature:_signature,...r})=>r),approvals:missions.filter(m=>m.grant).map(m=>({missionId:m.id,...m.grant})),budget:{modelTokens:0,inferenceEnabled:false,phaseCeiling:1000,units:ledger.globalUnits,unitLimit:ledger.certificates[0]!.payload.globalUnits},audit:ledger.events,consoleAudit:meta.payload.events,securityAudit:(await this.store.read<{events:Event[]}>('console-security'))?.state.events??[],diagnostics:{integrity:true,sqlite:true,externalConnections:false,certificateExpiresAt:this.config!.certificate.payload.notAfter}};
+ }
+ async action(input:Record<string,unknown>,keys:Keys){
+  const kind=input['kind'];if(typeof kind!=='string')throw new TypeError('Acción inválida');
+  const allowed:Record<string,string[]>={create:['kind','id','route'],authorize:['kind','id'],execute:['kind','id'],cancel:['kind','id'],suspend:['kind'],recover:['kind'],'memory-propose':['kind','id','agentId','scope','shared','subject','state','impact'],'memory-admit':['kind','id'],review:['kind','id']};
+  if(!Object.hasOwn(allowed,kind)||Object.keys(input).some(k=>!allowed[kind]!.includes(k)))throw new TypeError('Acción fuera de alcance');
+  const id=typeof input['id']==='string'?input['id']:'';
+  if(kind==='suspend'){this.stopped=true;await this.change(keys,'console.suspended','human',m=>{m.suspended=true;});return;}
+  if(kind==='recover'){await this.ledger();await this.memory().snapshot();await this.change(keys,'console.recovered','human',m=>{m.suspended=false;});this.stopped=false;return;}
+  await this.active();const engine=this.custody();
+  if(kind==='create'){
+   if(!['all','identity'].includes(String(input['route']))||Object.keys((await this.ledger()).missions).length>=16)throw new Error('Límite de misión');await engine.create(custodyPlan(this.missionId(id),input['route'] as 'all'|'identity'));
+  }else if(kind==='authorize'){
+   const report=await engine.report(this.missionId(id));const now=Date.now(),cert=this.config!.certificate.payload;
+   await engine.authorize(keys.human.signed<MissionGrant>({kind:'mission-grant',id:'grant-'+randomUUID(),missionId:report.plan.id,planHash:digest(report.plan),keyId:keys.human.id,epoch:cert.epoch,issuedAt:now,expiresAt:Math.min(now+600000,cert.notAfter),maxUnits:report.plan.budget,agentUnits:1,nonce:randomUUID()}));
+  }else if(kind==='execute'){
+   for(let n=0;n<12;n++){await this.active();const step=await engine.step(this.missionId(id));if(['completada','cancelada'].includes(step.status))break;}
+  }else if(kind==='cancel')await engine.control(keys.human.signed({kind:'cancel-mission',missionId:this.missionId(id),keyId:keys.human.id,nonce:randomUUID()}));
+  else if(kind==='memory-propose'){
+   const agent=identify(input['agentId']);const scope=input['scope'];if(!['individual','collective'].includes(String(scope))||typeof input['shared']!=='boolean'||typeof input['subject']!=='string'||typeof input['state']!=='string'||!['blocked','none'].includes(String(input['impact'])))throw new TypeError('Memoria fuera de alcance');
+   const memory=this.memory(),lease=keys.human.signed<Lease>({kind:'memory-lease',storeId:'console-memory',agentId:agent.id,publicKey:keys.agents.get(agent.id)!.publicKey,missionId:'MANIFESTACION-UI',scopes:[scope as 'individual'|'collective'],expiresAt:Date.now()+3600000,nonce:randomUUID()});await memory.grant(lease);
+   await memory.propose(keys.agents.get(agent.id)!.signed<Proposal>({kind:'propose',leaseHash:digest(lease),nonce:randomUUID(),id,expectedVersion:0,scope:scope as 'individual'|'collective',readers:input['shared']?AGENTS.map(a=>a.id):[agent.id],fact:{subject:input['subject'],state:input['state'],impact:input['impact'] as 'blocked'|'none'},source:{id:'UI-HUMAN',digest:digest([id,input['subject'],input['state'],input['impact']])},expiresAt:Date.now()+1800000}));
+  }else if(kind==='memory-admit'){
+   const memory=this.memory(),r=(await memory.snapshot()).records.find(r=>r.id===id);if(!r)throw new Error('Registro desconocido');await memory.admin(keys.human.signed({kind:'admit',id:r.id,version:r.version,contentHash:contentHash(r),confidence:'verified',nonce:randomUUID()}));
+  }else if(kind==='review'){
+   const candidate=this.proposals().find(c=>c.id===id);if(!candidate)throw new Error('Propuesta desconocida');
+   await this.change(keys,'evolution.reviewed',id,m=>{const at=Date.now();m.reviews.push({id,patchHash:candidate.patchHash,at,signature:keys.human.signed({kind:'review-only-no-application',id,patchHash:candidate.patchHash,at})});});return;
+  }
+  await this.change(keys,'action.'+kind,id);
+ }
+ async evidence(keys:Keys){return keys.root.signed({schema:'CHX-MANIFESTATION-1',checkpoint:await this.custody().checkpoint(p=>keys.root.signed(p)),memory:keys.human.signed(await this.memory().snapshot()),meta:await this.meta(),humanPublic:this.config!.humanPublic,rootPublic:this.config!.rootPublic,security:(await this.store.read('console-security'))?.state??null,tokens:0});}
+ async close(){await this.store.close();}
+}
