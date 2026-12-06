@@ -42,3 +42,8 @@
   (ya fusionada al iniciar). EVOLUCION-0001 usa 0 tokens de inferencia; no repetir
   candidatos entregados ni aplicar automáticamente su parche al motor principal.
   Ver docs/EVOLUTION_REPORT.md. No fusionar PR CHX-005 ni iniciar CHX-006 sin orden.
+
+- CHX-006 autoriza consola local y exclusivamente el parche de alias con SHA256
+  e70aad3ed4c30d683ef53af112d893cefce8a40bd56ef5cecb12ef47cd3534ef. Ver
+  docs/MANIFESTATION_REPORT.md. No otros candidatos, LAN, servicios permanentes o IA
+  por inferencia. No fusionar PR CHX-006 ni iniciar CHX-007 sin nueva orden.

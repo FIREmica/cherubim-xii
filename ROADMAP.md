@@ -1,3 +1,9 @@
+# CHX-006 — Consola local
+
+Manifestación implementada en rama. Parche de alias específico autorizado incorporado.
+Ver docs/MANIFESTATION_REPORT.md. CHX-007 propuesta: revisión humana de interfaz,
+rotación explícita y evaluación más amplia. No autorizada ni iniciada. Historia abajo.
+
 # CHX-005 — ejecución supervisada
 
 Autorizada y ejecutada en feat/chx-005-evolucion, sin incorporar candidatos. Ver

@@ -1,3 +1,11 @@
+# Estado vigente — CHX-006
+
+Consola local ES/EN: `npm run build` y `npm run console`, luego
+http://127.0.0.1:3186. Crear una frase propia; no hay claves por defecto.
+[Guía e informe](docs/MANIFESTATION_REPORT.md) · [Arquitectura](docs/MANIFESTATION_ARCHITECTURE.md).
+Parche de alias autorizado incorporado; 92 pruebas de motor/API y 3 de navegador.
+0 inferencia, sin despliegues o servicios permanentes. Historia previa a continuación.
+
 # Estado vigente — CHX-005
 
 Autodesarrollo supervisado determinista: [informe](docs/EVOLUTION_REPORT.md) y

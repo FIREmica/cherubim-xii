@@ -62,3 +62,17 @@ test('reinicio conserva suspensión y misiones y exige nuevo desbloqueo humano',
   const s=await(await fetch(app.origin+'/api/state',{headers:{Cookie:cookie}})).json() as {suspended:boolean;missions:unknown[]};assert.equal(s.suspended,true);assert.equal(s.missions.length,1);await send('/api/action',{kind:'recover'},cookie,auth.csrf);
  }finally{await app.close();rmSync(folder,{recursive:true,force:true});}
 });
+test('evidencia protegida, cancelación, JSON inválido y caducidad de sesión fallan de forma cerrada',async t=>{
+ const f=await fixture();try{
+  const send=(path:string,body:unknown,cookie='',csrf='')=>fetch(f.origin+path,{method:'POST',headers:{Origin:f.origin,'Content-Type':'application/json',Cookie:cookie,'X-CSRF-Token':csrf},body:JSON.stringify(body)});
+  assert.equal((await send('/api/setup',{passphrase:'short'})).status,401);await send('/api/setup',{passphrase:password});assert.equal((await send('/api/setup',{passphrase:password})).status,401);
+  const r=await send('/api/login',{passphrase:password}),cookie=r.headers.get('set-cookie')!.split(';')[0]!,{csrf}=await r.json() as {csrf:string};
+  const malformed=await fetch(f.origin+'/api/action',{method:'POST',headers:{Origin:f.origin,'Content-Type':'application/json',Cookie:cookie,'X-CSRF-Token':csrf},body:'{'});assert.equal(malformed.status,400);
+  await send('/api/action',{kind:'create',id:'MANIFESTACION-CANCEL',route:'all'},cookie,csrf);await send('/api/action',{kind:'authorize',id:'MANIFESTACION-CANCEL'},cookie,csrf);await send('/api/action',{kind:'cancel',id:'MANIFESTACION-CANCEL'},cookie,csrf);
+  const evidence=await fetch(f.origin+'/api/evidence',{headers:{Cookie:cookie}});assert.equal(evidence.status,200);assert.ok(!(await evidence.text()).includes('PRIVATE KEY'));
+  await send('/api/action',{kind:'memory-propose',id:'private',agentId:'CHX-07',scope:'individual',shared:false,subject:'notice',state:'notice',impact:'none'},cookie,csrf);
+  const observer=await send('/api/login',{passphrase:password,readOnly:true}),oc=observer.headers.get('set-cookie')!.split(';')[0]!;
+  assert.equal((await fetch(f.origin+'/api/evidence',{headers:{Cookie:oc}})).status,403);const state=await(await fetch(f.origin+'/api/state',{headers:{Cookie:oc}})).json() as {memory:unknown[]};assert.equal(state.memory.length,0);
+  const now=Date.now(),clock=t.mock.method(Date,'now',()=>now+901000);assert.equal((await fetch(f.origin+'/api/state',{headers:{Cookie:cookie}})).status,401);clock.mock.restore();
+ }finally{await f.cleanup();}
+});

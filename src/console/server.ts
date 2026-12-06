@@ -36,7 +36,7 @@ export async function startConsole(options:{directory:string;port:number}){
    if(!session||session.expires<=Date.now()){sessions.delete(token);send(res,401,{error:'Sesión requerida / Session required'});return;}
    if(++session.requests>256){send(res,429,{error:'Límite de sesión / Session limit'});return;}
    if(req.method==='GET'&&path==='/api/state'){send(res,200,{...await service.state(session.readOnly),csrf:session.csrf});return;}
-   if(req.method==='GET'&&path==='/api/evidence'&&!session.readOnly&&session.keys){send(res,200,await service.evidence(session.keys));return;}
+   if(req.method==='GET'&&path==='/api/evidence'){if(session.readOnly||!session.keys){send(res,403,{error:'Permiso humano requerido / Human permission required'});return;}send(res,200,await service.evidence(session.keys));return;}
    if(req.method!=='POST'){send(res,405,{error:'Método denegado / Method denied'});return;}
    if(!equal(String(req.headers['x-csrf-token']??''),session.csrf)){await service.security('csrf.denied');send(res,403,{error:'CSRF denegado / CSRF denied'});return;}
    if(path==='/api/logout'){sessions.delete(token);res.setHeader('Set-Cookie','chx_session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0');send(res,200,{ok:true});return;}
