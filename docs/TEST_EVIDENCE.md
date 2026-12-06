@@ -1,3 +1,18 @@
+# CHX-004 — cierre 2026-12-06
+
+Instalación limpia `npm ci --ignore-scripts`; suite `npm run verify:postgres`: 71/71,
+cero omisiones/fallos, PostgreSQL detenido. npm audit: cero vulnerabilidades.
+RED/GREEN preservados en commits: memoria ausente → ACL/versiones; contentHash
+y propiedad; pretokenización/routing; verificador experimental independiente.
+Cobertura engine/efficiency/evidence: líneas 98.18%, ramas 88.43%, funciones 98.11%.
+engine ramas 90.80%; evidence ramas 78.05%, no se afirma cobertura total individual.
+Logs: evidence/memory-verify.txt, memory-coverage.txt, memory-audit.json.
+La primera suite de recuperación falló en un worker de persistence sin diagnóstico
+detallado; aislada pasó, repetición completa 58/58 y cierre limpio 71/71. No se
+atribuye una causa no demostrada. Sin checks remotos activados.
+Experimento firmado separado: 5 llamadas, 920 tokens, 2 errores semánticos de B;
+ningún fallo técnico. Las pruebas offline no gastan presupuesto de inferencia.
+
 # CHX-003: cierre 2026-12-06
 
 - `npm run verify:postgres`: 58/58, cero fallos u omisiones; PostgreSQL detenido.

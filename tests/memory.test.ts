@@ -94,3 +94,11 @@ test('memoria comparte contrato PostgreSQL local con persistencia y recuperació
   const resumed=new Memory(store,id,f.human.key);assert.equal((await resumed.query(f.agent.signed(f.query()))).length,1);
  }finally{await store.close();}
 });
+test('reapertura física SQLite recupera memoria validada sin reautorizar ni repetir propuestas',async()=>{
+ const folder=mkdtempSync(join(tmpdir(),'chx-memory-resume-')),path=join(folder,'state.sqlite');let store=new SQLiteStore(path);
+ try{
+  const f=await setup(store);await f.memory.propose(f.agent.signed(f.proposal()));await f.approve();const before=await f.memory.snapshot();
+  await store.close();store=new SQLiteStore(path);const resumed=new Memory(store,'memory',f.human.key);
+  assert.deepEqual((await resumed.snapshot()).records,before.records);assert.equal((await resumed.query(f.agent.signed(f.query()))).length,1);
+ }finally{await store.close();rmSync(folder,{recursive:true,force:true});}
+});

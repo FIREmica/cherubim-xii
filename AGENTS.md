@@ -32,3 +32,8 @@
 
 - CHX-003 autorizada expresamente: inferencia local gratuita bajo demanda, sin API paga.
   Ver docs/CONSCIENCIA_REPORT.md. No fusionar PRs ni iniciar CHX-004 sin nueva orden.
+
+- CHX-004 autorizada: memoria y evaluación local, techo total 5000 tokens; MEMORIA-0001
+  consumió 920. No reiniciar presupuesto ni repetir inferencia entregada. Consultar
+  docs/MEMORY_SYSTEM.md y docs/MEMORY_EFFICIENCY_REPORT.md. No fusionar la PR nueva
+  ni iniciar CHX-005 sin otra orden. Código determinista primero.

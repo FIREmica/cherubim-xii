@@ -93,5 +93,5 @@ async function main(){
   if(runError||!stopped||knownTokens+heldTokens>5000||rows.length!==9)process.exitCode=1;
  }finally{await store.close();}
 }
-if(existsSync(resolve('var/memoria-0001/phase.lock')))throw new Error('Fase real ya iniciada; verificar evidencia, no reiniciar presupuesto');
+if(existsSync(resolve('docs/evidence/MEMORIA-0001.json'))||existsSync(resolve('var/memoria-0001/phase.lock')))throw new Error('Fase real ya iniciada; verificar evidencia, no reiniciar presupuesto');
 main().catch(e=>{console.error(e instanceof Error?e.message:'Fallo');process.exitCode=1;});
