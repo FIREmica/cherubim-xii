@@ -10,7 +10,7 @@ export class Conscience {
  constructor(private readonly store:DocumentStore,private readonly id:string,private readonly root:string,private readonly provider:Provider){}
  async initialize(policy:Signed<Policy>):Promise<void>{
   verifySigned(policy,this.root);validatePolicy(policy.payload,this.root);
-  if(policy.payload.ledgerId!==this.id||policy.payload.provider!==this.provider.id||policy.payload.expiresAt<=Date.now())throw new Error('Politica fuera de alcance');
+  if(policy.payload.ledgerId!==this.id||policy.payload.provider!==this.provider.id||new URL(policy.payload.endpoint).origin!==new URL(this.provider.endpoint).origin||policy.payload.expiresAt<=Date.now())throw new Error('Politica fuera de alcance');
   await this.store.transact<State,void>(this.id,current=>{if(current)throw new Error('No sobrescribir ledger');
    const s:State={policy,missions:{},calls:{},nonces:[],suspended:false,events:[],stateHash:''};seal(s,'policy.initialized',digest(policy));return{state:s,result:undefined};});
  }
@@ -29,16 +29,16 @@ export class Conscience {
  }
  async control(command:Signed<Control>):Promise<void>{
   await this.change(s=>{verifySigned(command,s.policy.payload.authorityPublicKey);const c=command.payload,m=s.missions[c.missionId];
-   if(!m||!['cancel','complete'].includes(c.kind)||m.status!=='authorized'||s.nonces.includes(c.nonce)||!/^[A-Za-z0-9-]{1,80}$/.test(c.nonce))throw new Error('Control IA denegado');
-   s.nonces.push(c.nonce);m.status=c.kind==='cancel'?'cancelled':'completed';
+   if(!m||!['cancel','complete','recover'].includes(c.kind)||m.status!=='authorized'||s.nonces.includes(c.nonce)||!/^[A-Za-z0-9-]{1,80}$/.test(c.nonce))throw new Error('Control IA denegado');
+   s.nonces.push(c.nonce);m.status=c.kind==='complete'?'completed':'cancelled';if(c.kind==='recover')for(const receipt of Object.values(s.calls))if(receipt.missionId===c.missionId&&receipt.status==='reserved')receipt.status='indeterminate';
   });
   for(const [id,controller]of this.aborts)if(id.startsWith(command.payload.missionId+':'))controller.abort();
  }
- async infer(request:Request):Promise<Receipt>{
-  validateRequest(request);const hash=digest(request);
+ async infer(input:Request):Promise<Receipt>{
+  const request=structuredClone(input);validateRequest(request);const hash=digest(request);
   const reserved=await this.change(s=>{
    const p=s.policy.payload,m=s.missions[request.missionId];
-   if(s.suspended||!m||m.status!=='authorized'||m.grant.payload.expiresAt<=Date.now()||p.expiresAt<=Date.now()||!m.grant.payload.agents.includes(request.agentId))throw new Error('Inferencia sin autorizacion vigente');
+   if(new URL(p.endpoint).origin!==new URL(this.provider.endpoint).origin||p.provider!==this.provider.id||s.suspended||!m||m.status!=='authorized'||m.grant.payload.expiresAt<=Date.now()||p.expiresAt<=Date.now()||!m.grant.payload.agents.includes(request.agentId))throw new Error('Inferencia sin autorizacion vigente');
    const existing=s.calls[request.id];if(existing){if(existing.requestHash!==hash||existing.status==='reserved')throw new Error('Solicitud duplicada en vuelo o alterada');return{existing,p};}
    const all=Object.values(s.calls),missionCalls=all.filter(c=>c.missionId===request.missionId),agentCalls=all.filter(c=>c.agentId===request.agentId);
    const budget=p.maxInputTokens+p.maxOutputTokens;const total=(calls:Receipt[])=>calls.reduce((n,c)=>n+charged(c),0);
@@ -61,7 +61,7 @@ export class Conscience {
   }catch{/* Un recibo perdido conserva la reserva; nunca se repite automaticamente. */}
   finally{clearTimeout(timer);this.aborts.delete(key);}
   return this.change(s=>{
-   const c=s.calls[request.id]!,m=s.missions[request.missionId]!;
+   const c=s.calls[request.id]!,m=s.missions[request.missionId]!;if(c.status!=='reserved')return c;
    if(!response){c.status=m.status==='cancelled'?'cancelled':'indeterminate';return c;}
    const validUsage=[response.inputTokens,response.outputTokens].every(n=>Number.isSafeInteger(n)&&n>=0);
    if(!validUsage){c.status='indeterminate';s.suspended=true;return c;}

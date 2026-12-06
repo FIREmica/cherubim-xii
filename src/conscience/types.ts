@@ -6,11 +6,11 @@ export interface Reply {agentId:string;label:'urgent'|'routine';evidenceIds:stri
 export interface Usage {inputTokens:number;outputTokens:number}
 export interface ProviderRequest extends Request {model:string;system:string;maxInputTokens:number;maxOutputTokens:number}
 export interface ProviderResponse extends Usage {model:string;text:string;finishReason:string}
-export interface Provider {readonly id:Policy['provider'];generate(request:ProviderRequest,signal:AbortSignal):Promise<ProviderResponse>}
+export interface Provider {readonly id:Policy['provider'];readonly endpoint:string;generate(request:ProviderRequest,signal:AbortSignal):Promise<ProviderResponse>}
 export interface Receipt {id:string;missionId:string;agentId:string;requestHash:string;status:'reserved'|'completed'|'rejected'|'indeterminate'|'cancelled';reservedTokens:number;usage:Usage|null;output:Reply|null;outputDigest:string|null;model:string}
 export interface Mission {grant:Signed<Grant>;status:'authorized'|'cancelled'|'completed'}
 export interface Event {seq:number;kind:string;detail:string;previous:string;hash:string}
 export interface State {policy:Signed<Policy>;missions:Record<string,Mission>;calls:Record<string,Receipt>;nonces:string[];suspended:boolean;events:Event[];stateHash:string}
 export interface AIProof {schema:'CHX-AI-EVIDENCE-1';state:State}
 export type SignedAIProof=Signed<AIProof>;
-export interface Control {kind:'cancel'|'complete';missionId:string;nonce:string}
+export interface Control {kind:'cancel'|'complete'|'recover';missionId:string;nonce:string}

@@ -38,5 +38,5 @@ if not binary.exists():
             resolved=(binary/item.filename).resolve()
             if not resolved.is_relative_to(binary.resolve()): raise RuntimeError('Zip fuera de destino')
         archive.extractall(binary)
-(target/'download-receipt.json').write_text(json.dumps(receipt,indent=2)+'\n',encoding='utf-8')
+(target/'download-receipt.json').write_text(json.dumps(receipt,indent=2)+chr(10),encoding='utf-8')
 print(json.dumps({'runtimeTag':release['tag_name'],'servers':[str(p.relative_to(root)) for p in binary.rglob('llama-server.exe')]}),flush=True)
