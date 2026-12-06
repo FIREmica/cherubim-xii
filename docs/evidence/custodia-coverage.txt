@@ -1,0 +1,38 @@
+✔ coordinador usa el puerto SQLite con operaciones concurrentes e idempotentes (321.7559ms)
+✔ coordinador PostgreSQL real y restauración cruzada desde SQLite (1059.6092ms)
+✔ checkpoint CUSTODIA-0001 firmado, anclado, sin alteración ni rollback admitido (49.5516ms)
+✔ economía: referencia independiente recalcula bytes reales y conserva doce resultados (9.8289ms)
+✔ CUSTODIA: doce agentes, firma raíz, checkpoint independiente y restauración (243.1588ms)
+✔ firma inválida, replay, alcance y revocación durante ejecución (109.4868ms)
+✔ rotación y revocación de claves rechazan autoridad antigua sin autoautorización (128.3131ms)
+✔ presupuestos cancelan, selección mínima y métricas no inventan tokens (84.7901ms)
+✔ límite global, caducidad, caché reutilizable e invalidación firmada (538.5067ms)
+✔ conformidad SQLite: migración, rollback, concurrencia, reapertura y revisión (112.7616ms)
+✔ PostgreSQL rechaza destinos externos antes de conectar (0.5617ms)
+✔ dos conexiones SQLite al mismo archivo no bloquean el event loop entre sí (45.7238ms)
+✔ conformidad PostgreSQL local aislado (356.7018ms)
+✔ vault cifra claves, exige passphrase, no sobrescribe y separa raíz de supervisor (33.666ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1746.7513
+ℹ start of coverage report
+ℹ ---------------------------------------------------------------------
+ℹ file           | line % | branch % | funcs % | uncovered lines
+ℹ ---------------------------------------------------------------------
+ℹ dist           |        |          |         |
+ℹ  src           |        |          |         |
+ℹ   custody      |        |          |         |
+ℹ    engine.js   |  98.70 |    84.67 |  100.00 | 169-171
+ℹ    vault.js    | 100.00 |    81.82 |  100.00 |
+ℹ    verify.js   |  97.18 |    65.00 |  100.00 | 59-60
+ℹ   persistence  |        |          |         |
+ℹ    store.js    |  92.91 |    89.47 |  100.00 | 43-46 100-102 109-111
+ℹ ---------------------------------------------------------------------
+ℹ all files      |  96.85 |    82.45 |  100.00 |
+ℹ ---------------------------------------------------------------------
+ℹ end of coverage report

@@ -1,9 +1,10 @@
 # Propuesta de skills CHERUBIM XII
 
-Diseño realizado con Skill Creator disponible. **Son propuestas**, no skills instaladas
-ni activadas, y no agentes del producto. No se crearon hooks, servicios ni permisos.
-Una futura aprobación puede materializarlas en `.agents/skills/` de este repositorio;
-el runtime del motor no las importará. Ninguna skill sustituye una orden humana.
+Diseño inicial realizado con Skill Creator. CHX-002 autorizó y materializó estas ocho
+skills más cherubim-token-economy en `.agents/skills/`. Formato y criterios de activación
+validados; no se instala nada global ni se afirma autodetección probada en otra sesión.
+No son agentes del producto; el runtime no las importa. No crean hooks, servicios o
+permisos y ninguna skill sustituye una orden humana.
 
 | Skill | Responsabilidad | Activación | Límites |
 |---|---|---|---|

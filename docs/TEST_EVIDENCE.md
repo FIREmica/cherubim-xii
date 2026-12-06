@@ -1,5 +1,45 @@
 # Evidencia de pruebas CHX-001
 
+## CHX-002 — cierre vigente
+
+Se preserva abajo la evidencia histórica CHX-001. Cierre CUSTODIA: **43/43** pruebas,
+0 fallos y **0 omitidas**, mediante npm run verify:postgres. La ejecución incluyó las
+dos pruebas de PostgreSQL real. Transcripción: docs/evidence/custodia-verify.txt.
+Sin PostgreSQL, la suite omite explícitamente esas dos pruebas; no equivale al cierre.
+
+Instalación npm ci --ignore-scripts correcta (19 paquetes instalados, 20 auditados).
+Driver pg 8.23.1 y tipos fijados en lockfile. npm audit informó 0 vulnerabilidades.
+Skill Creator validó los nueve SKILL.md, con PyYAML 6.0.3 instalado solo en var.
+
+Cobertura focalizada del código CUSTODIA y puerto: líneas **96,85 %**, ramas **82,45 %**,
+funciones **100 %**. Ver docs/evidence/custodia-coverage.txt. No incluye el harness demo
+ni la CLI verificadora. Verificador tiene 65 % de ramas: no se afirma exhaustividad.
+La cobertura de regresión GÉNESIS quedó en 97,44 % líneas/87,19 % ramas/98,04 % funciones;
+esa medición posterior omitió PostgreSQL, cuya prueba completa está en el log anterior.
+
+| Garantía nueva | Evidencia |
+|---|---|
+| Puerto común y conformidad real | persistence.test.ts y custody-conformance.test.ts, ambos backends |
+| Rotación, revocación, autoridad separada | custody.test.ts, vault.test.ts y escenario 7 |
+| Presupuesto global/misión/agente y routing mínimo | custody.test.ts, certificados/concesiones firmados |
+| Contexto reducido sin perder resultados | custody-evidence.test.ts recalcula 123777/5701 bytes desde estado firmado |
+| Caché invalidable y deduplicación | custody.test.ts: caliente/fría, invalidación raíz y nonces |
+| Interrupción y recuperación | demo: proceso SQLite sale 73; conformidad: proceso PG sale sin COMMIT |
+| Restauración y antirollback con ancla | evidencia revisión152, rechazo mínimo153, restauración cruzada |
+| Claves cifradas y no sobrescritura | vault.test.ts: passphrase incorrecta, raíz distinta y creación exclusiva |
+
+Revisión independiente GÉNESIS: RED 55a415c/e80fac0 → GREEN 212e8f7 (PR #1, 29 pruebas).
+Persistencia: RED c9889e3 → GREEN 0eb31fc. Custodia: RED 1f3c490 → GREEN 451ec6c.
+Revisión de cierre: RED 6b9f118 → GREEN 271f4d1 (cola por archivo y vault), RED d086047
+→ GREEN 622b801 (resultado validado antes de COMMIT), RED 69f32d7 → GREEN a842559
+(cancelación atómica por retiro de clave). No se eliminó la secuencia RED/GREEN.
+
+La demo final contiene 8/8 escenarios; checkpoint independiente y comparación de bytes
+verificados. La suite no prueba modelos, PostgreSQL alojado, fallo de disco físico o CI
+remoto. PostgreSQL temporal fue detenido después de cada ejecución final.
+
+## CHX-001 — evidencia histórica
+
 Validación final local 2026-12-04. Node.js 24.15.0, npm 11.12.1, TypeScript 7.0.2,
 SQLite nativo 3.51.3. Sin dependencias de producción nuevas.
 

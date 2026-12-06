@@ -1,0 +1,54 @@
+# CHX-POL-001 — Economía permanente
+
+Máximo resultado verificable con consumo razonable mínimo. Política transversal desde
+CHX-002; no sustituye seguridad, pruebas ni calidad. Codex: informes incrementales,
+búsquedas dirigidas, fragmentos necesarios, sin releer evidencia ya registrada.
+Pruebas focalizadas durante cambios y suite completa al cerrar. ECC y Skill Creator
+bajo demanda. Un revisor independiente limitado al riesgo, sin agentes redundantes.
+Continuidad mediante checkpoint compacto; no reiniciar misiones completadas.
+
+## Implementado en CUSTODIA
+
+- Routing determinista: prueba integral de doce o misión mínima de identidad con uno.
+  No se afirma planificación semántica inteligente. La demostración exige los doce.
+- Presupuesto global firmado en certificado raíz y límites por misión y agente en
+  concesión; unidades deterministas de generación. Agotamiento/caducidad cancela.
+- Contexto estructurado mínimo: tarea y dependencias directas, sin todo el registro.
+- Memoria incremental: resultados/eventos confirmados; no repetir tareas confirmadas.
+- Caché de resultados sintéticos por versión de adaptador, tarea y hashes de entradas;
+  invalidación explícita firmada por raíz. No se reutiliza antes de verificar permisos.
+- Deduplicación por misión, concesión y nonce. Cero reintentos o deliberaciones ocultos.
+- Funciones deterministas preferidas; sin modelos, llamadas LLM o presupuesto monetario.
+
+Las unidades no miden CPU, tokens ni costo de validación: las verificaciones de
+seguridad pueden recalcular resultados. No se atribuye a la caché un ahorro de tokens.
+Persistencia confirma documentos pequeños completos (máximo 2 MB); no se afirma
+optimización de escritura incremental ni aptitud para memoria de gran escala.
+
+## Medición reproducible
+
+Referencia `reference-full-context-v1`: mismo fixture y doce outputs, contexto con
+registro, plan y resultados previos. Variante mínima: tarea y dependencias directas.
+Ambas se ejecutaron con caché fría y dieron digest
+6239a731a1f1bf22685fc318905680ebf1453ae25dd30c011283e5a77240da58.
+
+| Métrica | Resultado |
+|---|---:|
+| Referencia UTF-8 serializada | 123777 bytes |
+| Contexto mínimo | 5701 bytes |
+| Diferencia verificada | 118076 bytes |
+| Tokens de modelos consumidos | 0 (no hay proveedor) |
+| Tokens ahorrados | No medidos; null |
+
+`tests/custody-evidence.test.ts` recalcula independientemente los bytes desde la
+evidencia firmada y compara outputs. No se convierten bytes a tokens ni se inventan
+porcentajes. Estas cifras corresponden a este fixture, no a sesiones Codex completas.
+
+## Requisitos obligatorios futuros, sin activar
+
+Routing por complejidad, presupuestos de tokens global/misión/agente, tokenizer y
+proveedor versionados, memoria semántica incremental validada, caché con aislamiento
+por identidad/modelo/política, selección de modelos, límites de reintentos/deliberación
+y cancelación por agotamiento. Medir consumo del proveedor y ahorro contra referencia
+con igual calidad. No conectar IA, gastar ni ampliar permisos por esta política.
+La skill local cherubim-token-economy guía su aplicación; no añade un agente al motor.
