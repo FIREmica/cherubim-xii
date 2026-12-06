@@ -1,3 +1,14 @@
+# CHX-005 — cierre 2026-12-06
+
+Auditoría base PR #4 ya fusionada: 71/71. Candidato aislado: 78/78. Cierre rama:
+83/83 con PostgreSQL local aislado, cero omisiones/fallos. No son conjuntos idénticos.
+RED/GREEN: ciclo ausente; benchmark y memoria; recuperación restrictiva caducada;
+verificación independiente. Suspensión con disco fallido, firmas/replay, presupuesto
+global de intentos, rechazo de autoaprobación y memoria de aprendizaje cubiertos.
+Cobertura engine/benchmark/evidence: 95.90% líneas, 84.73% ramas, 100% funciones.
+Logs en evidence/evolution-*.txt; npm audit cero vulnerabilidades. Sin CI activado.
+Benchmark: base 9/12, útil 12/12, fixture regresivo 8/12. 0 inferencia real.
+
 # CHX-004 — cierre 2026-12-06
 
 Instalación limpia `npm ci --ignore-scripts`; suite `npm run verify:postgres`: 71/71,

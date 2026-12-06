@@ -1,0 +1,102 @@
+waiting for server to start.... done
+server started
+
+> cherubim-xii@0.1.0-alpha verify
+> npm run build && npm test
+
+
+> cherubim-xii@0.1.0-alpha build
+> tsc -p tsconfig.json
+
+
+> cherubim-xii@0.1.0-alpha test
+> node --test dist/tests/*.test.js
+
+✔ evidencia real CONSCIENCIA conserva firma raiz, tres respuestas y uso medido (10.4759ms)
+✔ respuesta o contador alterado invalida firma y no se admite otra autoridad (2.1435ms)
+✔ adaptadores locales rechazan endpoints externos, credenciales y redirecciones (2.6109ms)
+✔ llama.cpp usa schema estricto sin herramientas y preserva contadores del backend (38.3517ms)
+✔ Ollama conserva contadores y no transforma null en consumo cero (1.0612ms)
+✔ respuesta con tool_calls, HTTP fallido y tamaño excesivo se rechaza (2.7825ms)
+✔ tokenización local previa usa la misma plantilla, sin generar respuestas (2.5525ms)
+✔ modelo requiere firma y alcance; recibo estructurado conserva uso real e idempotencia (138.6427ms)
+✔ pretokenización sobre techo bloquea generación antes del efecto (86.4655ms)
+✔ reserva concurrente es unica; agotamiento impide llamadas antes de efectos (96.7811ms)
+✔ cancelacion persistente descarta respuesta tardia y no ejecuta herramientas (71.182ms)
+✔ fallo incierto mantiene presupuesto reservado; schema e identidad falsas se rechazan (194.319ms)
+✔ entrada de inyeccion se transporta como datos y la evidencia exige ancla raiz (72.2106ms)
+✔ politica firmada liga el endpoint real; recuperacion cancela sin repetir inferencia (117.2596ms)
+✔ request mutable no cambia texto o identidad despues de validar y reservar (57.1827ms)
+✔ contadores cero inconsistentes retienen reserva y caducidad evita efectos tardios (145.9513ms)
+✔ una respuesta posterior a caducidad se contabiliza pero no se acepta (58.9911ms)
+✔ coordinador usa el puerto SQLite con operaciones concurrentes e idempotentes (355.0767ms)
+✔ coordinador PostgreSQL real y restauración cruzada desde SQLite (1127.2951ms)
+✔ checkpoint CUSTODIA-0001 firmado, anclado, sin alteración ni rollback admitido (43.6534ms)
+✔ economía: referencia independiente recalcula bytes reales y conserva doce resultados (9.1816ms)
+✔ CUSTODIA: doce agentes, firma raíz, checkpoint independiente y restauración (271.2335ms)
+✔ firma inválida, replay, alcance y revocación durante ejecución (102.2856ms)
+✔ rotación y revocación de claves rechazan autoridad antigua sin autoautorización (134.9037ms)
+✔ presupuestos cancelan, selección mínima y métricas no inventan tokens (110.0714ms)
+✔ límite global, caducidad, caché reutilizable e invalidación firmada (542.3809ms)
+✔ código convencional resuelve sin llamadas y solo experimento permite comparación IA (65.625ms)
+✔ benchmark congela oráculo y verifica inglés, permisos, negativos y regresión solo de fixture (400.4134ms)
+✔ evolución prioriza y exige autorización humana antes del experimento y de incorporación (78.0839ms)
+✔ regresión, restauración incompleta y replay rechazan candidatos (170.9324ms)
+✔ alcance, presupuesto, suspensión y recuperación conservan límites sin reintentos (69.621ms)
+✔ corrupción de ledger y autoridad equivocada bloquean recuperación (43.0836ms)
+✔ aprendizaje requiere validación humana y referencia a memoria verificada de la evaluación (76.2949ms)
+✔ evolución conserva contrato PostgreSQL local (86.0358ms)
+✔ existen exactamente las doce identidades canónicas, únicas, en cuatro órdenes (3.0512ms)
+✔ cada contrato define propósito, responsabilidades, permisos, prohibiciones, estados y capacidades (0.4418ms)
+✔ identidades inválidas y núcleo rechazados (0.618ms)
+✔ políticas deniegan permisos desconocidos, sin concesión, ajenos y estado no listo (1.7223ms)
+✔ transiciones inválidas no modifican estado y ciclo válido funciona (0.4946ms)
+✔ suspensión global bloquea políticas, misiones y reactivación (0.6438ms)
+✔ misiones verificadas son propuestas inmutables y no conceden permisos (0.8219ms)
+✔ JSONL audita acciones relevantes sin copiar objetivos ni concesiones (7.8695ms)
+✔ fallo de auditoría impide cambio de estado y autorización (0.6157ms)
+✔ CLI diagnostica, lista doce agentes y rechaza comandos desconocidos (346.6799ms)
+✔ CLI separa preparar/autorizar/ejecutar, recupera y verifica evidencia reproducible sin red (2806.074ms)
+✔ CLI cancelación y revocación en otra invocación detienen el trabajo iniciado (1487.5009ms)
+✔ concesión transaccional recuperable aunque grant.json exista o desaparezca (984.0471ms)
+✔ evidencia versionada GENESIS-0001 es íntegra, completa y recalculable (18.7246ms)
+✔ verificador offline recalcula doce resultados y detecta evidencia alterada (160.2577ms)
+✔ una denegación de otra misión conserva verificabilidad de la cadena global (220.3113ms)
+✔ recuperación entre procesos después de salida abrupta y rollback de transacción inconclusa (489.0703ms)
+✔ supervisor cancela mientras el proceso ejecutor sigue vivo y este no confirma más tareas (215.1781ms)
+✔ dos procesos concurrentes confirman solo doce tareas y doce eventos (395.4233ms)
+✔ alterar estado de tarea o borrar mensaje no habilita continuar (169.2718ms)
+✔ GENESIS: doce contribuciones verificables, mensajes por dependencia e informe reproducible (164.2567ms)
+✔ denegacion por defecto, firma falsa, plan alterado y autoridad ajena (67.2617ms)
+✔ rechaza identidades inválidas, competencias ajenas, ciclos y tareas duplicadas (61.07ms)
+✔ cancelación persistente tras pasos iniciados impide todos los pasos posteriores (105.2703ms)
+✔ revocación persistente, replay de concesión/control y caducidad se rechazan (76.2233ms)
+✔ cancelación persistida no puede eludirse alterando estado, y caducidad detiene al alcanzar el límite temporal (141.1654ms)
+✔ límite firmado termina automáticamente y no permite reautorizar misión finalizada (62.524ms)
+✔ recuperación con nueva conexión y dos coordinadores conserva resultados únicos (161.5879ms)
+✔ integridad: alterar un evento, resultado o concesión impide continuar (207.5511ms)
+✔ evaluación real firmada reproduce A/B/C, presupuesto y procedencia de memoria (21.0065ms)
+✔ evidencia alterada no permite inventar consumo ni superioridad experimental (4.3638ms)
+✔ memoria autentica acceso, cuarentena, ACL, misión y revocación sin autoaprobación (98.9285ms)
+✔ normalización semántica acotada, deduplicación concurrente y separación de ámbitos (126.0653ms)
+✔ versionado, invalidación de caché y compactación impiden conocimiento obsoleto (140.6501ms)
+✔ caducidad, límites, contaminación e integridad deniegan sin ampliar permisos (53.7626ms)
+✔ otro agente no puede reemplazar una versión ni cambiar su ACL; admisión liga el contenido (58.9184ms)
+✔ caducidad real de conocimiento y caché bloquea reutilización; firma y ancla se mantienen al reabrir (61.8956ms)
+✔ memoria comparte contrato PostgreSQL local con persistencia y recuperación (108.3144ms)
+✔ reapertura física SQLite recupera memoria validada sin reautorizar ni repetir propuestas (65.1123ms)
+✔ conformidad SQLite: migración, rollback, concurrencia, reapertura y revisión (83.4598ms)
+✔ PostgreSQL rechaza destinos externos antes de conectar (0.5981ms)
+✔ dos conexiones SQLite al mismo archivo no bloquean el event loop entre sí (50.2479ms)
+✔ conformidad PostgreSQL local aislado (200.9097ms)
+✔ vault cifra claves, exige passphrase, no sobrescribe y separa raíz de supervisor (28.3315ms)
+ℹ tests 78
+ℹ suites 0
+ℹ pass 78
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7976.7183
+waiting for server to shut down.... done
+server stopped

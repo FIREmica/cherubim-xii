@@ -37,3 +37,8 @@
   consumió 920. No reiniciar presupuesto ni repetir inferencia entregada. Consultar
   docs/MEMORY_SYSTEM.md y docs/MEMORY_EFFICIENCY_REPORT.md. No fusionar la PR nueva
   ni iniciar CHX-005 sin otra orden. Código determinista primero.
+
+- CHX-005 autorizada: autodesarrollo supervisado, solo PR #4 autorizada para merge
+  (ya fusionada al iniciar). EVOLUCION-0001 usa 0 tokens de inferencia; no repetir
+  candidatos entregados ni aplicar automáticamente su parche al motor principal.
+  Ver docs/EVOLUTION_REPORT.md. No fusionar PR CHX-005 ni iniciar CHX-006 sin orden.

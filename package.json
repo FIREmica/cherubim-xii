@@ -19,7 +19,8 @@
     "verify:postgres": "pwsh -NoProfile -File scripts/verify-local.ps1",
     "consciencia:live": "node dist/src/conscience/demo.js",
     "consciencia:verify": "node dist/src/conscience/verify-cli.js",
-    "memoria:verify": "node dist/src/memory/verify-cli.js"
+    "memoria:verify": "node dist/src/memory/verify-cli.js",
+    "evolucion:verify": "node dist/src/evolution/verify-cli.js"
   },
   "devDependencies": {
     "@types/node": "24.19.4",
