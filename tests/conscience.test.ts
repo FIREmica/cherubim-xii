@@ -96,3 +96,19 @@ test('request mutable no cambia texto o identidad despues de validar y reservar'
  const f=await fixture({id:'llama-cpp',endpoint:'http://127.0.0.1:11435',async generate(r){captured=r;return{model:r.model,text:JSON.stringify({agentId:r.agentId,label:'urgent',evidenceIds:[r.evidence.id],summary:'ok'}),inputTokens:100,outputTokens:30,finishReason:'stop'};}});
  try{await f.engine.authorize(f.human.signed(f.grant));const input=structuredClone(f.request);const running=f.engine.infer(input);input.evidence.text='x'.repeat(2048);const receipt=await running;assert.equal(captured?.evidence.text,f.request.evidence.text);assert.equal(receipt.status,'completed');}finally{await f.cleanup();}
 });
+
+test('contadores cero inconsistentes retienen reserva y caducidad evita efectos tardios',async t=>{
+ const zero=await fixture({id:'llama-cpp',endpoint:'http://127.0.0.1:11435',async generate(r){return{model:r.model,text:JSON.stringify({agentId:r.agentId,label:'urgent',evidenceIds:[r.evidence.id],summary:'ok'}),inputTokens:0,outputTokens:0,finishReason:'stop'};}});
+ try{await zero.engine.authorize(zero.human.signed(zero.grant));assert.equal((await zero.engine.infer(zero.request)).status,'indeterminate');assert.equal((await zero.engine.report(zero.grant.missionId)).heldTokens,864);}finally{await zero.cleanup();}
+ const expired=await fixture();try{
+  await expired.engine.authorize(expired.human.signed(expired.grant));
+  const read=expired.store.read.bind(expired.store);
+  t.mock.method(expired.store,'read',async(id:string)=>{const row=await read(id);t.mock.method(Date,'now',()=>expired.grant.expiresAt+1);return row;});
+  const receipt=await expired.engine.infer(expired.request);assert.equal(expired.calls(),0);assert.equal(receipt.status,'cancelled');
+ }finally{t.mock.restoreAll();await expired.cleanup();}
+});
+test('una respuesta posterior a caducidad se contabiliza pero no se acepta',async t=>{
+ let expires=0;
+ const f=await fixture({id:'llama-cpp',endpoint:'http://127.0.0.1:11435',async generate(r){t.mock.method(Date,'now',()=>expires+1);return{model:r.model,text:JSON.stringify({agentId:r.agentId,label:'urgent',evidenceIds:[r.evidence.id],summary:'late'}),inputTokens:100,outputTokens:30,finishReason:'stop'};}});
+ try{expires=f.grant.expiresAt;await f.engine.authorize(f.human.signed(f.grant));const receipt=await f.engine.infer(f.request);assert.equal(receipt.status,'cancelled');assert.equal(receipt.output,null);assert.equal(receipt.usage?.inputTokens,100);}finally{t.mock.restoreAll();await f.cleanup();}
+});
