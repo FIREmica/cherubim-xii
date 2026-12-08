@@ -139,3 +139,14 @@ Evidencia seleccionada en `docs/evidence/COLLOQUIUM-0005-VALIDATION.json`,
 LF; no es una atestación externa. Suite repetida al corregir la carrera y añadir su
 control positivo; no se repitieron experimentos históricos. PostgreSQL/webs de tests
 quedan detenidos. No se ejecutó el piloto real preparado.
+
+## Observación posterior al piloto real
+
+0005 rechazado con 1053 tokens (857 entrada, 196 salida). Diagnóstico
+coverage-deficiency verificado; 525 bytes preservados sin truncar, sin
+exportar cuarentena. Propuesta SANADOR firmada y aprobada para evaluación
+futura únicamente. Aprendizaje EVOLUCIÓN aún no registrado en memoria.
+Cinco pilotos íntegros, 4562 tokens conocidos, reservas cero.
+Ver docs/evidence/COLLOQUIUM-0005-OBSERVED.json y
+docs/COLLOQUIUM_0006_PROTOCOL.md. No repetir el piloto ni interpretar
+las instrucciones históricas de inicio como permiso para reutilizarlo.
