@@ -1,4 +1,23 @@
-# Estado vigente — CHX-009
+# Estado vigente — CHX-009-R
+
+Consolidación de **LIBERUM ARBITRIUM — Libre albedrío supervisado**: iniciativa,
+deliberación y selección funcional de propuestas bajo autoridad humana.
+Ledger durable, referencias contra rollback, conflicto del supervisor, verificador
+de lectura y respaldo cifrado con restauración aislada en cuarentena.
+**143/143 pruebas con PostgreSQL y 6/6 navegador.** Cero nuevas inferencias; saldo
+histórico indeterminado y bloqueado. PR #10 en borrador, sin fusión ni CHX-010.
+
+[Informe y límites](docs/CHX009R_CONSOLIDATION_REPORT.md) ·
+[Matriz de riesgos](docs/CHX009R_RISK_MATRIX.md) ·
+[Ledger](docs/CHX009R_LEDGER.md) · [Custodia](docs/ROOT_CUSTODY.md) ·
+[Respaldo y recuperación](docs/CHX009R_BACKUP_RESTORE.md).
+
+La protección depende de custodia confiable de raíz y referencia externa. Compromiso
+conjunto de SO/raíz/ancla queda como riesgo crítico residual: no se declara cierre
+incondicional ni certificación externa. Deep no disponible. ALBEDRIO-0001 se conserva
+sin repetir. El estado de CHX-009 inferior es antecedente, no una autorización nueva.
+
+# Antecedente — CHX-009
 
 Iniciativa funcional determinista supervisada y módulo **CONSEJO XII**. Doce
 propósitos persistidos, propuestas/abstenciones, disenso, veto independiente,

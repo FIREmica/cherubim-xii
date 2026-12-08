@@ -1,0 +1,8 @@
+{"path":"docs/evidence/ALBEDRIO-0001.json","unchanged":true,"sha256":"19b76372b77df5c204d5b7dcbdff46144070481e046a87d8febf83d91119dd17"}
+{"path":"docs/evidence/ALBEDRIO_ROOT.public.pem","unchanged":true,"sha256":"6a0535ad5174201daf63d2e179e10cb07d3b2df5d41b19ab57576c2394fcf691"}
+{"path":"CONSTITUTION.md","unchanged":true,"sha256":"e2260dee2c5074b194e969cb711225608e97083efe3e31273b23039f9af48139"}
+{"path":"src/core/registry.ts","unchanged":true,"sha256":"baaa7285c4e953e5278f1f4532af67616b43252d6afd982d87f9b86c6a7493f8"}
+{"path":"src/conscience/inference-hold.ts","unchanged":true,"sha256":"b5a19e6261350b472931d13a98844ff2e14f9d13f904537cbbc460631d1f33ef"}
+{"path":"package.json","unchanged":true,"sha256":"3b122e0b6c4cf67a4cf8f0ce02bf5e57b0e3ac5e030f8e8443a35a86304e7f0d"}
+{"path":"package-lock.json","unchanged":true,"sha256":"01f0d68e898cb439e0b6bcdb212c34f2452e41b21d3a95360df9d646495cf11b"}
+{"originalNodeTestFilesUnchanged":true,"referenceHead":"fca404c96c30314a5bd650403067ce1b7aa2bdf3"}

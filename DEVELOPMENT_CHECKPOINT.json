@@ -1,17 +1,17 @@
 {
   "project": "CHERUBIM XII",
-  "order": "CHX-009 — LIBRE ALBEDRÍO SUPERVISADO",
+  "order": "CHX-009-R — CONSOLIDACIÓN VERIFICABLE",
   "date": "2026-12-07",
-  "status": "implementada y validada localmente; PR #10 borrador, sin fusión",
+  "status": "implementación técnica verificada; PR #10 borrador; cierre incondicional bloqueado por límites de custodia",
   "policy": "CHX-POL-001",
   "git": {
     "branch": "feat/chx-009-libre-albedrio",
     "base": "37525f15195c49e140d302c126ac28b689347e3b",
-    "implementationHead": "7f291d972b989958dfd49bf75e7dc65995f811f6",
-    "implementationShaScope": "Código y evidencias probados antes del cierre documental; SHA final en recibo local sin autorreferencia",
+    "implementationHead": null,
+    "implementationShaScope": "SHA final en .git/chx009r-delivery.json sin autorreferencia",
     "pullRequest": "https://github.com/FIREmica/cherubim-xii/pull/10",
-    "finalReceipt": ".git/chx009-delivery.json",
-    "repository": "private verificado al iniciar; revalidar al entregar"
+    "finalReceipt": ".git/chx009r-delivery.json",
+    "repository": "private, revalidar al entregar"
   },
   "implemented": [
     "Consejo determinista sobre DocumentStore, doce propósitos derivados y versionados",
@@ -19,18 +19,23 @@
     "Disenso, minoría, conflicto, puntuación explicada y veto independiente",
     "Concesiones humanas vinculadas a fuente, ciclo, plan y cola; worker revalida antes de ejecutar/publicar",
     "Memory individual/colectiva: cuarentena, admisión humana y consulta con ACL",
-    "Consola ES/EN, móvil y observador sin escritura"
+    "Consola ES/EN, móvil y observador sin escritura",
+    "Ledger append-only: reserva, intento, recibo, error, timeout, interrupción y conciliación humana",
+    "Referencias externas a SQL/restauración con recuperación por fronteras y rechazo de rollback",
+    "Conflicto firmado del supervisor y pruebas adversariales del Consejo",
+    "Respaldo AES-GCM y restauración aislada bloqueada sin claves privadas",
+    "Verificador de lectura y manifiesto de fuentes/resultados"
   ],
   "validation": {
     "originalTests": 110,
-    "postgres": "126/126, cero omisiones",
-    "browser": "6/6",
+    "postgres": "143/143, cero omisiones; conserva las 126 anteriores",
+    "browser": "6/6, incluye conflicto del supervisor",
     "typeScriptStrict": "aprobado",
     "npmCiIgnoreScripts": "aprobado",
     "npmAudit": "0 vulnerabilidades informadas",
-    "coverage": "Consejo/adaptador: 97,96% líneas; 87,21% ramas; 98,18% funciones",
-    "evidence": "docs/evidence/CHX009_VALIDATION.json",
-    "sourceManifest": "docs/evidence/CHX009_SOURCE_MANIFEST.json",
+    "coverage": "No usada como criterio de aceptación; no se afirma una medición nueva",
+    "evidence": "docs/evidence/CHX009R_VALIDATION.json",
+    "sourceManifest": "docs/evidence/CHX009R_SOURCE_MANIFEST.json",
     "temporaryServicesStopped": true
   },
   "experiment": {
@@ -53,7 +58,7 @@
     "inferenceBlocked": true,
     "codexSessionTokens": null
   },
-  "report": "docs/CHX009_ALBEDRIO_REPORT.md",
+  "report": "docs/CHX009R_CONSOLIDATION_REPORT.md",
   "limits": {
     "merge": false,
     "chx010": false,
@@ -65,8 +70,13 @@
     "automaticCodeApplication": false
   },
   "next": [
-    "Revisión humana de la PR #10 existente; no fusionar ni iniciar CHX-010",
-    "Reanudar desde este checkpoint y verificar evidencia offline; no repetir ALBEDRIO-0001",
-    "Mantener todas las restricciones y el presupuesto de inferencia bloqueado"
+    "Revisión humana de PR #10 existente, sin fusionar ni CHX-010",
+    "Verificar recibo SHA y evidencias offline; no repetir ALBEDRIO-0001",
+    "Mantener inferencia bloqueada, referencias bajo custodia y restauraciones en cuarentena"
+  ],
+  "residuals": [
+    "Compromiso conjunto de raíz/SO/ancla: impacto crítico fuera del modelo, no se declara cierre incondicional",
+    "Custodia física externa operativa no provisionada",
+    "Deep no disponible; consumo fallido histórico indeterminado"
   ]
 }

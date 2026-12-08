@@ -8,6 +8,7 @@ export interface DocumentStore {
   read<T>(id: string): Promise<Versioned<T> | undefined>;
   transact<T, R>(id: string, change: (current: Versioned<T> | undefined) => { state: T; result: R } | Promise<{ state: T; result: R }>): Promise<R>;
   close(): Promise<void>;
+  inspect?<T,R>(id:string,read:(current:Versioned<T>|undefined)=>R|Promise<R>):Promise<R>;
 }
 function encode(state: unknown): string {
   const body = JSON.stringify(state);
@@ -45,6 +46,15 @@ export class SQLiteStore extends Serial implements DocumentStore {
   private get<T>(id: string): Versioned<T> | undefined {
     const row = this.db.prepare('SELECT revision,body FROM documents WHERE id=?').get(id) as { revision: number; body: string } | undefined;
     return row ? { revision: row.revision, state: JSON.parse(row.body) as T } : undefined;
+  }
+  async inspect<T,R>(id:string,read:(current:Versioned<T>|undefined)=>R|Promise<R>):Promise<R>{
+    return this.serial(async()=>{this.db.exec('BEGIN IMMEDIATE');try{const result=await read(this.get<T>(id));this.db.exec('COMMIT');return result;}catch(error){this.db.exec('ROLLBACK');throw error;}});
+  }
+  async snapshotDocuments(check?:(rows:{id:string;revision:number;state:unknown}[])=>void):Promise<{id:string;revision:number;state:unknown}[]>{
+    return this.serial(async()=>{this.db.exec('BEGIN IMMEDIATE');try{const rows=this.db.prepare('SELECT id,revision,body FROM documents ORDER BY id').all() as {id:string;revision:number;body:string}[];const result=rows.map(r=>({id:r.id,revision:r.revision,state:JSON.parse(r.body) as unknown}));check?.(result);this.db.exec('COMMIT');return result;}catch(error){this.db.exec('ROLLBACK');throw error;}});
+  }
+  async restoreDocuments(rows:readonly {id:string;revision:number;state:unknown}[]):Promise<void>{
+    await this.serial(async()=>{this.db.exec('BEGIN IMMEDIATE');try{if((this.db.prepare('SELECT count(*) n FROM documents').get() as {n:number}).n!==0)throw new Error('Restaurar solo a almacenamiento vacío');for(const row of rows){if(!Number.isSafeInteger(row.revision)||row.revision<1)throw new Error('Revisión de respaldo inválida');this.db.prepare('INSERT INTO documents VALUES (?,?,?)').run(row.id,row.revision,encode(row.state));}this.db.exec('COMMIT');}catch(error){this.db.exec('ROLLBACK');throw error;}});
   }
   async transact<T, R>(id: string, change: (current: Versioned<T> | undefined) => { state: T; result: R } | Promise<{ state: T; result: R }>): Promise<R> {
     return this.serial(async () => {
@@ -86,6 +96,9 @@ export class PostgresStore implements DocumentStore {
   async read<T>(id: string): Promise<Versioned<T> | undefined> {
     const row = (await this.pool.query<{ revision: number; body: string }>('SELECT revision,body FROM chx_documents WHERE id=$1', [id])).rows[0];
     return row ? { revision: row.revision, state: JSON.parse(row.body) as T } : undefined;
+  }
+  async inspect<T,R>(id:string,read:(current:Versioned<T>|undefined)=>R|Promise<R>):Promise<R>{
+    const client=await this.pool.connect();try{await client.query('BEGIN');await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',[id]);const row=(await client.query<{revision:number;body:string}>('SELECT revision,body FROM chx_documents WHERE id=$1 FOR UPDATE',[id])).rows[0];const result=await read(row?{revision:row.revision,state:JSON.parse(row.body) as T}:undefined);await client.query('COMMIT');return result;}catch(error){await client.query('ROLLBACK');throw error;}finally{client.release();}
   }
   async transact<T, R>(id: string, change: (current: Versioned<T> | undefined) => { state: T; result: R } | Promise<{ state: T; result: R }>): Promise<R> {
     const client = await this.pool.connect();

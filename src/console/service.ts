@@ -1,3 +1,5 @@
+import {IntegrityStore} from '../persistence/integrity.js';
+import type {DocumentStore} from '../persistence/store.js';
 import {ConsoleCouncil} from './council.js';
 import type {Scenario,Cycle} from '../council/model.js';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -10,7 +12,7 @@ import { verifyLedger } from '../custody/verify.js';
 import type { Ledger } from '../custody/types.js';
 import { Memory, contentHash, type Lease, type Proposal } from '../memory/engine.js';
 import { AGENTS, identify } from '../core/registry.js';
-import { digest, verifySigned, type Signed } from '../genesis/model.js';
+import { digest, verifySigned, fingerprint, type Signed } from '../genesis/model.js';
 import { verifyEvolutionEvidence, type EvolutionProof } from '../evolution/evidence.js';
 import { readIncorporation } from './evidence.js';
 import {ConsoleOperation} from './operation.js';
@@ -21,12 +23,12 @@ export interface Keys {root:KeyVault;human:KeyVault;agents:Map<string,KeyVault>}
 interface Event {at:number;kind:string;reference:string}
 interface Meta {suspended:boolean;events:Event[];reviews:{id:string;patchHash:string;at:number;signature:Signed<{kind:string;id:string;patchHash:string;at:number}>}[]}
 export class ConsoleService {
- readonly store:SQLiteStore;private config:Config|undefined;private settingUp=false;private stopped=false;
+ private data:DocumentStore;get store(){return this.data;}private config:Config|undefined;private settingUp=false;private stopped=false;
  private operationController:ConsoleOperation|undefined;
  private councilController:ConsoleCouncil|undefined;
  private council(){if(!this.config)throw new Error('Configurar primero');return this.councilController??=new ConsoleCouncil(this.store,this.config.rootPublic,this.config.humanPublic,this.operation());}
  private operation(){if(!this.config)throw new Error('Configurar primero');return this.operationController??=new ConsoleOperation(this.store,this.directory,this.config.rootPublic);}
- constructor(readonly directory:string){mkdirSync(directory,{recursive:true});this.store=new SQLiteStore(join(directory,'console.sqlite'));if(existsSync(join(directory,'public.json')))this.config=JSON.parse(readFileSync(join(directory,'public.json'),'utf8')) as Config;}
+ constructor(readonly directory:string){mkdirSync(directory,{recursive:true});this.data=new SQLiteStore(join(directory,'console.sqlite'));if(existsSync(join(directory,'public.json'))){this.config=JSON.parse(readFileSync(join(directory,'public.json'),'utf8')) as Config;this.data=new IntegrityStore(this.data,join(directory,'integrity-reference'),fingerprint(this.config.rootPublic));}}
  configured(){return !!this.config&&!this.settingUp;}
  private custody(){if(!this.config)throw new Error('Sin configurar');return new Custody(this.store,'console-custody',this.config.rootPublic);}
  private memory(){if(!this.config)throw new Error('Sin configurar');return new Memory(this.store,'console-memory',this.config.humanPublic);}
@@ -36,13 +38,13 @@ export class ConsoleService {
    const root=KeyVault.create(join(this.directory,'root.pem'),passphrase),human=KeyVault.create(join(this.directory,'human.pem'),passphrase);
    for(const agent of AGENTS)KeyVault.create(join(this.directory,agent.id+'.pem'),passphrase);
    const certificate=root.signed<Certificate>({kind:'human-key',id:human.id,role:'human-supervisor',publicKey:human.publicKey,epoch:1,notBefore:Date.now()-1000,notAfter:Date.now()+86400000,globalUnits:128});
-   this.config={rootPublic:root.publicKey,humanPublic:human.publicKey,certificate};await this.custody().initialize(certificate);await this.memory().initialize();
+   this.config={rootPublic:root.publicKey,humanPublic:human.publicKey,certificate};this.data=new IntegrityStore(this.data,join(this.directory,'integrity-reference'),fingerprint(root.publicKey));await this.custody().initialize(certificate);await this.memory().initialize();
    await this.store.transact<Signed<Meta>,void>('console-meta',current=>{if(current)throw new Error('No sobrescribir');return{state:root.signed<Meta>({suspended:false,events:[{at:Date.now(),kind:'console.initialized',reference:'local'}],reviews:[]}),result:undefined};});
    writeFileSync(join(this.directory,'public.json'),JSON.stringify(this.config)+'\n',{flag:'wx'});
   }catch(error){this.config=undefined;throw error;}finally{this.settingUp=false;}
  }
  unlock(passphrase:string):Keys{
-  if(!this.config||this.settingUp||passphrase.length>128)throw new Error('Autenticación denegada');
+  if(existsSync(join(this.directory,'RESTORE_QUARANTINE.json'))||!this.config||this.settingUp||passphrase.length>128)throw new Error('Autenticación denegada');
   const root=KeyVault.open(join(this.directory,'root.pem'),passphrase),human=KeyVault.open(join(this.directory,'human.pem'),passphrase);
   if(root.publicKey!==this.config.rootPublic||human.publicKey!==this.config.humanPublic)throw new Error('Ancla incorrecta');
   return{root,human,agents:new Map(AGENTS.map(a=>[a.id,KeyVault.open(join(this.directory,a.id+'.pem'),passphrase)]))};
@@ -115,7 +117,7 @@ export class ConsoleService {
  }
  async action(input:Record<string,unknown>,keys:Keys){
   const kind=input['kind'];if(typeof kind!=='string')throw new TypeError('Acción inválida');
-  const allowed:Record<string,string[]>={'council-open':['kind'],'council-observe':['kind','id','scenario','strategy'],'council-authorize':['kind','id','proposalId'],'council-cancel':['kind','id'],'council-learn':['kind','id'],'council-admit':['kind','id'],create:['kind','id','route'],authorize:['kind','id'],execute:['kind','id'],cancel:['kind','id'],suspend:['kind'],recover:['kind'],'memory-propose':['kind','id','agentId','scope','shared','subject','state','impact'],'memory-admit':['kind','id'],review:['kind','id'],'operation-open':['kind'],'operation-propose':['kind','id','taskKind'],'operation-collective-propose':['kind','id','objective'],'operation-authorize':['kind','id'],'operation-start':['kind'],'operation-cancel':['kind','id'],'operation-stop':['kind'],'operation-resume':['kind'],'certificate-renew':['kind']};
+  const allowed:Record<string,string[]>={'council-conflict':['kind','id'],'council-open':['kind'],'council-observe':['kind','id','scenario','strategy'],'council-authorize':['kind','id','proposalId'],'council-cancel':['kind','id'],'council-learn':['kind','id'],'council-admit':['kind','id'],create:['kind','id','route'],authorize:['kind','id'],execute:['kind','id'],cancel:['kind','id'],suspend:['kind'],recover:['kind'],'memory-propose':['kind','id','agentId','scope','shared','subject','state','impact'],'memory-admit':['kind','id'],review:['kind','id'],'operation-open':['kind'],'operation-propose':['kind','id','taskKind'],'operation-collective-propose':['kind','id','objective'],'operation-authorize':['kind','id'],'operation-start':['kind'],'operation-cancel':['kind','id'],'operation-stop':['kind'],'operation-resume':['kind'],'certificate-renew':['kind']};
   if(!Object.hasOwn(allowed,kind)||Object.keys(input).some(k=>!allowed[kind]!.includes(k)))throw new TypeError('Acción fuera de alcance');
   const id=typeof input['id']==='string'?input['id']:'';
   if(kind==='suspend'){this.stopped=true;await this.operation().stop(keys);await this.change(keys,'console.suspended','human',m=>{m.suspended=true;});return;}
@@ -130,6 +132,7 @@ export class ConsoleService {
    const council=this.council();
    if(kind==='council-open')await council.open(keys,(await this.ledger()).certificates.at(-1)!);
    else if(kind==='council-observe')await council.observe(keys,id,String(input['scenario']) as 'real'|Scenario,String(input['strategy']) as Cycle['strategy']);
+   else if(kind==='council-conflict')await council.conflict(keys,id);
    else if(kind==='council-authorize')await council.authorize(keys,id,String(input['proposalId']));
    else if(kind==='council-cancel')await council.cancel(keys,id);
    else if(kind==='council-learn')await council.learn(keys,id);

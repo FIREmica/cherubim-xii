@@ -1,0 +1,36 @@
+{
+  "schema": "CHX009R-VALIDATION-1",
+  "date": "2026-12-07",
+  "postgres": {
+    "tests": 143,
+    "passed": 143,
+    "stopped": true,
+    "failed": 0,
+    "skipped": 0,
+    "isolated": true
+  },
+  "browser": {
+    "failed": 0,
+    "passed": 6,
+    "tests": 6
+  },
+  "originalTests": 126,
+  "additionalTests": 17,
+  "typeScriptStrict": "APROBADO",
+  "npmCiIgnoreScripts": "APROBADO",
+  "npmAuditVulnerabilities": 0,
+  "runtimeModelCalls": 0,
+  "additionalRuntimeTokens": 0,
+  "historicalKnownTokens": 1077,
+  "historicalFailedTokens": null,
+  "effectiveBalance": null,
+  "inferenceBlocked": true,
+  "temporaryListeners": [],
+  "projectTemporaryProcesses": [],
+  "deep": "INDETERMINADA: no disponible",
+  "unconditionalClosure": "BLOQUEADO: custodia externa y compromiso conjunto de raiz/SO/ancla",
+  "pr": 10,
+  "draft": true,
+  "merge": false,
+  "chx010": false
+}

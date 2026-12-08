@@ -1,6 +1,18 @@
 # Instrucciones permanentes — CHERUBIM XII
 
-## Orden vigente — CHX-009
+## Consolidación vigente — CHX-009-R
+
+- Autorizada la consolidación sobre PR #10 y feat/chx-009-libre-albedrio, HEAD inicial
+  fca404c96c30314a5bd650403067ce1b7aa2bdf3. No crear otra rama/PR ni modificar main.
+- Prioridades: ledger/reservas durables, referencias independientes contra rollback,
+  auditoría adversarial del Consejo, custodia y respaldo cifrado/restauración aislada.
+- Mantener 126 pruebas y evidencias de ALBEDRIO-0001 intactas; no repetir la demo.
+- Deep no disponible: no inventar informe. Clasificar hallazgos y mantener matriz
+  docs/CHX009R_RISK_MATRIX.md con pruebas de no recurrencia.
+- Cero inferencias, gastos y dependencias nuevas; solo claves/datos de prueba para
+  fallos, custodia y respaldos. No tocar claves operativas, fusionar o iniciar CHX-010.
+
+## Antecedente — CHX-009
 
 - Desarrollo completo autorizado de iniciativa funcional determinista supervisada,
   Consejo XII, propósitos derivados, veto y experimento ALBEDRIO-0001. Base

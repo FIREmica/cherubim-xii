@@ -19,7 +19,7 @@ export class ConsoleCouncil {
  async view(){
   if(!await this.store.read('console-council'))return null;
   const proof=await this.engine.snapshot(),memory=await this.memory.snapshot(),queue=await this.operation.current(),state=queue?await queue.snapshot():null;
-  return{proof,cycles:Object.values(proof.payload.cycles).map(c=>{const p=c.proposals.find(p=>p.status==='recommended');const job=p?state?.jobs[executionPlan(c.id,p).missionId]:undefined;const learningId=proof.payload.learning[c.id];return{cycle:c,cancelled:proof.payload.cancelled.includes(c.id),authorization:proof.payload.grants[c.id]??null,job:job??null,learning:learningId?memory.records.find(r=>r.id===learningId)??null:null};})};
+  return{proof,cycles:Object.values(proof.payload.cycles).map(c=>{const p=c.proposals.find(p=>p.status==='recommended');const job=p?state?.jobs[executionPlan(c.id,p).missionId]:undefined;const learningId=proof.payload.learning[c.id];return{cycle:c,supervisorConflict:proof.payload.supervisorConflicts?.[c.id]??null,cancelled:proof.payload.cancelled.includes(c.id),authorization:proof.payload.grants[c.id]??null,job:job??null,learning:learningId?memory.records.find(r=>r.id===learningId)??null:null};})};
  }
  async open(keys:Keys,certificate:Signed<Certificate>){
   if(!await this.store.read('console-council')){
@@ -58,6 +58,7 @@ export class ConsoleCouncil {
   await this.operation.authorize(keys,plan.missionId);
 
  }
+ async conflict(keys:Keys,id:string){await this.engine.declareConflict(keys.human.signed({kind:'supervisor-conflict',cycleId:id,reason:'personal-interest',nonce:randomUUID()}),p=>keys.root.signed(p));}
  async cancel(keys:Keys,id:string){
   const s=(await this.engine.snapshot()).payload,c=s.cycles[id];if(!c)throw new Error('Ciclo desconocido');
   const p=c.proposals.find(p=>p.status==='recommended'),q=await this.operation.current(),qs=q?await q.snapshot():null,job=p?qs?.jobs[executionPlan(id,p).missionId]:null;

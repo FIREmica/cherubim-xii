@@ -20,3 +20,12 @@ docs/evidence/chx008r-*.txt -text -whitespace
 docs/evidence/ALBEDRIO-0001.json -text whitespace=cr-at-eol
 docs/evidence/ALBEDRIO_ROOT.public.pem -text whitespace=cr-at-eol
 docs/evidence/chx009-*.txt -text -whitespace
+
+# CHX-009-R: recibos y logs mantienen bytes originales.
+docs/evidence/ACCOUNTING-0001.json -text whitespace=cr-at-eol
+docs/evidence/ACCOUNTING_REFERENCE.json -text whitespace=cr-at-eol
+docs/evidence/ACCOUNTING_ROOT.public.pem -text whitespace=cr-at-eol
+docs/evidence/ADVERSARIAL-0001.json -text whitespace=cr-at-eol
+docs/evidence/RESTORE-0001.json -text whitespace=cr-at-eol
+docs/evidence/RESTORE_ROOT.public.pem -text whitespace=cr-at-eol
+docs/evidence/chx009r-*.txt -text -whitespace

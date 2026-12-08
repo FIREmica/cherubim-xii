@@ -1,6 +1,7 @@
 import { identify } from '../core/registry.js';
 import { digest, fingerprint, verifySigned } from '../genesis/model.js';
 import type { Policy, Reply, Request, State, SignedAIProof } from './types.js';
+import {verifyAccounting} from './accounting.js';
 export function endpoint(value:string):URL {
  const u=new URL(value);
  if(u.protocol!=='http:'||u.hostname!=='127.0.0.1'||!['11434','11435'].includes(u.port)||u.username||u.password||u.search||u.hash||u.pathname!=='/')throw new Error('Solo proveedor local loopback aprobado');
@@ -38,7 +39,7 @@ export function verifyState(s:State,root:string):boolean {
    if(c.status==='completed'&&!c.output)return false;
    if(c.usage&&[c.usage.inputTokens,c.usage.outputTokens].some(n=>!Number.isSafeInteger(n)||n<0))return false;
   }
-  return s.events.length>0;
+  return s.events.length>0&&verifyAccounting(s);
  }catch{return false;}
 }
 export function verifyAIProof(proof:SignedAIProof,root:string):boolean {try{verifySigned(proof,root);return proof.payload.schema==='CHX-AI-EVIDENCE-1'&&verifyState(proof.payload.state,root);}catch{return false;}}

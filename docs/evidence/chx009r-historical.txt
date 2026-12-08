@@ -1,0 +1,22 @@
+
+> cherubim-xii@0.1.0-alpha council:verify
+> node dist/src/council/verify-cli.js
+
+{"verified":true,"experiment":"ALBEDRIO-0001","cycles":6,"individualDecisions":60,"realResults":2,"modelCalls":0,"inferenceTokens":0,"processesStopped":true,"rootFingerprint":"da1d12d5f1a734a244e9699f8b91e6b58cd4619e536bb3151948a6c8bbaf4490"}
+
+> cherubim-xii@0.1.0-alpha memoria:verify
+> node dist/src/memory/verify-cli.js
+
+{"verified":true,"rootFingerprint":"c5608788546a5e146ee92eabb23a6ec14b50d8f86f1f95596b7552d7318464a0","knownTokens":920,"ceiling":5000,"rows":9}
+
+> cherubim-xii@0.1.0-alpha evolucion:verify
+> node dist/src/evolution/verify-cli.js
+
+{"verified":true,"artifactsVerified":true,"rootFingerprint":"e68dbaa60dd68eeddd18a0577b299081dd8b0719f6e438a053df577639819082","tokens":0,"mainCandidateApplied":false}
+
+> cherubim-xii@0.1.0-alpha manifestacion:verify
+> node dist/src/console/verify-cli.js
+
+{"verified":true,"rootFingerprint":"35d233a3b724b7c1c51714236b1b6b7314bfdbbf8c2d3194b088e27265355f86","incorporation":true,"patchHash":"e70aad3ed4c30d683ef53af112d893cefce8a40bd56ef5cecb12ef47cd3534ef","tokens":0}
+{"verified":true,"rootFingerprint":"d9975e6d1362c94deb359ffbb22e81e44ec73ee38aa9ed662f94ea734435f935","events":11,"calls":3,"accepted":3,"knownTokens":590,"unknownUsage":false}
+{"verified":true,"revision":5,"events":3,"knownTokens":0,"heldTokens":40,"unknownCalls":1,"rootFingerprint":"416d12b4c13c487c8d39499159154002205a62d0afbeab6f301db2ad3c76e0d4"}

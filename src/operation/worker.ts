@@ -1,3 +1,5 @@
+import {IntegrityStore} from '../persistence/integrity.js';
+import {fingerprint} from '../genesis/model.js';
 import{readFileSync,realpathSync}from'node:fs';
 import{join,sep}from'node:path';
 import{randomUUID}from'node:crypto';
@@ -16,7 +18,7 @@ async function main(){
  let input='';for await(const chunk of process.stdin){input+=String(chunk);if(input.length>16384)throw new Error('Bootstrap excede límite');}const b=JSON.parse(input) as Bootstrap;
  const directory=realpathSync(b.directory);if(!directory.startsWith(realpathSync('var')+sep)||!['operation.sqlite','console.sqlite'].includes(b.database)||!/^[a-z0-9-]{1,64}$/.test(b.workerId)||!/^[a-zA-Z0-9-]{1,80}$/.test(b.queueId))throw new Error('Bootstrap fuera del proyecto');
  const root=readFileSync(join(directory,'operation-root.public.pem'),'utf8'),key=KeyVault.open(join(directory,'workers',b.workerId+'.pem'),b.passphrase);b.passphrase='';input='';
- const store=new SQLiteStore(join(directory,b.database)),queue=new OperationQueue(store,b.queueId,root,new FileStop(join(directory,'operation-stop',b.queueId)));
+ const raw=new SQLiteStore(join(directory,b.database)),store=b.database==='console.sqlite'?new IntegrityStore(raw,join(directory,'integrity-reference'),fingerprint(root)):raw,queue=new OperationQueue(store,b.queueId,root,new FileStop(join(directory,'operation-stop',b.queueId)));
  try{
  const initial=await queue.snapshot(),policy=initial.policy.payload;
  if(!initial.workers[b.workerId]||initial.workers[b.workerId]!.registration.payload.publicKey!==key.publicKey||!Number.isSafeInteger(b.holdMs??0)||(b.holdMs??0)<0||(b.holdMs??0)>2000||((b.holdMs??0)>0&&!policy.testMode))throw new Error('Trabajador no registrado o fallo no autorizado');
