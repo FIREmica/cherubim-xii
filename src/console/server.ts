@@ -41,7 +41,7 @@ export async function startConsole(options:{directory:string;port:number;colloqu
    if(!equal(String(req.headers['x-csrf-token']??''),session.csrf)){await service.security('csrf.denied');send(res,403,{error:'CSRF denegado / CSRF denied'});return;}
    if(path==='/api/logout'){sessions.delete(token);res.setHeader('Set-Cookie','chx_session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0');send(res,200,{ok:true});return;}
    if(path!=='/api/action'||session.readOnly||!session.keys){await service.security('permission.denied');send(res,403,{error:'Permiso humano requerido / Human permission required'});return;}
-   try{await service.action(body,session.keys);send(res,200,{ok:true});}catch(e){await service.security('action.denied');send(res,e instanceof TypeError?400:409,{error:'Operación rechazada por el motor / Operation rejected by engine'});}
+   try{const result=await service.action(body,session.keys);send(res,200,{ok:true,...result});}catch(e){await service.security('action.denied');send(res,e instanceof TypeError?400:409,{error:'Operación rechazada por el motor / Operation rejected by engine'});}
   }catch{if(!res.headersSent)send(res,503,{error:'Estado no disponible / State unavailable'});else res.end();}
  });
  server.requestTimeout=10000;server.headersTimeout=5000;server.maxHeadersCount=32;

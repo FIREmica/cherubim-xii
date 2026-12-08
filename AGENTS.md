@@ -1,6 +1,25 @@
 # Instrucciones permanentes — CHERUBIM XII
 
-## Cierre CHX-009-T — orden humana expresa del 8 de diciembre de 2026
+## Orden vigente — COLLOQUIUM-0005, 8 de diciembre de 2026
+
+- Nueva autorización de desarrollo desde main 0fe769dadbaecd7db53f8c3fca6c79e76e1ccd34,
+  PR #11 ya fusionada. Una rama feat/colloquium-0005-autocorreccion y una PR draft.
+  Main permanece intacta durante esta etapa; no fusionar sin otra orden.
+- Reutilizar LivePilot, ledger, firmas y Memory. Seis funciones deterministas:
+  ARQUITECTO, SABIO, MENSAJERO, JUSTICIA, SANADOR y EVOLUCIÓN; no seis inferencias.
+- Diagnóstico persistente, evidencia rechazada acotada en cuarentena, propuestas sin
+  aplicación automática y aprendizaje episódico sin admisión automática.
+- Cero inferencias reales durante desarrollo. Preparar piloto independiente0005,
+  Qwen1.5B existente, techo3000, una llamada, entrada1400/salida512/reserva1912.
+  Requiere nueva concesión humana criptográfica, no autorización de chat ni retry.
+- Conservar166 pruebas previas, siete de navegador y cuatro pilotos (3509 tokens,
+  reservas0). La causa/salida rechazada0004 sigue desconocida; no repetir ni inventar.
+- No CHX-010, integración comercial GitHub App, nuevas dependencias, APIs pagas,
+  modelos, descargas, servicios permanentes, despliegues ni presupuesto histórico nuevo.
+  No modificar claves reales ni utilizar USB defectuoso. Aplicar ECC y CHX-POL-001.
+- La pausa del apartado siguiente es antecedente sustituido solo por esta nueva orden.
+
+## Antecedente: cierre CHX-009-T — orden humana del 8 de diciembre de 2026
 
 - Orden: "registra todo y fusiona mañana seguimos". Registrar cuatro
   pilotos reales y fusionar exclusivamente PR #11 a main, desde el motor
