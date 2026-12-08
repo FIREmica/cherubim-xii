@@ -4,8 +4,8 @@ import { randomBytes, timingSafeEqual } from 'node:crypto';
 import { ConsoleService, type Keys } from './service.js';
 interface Session {csrf:string;expires:number;readOnly:boolean;keys:Keys|undefined;requests:number}
 const equal=(a:string,b:string)=>Buffer.byteLength(a)===Buffer.byteLength(b)&&timingSafeEqual(Buffer.from(a),Buffer.from(b));
-export async function startConsole(options:{directory:string;port:number}){
- const service=new ConsoleService(options.directory),sessions=new Map<string,Session>();let origin='',authFailures=0,authWindow=Date.now();
+export async function startConsole(options:{directory:string;port:number;colloquiumApiKey?:string}){
+ const service=new ConsoleService(options.directory,options.colloquiumApiKey),sessions=new Map<string,Session>();let origin='',authFailures=0,authWindow=Date.now();
  const send=(res:ServerResponse,status:number,value:unknown)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8'});res.end(JSON.stringify(value));};
  const server=createServer(async(req,res)=>{
   res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','no-referrer');res.setHeader('X-Frame-Options','DENY');res.setHeader('Cache-Control','no-store');res.setHeader('Permissions-Policy','camera=(), microphone=(), geolocation=()');

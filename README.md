@@ -194,3 +194,11 @@ Nueve skills locales guían desarrollo; el motor conserva independencia de Codex
 El verificador independiente y el mínimo de revisión están en AUDIT_INTEGRITY.md.
 La demo rechaza reiniciar un directorio existente; la evidencia firmada se verifica
 sin volver a ejecutarla. CHX-003 requiere nueva autorización. Ninguna PR se fusiona.
+
+### PRIMUM COLLOQUIUM - piloto Qwen local
+
+PR #11, desarrollo supervisado, sin fusión. Adaptador y ledger independientes
+probados con mocks; la generación real requiere una firma específica.
+En Windows: `node scripts/colloquium-local-runner.mjs --check` verifica
+offline los artefactos instalados; `--start` prepara una sesión temporal
+para autorización humana. Ver docs/CHX009T_LIVE_PILOT.md.

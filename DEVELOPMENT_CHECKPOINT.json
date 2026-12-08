@@ -1,11 +1,13 @@
 {
   "project": "CHERUBIM XII",
   "currentPhase": "CHX-009-T — PRIMUM COLLOQUIUM",
+  "activePullRequest": "https://github.com/FIREmica/cherubim-xii/pull/11",
+  "pilot": {"id":"COLLOQUIUM-0001","model":"qwen2.5-0.5b-instruct","implementation":"live adapter with mock validation","realCalls":0,"knownTokens":0,"grantRequired":true,"ceilingTokens":3000,"maxCalls":1,"maxInputTokens":1400,"maxOutputTokens":512,"historicalBudgetUnlocked":false,"liveTrialPending":true},
   "branch": "feat/chx-009t-primum-colloquium",
   "phaseAnchor": "94f7bb48dbabccaca74061b023ed9650a0d051e5",
   "order": "CHX-009-R — ACEPTACIÓN CONDICIONADA Y FUSIÓN",
   "date": "2026-12-07",
-  "status": "CHX-009-T: prototipo determinista verificado en Windows; pendiente revisión en PR borrador; inferencia real no implementada ni habilitada",
+  "status": "CHX-009-T: adaptador Qwen y piloto local aislado implementados y probados con mocks; PR #11 borrador; inferencia real pendiente de firma y prueba humana",
   "policy": "CHX-POL-001",
   "git": {
     "branch": "main",
@@ -34,7 +36,7 @@
     "originalTests": 110,
     "postgres": "146/146 históricas conservadas; no repetidas al fusionar árbol idéntico",
     "reconciliacion": "npm run verify: 139 aprobadas, 0 fallidas, 7 pruebas PostgreSQL omitidas; ALBEDRIO no repetido",
-    "chx009t": "Windows: 152/152 con PostgreSQL aislado, 0 omitidas; Playwright 7/7; 11/11 núcleo y consola; 2 regresiones nuevas",
+    "chx009t": "Windows: 158/158 con PostgreSQL aislado, 0 omitidas; Playwright 7/7; 6 pruebas piloto nuevas; lanzador comprobado offline",
     "browser": "6/6 históricas conservadas; no repetidas, sin cambios de UI",
     "typeScriptStrict": "aprobado",
     "npmCiIgnoreScripts": "aprobado en cierre anterior; sin cambios de dependencias",
@@ -77,7 +79,7 @@
     "chx009t": "desarrollo autorizado desde 94f7bb48dbabccaca74061b023ed9650a0d051e5"
   },
   "next": [
-    "Revisar PR borrador CHX-009-T; prototipo simulado solamente, falta integración real de proveedor y ledger de inferencia con nueva autorización específica",
+    "Revisar PR #11; ejecutar lanzador local a demanda y conceder autorización firmada específica para COLLOQUIUM-0001; prueba real pendiente, sin CHX-010",
     "Custodia física externa sigue pendiente; no utilizar el USB defectuoso ni exportar secretos",
     "Mantener inferencia y operaciones sensibles bloqueadas, riesgos raíz/SO/ancla y cuarentena; no CHX-010 ni activación de inferencia de CHX-009-T"
   ],

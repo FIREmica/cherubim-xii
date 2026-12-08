@@ -82,3 +82,10 @@ bloqueos sensibles se conservan. No se abre CHX-010 ni se despliega.
 Las evidencias CHX-009-R y ALBEDRIO-0001 permanecen intactas. El manifiesto
 CHX-009-R corresponde al cierre anclado en 94f7bb4, no al inventario de
 una fase nueva. No se regenera ni se reescribe para validar esta rama.
+## Continuación del piloto local
+
+El cierre simulado anterior se conserva como antecedente. La continuación
+implementa un adaptador local y un ledger independiente, verificados con
+mocks, 158/158 pruebas PostgreSQL y 7/7 navegador. La primera inferencia
+real permanece pendiente. Ver docs/CHX009T_LIVE_PILOT.md y el nuevo recibo
+CHX009T_LIVE_PILOT_VALIDATION.json. No se declara superioridad colectiva.

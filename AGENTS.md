@@ -6,12 +6,12 @@
   `94f7bb48dbabccaca74061b023ed9650a0d051e5`.
 - Rama de desarrollo: `feat/chx-009t-primum-colloquium`.
 - Una única PR en borrador al cerrar.
-- Implementación inicial exclusivamente determinista/simulada. No contactar modelos,
+- Implementación y pruebas de desarrollo exclusivamente deterministas/simuladas. No contactar modelos durante desarrollo,
   inferir, descargar pesos, usar APIs pagas ni activar servicios permanentes.
 - Presupuesto piloto independiente: 3000 tokens máximos, tres llamadas máximas,
   512 tokens de salida por llamada y cero reintentos automáticos.
 - Cualquier inferencia real requiere concesión humana específica posterior y un
-  registro firmado independiente. El presupuesto histórico no se desbloquea.
+  registro firmado independiente. El presupuesto histórico no se desbloquea. El piloto local implementado queda limitado a una llamada, 1400 tokens de entrada y 512 de salida; ejecutar solo desde la interfaz con firma humana específica y lanzador temporal verificado. No iniciar automáticamente.
 - No modificar la Constitución, las doce identidades, claves reales ni evidencias
   históricas. No utilizar el USB defectuoso.
 - La autorización de CHX-009-T no inicia CHX-010.
