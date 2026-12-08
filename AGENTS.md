@@ -1,6 +1,27 @@
 # Instrucciones permanentes — CHERUBIM XII
 
-## CHX-009-T — PRIMUM COLLOQUIUM autorizado
+## Cierre CHX-009-T — orden humana expresa del 8 de diciembre de 2026
+
+- Orden: "registra todo y fusiona mañana seguimos". Registrar cuatro
+  pilotos reales y fusionar exclusivamente PR #11 a main, desde el motor
+  probado en bc0b1cb786834d53671c44977f68dcb2052cdf46 más documentación
+  de cierre. Esta orden sustituye únicamente la prohibición anterior de
+  fusionar PR #11. No autoriza otras fusiones ni cambios de código.
+- Cierre experimental supervisado, no aceptación de calidad conversacional:
+  0001-0003 insuficientes; 0004 rechazado después del recibo, causa exacta
+  no conservada. 3509 tokens conocidos (3040 entrada, 469 salida), reservas
+  pendientes cero en estos cuatro pilotos. No altera el saldo histórico
+  indeterminado. Evidencias y anclas originales permanecen intactas.
+- Pausa: no iniciar COLLOQUIUM-0005, CHX-010, nueva inferencia, scheduler,
+  despliegue, descarga, servicio permanente o nuevas concesiones. Las cuatro
+  concesiones están consumidas; no reactivar ni reiniciar los ledgers.
+  Próxima sesión: diagnóstico de rechazos y propuesta de autocorrección
+  supervisada SANADOR/EVOLUCIÓN, solo bajo nueva autorización.
+- No interpretar los apartados históricos siguientes como instrucciones de
+  abrir o ejecutar pilotos que ya concluyeron. Conservar la Constitución,
+  claves, custodia física pendiente y evidencias de fases anteriores.
+
+## Antecedente — CHX-009-T — PRIMUM COLLOQUIUM autorizado
 
 - Continuación solicitada tras COLLOQUIUM-0003: preparar COLLOQUIUM-0004
   con descomposición determinista por ARQUITECTO y cuatro campos obligatorios

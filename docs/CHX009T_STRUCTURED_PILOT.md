@@ -56,3 +56,11 @@ módulo 12, COLLOQUIUM-0004. Firmar nueva autorización y ejecutar una vez.
 Evaluar respuesta completa, evidencia, veracidad, idioma y tokens frente a
 0003. Si falla, registrar el resultado; no reiniciar ledger ni reintentar.
 No se inicia CHX-010 ni se fusiona PR #11.
+
+## Resultado real y cierre
+
+COLLOQUIUM-0004: 1001 tokens (694 entrada, 307 salida), rechazado tras
+recibo, sin reservas pendientes. El motivo concreto y la salida rechazada
+no se conservaron. Ver docs/evidence/COLLOQUIUM-0004-OBSERVED.json.
+Cierre de los cuatro pilotos: docs/CHX009T_CLOSURE.md.
+No repetir el ensayo; continuidad en pausa.

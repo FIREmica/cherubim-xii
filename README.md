@@ -219,3 +219,9 @@ piloto. Ver docs/CHX009T_MODEL_COMPARISON.md.
 Tres pilotos reales conservados, 2508 tokens conocidos. Cuarta prueba con
 ARQUITECTO, SABIO, MENSAJERO y JUSTICIA; cuatro campos obligatorios, una
 llamada de Qwen 1.5B y una nueva firma. Ver docs/CHX009T_STRUCTURED_PILOT.md.
+### Cierre CHX-009-T
+
+Cuatro pilotos reales, 3509 tokens conocidos, calidad insuficiente;
+0004 rechazado con contabilidad íntegra. Cierre experimental supervisado
+autorizado para PR #11. Continuidad en pausa; COLLOQUIUM-0005 propuesto,
+no iniciado. Ver docs/CHX009T_CLOSURE.md.
