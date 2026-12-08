@@ -1,0 +1,79 @@
+{
+  "schema": "CHX009T-COLLOQUIUM-0003-OBSERVED-1",
+  "commit": "f80695ee0519b2934e5dbd4069a2cc9450561158",
+  "revision": 4,
+  "stateHash": "d79fff97bfe7c3500932e6e28d3b1dd1eed6a424546189ddb8d27213de0225e6",
+  "planHash": "741c7a1256b70cdce4a9ecf09125b284cfe5a094922b4ffe85297e9c6733e08f",
+  "receiptHash": "b22b6f2d06e4b866c9d24f3676482744091dcf26d307f1bdd666ecae47def26b",
+  "promptHash": "0f608b535b3600753b250a46dea05ab1d564b2c01cb7bfda1e7f834a1d634966",
+  "model": "qwen2.5-1.5b-instruct",
+  "modelSha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "question": "¿Quién eres, cuáles son las funciones de tus doce agentes, qué capacidades tienes actualmente y qué necesitas desarrollar para mejorar?",
+  "reply": {
+    "answer": "IDENTIDAD: MENSAJERO de CHERUBIM XII, responsable de coordinar las funciones de los doce agentes de CHERUBIM XII.",
+    "evidenceIds": [
+      "S1",
+      "S2",
+      "S3"
+    ]
+  },
+  "usage": {
+    "inputTokens": 716,
+    "outputTokens": 63
+  },
+  "knownTokens": 779,
+  "heldTokens": 0,
+  "quality": {
+    "status": "insufficient",
+    "sections": [
+      "IDENTIDAD"
+    ],
+    "requiredSections": 4,
+    "citations": true,
+    "rolesMentioned": 1,
+    "semanticTruthVerified": false
+  },
+  "rolesVerified": 12,
+  "comparison": {
+    "stateHash": "2205ad960313f913af82b68e6d3b6852ba8ef9ca45a230a58acad9a38499269f",
+    "receiptHash": "065ec93ba3fc20a4dc5512cafa4b3915ba0ccf68a712773660ae52a17f0e20c5",
+    "promptHash": "0f608b535b3600753b250a46dea05ab1d564b2c01cb7bfda1e7f834a1d634966",
+    "knownTokens": 767,
+    "sections": 1,
+    "citations": false
+  },
+  "sourceEvidence": "docs/evidence/COLLOQUIUM-0002-OBSERVED.json",
+  "sourceExcerptsUnchanged": true,
+  "baseline1StateHash": "07394d4c39ae56e07158d829cb13f5d744833f9aa48280754632ac864570df18",
+  "baseline2StateHash": "2205ad960313f913af82b68e6d3b6852ba8ef9ca45a230a58acad9a38499269f",
+  "integrityVerified": true,
+  "structuredPreparation": {
+    "sameModel": true,
+    "sameSources": true,
+    "requiredFields": [
+      {
+        "field": "identity",
+        "label": "IDENTIDAD",
+        "sourceId": "S1"
+      },
+      {
+        "field": "capabilities",
+        "label": "CAPACIDADES",
+        "sourceId": "S3"
+      },
+      {
+        "field": "limits",
+        "label": "LIMITES",
+        "sourceId": "S2"
+      },
+      {
+        "field": "nextStep",
+        "label": "SIGUIENTE",
+        "sourceId": "S3"
+      }
+    ],
+    "persisted": false,
+    "providerContact": false
+  },
+  "note": "Read-only observed local ledger, not an independently signed provider attestation."
+}

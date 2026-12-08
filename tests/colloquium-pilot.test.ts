@@ -7,7 +7,7 @@ import {SQLiteStore} from '../src/persistence/store.js';
 import {IntegrityStore} from '../src/persistence/integrity.js';
 import {KeyVault} from '../src/custody/vault.js';
 import {fingerprint} from '../src/genesis/model.js';
-import {LivePilot,makePilotPlan,pilotGrant,assessReply,PILOT_MODEL,PILOT_ENDPOINT,COMPARISON_MODEL,COMPARISON_MODEL_SHA} from '../src/colloquium/pilot.js';
+import {LivePilot,makePilotPlan,pilotGrant,assessReply,PILOT_MODEL,PILOT_ENDPOINT,COMPARISON_MODEL,COMPARISON_MODEL_SHA,parseStructuredReply} from '../src/colloquium/pilot.js';
 import {LocalConversationProvider,type ConversationProvider,type ConversationInput} from '../src/conscience/providers.js';
 import {requireReconciledBudget} from '../src/conscience/inference-hold.js';
 
@@ -175,4 +175,52 @@ test('a configured 0.5B runtime cannot tokenize or generate a 1.5B comparison re
  await assert.rejects(p.count(input,signal),/not configured for model/);
  await assert.rejects(p.chat(input,signal),/not configured for model/);
  assert.deepEqual(calls,[]);
+});
+const structuredResponse={identity:'Es un sistema de infraestructura local supervisado.',capabilities:'Administra contratos, colas persistentes y memoria autorizada.',limits:'No permite acciones externas sin autorización humana.',nextStep:'Evaluar las respuestas antes de conceder nuevas acciones.',evidenceIds:['S1','S2','S3']};
+
+test('ARQUITECTO decomposes the fourth pilot into required sections; one call and immutable prior ledgers',async()=>{
+ let calls=0;
+ await fixture(async({pilot,store,human,provider,authorize})=>{
+  const cp=new LivePilot(store,human.publicKey,provider,'chx009t-live-pilot-0002');
+  const cmp=new LivePilot(store,human.publicKey,provider,'chx009t-live-pilot-0003');
+  const sp=new LivePilot(store,human.publicKey,provider,'chx009t-live-pilot-0004');
+  await assert.rejects(sp.prepareStructured(),/Completed comparison baseline/);
+  await authorize();await pilot.run();
+  const plan2=await cp.prepareCoordinated();await cp.authorize(plan2,human.signed(pilotGrant(plan2,'STRUCT-2')));await cp.run();
+  const plan3=await cmp.prepareComparison();const grant3=human.signed(pilotGrant(plan3,'STRUCT-3'));await cmp.authorize(plan3,grant3);await cmp.run();
+  const ids=['chx009t-live-pilot','chx009t-live-pilot-0002','chx009t-live-pilot-0003'];
+  const prior=await Promise.all(ids.map(id=>store.read(id)));
+  const plan4=await sp.prepareStructured();assert.equal(plan4.model,plan3.model);assert.equal(plan4.question,plan3.question);assert.deepEqual(plan4.sources,plan3.sources);assert.deepEqual(plan4.coordination,plan3.coordination);assert.equal(plan4.input.responseShape,'sections-v1');
+  assert.equal(plan4.structured?.architect.agentId,'CHX-08');assert.equal(plan4.structured?.architect.tasks.length,4);
+  await assert.rejects(sp.authorize(plan3,grant3),/Invalid/);
+  const changed=structuredClone(plan4);changed.structured!.architect.tasks.pop();
+  await assert.rejects(sp.authorize(changed,human.signed(pilotGrant(changed,'ALTERED-4'))),/stale plan/);
+  await sp.authorize(plan4,human.signed(pilotGrant(plan4,'STRUCT-4')));
+  assert.equal(calls,3);
+  await sp.run();
+  const v=await sp.view();assert.equal(v.status,'completed');assert.equal(v.quality?.sections.length,4);assert.equal(v.quality?.status,'human-review-required');assert.equal(v.quality?.semanticTruthVerified,false);assert.equal(v.knownTokens,900);assert.equal(v.heldTokens,0);assert.equal(calls,4);
+  assert.deepEqual(v.accounting.map(e=>e.callId),Array(3).fill('COLLOQUIUM-0004-CALL-1'));
+  await assert.rejects(sp.run(),/not authorized/);
+  assert.deepEqual(await Promise.all(ids.map(id=>store.read(id))),prior);
+  const reopened=new LivePilot(store,human.publicKey,provider,'chx009t-live-pilot-0004');assert.deepEqual((await reopened.view()).reply,v.reply);
+ },{count:async()=>800,chat:async input=>{calls++;return {...result(),model:input.model,text:input.responseShape==='sections-v1'?JSON.stringify(structuredResponse):result().text};}});
+});
+
+test('JUSTICIA refuses missing, duplicate, empty or nested section labels and unknown references',()=>{
+ const ids=['S1','S2','S3'];
+ const reply=parseStructuredReply(JSON.stringify(structuredResponse),ids);
+ assert.equal(assessReply(reply).sections.length,4);
+ for(const bad of [{...structuredResponse,limits:undefined},{...structuredResponse,identity:''},{...structuredResponse,limits:structuredResponse.identity},{...structuredResponse,limits:'IDENTIDAD: Otra etiqueta inyectada en el campo.'},{...structuredResponse,evidenceIds:['S99']},{...structuredResponse,unexpected:true}]){
+  assert.throws(()=>parseStructuredReply(JSON.stringify(bad),ids));
+ }
+});
+
+test('structured provider requests all four mandatory fields, not a free-form answer',async(t)=>{
+ const input={...makePilotPlan(question).input,model:COMPARISON_MODEL,responseShape:'sections-v1' as const};
+ let body:Record<string,unknown>|undefined;
+ t.mock.method(globalThis,'fetch',async(_url:URL,options:RequestInit)=>{body=JSON.parse(String(options.body));return new Response(JSON.stringify({model:COMPARISON_MODEL,choices:[{message:{content:JSON.stringify(structuredResponse)},finish_reason:'stop'}],usage:{prompt_tokens:700,completion_tokens:140}}),{status:200});});
+ const provider=new LocalConversationProvider(PILOT_ENDPOINT,'a'.repeat(64),COMPARISON_MODEL);
+ await provider.chat(input,new AbortController().signal);
+ const format=body?.['response_format'] as {json_schema:{schema:{required:string[];additionalProperties:boolean}}};
+ assert.deepEqual(format.json_schema.schema.required,['identity','capabilities','limits','nextStep','evidenceIds']);assert.equal(format.json_schema.schema.additionalProperties,false);assert.equal(Object.hasOwn(body!,'tools'),false);
 });

@@ -2,6 +2,14 @@
 
 ## CHX-009-T — PRIMUM COLLOQUIUM autorizado
 
+- Continuación solicitada tras COLLOQUIUM-0003: preparar COLLOQUIUM-0004
+  con descomposición determinista por ARQUITECTO y cuatro campos obligatorios
+  en una única generación del mismo Qwen 1.5B. SABIO conserva las fuentes
+  congeladas; JUSTICIA valida estructura, no veracidad semántica.
+  Nueva concesión humana, techo 3000, reserva 1912, entrada 1400, salida 512,
+  cero reintentos. No sustituir firma, alterar pilotos previos ni activar
+  inferencia automáticamente. Sin CHX-010, despliegue, gastos o fusión.
+
 - Continuación solicitada por el supervisor tras COLLOQUIUM-0002: preparar
   COLLOQUIUM-0003 comparando el mismo prompt y fuentes congeladas con Qwen 1.5B.
   Se admite exclusivamente la descarga y comprobación del GGUF oficial fijado

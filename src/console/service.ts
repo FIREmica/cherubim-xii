@@ -34,6 +34,8 @@ export class ConsoleService {
  private pilotController:LivePilot|undefined;
  private coordinatedController:LivePilot|undefined;
  private comparisonController:LivePilot|undefined;
+ private structuredController:LivePilot|undefined;
+ private structured(){if(!this.config)throw new Error('Configurar primero');return this.structuredController??=new LivePilot(this.store,this.config.humanPublic,new LocalConversationProvider(PILOT_ENDPOINT,this.colloquiumApiKey,this.colloquiumModel),'chx009t-live-pilot-0004');}
  private comparison(){if(!this.config)throw new Error('Configurar primero');return this.comparisonController??=new LivePilot(this.store,this.config.humanPublic,new LocalConversationProvider(PILOT_ENDPOINT,this.colloquiumApiKey,this.colloquiumModel),'chx009t-live-pilot-0003');}
  private coordinated(){if(!this.config)throw new Error('Configurar primero');return this.coordinatedController??=new LivePilot(this.store,this.config.humanPublic,new LocalConversationProvider(PILOT_ENDPOINT,this.colloquiumApiKey,this.colloquiumModel),'chx009t-live-pilot-0002');}
  private pilot(){if(!this.config)throw new Error('Configurar primero');return this.pilotController??=new LivePilot(this.store,this.config.humanPublic,new LocalConversationProvider(PILOT_ENDPOINT,this.colloquiumApiKey,this.colloquiumModel));}
@@ -73,7 +75,7 @@ export class ConsoleService {
  async state(readOnly:boolean){
   const ledger=await this.ledger(),meta=await this.meta(),memory=await this.memory().snapshot();
   const operation=await this.operation().view();
-  const colloquium={...await this.colloquium().view(),pilot:await this.pilot().view(),coordinated:await this.coordinated().view(),comparison:await this.comparison().view()};
+  const colloquium={...await this.colloquium().view(),pilot:await this.pilot().view(),coordinated:await this.coordinated().view(),comparison:await this.comparison().view(),structured:await this.structured().view()};
   let liveTokens=0,liveEvidence=false;
   for(const [evidence,keyFile] of [
    ['CHX008-LIVE-0001.json','CHX008_LIVE_ROOT.public.pem'],
@@ -131,20 +133,27 @@ export class ConsoleService {
  }
  async action(input:Record<string,unknown>,keys:Keys){
   const kind=input['kind'];if(typeof kind!=='string')throw new TypeError('Acción inválida');
-  const allowed:Record<string,string[]>={'council-conflict':['kind','id'],'council-open':['kind'],'council-observe':['kind','id','scenario','strategy'],'council-authorize':['kind','id','proposalId'],'council-cancel':['kind','id'],'council-learn':['kind','id'],'council-admit':['kind','id'],create:['kind','id','route'],authorize:['kind','id'],execute:['kind','id'],cancel:['kind','id'],suspend:['kind'],recover:['kind'],'memory-propose':['kind','id','agentId','scope','shared','subject','state','impact'],'memory-admit':['kind','id'],review:['kind','id'],'operation-open':['kind'],'operation-propose':['kind','id','taskKind'],'operation-collective-propose':['kind','id','objective'],'operation-authorize':['kind','id'],'operation-start':['kind'],'operation-cancel':['kind','id'],'operation-stop':['kind'],'operation-resume':['kind'],'certificate-renew':['kind'],'colloquium-ask':['kind','question'],'colloquium-cancel':['kind'],'colloquium-propose':['kind','question'],'colloquium-authorize-real':['kind','nonce'],'colloquium-pilot-authorize':['kind','question','nonce'],'colloquium-pilot-run':['kind'],'colloquium-pilot-cancel':['kind'],'colloquium-coordinated-authorize':['kind','nonce'],'colloquium-coordinated-run':['kind'],'colloquium-coordinated-cancel':['kind'],'colloquium-comparison-authorize':['kind','nonce'],'colloquium-comparison-run':['kind'],'colloquium-comparison-cancel':['kind']};
+  const allowed:Record<string,string[]>={'council-conflict':['kind','id'],'council-open':['kind'],'council-observe':['kind','id','scenario','strategy'],'council-authorize':['kind','id','proposalId'],'council-cancel':['kind','id'],'council-learn':['kind','id'],'council-admit':['kind','id'],create:['kind','id','route'],authorize:['kind','id'],execute:['kind','id'],cancel:['kind','id'],suspend:['kind'],recover:['kind'],'memory-propose':['kind','id','agentId','scope','shared','subject','state','impact'],'memory-admit':['kind','id'],review:['kind','id'],'operation-open':['kind'],'operation-propose':['kind','id','taskKind'],'operation-collective-propose':['kind','id','objective'],'operation-authorize':['kind','id'],'operation-start':['kind'],'operation-cancel':['kind','id'],'operation-stop':['kind'],'operation-resume':['kind'],'certificate-renew':['kind'],'colloquium-ask':['kind','question'],'colloquium-cancel':['kind'],'colloquium-propose':['kind','question'],'colloquium-authorize-real':['kind','nonce'],'colloquium-pilot-authorize':['kind','question','nonce'],'colloquium-pilot-run':['kind'],'colloquium-pilot-cancel':['kind'],'colloquium-coordinated-authorize':['kind','nonce'],'colloquium-coordinated-run':['kind'],'colloquium-coordinated-cancel':['kind'],'colloquium-comparison-authorize':['kind','nonce'],'colloquium-comparison-run':['kind'],'colloquium-comparison-cancel':['kind'],'colloquium-structured-authorize':['kind','nonce'],'colloquium-structured-run':['kind'],'colloquium-structured-cancel':['kind']};
   if(!Object.hasOwn(allowed,kind)||Object.keys(input).some(k=>!allowed[kind]!.includes(k)))throw new TypeError('Acción fuera de alcance');
   const id=typeof input['id']==='string'?input['id']:'';
-  if(kind==='suspend'){this.stopped=true;await this.pilot().cancel(true);await this.coordinated().cancel(true);await this.comparison().cancel(true);await this.operation().stop(keys);await this.colloquium().suspend();await this.change(keys,'console.suspended','human',m=>{m.suspended=true;});return;}
-  if(kind==='recover'){await this.ledger();await this.memory().snapshot();await this.pilot().recover();await this.coordinated().recover();await this.comparison().recover();await this.colloquium().recover();await this.change(keys,'console.recovered','human',m=>{m.suspended=false;});this.stopped=false;return;}
+  if(kind==='suspend'){this.stopped=true;await this.pilot().cancel(true);await this.coordinated().cancel(true);await this.comparison().cancel(true);await this.structured().cancel(true);await this.operation().stop(keys);await this.colloquium().suspend();await this.change(keys,'console.suspended','human',m=>{m.suspended=true;});return;}
+  if(kind==='recover'){await this.ledger();await this.memory().snapshot();await this.pilot().recover();await this.coordinated().recover();await this.comparison().recover();await this.structured().recover();await this.colloquium().recover();await this.change(keys,'console.recovered','human',m=>{m.suspended=false;});this.stopped=false;return;}
   if(kind==='operation-stop'){await this.operation().stop(keys);await this.change(keys,'operation.stopped','human');return;}
   if(kind==='certificate-renew'){
    const cert=(await this.ledger()).certificates.at(-1)!.payload;const next={...cert,epoch:cert.epoch+1,notBefore:Date.now()-1000,notAfter:Date.now()+86400000};
    await this.custody().renew(keys.root.signed({kind:'renew-certificate',nonce:randomUUID(),certificate:keys.root.signed(next)}));await this.operation().renew(keys,next);await this.change(keys,'certificate.renewed','same-key-scope-budget');return;
   }
+  if(kind==='colloquium-structured-cancel'){await this.structured().cancel();await this.change(keys,kind,'human');return;}
   if(kind==='colloquium-comparison-cancel'){await this.comparison().cancel();await this.change(keys,kind,'human');return;}
   if(kind==='colloquium-coordinated-cancel'){await this.coordinated().cancel();await this.change(keys,kind,'human');return;}
   if(kind==='colloquium-pilot-cancel'){await this.pilot().cancel();await this.change(keys,kind,'human');return;}
   await this.active();const engine=this.custody();
+  if(kind==='colloquium-structured-authorize'){
+   if(typeof input['nonce']!=='string')throw new TypeError('Pilot nonce invalid');
+   const plan=await this.structured().prepareStructured();const grant=keys.human.signed(pilotGrant(plan,input['nonce']));
+   await this.structured().authorize(plan,grant);await this.change(keys,kind,grant.payload.planHash);return;
+  }
+  if(kind==='colloquium-structured-run'){await this.structured().run();await this.change(keys,kind,'COLLOQUIUM-0004');return;}
   if(kind==='colloquium-comparison-authorize'){
    if(typeof input['nonce']!=='string')throw new TypeError('Pilot nonce invalid');
    const plan=await this.comparison().prepareComparison();const grant=keys.human.signed(pilotGrant(plan,input['nonce']));
@@ -245,5 +254,5 @@ export class ConsoleService {
   await this.change(keys,'action.'+kind,id);
  }
  async evidence(keys:Keys){return keys.root.signed({schema:'CHX-MANIFESTATION-1',operation:(await this.operation().current())?await (await this.operation().current())!.snapshot():null,council:await this.council().view(),checkpoint:await this.custody().checkpoint(p=>keys.root.signed(p)),memory:keys.human.signed(await this.memory().snapshot()),meta:await this.meta(),humanPublic:this.config!.humanPublic,rootPublic:this.config!.rootPublic,security:(await this.store.read('console-security'))?.state??null,tokens:0});}
- async close(){await this.comparisonController?.close();await this.coordinatedController?.close();await this.pilotController?.close();await this.operationController?.close();await this.store.close();}
+ async close(){await this.structuredController?.close();await this.comparisonController?.close();await this.coordinatedController?.close();await this.pilotController?.close();await this.operationController?.close();await this.store.close();}
 }

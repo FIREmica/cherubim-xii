@@ -80,3 +80,10 @@ real de 1.5B, ni se ha generado su respuesta. Cerrar con Ctrl+C al terminar.
 
 No CHX-010, fusión, servicios permanentes, despliegues o gastos. Custodia
 externa y riesgos residuales históricos permanecen pendientes.
+
+## Resultado observado de COLLOQUIUM-0003
+
+779 tokens, una sección de cuatro, respuesta en español y citas válidas
+estructuralmente; calidad insuficiente. Ver COLLOQUIUM-0003-OBSERVED.json.
+El siguiente ensayo cambia prompt y esquema, no modelo. Ver
+docs/CHX009T_STRUCTURED_PILOT.md.

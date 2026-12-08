@@ -23,6 +23,10 @@ test('PRIMUM COLLOQUIUM: conversación simulada, cancelación y concesión real 
  expect(state.colloquium.coordinated.knownTokens).toBe(0);
  expect(state.colloquium.comparison.status).toBe('not-authorized');
  expect(state.colloquium.comparison.knownTokens).toBe(0);
+ expect(state.colloquium.structured.status).toBe('not-authorized');
+ expect(state.colloquium.structured.knownTokens).toBe(0);
+ await expect(page.getByRole('button',{name:'Firmar autorizacion COLLOQUIUM-0004'})).toBeDisabled();
+ await expect(page.getByRole('button',{name:'Ejecutar COLLOQUIUM-0004'})).toBeDisabled();
  await expect(page.getByRole('button',{name:'Firmar autorizacion COLLOQUIUM-0003'})).toBeDisabled();
  await expect(page.getByRole('button',{name:'Ejecutar COLLOQUIUM-0003'})).toBeDisabled();
  await expect(page.getByRole('button',{name:'Ejecutar una inferencia local'})).toBeDisabled();

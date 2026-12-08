@@ -214,3 +214,8 @@ Se conserva el resultado real de 0002 (767 tokens, insuficiente).
 Comparación controlada con Qwen 1.5B Q4_K_M verificado. Usar el lanzador
 local con --start-0003, tras cerrar el modelo anterior, y firmar un nuevo
 piloto. Ver docs/CHX009T_MODEL_COMPARISON.md.
+### COLLOQUIUM-0004
+
+Tres pilotos reales conservados, 2508 tokens conocidos. Cuarta prueba con
+ARQUITECTO, SABIO, MENSAJERO y JUSTICIA; cuatro campos obligatorios, una
+llamada de Qwen 1.5B y una nueva firma. Ver docs/CHX009T_STRUCTURED_PILOT.md.
