@@ -1,8 +1,10 @@
 # Operación de misiones colectivas (CHX-008)
 
-> **Estado de esta versión:** flujo determinista parcial. No hay proveedor de IA
-> conectado. No interpretar esta consola como inteligencia colectiva completada.
-> Véase [informe de CHX-008](./COLLECTIVE_INTELLIGENCE_REPORT.md).
+> **Estado vigente CHX-008-R:** operación determinista supervisada. Evidencia
+> histórica de IA verificada: 1.077 tokens conocidos. Nuevas inferencias bloqueadas
+> por consumo fallido sin conciliar; no hay modelo conectado al trabajador actual.
+> Véase [aceptación](./CHX008R_ACCEPTANCE_REPORT.md). No se demuestra autonomía
+> permanente ni superioridad colectiva.
 
 ## Inicio local
 

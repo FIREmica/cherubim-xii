@@ -1,0 +1,47 @@
+
+> cherubim-xii@0.1.0-alpha test:ui
+> playwright test
+
+[WebServer] (node:6796) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 5 tests using 1 worker
+
+(node:8676) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\ui\manifestation.spec.mjs:6:1 › MANIFESTACION-0001: creación, rechazo, autorización, ejecución y revisión desde interfaz (2.9s)
+  ok 2 tests\ui\manifestation.spec.mjs:23:1 › móvil inglés, observador sin escritura y sin desbordamiento horizontal (1.9s)
+  ok 3 tests\ui\manifestation.spec.mjs:30:1 › suspensión y recuperación explícita desde diagnóstico (1.2s)
+  ok 4 tests\ui\operation.spec.mjs:5:1 › CHX-007: ventana, autorización explícita, trabajador y parada desde consola (2.4s)
+  x  5 tests\ui\operation.spec.mjs:32:1 › CHX-008: objetivo natural genera plan revisable, autorización humana y worker local (4.3s)
+
+
+  1) tests\ui\operation.spec.mjs:32:1 › CHX-008: objetivo natural genera plan revisable, autorización humana y worker local 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "verified-live-evidence"
+    Received: "not-connected"
+
+      70 |     const job=state.operation.queue.jobs[missionId];
+      71 |     expect(job.result.collective.tasks).toHaveLength(3);
+    > 72 |     expect(job.result.collective.model.status).toBe('verified-live-evidence');
+         |                                                ^
+      73 |     expect(job.result.collective.model.provider).toBe('llama-cpp');
+      74 |     expect(job.result.collective.model.tokens).toBeGreaterThan(0);
+      75 |     expect(state.budget.inferenceEnabled).toBe(false);
+        at C:\CHERUBIM-XII.C\var\chx008r-acceptance\tests\ui\operation.spec.mjs:72:48
+
+    Error Context: output\playwright\artifacts\operation-CHX-008-objetivo-0a736-ación-humana-y-worker-local\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\playwright\artifacts\operation-CHX-008-objetivo-0a736-ación-humana-y-worker-local\trace.zip
+    Usage:
+
+        npx playwright show-trace output\playwright\artifacts\operation-CHX-008-objetivo-0a736-ación-humana-y-worker-local\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests\ui\operation.spec.mjs:32:1 › CHX-008: objetivo natural genera plan revisable, autorización humana y worker local 
+  4 passed (17.7s)

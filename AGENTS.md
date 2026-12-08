@@ -1,5 +1,26 @@
 # Instrucciones permanentes — CHERUBIM XII
 
+## Continuidad vigente — CHX-008-R, recuperación y aceptación final
+
+- Orden humana expresa del 07/12/2026: recuperar exclusivamente este repositorio,
+  conservar cambios locales, sincronizar main por fast-forward y revisar PR #9
+  en entorno aislado. Las PR #7 y #8 ya estaban fusionadas al comprobar GitHub.
+- Rama de entrega: feat/chx-008-consolidacion; continuar la PR #9 existente,
+  en borrador. No crear otra PR, fusionar ni iniciar CHX-009.
+- Nuevas inferencias bloqueadas: 1.077 tokens históricos conocidos, consumo fallido
+  sin conciliar y saldo efectivo desconocido. No reiniciar presupuesto ni usar
+  1.923 como saldo disponible. No activar proveedor mediante variables de entorno.
+- Verificar llama.cpp Windows con integridad y --version, sin cargar modelo ni
+  generar texto. Trabajadores actuales exclusivamente deterministas; la evidencia
+  histórica de IA no significa modelo conectado a una misión actual.
+- Mantener detenidos los servicios temporales al cerrar. Sin servicios permanentes,
+  schedulers, LAN, despliegues ni conexión a otros proyectos.
+- Consultar docs/CHX008R_ACCEPTANCE_REPORT.md, docs/CHX008_AUDIT_REPORT.md y el
+  checkpoint. Los límites de fases anteriores de abajo conservan su historia;
+  esta orden autoriza únicamente su recuperación y aceptación descritas aquí.
+
+## Reglas permanentes e historia de autorizaciones
+
 - Este repositorio es independiente de Victoriosas Autopilot. No aplicar protocolos
   comerciales, tiendas, schedulers ni infraestructura de otros proyectos.
 - Mantener español como idioma de documentación e interfaz y TypeScript estricto.

@@ -1,0 +1,15 @@
+✔ OPERACION-0001 conserva bytes firmados y verifica jobs estáticos sin progreso CHX-008 (159.5759ms)
+✔ cola deniega autoautorización, scope y grant vencido; claim único y resultado idempotente (107.0924ms)
+✔ heartbeat no revive lease vencido; nuevo fence rechaza al trabajador anterior (76.7861ms)
+✔ cancelación, emergencia y presupuesto sobreviven a nuevo coordinador (82.6307ms)
+✔ lectura no sintética solo acepta documentos permitidos y publicación exacta (43.4869ms)
+✔ objetivo colectivo no reconocido queda en revisión y no puede recibir autorización (49.3887ms)
+﹣ cola comparte contrato PostgreSQL local aislado (0.1587ms) # SKIP
+ℹ tests 7
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 584.6179

@@ -9,3 +9,8 @@ docs/evidence/alias-expanded-tests.txt -text
 # CHX-007: preservar evidencia y huella de la clave original.
 docs/evidence/OPERACION-0001.json -text
 docs/evidence/OPERACION_ROOT.public.pem -text
+
+# Aceptación CHX-008-R: hashes de archivos y logs locales conservan sus bytes.
+docs/AUDIT_20261207.md -text
+docs/evidence/CHX008R_*.json -text
+docs/evidence/chx008r-*.txt -text

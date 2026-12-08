@@ -1,61 +1,55 @@
 {
   "project": "CHERUBIM XII",
-  "order": "CHX-008-R - CONSOLIDACIÓN OPERATIVA",
-  "date": "2026-12-06",
-  "status": "CHX-008-R auditada; PR #9 borrador, sin fusión",
+  "order": "CHX-008-R — RECUPERACIÓN Y ACEPTACIÓN FINAL",
+  "date": "2026-12-07",
+  "status": "aceptación técnica local determinista aprobada; inferencia bloqueada; PR #9 borrador sin fusión",
+  "policy": "CHX-POL-001",
   "git": {
     "branch": "feat/chx-008-consolidacion",
-    "base": "9e02c425bfec45516cf36630f80b5297b1361096",
-    "originMain": "9e02c425bfec45516cf36630f80b5297b1361096",
-    "pullRequest": 9,
-    "implementationHead": "3b24a43",
-    "implementationRemoteHead": "3b24a43",
-    "remoteRepository": "private"
+    "reviewedBase": "d0285ff5bf427f564c18f85a2b6ee37551a8f65e",
+    "main": "9e02c425bfec45516cf36630f80b5297b1361096",
+    "mainUpdate": "fast-forward desde 69088eca902e9f0c240d1f66a662a4d68097714b",
+    "pullRequest": "https://github.com/FIREmica/cherubim-xii/pull/9",
+    "repository": "private verificado al recuperar; volver a comprobar al entregar",
+    "finalDeliveryReceipt": ".git/chx008r-delivery.json",
+    "validatedSource": "docs/evidence/CHX008R_VALIDATED_SOURCE.json"
   },
-  "implemented": [
-    "Planificacion determinista de diagnosis, conocimiento e ingenieria; objetivos desconocidos bloqueados",
-    "Registro cerrado de diez herramientas locales, permisos por identidad, limites y auditoria por hashes",
-    "Ejecucion en trabajador independiente, colaboracion acotada y resultados deterministas verificables",
-    "Formulario de objetivos, revision humana y panel ES/EN",
-    "Proveedor Qwen/llama.cpp compartido bajo Conscience en el trabajador",
-    "Progreso persistido por tarea y agente",
-    "Cuarentena y admisión humana de conocimiento",
-    "Propuesta de ingeniería validada sintácticamente en aislamiento",
-    "Cinco pruebas PostgreSQL ejecutadas contra un contenedor local aislado"
-  ],
-  "verification": {
-    "build": "passed",
-    "focusedNodeTests": "10 passed, 1 skipped (PostgreSQL aislado)",
-    "fullVerify": "107 total: 102 passed, 5 skipped without PostgreSQL",
-    "postgresVerify": "106 passed in the isolated run before the consolidated live-evidence test; 107/107 expected with the current suite",
-    "consoleBrowser": "5 passed; one real diagnosis mission, unknown-goal denial, human authorization, EN/mobile and shutdown",
-    "realInferenceTokens": "1077 known (514 prior + 563 consolidation)",
-    "unknownFailedAttemptTokens": "not reconciliable from missing receipts; excluded, not estimated",
-    "provider": "llama-cpp loopback, verified evidence",
-    "liveProvider": "verified CHX008-CONSOLIDATION-LIVE-0001: 3 calls, 563 known tokens, server stopped",
-    "knowledgeAdmission": "CHX008-LIVE-KNOWLEDGE-0001 reviewed collective record, 0 inference tokens",
-    "consoleMissionRoutes": "A/B/C deterministic routes completed; reports test-cleaned",
-    "knowledgeAndEngineeringBrowserRuns": "deterministic routes completed through UI; no validated memory admission or isolated patch",
-    "modelServer": "not started"
+  "validation": {
+    "isolatedDirectory": "var/chx008r-acceptance",
+    "originalPostgres": "107/107, cero omisiones",
+    "finalPostgres": "110/110, cero omisiones",
+    "browser": "5/5, cero inferencia; escritorio ES, móvil EN, observador, parada y recuperación",
+    "npmCiIgnoreScripts": "aprobado en copia aislada",
+    "npmAudit": "cero vulnerabilidades informadas",
+    "typeScriptStrict": "aprobado",
+    "windowsRuntime": "build 13024 / 2ed8d0971; 51 ejecutables/DLL verificados; --version sin cargar modelo",
+    "originalOperationEvidence": "verificada; firma y bytes originales intactos",
+    "evidence": "docs/evidence/CHX008R_ACCEPTANCE.json",
+    "testServicesStopped": true
   },
-  "blockingGaps": [
-    "PostgreSQL was verified with Docker; no permanent cluster is retained",
-    "Knowledge admission remains human-mediated and is not autonomous",
-    "Engineering patch remains proposed and not applied",
-    "Failed attempts without signed receipts cannot be assigned a known token count"
-  ],
-  "next": [
-    "Retain report and audit evidence only",
-    "Update PR #9 with final audit findings",
-    "Verify local/remote SHAs and private repository visibility",
-    "Do not merge or start CHX-009"
-  ],
+  "budget": {
+    "phaseCeiling": 3000,
+    "knownHistoricalTokens": 1077,
+    "unknownFailedAttemptTokens": null,
+    "effectiveRemainingTokens": null,
+    "inferenceBlocked": true,
+    "additionalProjectInferenceTokens": 0,
+    "codexSessionTokens": null,
+    "historyEvidence": "docs/evidence/CHX008R_HISTORY_AUDIT.json"
+  },
+  "report": "docs/CHX008R_ACCEPTANCE_REPORT.md",
   "limits": {
-    "paidApi": false,
+    "merge": false,
+    "chx009": false,
     "permanentService": false,
     "scheduler": false,
-    "autonomousPermissions": false,
-    "merge": false,
-    "chx009": false
-  }
+    "paidApi": false,
+    "lan": false,
+    "newInference": false
+  },
+  "next": [
+    "Revisión humana de la PR #9 existente sin fusionar",
+    "Conciliar consumo indeterminado o decisión humana explícita de presupuesto antes de proponer habilitación; no usar saldo teórico",
+    "No repetir demostraciones entregadas ni aplicar candidatos por inferencia"
+  ]
 }

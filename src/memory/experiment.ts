@@ -1,3 +1,4 @@
+import {requireReconciledBudget} from '../conscience/inference-hold.js';
 import { createHash, randomBytes } from 'node:crypto';
 import { existsSync, mkdirSync, openSync, closeSync, readFileSync, writeFileSync, createReadStream } from 'node:fs';
 import { resolve, join } from 'node:path';
@@ -19,6 +20,7 @@ import type { Row } from './evidence.js';
 
 async function hash(path:string){const h=createHash('sha256');for await(const c of createReadStream(path))h.update(c);return h.digest('hex');}
 async function main(){
+ requireReconciledBudget();
  const folder=resolve('var/memoria-0001');mkdirSync(folder,{recursive:true});
  // Candado permanente de fase: una interrupción NO reinicia el presupuesto.
  const lock=openSync(join(folder,'phase.lock'),'wx');closeSync(lock);

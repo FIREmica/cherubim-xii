@@ -56,15 +56,15 @@ export class ConsoleService {
   const ledger=await this.ledger(),meta=await this.meta(),memory=await this.memory().snapshot();
   const operation=await this.operation().view();
   let liveTokens=0,liveEvidence=false;
-  if(existsSync('docs/evidence/CHX008-LIVE-0001.json')&&existsSync('docs/evidence/CHX008_LIVE_ROOT.public.pem')){
-   try{
-    const proof=JSON.parse(readFileSync('docs/evidence/CHX008-LIVE-0001.json','utf8')) as Parameters<typeof verifyAIProof>[0];
-    const key=readFileSync('docs/evidence/CHX008_LIVE_ROOT.public.pem','utf8');
-    if(verifyAIProof(proof,key)){
-     liveEvidence=true;
-     liveTokens=Object.values(proof.payload.state.calls).reduce((sum,call)=>sum+(call.usage?call.usage.inputTokens+call.usage.outputTokens:0),0);
-    }
-   }catch{}
+  for(const [evidence,keyFile] of [
+   ['CHX008-LIVE-0001.json','CHX008_LIVE_ROOT.public.pem'],
+   ['CHX008-CONSOLIDATION-LIVE-0001.json','CHX008_CONSOLIDATION_ROOT.public.pem'],
+  ]){
+   const proof=JSON.parse(readFileSync('docs/evidence/'+evidence,'utf8')) as Parameters<typeof verifyAIProof>[0];
+   const key=readFileSync('docs/evidence/'+keyFile,'utf8');
+   if(!verifyAIProof(proof,key))throw new Error('Evidencia histórica IA inválida');
+   liveEvidence=true;
+   liveTokens+=Object.values(proof.payload.state.calls).reduce((sum,call)=>sum+(call.usage?call.usage.inputTokens+call.usage.outputTokens:0),0);
   }
   const missions=Object.values(ledger.missions).map(m=>({id:m.plan.id.replace(/^CUSTODIA-/,''),engineId:m.plan.id,status:m.status,route:m.plan.tasks.length===12?'all':'identity',outputs:m.outputs,grant:m.grant?{id:m.grant.payload.id,expiresAt:m.grant.payload.expiresAt}:null,metrics:m.metrics,resultDigest:digest(m.outputs)}));
   const activity=new Map<string,{status:string;task:string|null;tools:string[]}>();
@@ -90,7 +90,7 @@ export class ConsoleService {
      id:a.id,name:a.name,order:a.order,purpose:a.purpose,
      completed:missions.reduce((n,m)=>n+m.outputs.filter(o=>o.agentId===a.id).length,0),
      implementation:'synthetic-adapter',
-     modelConnected:liveEvidence&&['CHX-10','CHX-11','CHX-04'].includes(a.id),
+     modelConnected:false,
      status:current?.status??'available',
      task:current?.task??null,
      tools:current?.tools??[],
@@ -101,7 +101,7 @@ export class ConsoleService {
    incorporation:readIncorporation(),
    reviews:meta.payload.reviews.map(({signature:_signature,...r})=>r),
    approvals:missions.filter(m=>m.grant).map(m=>({missionId:m.id,...m.grant})),
-   budget:{modelTokens:liveTokens,inferenceEnabled:false,providerStatus:liveEvidence?'stopped-with-verified-evidence':'not-connected',phaseCeiling:3000,units:ledger.globalUnits,unitLimit:ledger.certificates[0]!.payload.globalUnits},
+   budget:{modelTokens:liveTokens,unknownTokens:null,inferenceBlockedReason:'presupuesto histórico sin conciliar',inferenceEnabled:false,providerStatus:liveEvidence?'stopped-with-verified-evidence':'not-connected',phaseCeiling:3000,units:ledger.globalUnits,unitLimit:ledger.certificates[0]!.payload.globalUnits},
    audit:ledger.events,
    consoleAudit:meta.payload.events,
    securityAudit:(await this.store.read<{events:Event[]}>('console-security'))?.state.events??[],

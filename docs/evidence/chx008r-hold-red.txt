@@ -1,0 +1,120 @@
+✖ CHX-008-R: autorizar y recuperar una misión determinista no crea concesiones IA (179.9648ms)
+✖ CHX-008-R: proveedor real queda bloqueado antes de reservar o contactar red (29.5577ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 588.334
+
+✖ failing tests:
+
+test at dist\tests\inference-hold.test.js:10:1
+✖ CHX-008-R: autorizar y recuperar una misión determinista no crea concesiones IA (179.9648ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + {
+  +   revision: 2,
+  +   state: {
+  +     calls: {},
+  +     events: [
+  +       {
+  +         detail: '4093a8e927fb6430b6f09cef82a84131917afe283e1cc029ea4be1459169737b',
+  +         hash: '45ffc7b9e68700f79c695524b86460dde05d18d9c4b5cbbedef8abed8b24c000',
+  +         kind: 'policy.initialized',
+  +         previous: 'ROOT',
+  +         seq: 1
+  +       },
+  +       {
+  +         detail: 'sin texto de modelo ni secretos',
+  +         hash: '74f7c54c926dae648a1cd0dbe46e7dc6c625bf2f811754771de50230624fcdd6',
+  +         kind: 'decision.committed',
+  +         previous: '45ffc7b9e68700f79c695524b86460dde05d18d9c4b5cbbedef8abed8b24c000',
+  +         seq: 2
+  +       }
+  +     ],
+  +     missions: {
+  +       'CONSCIENCIA-008-7139FBC6F3DA36E1152B7BC917C77806969F49FE': {
+  +         grant: {
+  +           payload: {
+  +             agents: [
+  +               'CHX-10',
+  +               'CHX-11',
+  +               'CHX-03'
+  +             ],
+  +             expiresAt: 1796691240422,
+  +             kind: 'ai-grant',
+  +             missionId: 'CONSCIENCIA-008-7139FBC6F3DA36E1152B7BC917C77806969F49FE',
+  +             nonce: 'CHX008-778425ed-3ed9-47b6-9089-00b4a1e6d9b1',
+  +             perAgentLimit: 320,
+  +             policyHash: '5e8618a1cb617b187516d8cb88c5125d30711f674a1fb9e7463f4f241397620c',
+  +             tokenLimit: 960
+  +           },
+  +           signature: 'BU4Ds3qyxA3EI5oLv8T5armehnTfDMQg0LVG/FdOCxSf7CGyrPClELfY3tR61KCTnfVZL0iYmjZl/dy3LWlfDA=='
+  +         },
+  +         status: 'authorized'
+  +       }
+  +     },
+  +     nonces: [
+  +       'CHX008-778425ed-3ed9-47b6-9089-00b4a1e6d9b1'
+  +     ],
+  +     policy: {
+  +       payload: {
+  +         agentTokens: 320,
+  +         authorityPublicKey: '-----BEGIN PUBLIC KEY-----\n' +
+  +           'MCowBQYDK2VwAyEAJbcqltu5FOVBYEg05Nqr78/gWBG/PFndKj4NIvJSsiQ=\n' +
+  +           '-----END PUBLIC KEY-----\n',
+  +         endpoint: 'http://127.0.0.1:11435',
+  +         expiresAt: 1796691540417,
+  +         globalTokens: 2486,
+  +         kind: 'ai-policy',
+  +         ledgerId: 'chx008-inference',
+  +         maxCalls: 9,
+  +         maxInputTokens: 256,
+  +         maxOutputTokens: 64,
+  +         missionTokens: 960,
+  +         model: 'chx-qwen-local',
+  +         provider: 'llama-cpp',
+  +         timeoutMs: 90000,
+  +         version: 1
+  +       },
+  +       signature: 'Gj7IioFgUZ0en9HGo9CJihpxHCgPtFSzuAeNlXD/jiMLtXpPhQPzpAUPhnsz8POUd9sTb5VGlE8rN3bkI85ACg=='
+  +     },
+  +     stateHash: 'd5617ccb939fc85fb01e28efe011134771b660f91be5fc6c4b21c858b8f56891',
+  +     suspended: false
+  +   }
+  + }
+  - null
+  
+      at TestContext.<anonymous> (file:///C:/CHERUBIM-XII.C/var/chx008r-acceptance/dist/tests/inference-hold.test.js:19:16)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { revision: 2, state: { policy: [Object], missions: [Object], calls: {}, nonces: [Array], suspended: false, events: [Array], stateHash: 'd5617ccb939fc85fb01e28efe011134771b660f91be5fc6c4b21c858b8f56891' } },
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at dist\tests\inference-hold.test.js:32:1
+✖ CHX-008-R: proveedor real queda bloqueado antes de reservar o contactar red (29.5577ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /presupuesto histórico sin conciliar/. Input:
+  
+  'Error: Integridad IA invalida'
+  
+      at async TestContext.<anonymous> (file:///C:/CHERUBIM-XII.C/var/chx008r-acceptance/dist/tests/inference-hold.test.js:38:9)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Integridad IA invalida
+        at file:///C:/CHERUBIM-XII.C/var/chx008r-acceptance/dist/src/conscience/engine.js:34:23
+        at file:///C:/CHERUBIM-XII.C/var/chx008r-acceptance/dist/src/persistence/store.js:60:33,
+    expected: /presupuesto histórico sin conciliar/,
+    operator: 'rejects',
+    diff: 'simple'
+  }

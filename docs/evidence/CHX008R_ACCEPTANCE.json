@@ -1,0 +1,78 @@
+{
+  "schema": "CHX008R-ACCEPTANCE-1",
+  "orderDate": "2026-12-07",
+  "reviewBase": "d0285ff5bf427f564c18f85a2b6ee37551a8f65e",
+  "main": "9e02c425bfec45516cf36630f80b5297b1361096",
+  "originalPostgres": {
+    "total": 107,
+    "passed": 107,
+    "failed": 0,
+    "skipped": 0
+  },
+  "finalPostgres": {
+    "total": 110,
+    "passed": 110,
+    "failed": 0,
+    "skipped": 0
+  },
+  "browser": {
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0
+  },
+  "additionalProjectInferenceTokens": 0,
+  "codexSessionTokens": null,
+  "knownHistoricalTokens": 1077,
+  "unknownFailedAttemptTokens": null,
+  "effectiveRemainingTokens": null,
+  "inferenceBlocked": true,
+  "remoteAcceptance": "not CI; local Windows acceptance",
+  "logs": [
+    {
+      "path": "docs/evidence/chx008r-postgres-baseline.txt",
+      "sha256": "d73bb804527b2be7f20dc13af1b2a5b1f8a5335e66f826d868e8f06fa2a35862"
+    },
+    {
+      "path": "docs/evidence/chx008r-postgres-final.txt",
+      "sha256": "0f6ddbd35283fc5d7daeb08325c6ce42df833a83db8b41d4bfacedf42231e2e4"
+    },
+    {
+      "path": "docs/evidence/chx008r-ui-baseline.txt",
+      "sha256": "13da4c8a606c0d0ab3edee1d4b51fa065cd699c768ce5aa048fb28d681429f9a"
+    },
+    {
+      "path": "docs/evidence/chx008r-ui-final.txt",
+      "sha256": "d2bf738c98652d25d5151e45f90bb5a913f2a7d9d62a56978339b2945e54772f"
+    },
+    {
+      "path": "docs/evidence/chx008r-hold-red.txt",
+      "sha256": "bf97cf56dd2df58ac84fde8f7f94b6b11ebcf460ee87221334465f4fef37cbee"
+    },
+    {
+      "path": "docs/evidence/chx008r-hold-green.txt",
+      "sha256": "fee902a60d7209b74884181b03ba2102c86f8e7e34c7283e5715a2b91565b646"
+    },
+    {
+      "path": "docs/evidence/chx008r-evidence-red.txt",
+      "sha256": "b75f7e1bef0c6656de5536b0c7a3832e8e0fd6b3ad035e66bcd92e14773cd36f"
+    },
+    {
+      "path": "docs/evidence/chx008r-evidence-green.txt",
+      "sha256": "01efc5a50effa2ee6966794f33cc5d55e6df79526632de9de5a558b0b910fe1d"
+    },
+    {
+      "path": "docs/evidence/chx008r-coverage.txt",
+      "sha256": "02cab928a631c094cfc4236afb5a1f0bb3bfacf7de38c8c627fe1e92c4bb14ff"
+    },
+    {
+      "path": "docs/evidence/chx008r-install.txt",
+      "sha256": "be34a3590a2f1d9ccd3849fed0282efe3dbcda3c144620dfcb3ea2ac8a994ee2"
+    }
+  ],
+  "artifactHashes": {
+    "CHX008R_HISTORY_AUDIT.json": "31229e5c2390255b8718e0bef8e847136f06c850cd3bd88e7917a824d64bb859",
+    "CHX008R_VALIDATED_SOURCE.json": "94a27cfcedbfd04cd28d1dbf26a448157ff630ae75c56c9000034b2c166c61ad",
+    "CHX008R_WINDOWS_RUNTIME.json": "cf6b3fe15ec791d9e4f6a18e0ae9add94419ed031733071cb9d1dd81c14165de"
+  },
+  "preservedAuditSha256": "f62efef5e58de784988eb1ee7d5c8b0d656451b3fb52ee6c5b59067ac0e76085"
+}

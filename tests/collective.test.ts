@@ -98,9 +98,7 @@ test('all three mission pipelines use real tools, bounded collaboration and veri
 });
 
 test('CHX-008 live evidence is signed, stopped, bounded and accounts exactly three calls', () => {
-  if (!existsSync('docs/evidence/CHX008-LIVE-0001.json') || !existsSync('docs/evidence/CHX008_LIVE_ROOT.public.pem')) {
-    return;
-  }
+  assert.ok(existsSync('docs/evidence/CHX008-LIVE-0001.json') && existsSync('docs/evidence/CHX008_LIVE_ROOT.public.pem'));
   const proof = JSON.parse(readFileSync('docs/evidence/CHX008-LIVE-0001.json', 'utf8'));
   const key = readFileSync('docs/evidence/CHX008_LIVE_ROOT.public.pem', 'utf8');
   assert.equal(verifyAIProof(proof, key), true);
@@ -115,7 +113,7 @@ test('CHX-008 live evidence is signed, stopped, bounded and accounts exactly thr
 });
 
 test('CHX-008-R live console evidence is signed and bounded by the remaining phase ceiling', () => {
-  if (!existsSync('docs/evidence/CHX008-CONSOLIDATION-LIVE-0001.json') || !existsSync('docs/evidence/CHX008_CONSOLIDATION_ROOT.public.pem')) return;
+  assert.ok(existsSync('docs/evidence/CHX008-CONSOLIDATION-LIVE-0001.json') && existsSync('docs/evidence/CHX008_CONSOLIDATION_ROOT.public.pem'));
   const proof = JSON.parse(readFileSync('docs/evidence/CHX008-CONSOLIDATION-LIVE-0001.json', 'utf8'));
   const key = readFileSync('docs/evidence/CHX008_CONSOLIDATION_ROOT.public.pem', 'utf8');
   assert.equal(verifyAIProof(proof, key), true);
@@ -130,9 +128,7 @@ test('CHX-008-R live console evidence is signed and bounded by the remaining pha
 });
 
 test('CHX-008 collective knowledge is reviewed, sourced and admitted with a human signature', () => {
-  if (!existsSync('docs/evidence/CHX008-KNOWLEDGE-ADMISSION.json') || !existsSync('docs/evidence/CHX008_KNOWLEDGE_ROOT.public.pem')) {
-    return;
-  }
+  assert.ok(existsSync('docs/evidence/CHX008-KNOWLEDGE-ADMISSION.json') && existsSync('docs/evidence/CHX008_KNOWLEDGE_ROOT.public.pem'));
   const admission = JSON.parse(readFileSync('docs/evidence/CHX008-KNOWLEDGE-ADMISSION.json', 'utf8'));
   const key = readFileSync('docs/evidence/CHX008_KNOWLEDGE_ROOT.public.pem', 'utf8');
   const record = admission.record;

@@ -1,3 +1,4 @@
+import {requireReconciledBudget} from '../conscience/inference-hold.js';
 import { randomBytes, createHash } from 'node:crypto';
 import { existsSync, mkdirSync, openSync, closeSync, readFileSync, writeFileSync, createReadStream } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -19,6 +20,7 @@ async function fileHash(path: string): Promise<string> {
 }
 
 async function main() {
+  requireReconciledBudget();
   const rootPath = resolve('.');
   const folder = resolve(rootPath, 'var', 'chx008-live');
   if (existsSync(join(folder, 'evidence.json'))) throw new Error('No repetir la demostración CHX-008 entregada');

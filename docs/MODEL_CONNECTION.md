@@ -1,3 +1,7 @@
+> CHX-008-R: nuevas inferencias bloqueadas por consumo histórico sin conciliar.
+> Los procedimientos de inferencia inferiores son históricos; no ejecutarlos.
+> Solo se autoriza verificación Windows offline con scripts/verify-windows-runtime.py.
+
 # Conexion local supervisada
 
 Backend probado: llama.cpp CPU portable + Qwen2.5-0.5B-Instruct Q4_K_M. Solo127.0.0.1,

@@ -1,0 +1,18 @@
+
+> cherubim-xii@0.1.0-alpha test:ui
+> playwright test
+
+[WebServer] (node:7792) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 5 tests using 1 worker
+
+(node:12476) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\ui\manifestation.spec.mjs:6:1 › MANIFESTACION-0001: creación, rechazo, autorización, ejecución y revisión desde interfaz (3.0s)
+  ok 2 tests\ui\manifestation.spec.mjs:23:1 › móvil inglés, observador sin escritura y sin desbordamiento horizontal (980ms)
+  ok 3 tests\ui\manifestation.spec.mjs:30:1 › suspensión y recuperación explícita desde diagnóstico (920ms)
+  ok 4 tests\ui\operation.spec.mjs:5:1 › CHX-007: ventana, autorización explícita, trabajador y parada desde consola (2.6s)
+  ok 5 tests\ui\operation.spec.mjs:32:1 › CHX-008: objetivo natural genera plan revisable, autorización humana y worker local (3.3s)
+
+  5 passed (14.1s)

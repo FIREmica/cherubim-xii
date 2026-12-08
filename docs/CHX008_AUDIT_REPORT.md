@@ -1,5 +1,10 @@
 # Auditoría operativa CHX-008-R
 
+> Registro histórico del cierre anterior. La recuperación del 07/12/2026 y sus
+> resultados ejecutados están en [CHX008R_ACCEPTANCE_REPORT.md](./CHX008R_ACCEPTANCE_REPORT.md).
+> Las expectativas de 107/107 y la falta de prueba Windows indicadas abajo
+> corresponden al momento de esta auditoría anterior.
+
 ## Alcance
 
 Auditoría sin nuevas inferencias ni demostraciones repetidas de PR #9. El objetivo es

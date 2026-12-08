@@ -1,3 +1,7 @@
+> Continuidad vigente: [aceptación CHX-008-R](./CHX008R_ACCEPTANCE_REPORT.md).
+> Este informe conserva la entrega previa; nuevas inferencias bloqueadas,
+> trabajador actual determinista y PR #9 sin fusión.
+
 # CHX-008 — Estado de inteligencia colectiva
 
 **Estado CHX-008-R: consolidación implementada y auditada; no se declara superioridad

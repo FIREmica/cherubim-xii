@@ -69,13 +69,15 @@ test('CHX-008: objetivo natural genera plan revisable, autorización humana y wo
     const state=await(await page.request.get('/api/state')).json();
     const job=state.operation.queue.jobs[missionId];
     expect(job.result.collective.tasks).toHaveLength(3);
-    expect(job.result.collective.model.status).toBe('verified-live-evidence');
-    expect(job.result.collective.model.provider).toBe('llama-cpp');
-    expect(job.result.collective.model.tokens).toBeGreaterThan(0);
+    expect(job.result.collective.model.status).toBe('not-connected');
+    expect(job.result.collective.model.provider).toBe(null);
+    expect(job.result.collective.model.tokens).toBe(0);
     expect(state.budget.inferenceEnabled).toBe(false);
+    expect(state.budget.modelTokens).toBe(1077);
+    expect(state.budget.unknownTokens).toBe(null);
     expect(existsSync(missionReports[0])).toBe(true);
 
-    expect(await page.getByText(/Evidencia viva verificada · 514 tokens · servidor detenido|Verified live evidence · 514 tokens · server stopped/).count()).toBeGreaterThan(0);
+    expect(await page.getByText(/Evidencia histórica verificada · proveedor detenido|Verified historical evidence · provider stopped/).count()).toBeGreaterThan(0);
     await page.setViewportSize({width:390,height:844});
     await page.getByRole('button',{name:'EN',exact:true}).click();
     await expect(page.getByRole('button',{name:'Interpret and propose mission'})).toBeVisible();

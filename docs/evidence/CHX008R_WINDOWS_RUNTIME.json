@@ -1,0 +1,30 @@
+{
+  "schema": "CHX008R-WINDOWS-RUNTIME-1",
+  "platform": "win32",
+  "runtimeTag": "b13024",
+  "files": [
+    {
+      "file": "runtime.zip",
+      "sha256": "d081e58e8c7428774e6bb512cc0c68f35bb274c145e49186369edb1ddba7364a",
+      "bytes": 25631335
+    },
+    {
+      "file": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+      "bytes": 491400032
+    }
+  ],
+  "installedNativeFilesVerified": 51,
+  "executableSha256": "0a354d21b0fe7077695ce5d23e1cca0a90db6022e5c4e9446c52eb1558363c7f",
+  "arguments": [
+    "--version"
+  ],
+  "version": "version: 1.1.1-dev (build 13024, commit 2ed8d0971)\nbuilt with Clang 22.1.8 for Windows x86_64",
+  "exitCode": 0,
+  "modelLoaded": false,
+  "inferenceCalls": 0,
+  "additionalInferenceTokens": 0,
+  "serverStarted": false,
+  "processStopped": true,
+  "provenanceLimit": "Hashes comparados con recibo local y archivo; no revalidaci\u00f3n remota del release."
+}
