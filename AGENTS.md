@@ -29,7 +29,7 @@
   defectuoso. No modificar claves reales ni exportar secretos por esta aceptación.
 - Inferencias y operaciones sensibles siguen bloqueadas. Conservar riesgos raíz/OS/ancla,
   revocaciones, cuarentena y saldo histórico indeterminado. Ningún permiso nuevo.
-- No iniciar CHX-010 ni CHX-009-T, servicios permanentes o pruebas redundantes.
+- No iniciar CHX-010, servicios permanentes o pruebas redundantes. CHX-009-T queda autorizado exclusivamente en su rama, por la orden superior de este archivo.
   La autorización de fusionar PR #10 quedó consumida y no autoriza otras fusiones.
 - Deep y revisiones pagas no son requisitos. Apartados inferiores son historia;
   sus estados de PR pendiente/borrador no describen el cierre vigente.

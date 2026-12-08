@@ -4,7 +4,8 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { SQLiteStore } from '../src/persistence/store.js';
-import { Colloquium, type ColloquiumRealGrantPayload } from '../src/colloquium/engine.js';
+import { Colloquium, type ColloquiumRealGrantPayload, type ColloquiumState } from '../src/colloquium/engine.js';
+import { digest } from '../src/genesis/model.js';
 import { KeyVault } from '../src/custody/vault.js';
 
 test('PRIMUM COLLOQUIUM usa proveedor simulado, conserva fuentes y separa presupuesto', async () => {
@@ -96,6 +97,47 @@ test('concesión real piloto queda separada y no contacta proveedor', async () =
     assert.equal(view.realProviderContact, false);
     assert.equal(view.budget.realInferenceEnabled, false);
     assert.throws(() => colloquium.suspendRealInference(), /no autoriza contacto/);
+  } finally {
+    await store.close();
+    rmSync(folder, { recursive: true, force: true });
+  }
+});
+
+test('message hash and simulated accounting are validated independently of the state seal', async () => {
+  const folder = mkdtempSync(join(tmpdir(), 'chx-colloquium-integrity-'));
+  const store = new SQLiteStore(join(folder, 'colloquium.sqlite'));
+  try {
+    const c = new Colloquium(store);
+    const message = await c.ask('What capabilities do the twelve agents have?');
+    const { integrityHash, ...body } = message;
+    assert.equal(integrityHash, digest(body));
+    await store.transact<ColloquiumState, null>('chx009t-colloquium', current => {
+      const state = structuredClone(current!.state);
+      state.history[0]!.answer = 'tampered response';
+      const { stateHash: _stateHash, ...projection } = state;
+      state.stateHash = digest(projection);
+      return { state, result: null };
+    });
+    await assert.rejects(c.view(), /ntegra/);
+  } finally {
+    await store.close();
+    rmSync(folder, { recursive: true, force: true });
+  }
+});
+
+test('concurrent simulated requests cannot exceed the budget or erase historical accounting', async () => {
+  const folder = mkdtempSync(join(tmpdir(), 'chx-colloquium-concurrency-'));
+  const store = new SQLiteStore(join(folder, 'colloquium.sqlite'));
+  try {
+    const c = new Colloquium(store);
+    const requests = await Promise.allSettled(Array.from({length: 5}, () => c.ask('What capabilities do the twelve agents have?')));
+    assert.equal(requests.filter(r => r.status === 'fulfilled').length, 3);
+    const state = await c.view();
+    assert.equal(state.history.length, 3);
+    assert.equal(state.budget.calls, 3);
+    assert.equal(state.budget.reserved, 1536);
+    assert.equal(state.budget.realCalls, 0);
+    assert.equal(state.budget.used, 0);
   } finally {
     await store.close();
     rmSync(folder, { recursive: true, force: true });

@@ -177,12 +177,25 @@ export class Colloquium {
         state.budget.realCalls !== 0 ||
         state.budget.realInferenceEnabled !== false ||
         state.budget.historicalBudgetSeparated !== true ||
+        !Number.isSafeInteger(state.budget.calls) || state.budget.calls < 0 ||
+        state.budget.calls !== state.history.length ||
+        state.budget.reserved !== state.budget.calls * 512 ||
+        state.budget.used !== 0 ||
         state.budget.calls > 3 ||
         state.budget.used > 3000 ||
         state.history.length > 256) return false;
       const { stateHash, ...projection } = state;
       if (stateHash !== digest(projection)) return false;
+      if (new Set(state.history.map(message => message.id)).size !== state.history.length) return false;
+      if (state.activeMessageId !== null && !state.history.some(message => message.id === state.activeMessageId && message.status === 'completed')) return false;
       for (const message of state.history) {
+        const { integrityHash, ...body } = message;
+        if (integrityHash !== digest(body) ||
+          !['completed', 'cancelled'].includes(message.status) ||
+          message.budget.reserved !== 512 ||
+          message.participants.length !== AGENTS.length ||
+          message.participants.some((agent, index) => agent.id !== AGENTS[index]!.id || agent.name !== AGENTS[index]!.name || agent.contractOnly !== true) ||
+          message.missionProposal !== null) return false;
         if (message.mode !== 'simulated' ||
           message.status === 'completed' && message.answer.length > 4096 ||
           message.participants.length > 12 ||
@@ -324,7 +337,7 @@ export class Colloquium {
         missionProposal: null,
         integrityHash: '',
       };
-      message.integrityHash = digest(message);
+      const { integrityHash: _integrityHash, ...body } = message; message.integrityHash = digest(body);
       state.history.push(message);
       this.seal(state, 'colloquium.message.completed', id);
       return message;
@@ -339,7 +352,7 @@ export class Colloquium {
       'Limitaciones actuales: no hay inferencia real habilitada en esta conversación, no hay herramientas externas, no hay modificación automática de código y no existe superioridad colectiva demostrada.',
       'Necesidades futuras: aprobación humana específica para el piloto local, modelo disponible en Windows, concesión separada, conciliación de consumo y validación de respuestas antes de producir una propuesta futura.',
       'Las doce identidades son contratos de especialización: CUSTODIO, ESCUDO, JUSTICIA, FORJADOR, EJECUTOR, SANADOR, SABIO, ARQUITECTO, MENSAJERO, VIGÍA, EXPLORADOR y EVOLUCIÓN.',
-    ].join('\n');
+    ].concat(AGENTS.map(agent => agent.id + ' - ' + agent.name + ': ' + agent.purpose)).join('\n');
   }
 
   async authorizeRealAuthorization(humanSignature: Signed<ColloquiumRealGrantPayload>, authorityPublicKey: string): Promise<void> {
@@ -352,6 +365,9 @@ export class Colloquium {
         payload.maxCalls !== 3 ||
         payload.totalTokens !== 3000 ||
         payload.maxOutputTokens !== 512 ||
+        !Number.isSafeInteger(payload.issuedAt) || !Number.isSafeInteger(payload.expiresAt) ||
+        payload.issuedAt > Date.now() || payload.expiresAt <= payload.issuedAt ||
+        !/^[A-Za-z0-9-]{1,80}$/.test(payload.nonce) || payload.id !== 'COLLOQUIUM-REAL-' + payload.nonce ||
         payload.expiresAt <= Date.now() ||
         payload.expiresAt - payload.issuedAt > 600000 ||
         state.realAuthorization) throw new Error('Concesión piloto inválida');
