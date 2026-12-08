@@ -1,18 +1,23 @@
 {
   "project": "CHERUBIM XII",
-  "order": "CHX-008-R — RECUPERACIÓN Y ACEPTACIÓN FINAL",
+  "order": "CHX-008-R — CIERRE AUTORIZADO",
   "date": "2026-12-07",
-  "status": "aceptación técnica local determinista aprobada; inferencia bloqueada; PR #9 borrador sin fusión",
+  "status": "cerrada: PR #9 fusionada mediante merge commit; inferencia adicional bloqueada; CHX-009 no iniciada",
   "policy": "CHX-POL-001",
   "git": {
-    "branch": "feat/chx-008-consolidacion",
+    "branch": "main",
     "reviewedBase": "d0285ff5bf427f564c18f85a2b6ee37551a8f65e",
-    "main": "9e02c425bfec45516cf36630f80b5297b1361096",
-    "mainUpdate": "fast-forward desde 69088eca902e9f0c240d1f66a662a4d68097714b",
+    "main": "798fc4c53a7f2db7a7a5b804dee750a02cfdadfb",
+    "mainUpdate": "fast-forward desde 9e02c425bfec45516cf36630f80b5297b1361096 hasta la fusión; cierre documental autorizado posterior",
     "pullRequest": "https://github.com/FIREmica/cherubim-xii/pull/9",
-    "repository": "private verificado al recuperar; volver a comprobar al entregar",
+    "repository": "private verificado en el cierre",
     "finalDeliveryReceipt": ".git/chx008r-delivery.json",
-    "validatedSource": "docs/evidence/CHX008R_VALIDATED_SOURCE.json"
+    "validatedSource": "docs/evidence/CHX008R_VALIDATED_SOURCE.json",
+    "authorizedHead": "02a024aa44e2ff10d33aff4105fea1b1fdfb4211",
+    "mergeCommit": "798fc4c53a7f2db7a7a5b804dee750a02cfdadfb",
+    "mainShaScope": "SHA de fusión; el commit documental de cierre es posterior y consta en el recibo local final",
+    "preservedPRCommits": 11,
+    "closureReceipt": ".git/chx008r-closure.json"
   },
   "validation": {
     "isolatedDirectory": "var/chx008r-acceptance",
@@ -39,17 +44,27 @@
   },
   "report": "docs/CHX008R_ACCEPTANCE_REPORT.md",
   "limits": {
-    "merge": false,
     "chx009": false,
     "permanentService": false,
     "scheduler": false,
     "paidApi": false,
     "lan": false,
-    "newInference": false
+    "newInference": false,
+    "additionalMerges": false
   },
   "next": [
-    "Revisión humana de la PR #9 existente sin fusionar",
-    "Conciliar consumo indeterminado o decisión humana explícita de presupuesto antes de proponer habilitación; no usar saldo teórico",
-    "No repetir demostraciones entregadas ni aplicar candidatos por inferencia"
-  ]
+    "Conservar el cierre y las evidencias; no iniciar CHX-009",
+    "Mantener inferencia adicional bloqueada hasta conciliación y una nueva orden humana explícita",
+    "No repetir demostraciones ni pruebas ya validadas sin una causa nueva"
+  ],
+  "closure": {
+    "expectedHeadVerified": true,
+    "unreviewedChangesAtMerge": false,
+    "mergeMethod": "merge",
+    "historicalBranchesPreserved": true,
+    "evidencePreserved": true,
+    "testsRepeated": false,
+    "runtimeChanges": false,
+    "additionalProjectInferenceTokens": 0
+  }
 }

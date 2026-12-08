@@ -1,5 +1,12 @@
 # CHX-008-R — recuperación y aceptación final
 
+> Cierre posterior autorizado: PR #9 fusionada mediante merge commit
+> `798fc4c53a7f2db7a7a5b804dee750a02cfdadfb`, HEAD revisado
+> `02a024aa44e2ff10d33aff4105fea1b1fdfb4211`; once commits conservados.
+> Main actualizada por fast-forward. Inferencia adicional bloqueada y CHX-009
+> no iniciada. El informe inferior conserva la aceptación anterior a la fusión;
+> el estado vigente está en DEVELOPMENT_CHECKPOINT.json.
+
 Fecha de la orden: 07/12/2026, America/Montevideo. Ejecución local Windows; sin
 inferencia adicional. PR #9 permanece en borrador, sin fusión ni CHX-009.
 

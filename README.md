@@ -1,7 +1,7 @@
 # Estado vigente — CHX-008-R
 
-Recuperación y aceptación local de la PR #9, conservada en borrador y sin fusión.
-`main` sincronizada por fast-forward con CHX-008 ya fusionada. Ver
+PR #9 fusionada por orden humana mediante merge commit `798fc4c`; se conservan
+sus once commits y evidencias. `main` local sincronizada por fast-forward. Ver
 [informe de aceptación](docs/CHX008R_ACCEPTANCE_REPORT.md) y
 [checkpoint](DEVELOPMENT_CHECKPOINT.json).
 

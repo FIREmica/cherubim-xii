@@ -1,6 +1,18 @@
 # Instrucciones permanentes — CHERUBIM XII
 
-## Continuidad vigente — CHX-008-R, recuperación y aceptación final
+## Cierre vigente — CHX-008-R
+
+- Orden humana de cierre: PR #9 fusionada mediante merge commit
+  798fc4c53a7f2db7a7a5b804dee750a02cfdadfb, desde HEAD revisado
+  02a024aa44e2ff10d33aff4105fea1b1fdfb4211. Los once commits se conservan.
+- Continuidad en main; ramas históricas y evidencias conservadas. La autorización
+  de fusión de PR #9 ya fue consumida y no autoriza otras fusiones ni CHX-009.
+- Mantener bloqueada la inferencia adicional: consumo histórico indeterminado,
+  sin presupuesto efectivo garantizado. Sin nuevos modelos o servicios permanentes.
+- Los apartados inferiores documentan las órdenes anteriores; sus estados de
+  PR borrador corresponden al momento previo al cierre. Consultar el checkpoint.
+
+## Antecedente — CHX-008-R, recuperación y aceptación final
 
 - Orden humana expresa del 07/12/2026: recuperar exclusivamente este repositorio,
   conservar cambios locales, sincronizar main por fast-forward y revisar PR #9
