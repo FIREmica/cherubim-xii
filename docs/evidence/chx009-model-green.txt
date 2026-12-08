@@ -1,0 +1,13 @@
+✔ propósitos derivados conservan exactamente doce identidades, permisos y versión (5.1118ms)
+✔ iniciativa determinista, individualidad, disenso, minoría y conflicto trazables (5.1901ms)
+✔ veto independiente prevalece sobre mayoría y sobre reformulación o identidad (0.6437ms)
+✔ evidencia insuficiente y ciclo sin necesidad no fabrican actividad (0.7332ms)
+✔ deduplicación, límites, coste excesivo y caducidad se aplican antes de recomendar (3.026ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 181.4101

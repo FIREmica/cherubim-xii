@@ -1,0 +1,16 @@
+
+> cherubim-xii@0.1.0-alpha build
+> tsc -p tsconfig.json
+
+tests/council.test.ts(4,100): error TS2307: Cannot find module '../src/council/model.js' or its corresponding type declarations.
+tests/council.test.ts(9,65): error TS7006: Parameter 'p' implicitly has an 'any' type.
+tests/council.test.ts(10,28): error TS7006: Parameter 'p' implicitly has an 'any' type.
+tests/council.test.ts(10,30): error TS7006: Parameter 'i' implicitly has an 'any' type.
+tests/council.test.ts(14,72): error TS7006: Parameter 'd' implicitly has an 'any' type.
+tests/council.test.ts(15,86): error TS7006: Parameter 'v' implicitly has an 'any' type.
+tests/council.test.ts(16,25): error TS7006: Parameter 'v' implicitly has an 'any' type.
+tests/council.test.ts(16,84): error TS7006: Parameter 'v' implicitly has an 'any' type.
+tests/council.test.ts(22,51): error TS7006: Parameter 'v' implicitly has an 'any' type.
+tests/council.test.ts(28,71): error TS7006: Parameter 'd' implicitly has an 'any' type.
+tests/council.test.ts(30,73): error TS7006: Parameter 'd' implicitly has an 'any' type.
+tests/council.test.ts(38,35): error TS7006: Parameter 'p' implicitly has an 'any' type.

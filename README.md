@@ -1,4 +1,25 @@
-# Estado vigente — CHX-008-R
+# Estado vigente — CHX-009
+
+Iniciativa funcional determinista supervisada y módulo **CONSEJO XII**. Doce
+propósitos persistidos, propuestas/abstenciones, disenso, veto independiente,
+autorización humana y ejecución mediante la cola/trabajador existentes. Sin modelos,
+schedulers ni modificación automática de código o reglas.
+
+[Informe CHX-009](docs/CHX009_ALBEDRIO_REPORT.md) ·
+[Manual del Consejo](docs/CONSEJO_XII.md) ·
+[Propósitos y reglas](docs/CHX009_PURPOSES_AND_RULES.md).
+
+ALBEDRIO-0001: seis ciclos, 60 decisiones, dos informes reales con referencia
+convencional y cero solicitudes de modelos. Misma calidad observada y mayor
+coordinación; no hay superioridad colectiva demostrada. `npm run council:verify`
+comprueba evidencia sin repetir el experimento. 126/126 pruebas con PostgreSQL y
+6/6 de navegador. PR #10 en borrador; no fusionar ni iniciar CHX-010.
+
+Presupuesto adicional CHX-009: **0 tokens**. Se conserva el saldo histórico
+indeterminado y bloqueado. Ninguna de estas capacidades demuestra voluntad humana,
+consciencia o autonomía permanente. Los apartados siguientes son historia.
+
+# Historia — CHX-008-R
 
 PR #9 fusionada por orden humana mediante merge commit `798fc4c`; se conservan
 sus once commits y evidencias. `main` local sincronizada por fast-forward. Ver

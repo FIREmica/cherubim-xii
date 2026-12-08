@@ -1,0 +1,17 @@
+✔ Consejo persistente rechaza autoautorización y conserva propósitos, decisiones y firmas al reabrir (120.6082ms)
+✔ veto, fuentes cambiadas y caducidad no se eluden con firma humana (82.509ms)
+✔ SQLite: dos escritores no duplican el mismo ciclo ni sus propuestas (47.8229ms)
+﹣ PostgreSQL aislado conserva contrato del Consejo y doce decisiones (0.2149ms) # SKIP
+✔ propósitos derivados conservan exactamente doce identidades, permisos y versión (2.7761ms)
+✔ iniciativa determinista, individualidad, disenso, minoría y conflicto trazables (5.5232ms)
+✔ veto independiente prevalece sobre mayoría y sobre reformulación o identidad (0.7333ms)
+✔ evidencia insuficiente y ciclo sin necesidad no fabrican actividad (0.9501ms)
+✔ deduplicación, límites, coste excesivo y caducidad se aplican antes de recomendar (2.0802ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 489.7876

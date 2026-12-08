@@ -1,70 +1,72 @@
 {
   "project": "CHERUBIM XII",
-  "order": "CHX-008-R — CIERRE AUTORIZADO",
+  "order": "CHX-009 — LIBRE ALBEDRÍO SUPERVISADO",
   "date": "2026-12-07",
-  "status": "cerrada: PR #9 fusionada mediante merge commit; inferencia adicional bloqueada; CHX-009 no iniciada",
+  "status": "implementada y validada localmente; PR #10 borrador, sin fusión",
   "policy": "CHX-POL-001",
   "git": {
-    "branch": "main",
-    "reviewedBase": "d0285ff5bf427f564c18f85a2b6ee37551a8f65e",
-    "main": "798fc4c53a7f2db7a7a5b804dee750a02cfdadfb",
-    "mainUpdate": "fast-forward desde 9e02c425bfec45516cf36630f80b5297b1361096 hasta la fusión; cierre documental autorizado posterior",
-    "pullRequest": "https://github.com/FIREmica/cherubim-xii/pull/9",
-    "repository": "private verificado en el cierre",
-    "finalDeliveryReceipt": ".git/chx008r-delivery.json",
-    "validatedSource": "docs/evidence/CHX008R_VALIDATED_SOURCE.json",
-    "authorizedHead": "02a024aa44e2ff10d33aff4105fea1b1fdfb4211",
-    "mergeCommit": "798fc4c53a7f2db7a7a5b804dee750a02cfdadfb",
-    "mainShaScope": "SHA de fusión; el commit documental de cierre es posterior y consta en el recibo local final",
-    "preservedPRCommits": 11,
-    "closureReceipt": ".git/chx008r-closure.json"
+    "branch": "feat/chx-009-libre-albedrio",
+    "base": "37525f15195c49e140d302c126ac28b689347e3b",
+    "implementationHead": "7f291d972b989958dfd49bf75e7dc65995f811f6",
+    "implementationShaScope": "Código y evidencias probados antes del cierre documental; SHA final en recibo local sin autorreferencia",
+    "pullRequest": "https://github.com/FIREmica/cherubim-xii/pull/10",
+    "finalReceipt": ".git/chx009-delivery.json",
+    "repository": "private verificado al iniciar; revalidar al entregar"
   },
+  "implemented": [
+    "Consejo determinista sobre DocumentStore, doce propósitos derivados y versionados",
+    "Fuentes locales cerradas, propuestas/abstenciones y deliberación acotada",
+    "Disenso, minoría, conflicto, puntuación explicada y veto independiente",
+    "Concesiones humanas vinculadas a fuente, ciclo, plan y cola; worker revalida antes de ejecutar/publicar",
+    "Memory individual/colectiva: cuarentena, admisión humana y consulta con ACL",
+    "Consola ES/EN, móvil y observador sin escritura"
+  ],
   "validation": {
-    "isolatedDirectory": "var/chx008r-acceptance",
-    "originalPostgres": "107/107, cero omisiones",
-    "finalPostgres": "110/110, cero omisiones",
-    "browser": "5/5, cero inferencia; escritorio ES, móvil EN, observador, parada y recuperación",
-    "npmCiIgnoreScripts": "aprobado en copia aislada",
-    "npmAudit": "cero vulnerabilidades informadas",
+    "originalTests": 110,
+    "postgres": "126/126, cero omisiones",
+    "browser": "6/6",
     "typeScriptStrict": "aprobado",
-    "windowsRuntime": "build 13024 / 2ed8d0971; 51 ejecutables/DLL verificados; --version sin cargar modelo",
-    "originalOperationEvidence": "verificada; firma y bytes originales intactos",
-    "evidence": "docs/evidence/CHX008R_ACCEPTANCE.json",
-    "testServicesStopped": true
+    "npmCiIgnoreScripts": "aprobado",
+    "npmAudit": "0 vulnerabilidades informadas",
+    "coverage": "Consejo/adaptador: 97,96% líneas; 87,21% ramas; 98,18% funciones",
+    "evidence": "docs/evidence/CHX009_VALIDATION.json",
+    "sourceManifest": "docs/evidence/CHX009_SOURCE_MANIFEST.json",
+    "temporaryServicesStopped": true
+  },
+  "experiment": {
+    "id": "ALBEDRIO-0001",
+    "runOnce": true,
+    "evidence": "docs/evidence/ALBEDRIO-0001.json",
+    "rootFingerprint": "da1d12d5f1a734a244e9699f8b91e6b58cd4619e536bb3151948a6c8bbaf4490",
+    "cycles": 6,
+    "decisions": 60,
+    "realReports": 2,
+    "recoveryFixture": "controlado, interrupción y fence obsoleto rechazado; un resultado confirmado",
+    "comparison": "mismos resultados; Consejo más coordinación, superioridad no demostrada"
   },
   "budget": {
-    "phaseCeiling": 3000,
-    "knownHistoricalTokens": 1077,
-    "unknownFailedAttemptTokens": null,
+    "additionalPhaseTokens": 0,
+    "modelRequestsObserved": 0,
+    "historicalCHX008KnownTokens": 1077,
+    "historicalFailedAttemptTokens": null,
     "effectiveRemainingTokens": null,
     "inferenceBlocked": true,
-    "additionalProjectInferenceTokens": 0,
-    "codexSessionTokens": null,
-    "historyEvidence": "docs/evidence/CHX008R_HISTORY_AUDIT.json"
+    "codexSessionTokens": null
   },
-  "report": "docs/CHX008R_ACCEPTANCE_REPORT.md",
+  "report": "docs/CHX009_ALBEDRIO_REPORT.md",
   "limits": {
-    "chx009": false,
+    "merge": false,
+    "chx010": false,
+    "additionalInference": false,
     "permanentService": false,
     "scheduler": false,
     "paidApi": false,
-    "lan": false,
-    "newInference": false,
-    "additionalMerges": false
+    "deployment": false,
+    "automaticCodeApplication": false
   },
   "next": [
-    "Conservar el cierre y las evidencias; no iniciar CHX-009",
-    "Mantener inferencia adicional bloqueada hasta conciliación y una nueva orden humana explícita",
-    "No repetir demostraciones ni pruebas ya validadas sin una causa nueva"
-  ],
-  "closure": {
-    "expectedHeadVerified": true,
-    "unreviewedChangesAtMerge": false,
-    "mergeMethod": "merge",
-    "historicalBranchesPreserved": true,
-    "evidencePreserved": true,
-    "testsRepeated": false,
-    "runtimeChanges": false,
-    "additionalProjectInferenceTokens": 0
-  }
+    "Revisión humana de la PR #10 existente; no fusionar ni iniciar CHX-010",
+    "Reanudar desde este checkpoint y verificar evidencia offline; no repetir ALBEDRIO-0001",
+    "Mantener todas las restricciones y el presupuesto de inferencia bloqueado"
+  ]
 }

@@ -1,0 +1,28 @@
+✔ Consejo usa trabajador, autorización humana separada y Memory con cuarentena/admisión (1288.5686ms)
+✔ cancelación, parada y recuperación no reautorizan ni duplican ejecución (282.0391ms)
+✔ autorización interrumpida se recupera con la misma concesión y cola, sin reiniciar permisos (271.6237ms)
+✔ Consejo persistente rechaza autoautorización y conserva propósitos, decisiones y firmas al reabrir (126.5516ms)
+✔ veto, fuentes cambiadas y caducidad no se eluden con firma humana (82.6542ms)
+✔ SQLite: dos escritores no duplican el mismo ciclo ni sus propuestas (47.5066ms)
+﹣ PostgreSQL aislado conserva contrato del Consejo y doce decisiones (0.1979ms) # SKIP
+✔ propósitos derivados conservan exactamente doce identidades, permisos y versión (2.7115ms)
+✔ cada identidad puede originar una iniciativa dentro de su marco funcional sin cambiar permisos (6.6322ms)
+✔ iniciativa determinista, individualidad, disenso, minoría y conflicto trazables (1.2419ms)
+✔ veto independiente prevalece sobre mayoría y sobre reformulación o identidad (0.565ms)
+✔ evidencia insuficiente y ciclo sin necesidad no fabrican actividad (0.6786ms)
+✔ deduplicación, límites, coste excesivo y caducidad se aplican antes de recomendar (1.5217ms)
+✔ OPERACION-0001 conserva bytes firmados y verifica jobs estáticos sin progreso CHX-008 (160.5759ms)
+✔ cola deniega autoautorización, scope y grant vencido; claim único y resultado idempotente (106.5406ms)
+✔ heartbeat no revive lease vencido; nuevo fence rechaza al trabajador anterior (89.6867ms)
+✔ cancelación, emergencia y presupuesto sobreviven a nuevo coordinador (91.3162ms)
+✔ lectura no sintética solo acepta documentos permitidos y publicación exacta (42.8312ms)
+✔ objetivo colectivo no reconocido queda en revisión y no puede recibir autorización (52.6189ms)
+﹣ cola comparte contrato PostgreSQL local aislado (0.1724ms) # SKIP
+ℹ tests 20
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 2
+ℹ todo 0
+ℹ duration_ms 2120.8697

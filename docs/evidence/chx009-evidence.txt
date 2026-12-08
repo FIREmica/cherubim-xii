@@ -1,0 +1,10 @@
+✔ ALBEDRIO-0001 verifica firmas, resultados, veto, recuperación y cero modelos observados (51.6332ms)
+✔ no se aceptan resultados ni consumo alterados ni una raíz sustituta (18.6669ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 279.4675

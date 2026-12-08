@@ -11,6 +11,10 @@
   No reinterpretar el consumo histórico indeterminado ni conectar modelos.
 - Una PR borrador, sin fusión. No modificar main ni iniciar CHX-010.
 - Consultar docs/CHX009_PLAN.md y los criterios previos al experimento.
+- Entrega CHX-009: PR #10 en borrador. ALBEDRIO-0001 ya ejecutado una vez y firmado;
+  verificar con npm run council:verify, no borrar run.lock ni repetirlo. Consultar
+  docs/CHX009_ALBEDRIO_REPORT.md y docs/CONSEJO_XII.md. Validación local 126/126
+  con PostgreSQL aislado y 6/6 Chrome; no atribuir estos resultados a CI remota.
 
 ## Antecedente de cierre — CHX-008-R
 
