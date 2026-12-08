@@ -12,7 +12,7 @@ export interface Grant{kind:'authorize-job';jobId:string;specHash:string;epoch:n
 export interface WorkerCommand{kind:'claim'|'heartbeat'|'complete'|'progress';workerId:string;jobId:string;fence:number;nonce:string;result?:Result;progress?:TaskProgress}
 export interface TaskProgress{taskId:string;agentId:string;status:'pending'|'running'|'completed'|'blocked';startedAt:number|null;completedAt:number|null;resultHash:string|null}
 export interface Claim{workerId:string;fence:number;spec:Spec;until:number}
-interface Job{spec:Spec;status:'proposed'|'queued'|'running'|'completed'|'cancelled'|'expired';grant:Signed<Grant>|null;attempts:number;fence:number;lease:Claim|null;progress:Record<string,TaskProgress>;result:Result|null;completion:Signed<WorkerCommand>|null}
+export interface Job{spec:Spec;status:'proposed'|'queued'|'running'|'completed'|'cancelled'|'expired';grant:Signed<Grant>|null;attempts:number;fence:number;lease:Claim|null;progress:Record<string,TaskProgress>;result:Result|null;completion:Signed<WorkerCommand>|null}
 interface Event{seq:number;at:number;kind:string;subjectHash:string;previous:string;hash:string}
 export interface QueueState{certificates:Signed<Certificate>[];policy:Signed<Policy>;workers:Record<string,{registration:Signed<Registration>;heartbeatAt:number}>;jobs:Record<string,Job>;units:number;attempts:number;nextFence:number;paused:boolean;emergency:boolean;nonces:string[];events:Event[];lastTime:number;stateHash:string}
 const token=(s:string)=>typeof s==='string'&&/^[A-Za-z0-9-]{1,80}$/.test(s);

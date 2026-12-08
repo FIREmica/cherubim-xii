@@ -1,6 +1,43 @@
 # Instrucciones permanentes — CHERUBIM XII
 
-## Cierre vigente — CHX-008-R
+## Consolidación vigente — CHX-009-R
+
+- Cierre técnico condicionado autorizado desde HEAD 24d23d1ec89b3981a7795eb488038cba6a94642f,
+  exclusivamente PR #10. Conservar las 143 pruebas y ALBEDRIO-0001.
+- Deep y cualquier revisión mediante servicios pagos quedan retirados como requisitos
+  futuros. Conservar sus menciones y resultados históricos sin tratarlos como pendientes.
+- Preparar custodia USB offline; no aprovisionar dispositivos, modificar claves reales
+  o exportar secretos. Preparación documental no equivale a custodia física verificada.
+- Aceptación condicionada solo para desarrollo/operación determinista local supervisada;
+  revisar docs/CHX009R_CONDITIONAL_ACCEPTANCE.md. Mantener bloqueos sensibles e inferencia.
+
+- Autorizada la consolidación sobre PR #10 y feat/chx-009-libre-albedrio, HEAD inicial
+  fca404c96c30314a5bd650403067ce1b7aa2bdf3. No crear otra rama/PR ni modificar main.
+- Prioridades: ledger/reservas durables, referencias independientes contra rollback,
+  auditoría adversarial del Consejo, custodia y respaldo cifrado/restauración aislada.
+- Mantener 126 pruebas y evidencias de ALBEDRIO-0001 intactas; no repetir la demo.
+- Registro histórico de Deep conservado, sin requisito vigente. Clasificar hallazgos y mantener matriz
+  docs/CHX009R_RISK_MATRIX.md con pruebas de no recurrencia.
+- Cero inferencias, gastos y dependencias nuevas; solo claves/datos de prueba para
+  fallos, custodia y respaldos. No tocar claves operativas, fusionar o iniciar CHX-010.
+
+## Antecedente — CHX-009
+
+- Desarrollo completo autorizado de iniciativa funcional determinista supervisada,
+  Consejo XII, propósitos derivados, veto y experimento ALBEDRIO-0001. Base
+  37525f15195c49e140d302c126ac28b689347e3b; rama feat/chx-009-libre-albedrio.
+- Reutilizar cola, herramientas, firmas y Memory. Solo fuentes locales expresamente
+  permitidas y fixtures rotulados. Sin scheduler ni autoautorización.
+- Presupuesto adicional de inferencia 0; conservar los bloqueos de CHX-008-R.
+  No reinterpretar el consumo histórico indeterminado ni conectar modelos.
+- Una PR borrador, sin fusión. No modificar main ni iniciar CHX-010.
+- Consultar docs/CHX009_PLAN.md y los criterios previos al experimento.
+- Entrega CHX-009: PR #10 en borrador. ALBEDRIO-0001 ya ejecutado una vez y firmado;
+  verificar con npm run council:verify, no borrar run.lock ni repetirlo. Consultar
+  docs/CHX009_ALBEDRIO_REPORT.md y docs/CONSEJO_XII.md. Validación local 126/126
+  con PostgreSQL aislado y 6/6 Chrome; no atribuir estos resultados a CI remota.
+
+## Antecedente de cierre — CHX-008-R
 
 - Orden humana de cierre: PR #9 fusionada mediante merge commit
   798fc4c53a7f2db7a7a5b804dee750a02cfdadfb, desde HEAD revisado

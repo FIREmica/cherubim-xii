@@ -320,7 +320,8 @@ export function createToolRegistry(): ToolRegistry {
       const isolated = mkdtempSync(join(tmpdir(), 'chx008-isolated-'));
       try {
         writeFileSync(join(isolated, 'runtime.ts'), patched, { mode: 0o600 });
-        writeFileSync(join(isolated, 'worker.d.ts'), 'export interface Bootstrap { directory:string; database:string; queueId:string; workerId:string; passphrase:string; holdMs?:number }\n', { mode: 0o600 });
+        // Reutilizar el contrato compilado: no mantener un stub que omita límites nuevos.
+        writeFileSync(join(isolated, 'worker.d.ts'), readFileSync(resolve(context.repository, 'dist/src/operation/worker.d.ts'), 'utf8'), { mode: 0o600 });
         const tsc = spawnSync(process.execPath, [
           resolve(context.repository, 'node_modules', 'typescript', 'bin', 'tsc'),
           '--noEmit',

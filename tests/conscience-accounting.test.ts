@@ -1,0 +1,54 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {generateKeyPairSync,sign,randomUUID} from 'node:crypto';
+import {SQLiteStore,type DocumentStore,type Versioned} from '../src/persistence/store.js';
+import {Conscience,type Policy,type Provider} from '../src/conscience/engine.js';
+import {canonical,digest,type Signed} from '../src/genesis/model.js';
+import type {State} from '../src/conscience/types.js';
+import {verifyAccounting,type Reconciliation} from '../src/conscience/accounting.js';
+function key(){const k=generateKeyPairSync('ed25519');return{pem:k.publicKey.export({type:'spki',format:'pem'}).toString(),signed:<T>(payload:T):Signed<T>=>({payload,signature:sign(null,Buffer.from(canonical(payload)),k.privateKey).toString('base64')})};}
+async function setup(provider:Provider,override?:(s:DocumentStore)=>DocumentStore){
+ const directory=mkdtempSync(join(tmpdir(),'chx-accounting-')),store=new SQLiteStore(join(directory,'state.sqlite')),root=key(),human=key(),agent=key();
+ const p:Policy={kind:'ai-policy',version:1,ledgerId:'ai',provider:'llama-cpp',endpoint:'http://127.0.0.1:11435',model:'test-only',authorityPublicKey:human.pem,maxInputTokens:32,maxOutputTokens:8,globalTokens:80,missionTokens:80,agentTokens:80,maxCalls:2,timeoutMs:30,expiresAt:Date.now()+60000};
+ const engine=new Conscience(override?override(store):store,'ai',root.pem,provider);await engine.initialize(root.signed(p));
+ const missionId='CONSCIENCIA-ACCOUNT';await engine.authorize(human.signed({kind:'ai-grant',missionId,policyHash:digest(p),agents:['CHX-11'],tokenLimit:80,perAgentLimit:80,expiresAt:p.expiresAt-1,nonce:randomUUID()}));
+ const request={id:'call-1',missionId,agentId:'CHX-11',evidence:{id:'FIX-ACCOUNT',text:'Private test input never belongs in events'}};
+ return{directory,store,engine,root,human,agent,p,request,close:async()=>{await store.close();rmSync(directory,{recursive:true,force:true});}};
+}
+test('reserva e intento durables preceden al adaptador; recibo e idempotencia conservan el ledger',async()=>{
+ let f:Awaited<ReturnType<typeof setup>>,calls=0;
+ const provider:Provider={id:'llama-cpp',endpoint:'http://127.0.0.1:11435',async generate(r){calls++;const s=(await f.store.read<State>('ai'))!.state;assert.deepEqual(s.accounting!.entries.map(e=>e.kind),['reservation','attempt']);assert.equal(s.calls[r.id]!.attempted,true);return{model:r.model,text:JSON.stringify({agentId:r.agentId,label:'routine',summary:'test',evidenceIds:[r.evidence.id]}),inputTokens:10,outputTokens:2,finishReason:'stop'};}};
+ f=await setup(provider);try{await f.engine.infer(f.request);await f.engine.infer(f.request);assert.equal(calls,1);const s=(await f.store.read<State>('ai'))!.state;assert.deepEqual(s.accounting!.entries.map(e=>e.kind),['reservation','attempt','receipt']);assert.equal(verifyAccounting(s),true);assert.ok(!JSON.stringify(s.accounting).includes(f.request.evidence.text));}finally{await f.close();}
+});
+test('timeout retiene reserva y bloquea nuevas llamadas; conciliación exige evidencia humana y no permite cero artificial',async()=>{
+ let calls=0;const f=await setup({id:'llama-cpp',endpoint:'http://127.0.0.1:11435',async generate(){calls++;return new Promise(()=>{});}});
+ try{
+  await f.engine.infer(f.request);assert.equal((await f.engine.report(f.request.missionId)).heldTokens,40);await assert.rejects(f.engine.infer({...f.request,id:'call-2'}));assert.equal(calls,1);
+  const s=(await f.store.read<State>('ai'))!.state;assert.equal(s.accounting!.entries.at(-1)?.kind,'timeout');
+  const evidence={kind:'usage-evidence' as const,callId:f.request.id,requestHash:digest(f.request),model:f.p.model,type:'receipt' as const,usage:{inputTokens:10,outputTokens:2},receiptHash:digest('simulated-provider-receipt')};
+  const command:Reconciliation={kind:'reconcile',callId:f.request.id,evidence:f.human.signed(evidence),justificationHash:digest('test-reconciliation'),nonce:randomUUID()};
+  await assert.rejects(f.engine.reconcile(f.agent.signed(command)));
+  await assert.rejects(f.engine.reconcile(f.human.signed({...command,evidence:f.human.signed({...evidence,type:'not-started',usage:{inputTokens:0,outputTokens:0}})})));
+  await f.engine.reconcile(f.human.signed(command));const report=await f.engine.report(f.request.missionId);assert.equal(report.knownTokens,12);assert.equal(report.heldTokens,0);await assert.rejects(f.engine.reconcile(f.human.signed(command)));assert.equal((await f.store.read<State>('ai'))!.state.suspended,true);
+ }finally{await f.close();}
+});
+test('fallo de persistencia de intento impide contacto; fallo después de intento conserva incertidumbre',async()=>{
+ let calls=0;const provider:Provider={id:'llama-cpp',endpoint:'http://127.0.0.1:11435',async generate(){calls++;throw new Error('simulated lost receipt');}};
+ const f=await setup(provider,s=>({read:id=>s.read(id),close:()=>s.close(),transact:<T,R>(id:string,change:(row:Versioned<T>|undefined)=>{state:T;result:R}|Promise<{state:T;result:R}>)=>s.transact<T,R>(id,async row=>{const next=await change(row);const state=next.state as State;if(state.accounting?.entries.at(-1)?.kind==='attempt')throw new Error('simulated disk failure');return next;})}));
+ try{await f.engine.infer(f.request);assert.equal(calls,0);const s=(await f.store.read<State>('ai'))!.state;assert.equal(s.calls['call-1']?.usage?.inputTokens,0);assert.equal(s.accounting!.entries.at(-1)?.reason,'proven-not-started');}finally{await f.close();}
+ const lost=await setup(provider);try{await lost.engine.infer(lost.request);assert.equal(calls,1);assert.equal((await lost.engine.report(lost.request.missionId)).heldTokens,40);assert.equal((await lost.store.read<State>('ai'))!.state.accounting!.entries.at(-1)?.kind,'error');}finally{await lost.close();}
+});
+
+test('tokenizador que ignora cancelación termina sin contactar al generador',async()=>{
+ let calls=0;const f=await setup({id:'llama-cpp',endpoint:'http://127.0.0.1:11435',async countInputTokens(){return new Promise(()=>{});},async generate(){calls++;throw new Error('must not run');}});
+ try{const result=await f.engine.infer(f.request);assert.equal(calls,0);assert.equal(result.usage?.inputTokens,0);assert.equal(result.attempted,undefined);}finally{await f.close();}
+});
+
+test('reservas concurrentes no exceden el presupuesto ni duplican la llamada',async()=>{
+ let release:()=>void=()=>{},entered:()=>void=()=>{},calls=0;const ready=new Promise<void>(r=>{entered=r;}),wait=new Promise<void>(r=>{release=r;});
+ const f=await setup({id:'llama-cpp',endpoint:'http://127.0.0.1:11435',async generate(r){calls++;entered();await wait;return{model:r.model,text:'invalid mock output',inputTokens:10,outputTokens:2,finishReason:'stop'};}});
+ try{const first=f.engine.infer(f.request);await ready;await assert.rejects(f.engine.infer(f.request));const second=f.engine.infer({...f.request,id:'call-2'});await assert.rejects(f.engine.infer({...f.request,id:'call-3'}));release();await Promise.all([first,second]);assert.ok(calls<=2);assert.ok((await f.engine.report(f.request.missionId)).knownTokens<=80);}finally{release();await f.close();}
+});

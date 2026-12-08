@@ -1,0 +1,16 @@
+✔ objective routing is deterministic, minimal, bounded and rejects ambiguity (6.4031ms)
+✔ planner rejects oversized input and malformed or unbounded plans (0.782ms)
+✔ tool registry denies unknown tools and records only hashes in its audit trail (265.7615ms)
+✔ tool registry enforces per-agent capability and safe math input (1.1143ms)
+✔ all three mission pipelines use real tools, bounded collaboration and verifiable reports (1461.9021ms)
+✔ CHX-008 live evidence is signed, stopped, bounded and accounts exactly three calls (8.2602ms)
+✔ CHX-008-R live console evidence is signed and bounded by the remaining phase ceiling (3.7593ms)
+✔ CHX-008 collective knowledge is reviewed, sourced and admitted with a human signature (11.6817ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1926.7111

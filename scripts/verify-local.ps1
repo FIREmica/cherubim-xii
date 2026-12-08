@@ -1,4 +1,4 @@
-param([string]$VerificationDirectory = '')
+param([string]$VerificationDirectory = '', [switch]$CouncilCoverage)
 $ErrorActionPreference = 'Stop'
 $chxRepo = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $chxVerify = $chxRepo
@@ -28,6 +28,10 @@ try {
   $env:CHX_TEST_PG_URL = 'postgres://chx_custodia:' + $chxPassword + '@127.0.0.1:55492/chx_custodia'
   npm run verify
   if ($LASTEXITCODE -ne 0) { throw 'Suite local fallida' }
+  if ($CouncilCoverage) {
+    node --test --experimental-test-coverage --test-coverage-include=dist/src/council/*.js --test-coverage-include=dist/src/console/council.js dist/tests/council*.test.js
+    if ($LASTEXITCODE -ne 0) { throw 'Cobertura focalizada del Consejo fallida' }
+  }
 } finally {
   $env:CHX_TEST_PG_URL = $chxPreviousUrl
   pg_ctl -D $chxData -m fast -w stop

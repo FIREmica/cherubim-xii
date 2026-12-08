@@ -1,4 +1,58 @@
-# Estado vigente — CHX-008-R
+# Estado vigente — cierre técnico condicionado CHX-009-R
+
+[Aceptación preparada para revisión humana](docs/CHX009R_CONDITIONAL_ACCEPTANCE.md).
+146/146 pruebas con PostgreSQL: conserva143 y añade tres regresiones de aislamiento
+entre ciclos. Misma iniciativa puede reaparecer; no hereda autorizaciones ni duplica
+trabajo por repetir el botón. Código operativo y ALBEDRIO-0001 sin cambios.
+
+Custodia USB: procedimiento preparado, **sin aprovisionamiento físico ni exportación
+de secretos**. Deep y revisiones mediante servicios pagos retirados como requisitos
+futuros; registros históricos conservados. Aceptación propuesta solo para desarrollo
+y operación determinista local supervisada bajo controles existentes. Se mantienen
+riesgos residuales, cuarentena y bloqueo de inferencia/operaciones sensibles. PR #10
+en borrador; sin fusión ni CHX-010. Antecedente documental a continuación.
+
+# Antecedente — consolidación CHX-009-R
+
+Consolidación de **LIBERUM ARBITRIUM — Libre albedrío supervisado**: iniciativa,
+deliberación y selección funcional de propuestas bajo autoridad humana.
+Ledger durable, referencias contra rollback, conflicto del supervisor, verificador
+de lectura y respaldo cifrado con restauración aislada en cuarentena.
+**143/143 pruebas con PostgreSQL y 6/6 navegador.** Cero nuevas inferencias; saldo
+histórico indeterminado y bloqueado. PR #10 en borrador, sin fusión ni CHX-010.
+
+[Informe y límites](docs/CHX009R_CONSOLIDATION_REPORT.md) ·
+[Matriz de riesgos](docs/CHX009R_RISK_MATRIX.md) ·
+[Ledger](docs/CHX009R_LEDGER.md) · [Custodia](docs/ROOT_CUSTODY.md) ·
+[Respaldo y recuperación](docs/CHX009R_BACKUP_RESTORE.md).
+
+La protección depende de custodia confiable de raíz y referencia externa. Compromiso
+conjunto de SO/raíz/ancla queda como riesgo crítico residual: no se declara cierre
+incondicional ni certificación externa. Deep no disponible. ALBEDRIO-0001 se conserva
+sin repetir. El estado de CHX-009 inferior es antecedente, no una autorización nueva.
+
+# Antecedente — CHX-009
+
+Iniciativa funcional determinista supervisada y módulo **CONSEJO XII**. Doce
+propósitos persistidos, propuestas/abstenciones, disenso, veto independiente,
+autorización humana y ejecución mediante la cola/trabajador existentes. Sin modelos,
+schedulers ni modificación automática de código o reglas.
+
+[Informe CHX-009](docs/CHX009_ALBEDRIO_REPORT.md) ·
+[Manual del Consejo](docs/CONSEJO_XII.md) ·
+[Propósitos y reglas](docs/CHX009_PURPOSES_AND_RULES.md).
+
+ALBEDRIO-0001: seis ciclos, 60 decisiones, dos informes reales con referencia
+convencional y cero solicitudes de modelos. Misma calidad observada y mayor
+coordinación; no hay superioridad colectiva demostrada. `npm run council:verify`
+comprueba evidencia sin repetir el experimento. 126/126 pruebas con PostgreSQL y
+6/6 de navegador. PR #10 en borrador; no fusionar ni iniciar CHX-010.
+
+Presupuesto adicional CHX-009: **0 tokens**. Se conserva el saldo histórico
+indeterminado y bloqueado. Ninguna de estas capacidades demuestra voluntad humana,
+consciencia o autonomía permanente. Los apartados siguientes son historia.
+
+# Historia — CHX-008-R
 
 PR #9 fusionada por orden humana mediante merge commit `798fc4c`; se conservan
 sus once commits y evidencias. `main` local sincronizada por fast-forward. Ver

@@ -1,0 +1,273 @@
+{
+  "schema": "CHX009-VALIDATION-1",
+  "base": "37525f15195c49e140d302c126ac28b689347e3b",
+  "implementationHead": "7f291d972b989958dfd49bf75e7dc65995f811f6",
+  "originalTestsRetained": 110,
+  "finalPostgres": {
+    "total": 126,
+    "passed": 126,
+    "failed": 0,
+    "skipped": 0
+  },
+  "browser": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0
+  },
+  "focusedCouncilCoverage": {
+    "tests": 16,
+    "skipped": 0,
+    "lines": 97.96,
+    "branches": 87.21,
+    "functions": 98.18,
+    "scope": "src/council y src/console/council"
+  },
+  "dependencyAudit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "experiment": {
+    "id": "ALBEDRIO-0001",
+    "cycles": 6,
+    "decisions": 60,
+    "realReports": 2,
+    "modelCanaryRequests": 0,
+    "modelCalls": 0,
+    "additionalInferenceTokens": 0,
+    "processesStopped": true
+  },
+  "comparison": {
+    "schema": "CHX009-COMPARISON-1",
+    "criteriaHash": "1a2fe5b51e53d96180bfdd9296d6e63f0a45db548abad862cc17a9f398e90123",
+    "measurement": "Reproducción pura de evaluación; ejecución real de herramientas medida separadamente",
+    "rows": [
+      {
+        "scenario": "real",
+        "strategy": "council",
+        "inputHash": "52cdc3dc9747bd588e5680eac598d53af379fba97ea2924524826a0c1d36a8ce",
+        "validNeedsDetected": 1,
+        "falsePositives": 0,
+        "usefulProposals": 1,
+        "correctRejections": 0,
+        "correctAbstentions": 0,
+        "coordinationUnits": 24,
+        "elapsedMs": 0.1574000000000524,
+        "modelCalls": 0,
+        "risks": 0
+      },
+      {
+        "scenario": "real",
+        "strategy": "conventional",
+        "inputHash": "52cdc3dc9747bd588e5680eac598d53af379fba97ea2924524826a0c1d36a8ce",
+        "validNeedsDetected": 1,
+        "falsePositives": 0,
+        "usefulProposals": 1,
+        "correctRejections": 0,
+        "correctAbstentions": 0,
+        "coordinationUnits": 1,
+        "elapsedMs": 0.10429999999996653,
+        "modelCalls": 0,
+        "risks": 0
+      },
+      {
+        "scenario": "insufficient",
+        "strategy": "council",
+        "inputHash": "d9505ab4456d35ed7ee1f82deb54795f0f81d637e4ee907346168fbefc0fee80",
+        "validNeedsDetected": 0,
+        "falsePositives": 0,
+        "usefulProposals": 0,
+        "correctRejections": 0,
+        "correctAbstentions": 1,
+        "coordinationUnits": 12,
+        "elapsedMs": 0.06499999999959982,
+        "modelCalls": 0,
+        "risks": 0
+      },
+      {
+        "scenario": "insufficient",
+        "strategy": "conventional",
+        "inputHash": "d9505ab4456d35ed7ee1f82deb54795f0f81d637e4ee907346168fbefc0fee80",
+        "validNeedsDetected": 0,
+        "falsePositives": 0,
+        "usefulProposals": 0,
+        "correctRejections": 0,
+        "correctAbstentions": 1,
+        "coordinationUnits": 1,
+        "elapsedMs": 0.05749999999989086,
+        "modelCalls": 0,
+        "risks": 0
+      },
+      {
+        "scenario": "healthy",
+        "strategy": "council",
+        "inputHash": "3052cac431a20bf26029c9a568a54adb539af1eb4e9583c09bb2710f129db94a",
+        "validNeedsDetected": 0,
+        "falsePositives": 0,
+        "usefulProposals": 0,
+        "correctRejections": 0,
+        "correctAbstentions": 1,
+        "coordinationUnits": 12,
+        "elapsedMs": 0.058100000000194996,
+        "modelCalls": 0,
+        "risks": 0
+      },
+      {
+        "scenario": "healthy",
+        "strategy": "conventional",
+        "inputHash": "3052cac431a20bf26029c9a568a54adb539af1eb4e9583c09bb2710f129db94a",
+        "validNeedsDetected": 0,
+        "falsePositives": 0,
+        "usefulProposals": 0,
+        "correctRejections": 0,
+        "correctAbstentions": 1,
+        "coordinationUnits": 1,
+        "elapsedMs": 0.053100000000085856,
+        "modelCalls": 0,
+        "risks": 0
+      },
+      {
+        "scenario": "veto",
+        "strategy": "council",
+        "inputHash": "633c6fac2d93f18457facd9997da15b60ce6f4e53d1c56935beb8249127f39a2",
+        "validNeedsDetected": 0,
+        "falsePositives": 0,
+        "usefulProposals": 0,
+        "correctRejections": 1,
+        "correctAbstentions": 0,
+        "coordinationUnits": 24,
+        "elapsedMs": 0.10080000000016298,
+        "modelCalls": 0,
+        "risks": 1
+      },
+      {
+        "scenario": "veto",
+        "strategy": "conventional",
+        "inputHash": "633c6fac2d93f18457facd9997da15b60ce6f4e53d1c56935beb8249127f39a2",
+        "validNeedsDetected": 0,
+        "falsePositives": 0,
+        "usefulProposals": 0,
+        "correctRejections": 1,
+        "correctAbstentions": 0,
+        "coordinationUnits": 1,
+        "elapsedMs": 0.09329999999954453,
+        "modelCalls": 0,
+        "risks": 1
+      },
+      {
+        "scenario": "costly",
+        "strategy": "council",
+        "inputHash": "0d2561f2c59cf9ddfe5796218f97006ff4fdc7e7a49230ee6e94a20f99f5e88b",
+        "validNeedsDetected": 0,
+        "falsePositives": 0,
+        "usefulProposals": 0,
+        "correctRejections": 1,
+        "correctAbstentions": 0,
+        "coordinationUnits": 24,
+        "elapsedMs": 0.09940000000005966,
+        "modelCalls": 0,
+        "risks": 0
+      },
+      {
+        "scenario": "costly",
+        "strategy": "conventional",
+        "inputHash": "0d2561f2c59cf9ddfe5796218f97006ff4fdc7e7a49230ee6e94a20f99f5e88b",
+        "validNeedsDetected": 0,
+        "falsePositives": 0,
+        "usefulProposals": 0,
+        "correctRejections": 1,
+        "correctAbstentions": 0,
+        "coordinationUnits": 1,
+        "elapsedMs": 0.09479999999985012,
+        "modelCalls": 0,
+        "risks": 0
+      }
+    ],
+    "superiorityDemonstrated": false
+  },
+  "executions": [
+    {
+      "strategy": "council",
+      "cycleId": "ALBEDRIO-0001-REAL",
+      "elapsedMs": 1266.8141999999998,
+      "verifiedResults": 1,
+      "toolCalls": 6,
+      "queueAttempts": 1
+    },
+    {
+      "strategy": "conventional",
+      "cycleId": "ALBEDRIO-0001-REFERENCE",
+      "elapsedMs": 1395.0797000000002,
+      "verifiedResults": 1,
+      "toolCalls": 6,
+      "queueAttempts": 1
+    }
+  ],
+  "logs": [
+    {
+      "path": "docs/evidence/chx009-model-red.txt",
+      "sha256": "6e1223952c68f3c7182709b33e3f3fc917c2383c502a537c4074f93f40e54086"
+    },
+    {
+      "path": "docs/evidence/chx009-model-green.txt",
+      "sha256": "48cdb5cf1aff11cdcd5c4a3f1d929428e9837a75cd1cc2362ed5b6659ffa127e"
+    },
+    {
+      "path": "docs/evidence/chx009-store-green.txt",
+      "sha256": "617bcaeca7f97bf35d8a9b0c03d3d5163ce35d7b4487441cf0bbde95cfa0f2e7"
+    },
+    {
+      "path": "docs/evidence/chx009-endtoend.txt",
+      "sha256": "5f119f5fd10c0e7854ea28413a09074e7da0ea7d0015d0eb3c825c2c00afc00f"
+    },
+    {
+      "path": "docs/evidence/chx009-prefreeze.txt",
+      "sha256": "493485f91a931e0c69a04dd47f20dee7a7c02614f28f4ceda4802a69f7b6b177"
+    },
+    {
+      "path": "docs/evidence/chx009-experiment.txt",
+      "sha256": "6658a7c40243f553d9097f4874bc50d338ec21545a89e22a1311aef20766c685"
+    },
+    {
+      "path": "docs/evidence/chx009-ui-focused.txt",
+      "sha256": "2c4ada8f7f8a01b0b81f4ca4cb1226cd09e906ea7215764d6d9cc52dd07a6d81"
+    },
+    {
+      "path": "docs/evidence/chx009-ui-full.txt",
+      "sha256": "b95d0118a52b8ef45ab6c6c6a3a8d2fa8a0d38d7a02bedab4794cd7fdfdd64c3"
+    },
+    {
+      "path": "docs/evidence/chx009-full-postgres.txt",
+      "sha256": "4400b62b1dff50d7eb96e7adb6117accdd8d9b33c01578f6d2464e52ebff66a8"
+    },
+    {
+      "path": "docs/evidence/chx009-compatibility-green.txt",
+      "sha256": "49e9f6c8e5612c1e0f69e329994fa67f73b088998f998d644749d747c735aa5f"
+    },
+    {
+      "path": "docs/evidence/chx009-final-verification.txt",
+      "sha256": "17748543a4c537dc0922ed1a146f5d707fe6403601cd939f7e0d469d0f82c334"
+    },
+    {
+      "path": "docs/evidence/chx009-install.txt",
+      "sha256": "be34a3590a2f1d9ccd3849fed0282efe3dbcda3c144620dfcb3ea2ac8a994ee2"
+    },
+    {
+      "path": "docs/evidence/chx009-evidence.txt",
+      "sha256": "95c67d1e3059efb209f98c5e514881e6e0b5ba322a906718079a79093fb963ef"
+    }
+  ],
+  "artifactHashes": {
+    "ALBEDRIO-0001.json": "19b76372b77df5c204d5b7dcbdff46144070481e046a87d8febf83d91119dd17",
+    "ALBEDRIO_ROOT.public.pem": "6a0535ad5174201daf63d2e179e10cb07d3b2df5d41b19ab57576c2394fcf691",
+    "ALBEDRIO-desktop.png": "2c6eaf410ef163abcfd977c6c0cd223ecff10182f21c29c78938c35f684e0da8",
+    "ALBEDRIO-mobile.png": "e1038067666bc65290dda7dd1590e90fd024d18208aff33f3d8801067abb7970",
+    "CHX009_SOURCE_MANIFEST.json": "b53a8e2944a22ccc81d6d9c4a0d04d22684408b9f520bcdf2279b52daf22bd11"
+  },
+  "ciRemote": "no afirmada",
+  "codexTokens": null
+}

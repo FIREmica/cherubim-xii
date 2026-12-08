@@ -1,0 +1,11 @@
+✔ misma iniciativa en Consejo y referencia no hereda autorización ni plan del otro ciclo (185.4357ms)
+✔ deduplicación vigente y reevaluación tras caducidad conservan la frontera de autorización (164.5526ms)
+✔ consola: repetir autorización no duplica job; otro ciclo con link reciclado queda sin grant y no se reclama (536.2281ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1160.7366

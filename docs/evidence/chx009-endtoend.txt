@@ -1,0 +1,20 @@
+✔ Consejo usa trabajador, autorización humana separada y Memory con cuarentena/admisión (1184.3213ms)
+✔ cancelación, parada y recuperación no reautorizan ni duplican ejecución (281.0216ms)
+✔ autorización interrumpida se recupera con la misma concesión y cola, sin reiniciar permisos (278.9966ms)
+✔ Consejo persistente rechaza autoautorización y conserva propósitos, decisiones y firmas al reabrir (133.1641ms)
+✔ veto, fuentes cambiadas y caducidad no se eluden con firma humana (82.1921ms)
+✔ SQLite: dos escritores no duplican el mismo ciclo ni sus propuestas (78.6154ms)
+﹣ PostgreSQL aislado conserva contrato del Consejo y doce decisiones (0.2052ms) # SKIP
+✔ propósitos derivados conservan exactamente doce identidades, permisos y versión (3.1955ms)
+✔ iniciativa determinista, individualidad, disenso, minoría y conflicto trazables (4.289ms)
+✔ veto independiente prevalece sobre mayoría y sobre reformulación o identidad (0.6944ms)
+✔ evidencia insuficiente y ciclo sin necesidad no fabrican actividad (1.0537ms)
+✔ deduplicación, límites, coste excesivo y caducidad se aplican antes de recomendar (4.4184ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 2087.1008

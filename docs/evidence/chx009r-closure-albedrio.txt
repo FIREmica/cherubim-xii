@@ -1,0 +1,5 @@
+
+> cherubim-xii@0.1.0-alpha council:verify
+> node dist/src/council/verify-cli.js
+
+{"verified":true,"experiment":"ALBEDRIO-0001","cycles":6,"individualDecisions":60,"realResults":2,"modelCalls":0,"inferenceTokens":0,"processesStopped":true,"rootFingerprint":"da1d12d5f1a734a244e9699f8b91e6b58cd4619e536bb3151948a6c8bbaf4490"}
