@@ -208,3 +208,9 @@ La primera llamada local observada consumió 962 tokens y respondió de forma
 incompleta. La siguiente prueba coordina MENSAJERO, SABIO y JUSTICIA en un
 único motor, con una nueva firma y una sola llamada. Se conserva el ledger
 original. Ver docs/CHX009T_COORDINATED_PILOT.md.
+### COLLOQUIUM-0003
+
+Se conserva el resultado real de 0002 (767 tokens, insuficiente).
+Comparación controlada con Qwen 1.5B Q4_K_M verificado. Usar el lanzador
+local con --start-0003, tras cerrar el modelo anterior, y firmar un nuevo
+piloto. Ver docs/CHX009T_MODEL_COMPARISON.md.

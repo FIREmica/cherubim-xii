@@ -21,6 +21,10 @@ test('PRIMUM COLLOQUIUM: conversación simulada, cancelación y concesión real 
  await expect(page.getByRole('button',{name:'Ejecutar COLLOQUIUM-0002'})).toBeDisabled();
  expect(state.colloquium.coordinated.status).toBe('not-authorized');
  expect(state.colloquium.coordinated.knownTokens).toBe(0);
+ expect(state.colloquium.comparison.status).toBe('not-authorized');
+ expect(state.colloquium.comparison.knownTokens).toBe(0);
+ await expect(page.getByRole('button',{name:'Firmar autorizacion COLLOQUIUM-0003'})).toBeDisabled();
+ await expect(page.getByRole('button',{name:'Ejecutar COLLOQUIUM-0003'})).toBeDisabled();
  await expect(page.getByRole('button',{name:'Ejecutar una inferencia local'})).toBeDisabled();
  await page.getByLabel('Pregunta del piloto real').fill('Describe las funciones de los doce agentes y los limites actuales.');
  await page.getByRole('button',{name:'Firmar autorizacion para esta pregunta'}).click();

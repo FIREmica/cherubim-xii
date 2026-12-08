@@ -7,7 +7,7 @@ import {SQLiteStore} from '../src/persistence/store.js';
 import {IntegrityStore} from '../src/persistence/integrity.js';
 import {KeyVault} from '../src/custody/vault.js';
 import {fingerprint} from '../src/genesis/model.js';
-import {LivePilot,makePilotPlan,pilotGrant,assessReply,PILOT_MODEL,PILOT_ENDPOINT} from '../src/colloquium/pilot.js';
+import {LivePilot,makePilotPlan,pilotGrant,assessReply,PILOT_MODEL,PILOT_ENDPOINT,COMPARISON_MODEL,COMPARISON_MODEL_SHA} from '../src/colloquium/pilot.js';
 import {LocalConversationProvider,type ConversationProvider,type ConversationInput} from '../src/conscience/providers.js';
 import {requireReconciledBudget} from '../src/conscience/inference-hold.js';
 
@@ -137,4 +137,42 @@ test('JUSTICIA checks section coverage and citations without certifying semantic
  assert.equal(assessReply({answer,evidenceIds:['S2']}).status,'insufficient');
  assert.equal(assessReply({answer:'IDENTIDAD: A CAPACIDADES: B LIMITES: C SIGUIENTE: D',evidenceIds:['S1','S3']}).status,'insufficient');
  assert.equal(assessReply({answer:answer+' IDENTIDAD: Repetida con palabras suficientes',evidenceIds:['S1','S3']}).status,'insufficient');
+});
+test('COLLOQUIUM-0003 freezes the signed 0002 input, changes only the model, and retains both earlier ledgers',async()=>{
+ let calls=0;
+ await fixture(async({pilot,store,human,provider,authorize})=>{
+  const cp=new LivePilot(store,human.publicKey,provider,'chx009t-live-pilot-0002');
+  const cmp=new LivePilot(store,human.publicKey,provider,'chx009t-live-pilot-0003');
+  await assert.rejects(cmp.prepareComparison(),/Completed coordinated baseline/);
+  await authorize();await pilot.run();
+  const plan=await cp.prepareCoordinated(),grant=human.signed(pilotGrant(plan,'COORD-2'));
+  await cp.authorize(plan,grant);await cp.run();
+  const before1=await store.read('chx009t-live-pilot'),before2=await store.read('chx009t-live-pilot-0002');
+  const next=await cmp.prepareComparison();
+  assert.equal(next.model,COMPARISON_MODEL);
+  assert.equal(next.modelSha256,COMPARISON_MODEL_SHA);
+  assert.deepEqual(next.input,{...plan.input,model:COMPARISON_MODEL});
+  assert.deepEqual(next.sources,plan.sources);
+  assert.deepEqual(next.coordination,plan.coordination);
+  assert.equal(next.comparison?.knownTokens,900);
+  await assert.rejects(cmp.authorize(plan,grant),/Invalid/);
+  const nextGrant=human.signed(pilotGrant(next,'COMPARE-3'));
+  const altered=structuredClone(next);altered.input={...altered.input,messages:[{role:'system',content:'altered prompt'}]};
+  await assert.rejects(cmp.authorize(altered,human.signed(pilotGrant(altered,'ALTERED'))),/stale plan/);
+  await cmp.authorize(next,nextGrant);assert.equal(calls,2);
+  await cmp.run();const v=await cmp.view();assert.equal(v.status,'completed');assert.equal(v.knownTokens,900);assert.equal(v.quality?.status,'insufficient');assert.equal(v.heldTokens,0);assert.equal(v.comparison?.knownTokens,900);assert.equal(calls,3);
+  assert.deepEqual(v.accounting.map(e=>e.callId),Array(3).fill('COLLOQUIUM-0003-CALL-1'));
+  await cmp.cancel();await cmp.recover();await assert.rejects(cmp.run(),/not authorized/);
+  assert.deepEqual(await store.read('chx009t-live-pilot'),before1);assert.deepEqual(await store.read('chx009t-live-pilot-0002'),before2);
+ },{count:async()=>800,chat:async input=>{calls++;return {...result(),model:input.model};}});
+});
+
+test('a configured 0.5B runtime cannot tokenize or generate a 1.5B comparison request',async(t)=>{
+ const calls:string[]=[];
+ t.mock.method(globalThis,'fetch',async(url:URL)=>{calls.push(url.href);throw new Error('unexpected network');});
+ const p=new LocalConversationProvider(PILOT_ENDPOINT,'b'.repeat(64),PILOT_MODEL),input={...makePilotPlan(question).input,model:COMPARISON_MODEL},signal=new AbortController().signal;
+ assert.equal(p.supports(COMPARISON_MODEL),false);
+ await assert.rejects(p.count(input,signal),/not configured for model/);
+ await assert.rejects(p.chat(input,signal),/not configured for model/);
+ assert.deepEqual(calls,[]);
 });

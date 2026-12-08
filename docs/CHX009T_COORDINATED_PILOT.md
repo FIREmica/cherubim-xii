@@ -80,3 +80,10 @@ el resultado es incompleto; documentarlo. No borrar la base ni el ancla.
 La nueva inferencia y su calidad permanecen pendientes. No se inicia CHX-010
 ni se fusiona PR #11; custodia física externa y riesgos de raíz/SO/ancla
 continúan pendientes.
+
+## Resultado observado de COLLOQUIUM-0002
+
+767 tokens conocidos (716 entrada, 51 salida), sin reservas pendientes.
+Una de cuatro secciones, citas incompletas y respuesta en inglés.
+Ver docs/evidence/COLLOQUIUM-0002-OBSERVED.json. No se afirma mejora de
+calidad; sigue COLLOQUIUM-0003 con el prompt congelado y Qwen 1.5B.

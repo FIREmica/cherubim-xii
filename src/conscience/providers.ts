@@ -51,14 +51,16 @@ export interface ConversationProvider {
 // Same bounded JSON transport and loopback validation as the existing adapter.
 // No tool definitions, no redirects, no external endpoints.
 export class LocalConversationProvider implements ConversationProvider {
- constructor(readonly endpoint:string,private readonly apiKey?:string){validateEndpoint(endpoint);}
+ constructor(readonly endpoint:string,private readonly apiKey?:string,private readonly loadedModel='qwen2.5-0.5b-instruct'){validateEndpoint(endpoint);}
  get configured(){return typeof this.apiKey==='string'&&/^[a-f0-9]{64}$/.test(this.apiKey);}
+ supports(model:string){return this.configured&&model===this.loadedModel;}
  private post(path:string,body:unknown,signal:AbortSignal){
   if(!this.configured)throw new Error('Local pilot runtime not configured');
   validateEndpoint(this.endpoint);
   return fetch(new URL(path,this.endpoint),{method:'POST',redirect:'error',headers:{'Content-Type':'application/json',Authorization:'Bearer '+this.apiKey},body:JSON.stringify(body),signal}).then(jsonResponse);
  }
  async count(input:ConversationInput,signal:AbortSignal){
+  if(!this.supports(input.model))throw new Error('Local pilot runtime not configured for model');
   const f=await this.post('/apply-template',{messages:input.messages},signal);
   if(typeof f['prompt']!=='string')throw new Error('Invalid chat template');
   const r=await this.post('/tokenize',{content:f['prompt'],add_special:false,parse_special:true},signal);
@@ -66,6 +68,7 @@ export class LocalConversationProvider implements ConversationProvider {
   return r['tokens'].length;
  }
  async chat(input:ConversationInput,signal:AbortSignal):Promise<ProviderResponse>{
+  if(!this.supports(input.model))throw new Error('Local pilot runtime not configured for model');
   const schema={type:'object',properties:{answer:{type:'string',maxLength:2000},evidenceIds:{type:'array',items:{type:'string',enum:input.evidenceIds},minItems:1,maxItems:input.evidenceIds.length}},required:['answer','evidenceIds'],additionalProperties:false};
   const r=await this.post('/v1/chat/completions',{model:input.model,messages:input.messages,stream:false,temperature:0,max_tokens:input.maxOutputTokens,response_format:{type:'json_schema',json_schema:{name:'colloquium_reply',strict:true,schema}}},signal);
   const choices=r['choices'] as {message?:{content?:string;tool_calls?:unknown;function_call?:unknown};finish_reason?:string}[]|undefined;

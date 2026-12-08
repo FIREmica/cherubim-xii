@@ -9,7 +9,11 @@ import type {DocumentStore} from '../persistence/store.js';
 
 export const PILOT_ID='COLLOQUIUM-0001';
 export const COORDINATED_ID='COLLOQUIUM-0002';
-type PilotId=typeof PILOT_ID|typeof COORDINATED_ID;
+export const COMPARISON_ID='COLLOQUIUM-0003';
+export const COMPARISON_MODEL='qwen2.5-1.5b-instruct';
+export const COMPARISON_MODEL_SHA='6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e';
+type PilotId=typeof PILOT_ID|typeof COORDINATED_ID|typeof COMPARISON_ID;
+export interface ComparisonReference {stateHash:string;receiptHash:string;promptHash:string;knownTokens:number;sections:number;citations:boolean}
 export interface BaselineReference {question:string;stateHash:string;receiptHash:string;knownTokens:number;rolesMentioned:number}
 export interface Coordination {
  baseline:BaselineReference;
@@ -21,9 +25,9 @@ export const PILOT_MODEL='qwen2.5-0.5b-instruct';
 export const PILOT_MODEL_SHA='74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db';
 export const PILOT_ENDPOINT='http://127.0.0.1:11435/';
 const LIMIT=3000, INPUT=1400, OUTPUT=512, RESERVE=INPUT+OUTPUT;
-const BASE_DOC='chx009t-live-pilot',COORD_DOC='chx009t-live-pilot-0002';
+const BASE_DOC='chx009t-live-pilot',COORD_DOC='chx009t-live-pilot-0002',COMPARE_DOC='chx009t-live-pilot-0003';
 export interface PilotSource {id:string;path:string;sha256:string;excerpt:string}
-export interface PilotPlan {question:string;model:string;modelSha256:string;endpoint:string;agentId:'CHX-09';sources:PilotSource[];input:ConversationInput;coordination?:Coordination}
+export interface PilotPlan {question:string;model:string;modelSha256:string;endpoint:string;agentId:'CHX-09';sources:PilotSource[];input:ConversationInput;coordination?:Coordination;comparison?:ComparisonReference}
 export interface PilotGrant {kind:'colloquium-pilot';id:string;conversationId:PilotId;planHash:string;issuedAt:number;expiresAt:number;totalTokens:3000;maxCalls:1;maxInputTokens:1400;maxOutputTokens:512}
 type CallStatus='reserved'|'completed'|'rejected'|'cancelled'|'indeterminate';
 interface PilotCall {requestHash:string;reservedTokens:number;attempted?:boolean;usage:Usage|null;status:CallStatus;reply:{answer:string;evidenceIds:string[]}|null;assessment?:ReturnType<typeof assessReply>}
@@ -73,12 +77,14 @@ export function makePilotPlan(question:string,baseline?:BaselineReference):Pilot
 }
 export function pilotGrant(plan:PilotPlan,nonce:string,now=Date.now()):PilotGrant{
  if(!/^[A-Za-z0-9-]{1,80}$/.test(nonce))throw new Error('Invalid nonce');
- return {kind:'colloquium-pilot',id:'PILOT-'+nonce,conversationId:plan.coordination?COORDINATED_ID:PILOT_ID,planHash:digest(plan),issuedAt:now,expiresAt:now+600000,totalTokens:LIMIT,maxCalls:1,maxInputTokens:INPUT,maxOutputTokens:OUTPUT};
+ return {kind:'colloquium-pilot',id:'PILOT-'+nonce,conversationId:plan.comparison?COMPARISON_ID:plan.coordination?COORDINATED_ID:PILOT_ID,planHash:digest(plan),issuedAt:now,expiresAt:now+600000,totalTokens:LIMIT,maxCalls:1,maxInputTokens:INPUT,maxOutputTokens:OUTPUT};
 }
 function seal(s:PilotState){const{stateHash:_hash,...body}=s;s.stateHash=digest(body);}
 function initial():PilotState{const s:PilotState={schema:'CHX009T-LIVE-PILOT-1',plan:null,grant:null,cancelled:false,suspended:false,calls:{},accounting:{schema:1,entries:[]},stateHash:''};seal(s);return s;}
+function modelFor(id:PilotId){return id===COMPARISON_ID?COMPARISON_MODEL:PILOT_MODEL;}
+function modelShaFor(id:PilotId){return id===COMPARISON_ID?COMPARISON_MODEL_SHA:PILOT_MODEL_SHA;}
 function validGrant(g:PilotGrant,plan:PilotPlan,id:PilotId){
- return g.kind==='colloquium-pilot'&&g.conversationId===id&&!!plan.coordination===(id===COORDINATED_ID)&&g.planHash===digest(plan)&&/^PILOT-[A-Za-z0-9-]{1,80}$/.test(g.id)&&g.totalTokens===LIMIT&&g.maxCalls===1&&g.maxInputTokens===INPUT&&g.maxOutputTokens===OUTPUT&&Number.isSafeInteger(g.issuedAt)&&Number.isSafeInteger(g.expiresAt)&&g.expiresAt>g.issuedAt&&g.expiresAt-g.issuedAt<=600000&&plan.model===PILOT_MODEL&&plan.modelSha256===PILOT_MODEL_SHA&&plan.endpoint===PILOT_ENDPOINT&&plan.agentId==='CHX-09'&&plan.input.model===PILOT_MODEL&&plan.input.maxOutputTokens===OUTPUT;
+ return g.kind==='colloquium-pilot'&&g.conversationId===id&&!!plan.coordination===(id!==PILOT_ID)&&!!plan.comparison===(id===COMPARISON_ID)&&g.planHash===digest(plan)&&/^PILOT-[A-Za-z0-9-]{1,80}$/.test(g.id)&&g.totalTokens===LIMIT&&g.maxCalls===1&&g.maxInputTokens===INPUT&&g.maxOutputTokens===OUTPUT&&Number.isSafeInteger(g.issuedAt)&&Number.isSafeInteger(g.expiresAt)&&g.expiresAt>g.issuedAt&&g.expiresAt-g.issuedAt<=600000&&plan.model===modelFor(id)&&plan.modelSha256===modelShaFor(id)&&plan.endpoint===PILOT_ENDPOINT&&plan.agentId==='CHX-09'&&plan.input.model===modelFor(id)&&plan.input.maxOutputTokens===OUTPUT;
 }
 function parseReply(text:string,ids:readonly string[]){
  if(Buffer.byteLength(text)>8192)throw new Error('Reply too large');
@@ -109,8 +115,8 @@ export class LivePilot{
  private controller:AbortController|undefined;
  private pending:Promise<void>|undefined;
  constructor(private readonly store:DocumentStore,private readonly human:string,private readonly provider:ConversationProvider=new LocalConversationProvider(PILOT_ENDPOINT),private readonly id=BASE_DOC) {
-  if(provider.endpoint!==PILOT_ENDPOINT||![BASE_DOC,COORD_DOC].includes(id))throw new Error('Pilot endpoint or ledger not allowed');
-  this.conversationId=id===COORD_DOC?COORDINATED_ID:PILOT_ID;
+  if(provider.endpoint!==PILOT_ENDPOINT||![BASE_DOC,COORD_DOC,COMPARE_DOC].includes(id))throw new Error('Pilot endpoint or ledger not allowed');
+  this.conversationId=id===COMPARE_DOC?COMPARISON_ID:id===COORD_DOC?COORDINATED_ID:PILOT_ID;
   this.callId=this.conversationId+'-CALL-1';
  }
  private verify(s:PilotState){
@@ -122,7 +128,7 @@ export class LivePilot{
    if(!s.plan||c.requestHash!==digest(s.plan)||c.reservedTokens!==RESERVE||!['reserved','completed','rejected','cancelled','indeterminate'].includes(c.status))return false;
    if(c.status==='completed'){if(!c.reply||!c.usage||!c.attempted||c.usage.inputTokens<=0||c.usage.inputTokens>INPUT||c.usage.outputTokens<=0||c.usage.outputTokens>OUTPUT)return false;parseReply(JSON.stringify(c.reply),s.plan.input.evidenceIds);}
    else if(c.reply!==null)return false;
-   if(this.conversationId===COORDINATED_ID&&c.status==='completed'){
+   if(this.conversationId!==PILOT_ID&&c.status==='completed'){
     if(!c.assessment||digest(c.assessment)!==digest(assessReply(c.reply)))return false;
    }else if(c.assessment!==undefined)return false;
    if(c.status==='reserved'&&c.usage!==null)return false;
@@ -145,27 +151,46 @@ export class LivePilot{
   return {question:s.plan.question,stateHash:s.stateHash,receiptHash:last.hash,knownTokens:c.usage.inputTokens+c.usage.outputTokens,rolesMentioned:assessReply(c.reply).rolesMentioned};
  }
  async prepareCoordinated(){const b=await this.baselineReference();return makePilotPlan(b.question,b);}
+ async prepareComparison():Promise<PilotPlan>{
+  if(this.conversationId!==COMPARISON_ID)throw new Error('Not comparison pilot');
+  const previous=new LivePilot(this.store,this.human,this.provider,COORD_DOC);
+  const s=await previous.read(),c=s.calls[previous.callId],last=s.accounting.entries.at(-1);
+  if(!s.plan?.coordination||!c||c.status!=='completed'||!c.usage||!c.reply||!c.assessment||last?.kind!=='receipt'||!c.attempted)throw new Error('Completed coordinated baseline with known usage required');
+  await previous.checkBaseline(s.plan);
+  // Exact frozen prompt and sources from the signed previous plan.
+  const comparison:ComparisonReference={stateHash:s.stateHash,receiptHash:last.hash,promptHash:digest(s.plan.input.messages),knownTokens:c.usage.inputTokens+c.usage.outputTokens,sections:c.assessment.sections.length,citations:c.assessment.citations};
+  if(comparison.knownTokens<=0)throw new Error('Unknown comparison usage');
+  return {...structuredClone(s.plan),model:COMPARISON_MODEL,modelSha256:COMPARISON_MODEL_SHA,input:{...structuredClone(s.plan.input),model:COMPARISON_MODEL},comparison};
+ }
+ private async checkPlan(plan:PilotPlan){
+  const expected=this.conversationId===COMPARISON_ID?await this.prepareComparison():makePilotPlan(plan.question,plan.coordination?.baseline);
+  if(digest(expected)!==digest(plan))throw new Error('Invalid or stale plan');
+ }
+ private checkStaticPlan(plan:PilotPlan){
+  // Comparison is reconstructed before reserve, attempt and receipt.
+  if(this.conversationId!==COMPARISON_ID&&digest(makePilotPlan(plan.question,plan.coordination?.baseline))!==digest(plan))throw new Error('Source changed');
+ }
  private async checkBaseline(plan:PilotPlan){
   if(this.conversationId===COORDINATED_ID&&(!plan.coordination||digest(await this.baselineReference())!==digest(plan.coordination.baseline)))throw new Error('Baseline changed or unavailable');
  }
  async view(){
   const s=await this.read(),c=s.calls[this.callId],interrupted=c?.status==='reserved'&&!this.pending;
-  return{conversationId:this.conversationId,coordination:s.plan?.coordination??null,quality:this.conversationId===COORDINATED_ID?c?.assessment??assessReply(null):null,model:PILOT_MODEL,modelSha256:PILOT_MODEL_SHA,endpoint:PILOT_ENDPOINT,limit:LIMIT,maxCalls:1,maxInput:INPUT,maxOutput:OUTPUT,grant:s.grant?.payload??null,question:s.plan?.question??null,sources:s.plan?.sources.map(({id,path,sha256})=>({id,path,sha256}))??[],runtimeConfigured:this.provider instanceof LocalConversationProvider&&this.provider.configured,status:interrupted?'recovery-required':c?.status??(s.cancelled?'cancelled':s.grant?s.grant.payload.expiresAt<=Date.now()?'expired':'authorized':'not-authorized'),suspended:s.suspended,knownTokens:c?.usage?c.usage.inputTokens+c.usage.outputTokens:0,heldTokens:c&&!c.usage?c.reservedTokens:0,usageUnknown:!!c&&!c.usage&&(interrupted||c.status!=='reserved'),attempted:!!c?.attempted,reply:c?.reply??null,accounting:s.accounting.entries};
+  return{conversationId:this.conversationId,coordination:s.plan?.coordination??null,comparison:s.plan?.comparison??null,quality:this.conversationId!==PILOT_ID?c?.assessment??assessReply(null):null,model:modelFor(this.conversationId),modelSha256:modelShaFor(this.conversationId),endpoint:PILOT_ENDPOINT,limit:LIMIT,maxCalls:1,maxInput:INPUT,maxOutput:OUTPUT,grant:s.grant?.payload??null,question:s.plan?.question??null,sources:s.plan?.sources.map(({id,path,sha256})=>({id,path,sha256}))??[],runtimeConfigured:this.provider instanceof LocalConversationProvider&&this.provider.supports(modelFor(this.conversationId)),status:interrupted?'recovery-required':c?.status??(s.cancelled?'cancelled':s.grant?s.grant.payload.expiresAt<=Date.now()?'expired':'authorized':'not-authorized'),suspended:s.suspended,knownTokens:c?.usage?c.usage.inputTokens+c.usage.outputTokens:0,heldTokens:c&&!c.usage?c.reservedTokens:0,usageUnknown:!!c&&!c.usage&&(interrupted||c.status!=='reserved'),attempted:!!c?.attempted,reply:c?.reply??null,accounting:s.accounting.entries};
  }
  async authorize(plan:PilotPlan,signed:Signed<PilotGrant>){
   const p=structuredClone(plan),g=structuredClone(signed);verifySigned(g,this.human);
-  if(!validGrant(g.payload,p,this.conversationId)||g.payload.issuedAt>Date.now()||g.payload.expiresAt<=Date.now()||digest(makePilotPlan(p.question,p.coordination?.baseline))!==digest(p))throw new Error('Invalid or stale grant');
-  await this.checkBaseline(p);await this.change(s=>{if(s.grant||s.cancelled||s.suspended)throw new Error('Pilot unavailable; never reauthorize automatically');s.plan=p;s.grant=g;});
+  if(!validGrant(g.payload,p,this.conversationId)||g.payload.issuedAt>Date.now()||g.payload.expiresAt<=Date.now())throw new Error('Invalid or stale grant');
+  await this.checkPlan(p);await this.checkBaseline(p);await this.change(s=>{if(s.grant||s.cancelled||s.suspended)throw new Error('Pilot unavailable; never reauthorize automatically');s.plan=p;s.grant=g;});
  }
  async run(){
-  if(this.pending)throw new Error('Pilot already running');if(this.provider instanceof LocalConversationProvider&&!this.provider.configured)throw new Error('Local pilot runtime not configured');
+  if(this.pending)throw new Error('Pilot already running');if(this.provider instanceof LocalConversationProvider&&!this.provider.supports(modelFor(this.conversationId)))throw new Error('Local pilot runtime not configured');
   const task=this.execute();this.pending=task;try{await task;}finally{this.pending=undefined;}
  }
  private async execute(){
-  if(this.conversationId===COORDINATED_ID){const state=await this.read();if(!state.plan)throw new Error('Pilot not authorized');await this.checkBaseline(state.plan);}
+  if(this.conversationId!==PILOT_ID){const state=await this.read();if(!state.plan)throw new Error('Pilot not authorized');await this.checkPlan(state.plan);await this.checkBaseline(state.plan);}
   const plan=await this.change(s=>{
-   if(!s.plan||!s.grant||s.cancelled||s.suspended||s.grant.payload.expiresAt<=Date.now()||Object.keys(s.calls).length||digest(makePilotPlan(s.plan.question,s.plan.coordination?.baseline))!==digest(s.plan))throw new Error('Pilot not authorized or source changed');
-   s.calls[this.callId]={requestHash:digest(s.plan),reservedTokens:RESERVE,usage:null,status:'reserved',reply:null};account(s,'reservation',this.callId,'durable-before-contact');return structuredClone(s.plan);
+   if(!s.plan||!s.grant||s.cancelled||s.suspended||s.grant.payload.expiresAt<=Date.now()||Object.keys(s.calls).length)throw new Error('Pilot not authorized or source changed');
+   this.checkStaticPlan(s.plan);s.calls[this.callId]={requestHash:digest(s.plan),reservedTokens:RESERVE,usage:null,status:'reserved',reply:null};account(s,'reservation',this.callId,'durable-before-contact');return structuredClone(s.plan);
   });
   const controller=new AbortController();this.controller=controller;let timedOut=false;
   const timer=setTimeout(()=>{timedOut=true;controller.abort();},90000);
@@ -173,12 +198,13 @@ export class LivePilot{
   try{
    const gate=await this.read();if(gate.cancelled||gate.suspended||!gate.grant||gate.grant.payload.expiresAt<=Date.now())throw new Error('Grant inactive');
    if(controller.signal.aborted)throw new Error('Cancelled');count=await abortable(this.provider.count(plan.input,controller.signal),controller.signal);
-   if(!Number.isSafeInteger(count)||count<=0||count>INPUT||controller.signal.aborted)throw new Error('Input exceeds reservation');await this.checkBaseline(plan);
-   await this.change(s=>{const c=s.calls[this.callId];if(!c||c.status!=='reserved'||c.attempted||s.cancelled||s.suspended||!s.grant||s.grant.payload.expiresAt<=Date.now()||digest(makePilotPlan(plan.question,plan.coordination?.baseline))!==digest(plan))throw new Error('Grant no longer active');c.attempted=true;account(s,'attempt',this.callId,'durable-before-provider');});
+   if(!Number.isSafeInteger(count)||count<=0||count>INPUT||controller.signal.aborted)throw new Error('Input exceeds reservation');await this.checkPlan(plan);await this.checkBaseline(plan);
+   await this.change(s=>{const c=s.calls[this.callId];if(!c||c.status!=='reserved'||c.attempted||s.cancelled||s.suspended||!s.grant||s.grant.payload.expiresAt<=Date.now())throw new Error('Grant no longer active');this.checkStaticPlan(plan);c.attempted=true;account(s,'attempt',this.callId,'durable-before-provider');});
    if(controller.signal.aborted)throw new Error('Cancelled');
    response=await abortable(this.provider.chat(plan.input,controller.signal),controller.signal);
   }catch{/* durable hold below */}
   finally{clearTimeout(timer);this.controller=undefined;}
+  let stillValid=true;try{await this.checkPlan(plan);}catch{stillValid=false;}
   await this.change(s=>{
    const c=s.calls[this.callId]!;if(c.status!=='reserved')return;
    if(!response||![response.inputTokens,response.outputTokens].every(n=>Number.isSafeInteger(n)&&n>0)){
@@ -188,8 +214,8 @@ export class LivePilot{
    }
    c.usage={inputTokens:response.inputTokens,outputTokens:response.outputTokens};account(s,'receipt',this.callId,'provider-receipt',c.usage);
    if(s.cancelled||s.suspended||!s.grant||s.grant.payload.expiresAt<=Date.now()){c.status='cancelled';return;}
-   if(response.model!==PILOT_MODEL||response.inputTokens!==count||response.inputTokens>INPUT||response.outputTokens>OUTPUT||response.inputTokens+response.outputTokens>LIMIT||response.finishReason!=='stop'){c.status='rejected';s.suspended=true;return;}
-   try{if(digest(makePilotPlan(plan.question,plan.coordination?.baseline))!==digest(plan))throw new Error('Source changed');c.reply=parseReply(response.text,plan.input.evidenceIds);if(this.conversationId===COORDINATED_ID)c.assessment=assessReply(c.reply);c.status='completed';}catch{c.status='rejected';}
+   if(response.model!==modelFor(this.conversationId)||response.inputTokens!==count||response.inputTokens>INPUT||response.outputTokens>OUTPUT||response.inputTokens+response.outputTokens>LIMIT||response.finishReason!=='stop'){c.status='rejected';s.suspended=true;return;}
+   try{if(!stillValid)throw new Error('Source changed');this.checkStaticPlan(plan);c.reply=parseReply(response.text,plan.input.evidenceIds);if(this.conversationId!==PILOT_ID)c.assessment=assessReply(c.reply);c.status='completed';}catch{c.status='rejected';}
   });
  }
  async cancel(suspend=false){

@@ -3,12 +3,13 @@
   "currentPhase": "CHX-009-T — PRIMUM COLLOQUIUM",
   "activePullRequest": "https://github.com/FIREmica/cherubim-xii/pull/11",
   "pilot": {"id":"COLLOQUIUM-0001","model":"qwen2.5-0.5b-instruct","implementation":"completed local trial; structurally valid, insufficient answer","realCalls":1,"knownTokens":962,"heldTokens":0,"grantRequired":true,"ceilingTokens":3000,"maxCalls":1,"maxInputTokens":1400,"maxOutputTokens":512,"historicalBudgetUnlocked":false,"liveTrialPending":false,"observedEvidence":"docs/evidence/COLLOQUIUM-0001-OBSERVED.json"},
-  "coordinatedPilot": {"id":"COLLOQUIUM-0002","implementation":"same local model, deterministic route, canonical knowledge, structural review","realCalls":0,"knownTokens":0,"grantRequired":true,"ceilingTokens":3000,"maxCalls":1,"maxInputTokens":1400,"maxOutputTokens":512,"historicalBudgetUnlocked":false,"liveTrialPending":true},
+  "coordinatedPilot": {"id":"COLLOQUIUM-0002","implementation":"completed local trial; 12 canonical roles, 1/4 sections, citations incomplete","realCalls":1,"knownTokens":767,"heldTokens":0,"grantRequired":true,"ceilingTokens":3000,"maxCalls":1,"maxInputTokens":1400,"maxOutputTokens":512,"historicalBudgetUnlocked":false,"liveTrialPending":false,"observedEvidence":"docs/evidence/COLLOQUIUM-0002-OBSERVED.json"},
+  "comparisonPilot": {"id":"COLLOQUIUM-0003","model":"qwen2.5-1.5b-instruct","modelSha256":"6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e","modelArtifactVerified":true,"implementation":"frozen 0002 prompt, sources and criteria; model only changed","realCalls":0,"knownTokens":0,"grantRequired":true,"ceilingTokens":3000,"maxCalls":1,"maxInputTokens":1400,"maxOutputTokens":512,"historicalBudgetUnlocked":false,"liveTrialPending":true},
   "branch": "feat/chx-009t-primum-colloquium",
   "phaseAnchor": "94f7bb48dbabccaca74061b023ed9650a0d051e5",
   "order": "CHX-009-R — ACEPTACIÓN CONDICIONADA Y FUSIÓN",
   "date": "2026-12-07",
-  "status": "CHX-009-T: COLLOQUIUM-0001 ejecutado y verificado (962 tokens, respuesta insuficiente); COLLOQUIUM-0002 implementado y verificado con mocks; PR #11 borrador; nueva firma y prueba humana pendientes",
+  "status": "CHX-009-T: COLLOQUIUM-0001 y 0002 ejecutados y verificados (962 y 767 tokens, respuestas insuficientes); COLLOQUIUM-0003 implementado con modelo 1.5B verificado offline; PR #11 borrador; firma y prueba real pendientes",
   "policy": "CHX-POL-001",
   "git": {
     "branch": "main",
@@ -37,7 +38,7 @@
     "originalTests": 110,
     "postgres": "146/146 históricas conservadas; no repetidas al fusionar árbol idéntico",
     "reconciliacion": "npm run verify: 139 aprobadas, 0 fallidas, 7 pruebas PostgreSQL omitidas; ALBEDRIO no repetido",
-    "chx009t": "Windows: 161/161 con PostgreSQL aislado, 0 omitidas; Playwright 7/7 en puerto aislado 3190; 3 pruebas nuevas de coordinación; baseline real archivada",
+    "chx009t": "Windows: 163/163 con PostgreSQL aislado, 0 omitidas; Playwright 7/7 en puerto aislado 3190; 2 pruebas nuevas de comparación; 0002 real archivado; GGUF 1.5B verificado",
     "browser": "6/6 históricas conservadas; no repetidas, sin cambios de UI",
     "typeScriptStrict": "aprobado",
     "npmCiIgnoreScripts": "aprobado en cierre anterior; sin cambios de dependencias",
@@ -80,7 +81,7 @@
     "chx009t": "desarrollo autorizado desde 94f7bb48dbabccaca74061b023ed9650a0d051e5"
   },
   "next": [
-    "Revisar PR #11; reiniciar lanzador local a demanda conservando el mismo directorio, firmar y ejecutar COLLOQUIUM-0002; evaluar calidad y tokens contra COLLOQUIUM-0001; sin CHX-010",
+    "Revisar PR #11; cerrar lanzador 0.5B y usar --start-0003 con RAM libre suficiente; firmar y ejecutar COLLOQUIUM-0003; evaluar contra 0002; sin CHX-010",
     "Custodia física externa sigue pendiente; no utilizar el USB defectuoso ni exportar secretos",
     "Mantener inferencia y operaciones sensibles bloqueadas, riesgos raíz/SO/ancla y cuarentena; no CHX-010 ni activación de inferencia de CHX-009-T"
   ],

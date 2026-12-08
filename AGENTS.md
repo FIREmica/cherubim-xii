@@ -2,6 +2,15 @@
 
 ## CHX-009-T — PRIMUM COLLOQUIUM autorizado
 
+- Continuación solicitada por el supervisor tras COLLOQUIUM-0002: preparar
+  COLLOQUIUM-0003 comparando el mismo prompt y fuentes congeladas con Qwen 1.5B.
+  Se admite exclusivamente la descarga y comprobación del GGUF oficial fijado
+  por SHA-256, sin alterar el modelo 0.5B. No cargar ambos modelos.
+  Una llamada máxima, nueva concesión humana firmada, techo 3000, reserva
+  1912, entrada 1400, salida 512, cero reintentos. No iniciar inferencia
+  automáticamente ni sustituir la firma por una autorización de chat.
+  No CHX-010, despliegues, fusión, gastos ni cambios en registros anteriores.
+
 - Continuación humana expresa: desarrollar COLLOQUIUM-0002 en la misma PR #11,
   conservando COLLOQUIUM-0001, su concesión, respuesta y 962 tokens observados.
   Un nuevo piloto independiente, una llamada máxima, 1400 tokens de entrada y
