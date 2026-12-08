@@ -1,0 +1,19 @@
+✔ JUSTICIA clasifica JSON, campos, referencias, duplicación, cobertura y semántica no demostrada (3.3329ms)
+✔ cuarentena limita bytes y detecta alteración sin interpretar el contenido (0.9229ms)
+✔ rechazo conserva evidencia privada, consumo conocido y diagnóstico durable; nueva firma no reintenta (137.1051ms)
+✔ error de proveedor preserva incertidumbre, retiene reserva y no oculta la causa tipada (108.9931ms)
+✔ alteración de fuente se diagnostica antes de contacto sin modificar fuentes operativas (66.8109ms)
+✔ SANADOR propone sin permisos; revisión humana y EVOLUCIÓN no aplican ni validan conocimiento automáticamente (128.1423ms)
+✔ consola registra aprendizaje como episodio en cuarentena con procedencia, no como hecho admitido (356.6297ms)
+✔ cancelación aborta proveedor incluso con fallo de escritura; recuperación retiene consumo desconocido (108.926ms)
+✔ recibo inconsistente conserva cargo y diagnóstico contable sin aceptar respuesta (96.8126ms)
+✔ JUSTICIA rechaza propuesta ampliada aun cuando se recalcula el checksum local (107.6595ms)
+✔ cancelación después del recibo sigue efectiva si falla su auditoría antes de confirmar respuesta (103.3294ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1488.255

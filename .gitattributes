@@ -1,5 +1,8 @@
 * text=auto eol=lf
 
+# COLLOQUIUM-0005: conservar bytes originales de reportes RED/GREEN y suites.
+docs/evidence/colloquium-0005-*.txt -text -whitespace
+
 # Recibo firmado: preservar bytes originales incluidos CRLF del proceso Windows.
 docs/evidence/evolution-candidate-suite.txt -text
 

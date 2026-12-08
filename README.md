@@ -1,3 +1,17 @@
+# Estado vigente — COLLOQUIUM-0005 en desarrollo supervisado
+
+[Informe y procedimiento del piloto](docs/COLLOQUIUM_0005.md) ·
+[PR #12 en borrador](https://github.com/FIREmica/cherubim-xii/pull/12).
+Diagnóstico persistente, evidencia acotada en cuarentena, propuestas de SANADOR,
+validación de JUSTICIA y aprendizaje episódico de EVOLUCIÓN sin aplicación/admisión
+automáticas. ARQUITECTO, SABIO y MENSAJERO reutilizan una sola generación potencial.
+178/178 pruebas con PostgreSQL y 8/8 navegador; main permanece intacta en0fe769d.
+Piloto real0005 preparado, sin firmar ni ejecutar: Qwen1.5B existente, techo3000,
+una llamada máxima, entrada1400/salida512, nueva concesión criptográfica humana.
+Cuatro pilotos históricos intactos:3509 tokens conocidos, reservas0; causa0004
+desconocida. Cero inferencias nuevas de desarrollo. Sin CHX-010, fusión o servicios.
+Los apartados siguientes conservan antecedentes y sus autorizaciones históricas.
+
 # Estado vigente — CHX-009-R aceptada condicionalmente
 
 ## CHX-009-T — PRIMUM COLLOQUIUM
