@@ -1,6 +1,18 @@
 # Instrucciones permanentes — CHERUBIM XII
 
-## Cierre vigente — CHX-008-R
+## Orden vigente — CHX-009
+
+- Desarrollo completo autorizado de iniciativa funcional determinista supervisada,
+  Consejo XII, propósitos derivados, veto y experimento ALBEDRIO-0001. Base
+  37525f15195c49e140d302c126ac28b689347e3b; rama feat/chx-009-libre-albedrio.
+- Reutilizar cola, herramientas, firmas y Memory. Solo fuentes locales expresamente
+  permitidas y fixtures rotulados. Sin scheduler ni autoautorización.
+- Presupuesto adicional de inferencia 0; conservar los bloqueos de CHX-008-R.
+  No reinterpretar el consumo histórico indeterminado ni conectar modelos.
+- Una PR borrador, sin fusión. No modificar main ni iniciar CHX-010.
+- Consultar docs/CHX009_PLAN.md y los criterios previos al experimento.
+
+## Antecedente de cierre — CHX-008-R
 
 - Orden humana de cierre: PR #9 fusionada mediante merge commit
   798fc4c53a7f2db7a7a5b804dee750a02cfdadfb, desde HEAD revisado
