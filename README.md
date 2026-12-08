@@ -1,5 +1,13 @@
 # Estado vigente — CHX-009-R aceptada condicionalmente
 
+## CHX-009-T — PRIMUM COLLOQUIUM
+
+Orden humana autorizada desde `94f7bb48dbabccaca74061b023ed9650a0d051e5`, en la
+rama `feat/chx-009t-primum-colloquium`. Implementación local simulada con presupuesto
+piloto independiente de hasta 3000 tokens, tres llamadas y 512 tokens de salida.
+No contacta proveedores reales ni desbloquea presupuesto histórico. Una inferencia
+real requiere concesión específica posterior. CHX-010 no está autorizado.
+
 LIBERUM ARBITRIUM aceptado por orden humana para desarrollo y operación determinista
 local supervisada bajo controles existentes. [Acta de cierre](docs/CHX009R_ACCEPTED.md).
 PR #10 fusionada mediante merge commit `859a43056e3a8dfe820d0c36e3d7c6725de0a74f`,
@@ -186,3 +194,34 @@ Nueve skills locales guían desarrollo; el motor conserva independencia de Codex
 El verificador independiente y el mínimo de revisión están en AUDIT_INTEGRITY.md.
 La demo rechaza reiniciar un directorio existente; la evidencia firmada se verifica
 sin volver a ejecutarla. CHX-003 requiere nueva autorización. Ninguna PR se fusiona.
+
+### PRIMUM COLLOQUIUM - piloto Qwen local
+
+PR #11, desarrollo supervisado, sin fusión. Adaptador y ledger independientes
+probados con mocks; la generación real requiere una firma específica.
+En Windows: `node scripts/colloquium-local-runner.mjs --check` verifica
+offline los artefactos instalados; `--start` prepara una sesión temporal
+para autorización humana. Ver docs/CHX009T_LIVE_PILOT.md.
+### COLLOQUIUM-0002
+
+La primera llamada local observada consumió 962 tokens y respondió de forma
+incompleta. La siguiente prueba coordina MENSAJERO, SABIO y JUSTICIA en un
+único motor, con una nueva firma y una sola llamada. Se conserva el ledger
+original. Ver docs/CHX009T_COORDINATED_PILOT.md.
+### COLLOQUIUM-0003
+
+Se conserva el resultado real de 0002 (767 tokens, insuficiente).
+Comparación controlada con Qwen 1.5B Q4_K_M verificado. Usar el lanzador
+local con --start-0003, tras cerrar el modelo anterior, y firmar un nuevo
+piloto. Ver docs/CHX009T_MODEL_COMPARISON.md.
+### COLLOQUIUM-0004
+
+Tres pilotos reales conservados, 2508 tokens conocidos. Cuarta prueba con
+ARQUITECTO, SABIO, MENSAJERO y JUSTICIA; cuatro campos obligatorios, una
+llamada de Qwen 1.5B y una nueva firma. Ver docs/CHX009T_STRUCTURED_PILOT.md.
+### Cierre CHX-009-T
+
+Cuatro pilotos reales, 3509 tokens conocidos, calidad insuficiente;
+0004 rechazado con contabilidad íntegra. Cierre experimental supervisado
+autorizado para PR #11. Continuidad en pausa; COLLOQUIUM-0005 propuesto,
+no iniciado. Ver docs/CHX009T_CLOSURE.md.

@@ -1,8 +1,17 @@
 {
   "project": "CHERUBIM XII",
+  "currentPhase": "CHX-009-T — PRIMUM COLLOQUIUM",
+  "closurePullRequest": "https://github.com/FIREmica/cherubim-xii/pull/11",
+  "pilot": {"id":"COLLOQUIUM-0001","model":"qwen2.5-0.5b-instruct","implementation":"completed local trial; structurally valid, insufficient answer","realCalls":1,"knownTokens":962,"heldTokens":0,"grantRequired":true,"ceilingTokens":3000,"maxCalls":1,"maxInputTokens":1400,"maxOutputTokens":512,"historicalBudgetUnlocked":false,"liveTrialPending":false,"observedEvidence":"docs/evidence/COLLOQUIUM-0001-OBSERVED.json"},
+  "coordinatedPilot": {"id":"COLLOQUIUM-0002","implementation":"completed local trial; 12 canonical roles, 1/4 sections, citations incomplete","realCalls":1,"knownTokens":767,"heldTokens":0,"grantRequired":true,"ceilingTokens":3000,"maxCalls":1,"maxInputTokens":1400,"maxOutputTokens":512,"historicalBudgetUnlocked":false,"liveTrialPending":false,"observedEvidence":"docs/evidence/COLLOQUIUM-0002-OBSERVED.json"},
+  "comparisonPilot": {"id":"COLLOQUIUM-0003","model":"qwen2.5-1.5b-instruct","modelSha256":"6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e","modelArtifactVerified":true,"implementation":"completed frozen prompt comparison; one of four sections; citations and Spanish improved","realCalls":1,"knownTokens":779,"heldTokens":0,"grantRequired":true,"ceilingTokens":3000,"maxCalls":1,"maxInputTokens":1400,"maxOutputTokens":512,"historicalBudgetUnlocked":false,"liveTrialPending":false,"observedEvidence":"docs/evidence/COLLOQUIUM-0003-OBSERVED.json"},
+  "structuredPilot": {"id":"COLLOQUIUM-0004","model":"qwen2.5-1.5b-instruct","implementation":"real call rejected after receipt; exact cause and raw rejected text not retained","realCalls":1,"knownTokens":1001,"heldTokens":0,"grantRequired":true,"ceilingTokens":3000,"maxCalls":1,"maxInputTokens":1400,"maxOutputTokens":512,"historicalBudgetUnlocked":false,"liveTrialPending":false,"observedEvidence":"docs/evidence/COLLOQUIUM-0004-OBSERVED.json"},
+  "chx009tClosure": {"date":"2026-12-08","order":"registrar todo y fusionar PR #11; pausa hasta próxima sesión","testedImplementation":"bc0b1cb786834d53671c44977f68dcb2052cdf46","knownTokens":3509,"inputTokens":3040,"outputTokens":469,"realCalls":4,"heldTokens":0,"qualityAccepted":false,"mergeScope":"PR #11 only; authorization consumed on successful merge","continuationPaused":true,"nextPilot":"COLLOQUIUM-0005 proposed, not started","evidence":"docs/evidence/CHX009T_CLOSURE.json","report":"docs/CHX009T_CLOSURE.md"},
+  "branch": "main",
+  "phaseAnchor": "94f7bb48dbabccaca74061b023ed9650a0d051e5",
   "order": "CHX-009-R — ACEPTACIÓN CONDICIONADA Y FUSIÓN",
   "date": "2026-12-07",
-  "status": "ACEPTADA CONDICIONALMENTE por orden humana; PR #10 fusionada; custodia física pendiente",
+  "status": "CHX-009-T: cuatro pilotos reales verificados, 3509 tokens conocidos; 0004 rechazado, calidad no aceptada. Cierre autorizado exclusivamente en PR #11; continuidad en pausa.",
   "policy": "CHX-POL-001",
   "git": {
     "branch": "main",
@@ -31,6 +40,7 @@
     "originalTests": 110,
     "postgres": "146/146 históricas conservadas; no repetidas al fusionar árbol idéntico",
     "reconciliacion": "npm run verify: 139 aprobadas, 0 fallidas, 7 pruebas PostgreSQL omitidas; ALBEDRIO no repetido",
+    "chx009t": "Windows: motor bc0b1cb, 166/166 PostgreSQL, 0 omitidas; 25/25 focalizadas; Playwright 7/7; cuatro pilotos reales archivados. Cierre documental sin cambios de motor.",
     "browser": "6/6 históricas conservadas; no repetidas, sin cambios de UI",
     "typeScriptStrict": "aprobado",
     "npmCiIgnoreScripts": "aprobado en cierre anterior; sin cambios de dependencias",
@@ -70,12 +80,12 @@
     "paidApi": false,
     "deployment": false,
     "automaticCodeApplication": false,
-    "chx009t": false
+    "chx009t": "desarrollo autorizado desde 94f7bb48dbabccaca74061b023ed9650a0d051e5"
   },
   "next": [
-    "Esperar una orden nueva específica; aceptación/fusión no inician otra fase",
+    "PAUSA: próximo objetivo propuesto COLLOQUIUM-0005: preservar evidencia de rechazo acotada, clasificar causa y proponer corrección sin reintentos automáticos. Nueva autorización antes de desarrollar o inferir; sin CHX-010.",
     "Custodia física externa sigue pendiente; no utilizar el USB defectuoso ni exportar secretos",
-    "Mantener inferencia y operaciones sensibles bloqueadas, riesgos raíz/SO/ancla y cuarentena; no CHX-010 ni CHX-009-T"
+    "Mantener inferencia y operaciones sensibles bloqueadas, riesgos raíz/SO/ancla y cuarentena; no CHX-010 ni activación de inferencia de CHX-009-T"
   ],
   "residuals": [
     "Compromiso conjunto de raíz/SO/ancla: riesgo crítico fuera de garantías locales, suspender ante sospecha",

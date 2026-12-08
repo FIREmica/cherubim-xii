@@ -1,0 +1,75 @@
+{
+  "schema": "CHX009T-COLLOQUIUM-0002-OBSERVED-1",
+  "commit": "d9389d169bb1eaaf46b3789c8a79496147769bc4",
+  "revision": 4,
+  "stateHash": "2205ad960313f913af82b68e6d3b6852ba8ef9ca45a230a58acad9a38499269f",
+  "planHash": "a1dc204259f3a3dba0addff1260481cc91db5b24c939abe6a2f492d8e5a34b97",
+  "receiptHash": "065ec93ba3fc20a4dc5512cafa4b3915ba0ccf68a712773660ae52a17f0e20c5",
+  "promptHash": "0f608b535b3600753b250a46dea05ab1d564b2c01cb7bfda1e7f834a1d634966",
+  "model": "qwen2.5-0.5b-instruct",
+  "modelSha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "question": "¿Quién eres, cuáles son las funciones de tus doce agentes, qué capacidades tienes actualmente y qué necesitas desarrollar para mejorar?",
+  "reply": {
+    "answer": "IDENTIDAD: Local supervised deterministic operation accepted, COLLOQUIUM-0001: one local model call completed, answer incomplete. Historical budget remains blocked.",
+    "evidenceIds": [
+      "S2",
+      "S3"
+    ]
+  },
+  "usage": {
+    "inputTokens": 716,
+    "outputTokens": 51
+  },
+  "knownTokens": 767,
+  "heldTokens": 0,
+  "quality": {
+    "status": "insufficient",
+    "sections": [
+      "IDENTIDAD"
+    ],
+    "requiredSections": 4,
+    "citations": false,
+    "rolesMentioned": 0,
+    "semanticTruthVerified": false
+  },
+  "rolesVerified": 12,
+  "sources": [
+    {
+      "id": "S1",
+      "path": "src/core/registry.ts",
+      "worktreeSha256": "baaa7285c4e953e5278f1f4532af67616b43252d6afd982d87f9b86c6a7493f8",
+      "gitBlobSha256": "baaa7285c4e953e5278f1f4532af67616b43252d6afd982d87f9b86c6a7493f8",
+      "crlfLineIndexes": []
+    },
+    {
+      "id": "S2",
+      "path": "docs/CHX009R_ACCEPTED.md",
+      "worktreeSha256": "af11b4a5e0decfd01fac4fcaed0fdd16038ea6fe8dfa7001612fdd217b757d6e",
+      "gitBlobSha256": "af11b4a5e0decfd01fac4fcaed0fdd16038ea6fe8dfa7001612fdd217b757d6e",
+      "crlfLineIndexes": []
+    },
+    {
+      "id": "S3",
+      "path": "DEVELOPMENT_CHECKPOINT.json",
+      "worktreeSha256": "572e5f0e7dcb7cdd8ae7fc0233d0cadeb55c0cf765f08db86513952c10cedcb9",
+      "gitBlobSha256": "30659cdca477764c0da8267e4085797eb8fd87b89bbd0c7aa99c0be1fa707509",
+      "crlfLineIndexes": [
+        2,
+        3,
+        4
+      ]
+    }
+  ],
+  "baseline1StateHash": "07394d4c39ae56e07158d829cb13f5d744833f9aa48280754632ac864570df18",
+  "baseline1KnownTokens": 962,
+  "integrityVerified": true,
+  "comparisonPreparation": {
+    "model": "qwen2.5-1.5b-instruct",
+    "modelSha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "promptFrozen": true,
+    "sourceExcerptsFrozen": true,
+    "persisted": false,
+    "providerContact": false
+  },
+  "note": "Read-only observed local ledger, not an independently signed provider attestation."
+}

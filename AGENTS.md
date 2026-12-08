@@ -1,5 +1,67 @@
 # Instrucciones permanentes — CHERUBIM XII
 
+## Cierre CHX-009-T — orden humana expresa del 8 de diciembre de 2026
+
+- Orden: "registra todo y fusiona mañana seguimos". Registrar cuatro
+  pilotos reales y fusionar exclusivamente PR #11 a main, desde el motor
+  probado en bc0b1cb786834d53671c44977f68dcb2052cdf46 más documentación
+  de cierre. Esta orden sustituye únicamente la prohibición anterior de
+  fusionar PR #11. No autoriza otras fusiones ni cambios de código.
+- Cierre experimental supervisado, no aceptación de calidad conversacional:
+  0001-0003 insuficientes; 0004 rechazado después del recibo, causa exacta
+  no conservada. 3509 tokens conocidos (3040 entrada, 469 salida), reservas
+  pendientes cero en estos cuatro pilotos. No altera el saldo histórico
+  indeterminado. Evidencias y anclas originales permanecen intactas.
+- Pausa: no iniciar COLLOQUIUM-0005, CHX-010, nueva inferencia, scheduler,
+  despliegue, descarga, servicio permanente o nuevas concesiones. Las cuatro
+  concesiones están consumidas; no reactivar ni reiniciar los ledgers.
+  Próxima sesión: diagnóstico de rechazos y propuesta de autocorrección
+  supervisada SANADOR/EVOLUCIÓN, solo bajo nueva autorización.
+- No interpretar los apartados históricos siguientes como instrucciones de
+  abrir o ejecutar pilotos que ya concluyeron. Conservar la Constitución,
+  claves, custodia física pendiente y evidencias de fases anteriores.
+
+## Antecedente — CHX-009-T — PRIMUM COLLOQUIUM autorizado
+
+- Continuación solicitada tras COLLOQUIUM-0003: preparar COLLOQUIUM-0004
+  con descomposición determinista por ARQUITECTO y cuatro campos obligatorios
+  en una única generación del mismo Qwen 1.5B. SABIO conserva las fuentes
+  congeladas; JUSTICIA valida estructura, no veracidad semántica.
+  Nueva concesión humana, techo 3000, reserva 1912, entrada 1400, salida 512,
+  cero reintentos. No sustituir firma, alterar pilotos previos ni activar
+  inferencia automáticamente. Sin CHX-010, despliegue, gastos o fusión.
+
+- Continuación solicitada por el supervisor tras COLLOQUIUM-0002: preparar
+  COLLOQUIUM-0003 comparando el mismo prompt y fuentes congeladas con Qwen 1.5B.
+  Se admite exclusivamente la descarga y comprobación del GGUF oficial fijado
+  por SHA-256, sin alterar el modelo 0.5B. No cargar ambos modelos.
+  Una llamada máxima, nueva concesión humana firmada, techo 3000, reserva
+  1912, entrada 1400, salida 512, cero reintentos. No iniciar inferencia
+  automáticamente ni sustituir la firma por una autorización de chat.
+  No CHX-010, despliegues, fusión, gastos ni cambios en registros anteriores.
+
+- Continuación humana expresa: desarrollar COLLOQUIUM-0002 en la misma PR #11,
+  conservando COLLOQUIUM-0001, su concesión, respuesta y 962 tokens observados.
+  Un nuevo piloto independiente, una llamada máxima, 1400 tokens de entrada y
+  512 de salida; reserva previa de 1912, techo 3000, cero reintentos. La ejecución
+  real requiere nueva firma humana vinculada a la pregunta original y fuentes.
+  Las pruebas de desarrollo no contactan modelos. No reutilizar la concesión
+  anterior ni borrar su ledger; no CHX-010, despliegues, gastos o fusión.
+
+- Orden humana expresa: iniciar CHX-009-T desde
+  `94f7bb48dbabccaca74061b023ed9650a0d051e5`.
+- Rama de desarrollo: `feat/chx-009t-primum-colloquium`.
+- Una única PR en borrador al cerrar.
+- Implementación y pruebas de desarrollo exclusivamente deterministas/simuladas. No contactar modelos durante desarrollo,
+  inferir, descargar pesos, usar APIs pagas ni activar servicios permanentes.
+- Presupuesto piloto independiente: 3000 tokens máximos, tres llamadas máximas,
+  512 tokens de salida por llamada y cero reintentos automáticos.
+- Cualquier inferencia real requiere concesión humana específica posterior y un
+  registro firmado independiente. El presupuesto histórico no se desbloquea. El piloto local implementado queda limitado a una llamada, 1400 tokens de entrada y 512 de salida; ejecutar solo desde la interfaz con firma humana específica y lanzador temporal verificado. No iniciar automáticamente.
+- No modificar la Constitución, las doce identidades, claves reales ni evidencias
+  históricas. No utilizar el USB defectuoso.
+- La autorización de CHX-009-T no inicia CHX-010.
+
 ## Estado vigente — CHX-009-R aceptada y fusionada condicionalmente
 
 - Orden humana expresa de aceptación y fusión: HEAD autorizado y fusionado
@@ -13,7 +75,7 @@
   defectuoso. No modificar claves reales ni exportar secretos por esta aceptación.
 - Inferencias y operaciones sensibles siguen bloqueadas. Conservar riesgos raíz/OS/ancla,
   revocaciones, cuarentena y saldo histórico indeterminado. Ningún permiso nuevo.
-- No iniciar CHX-010 ni CHX-009-T, servicios permanentes o pruebas redundantes.
+- No iniciar CHX-010, servicios permanentes o pruebas redundantes. CHX-009-T queda autorizado exclusivamente en su rama, por la orden superior de este archivo.
   La autorización de fusionar PR #10 quedó consumida y no autoriza otras fusiones.
 - Deep y revisiones pagas no son requisitos. Apartados inferiores son historia;
   sus estados de PR pendiente/borrador no describen el cierre vigente.

@@ -1,0 +1,32 @@
+{
+    "schema":  "CHX009T-WINDOWS-VALIDATION-1",
+    "anchor":  "94f7bb48dbabccaca74061b023ed9650a0d051e5",
+    "recoveredCommit":  "1323732c7678f25334204d5568eccfcc0b3c0ed7",
+    "branch":  "feat/chx-009t-primum-colloquium",
+    "platform":  "win32",
+    "scope":  "deterministic prototype; no model contact",
+    "tests":  {
+                  "focused":  11,
+                  "passed":  152,
+                  "failed":  0,
+                  "skipped":  0,
+                  "browserPassed":  7,
+                  "postgresPort":  55492,
+                  "postgresStopped":  true,
+                  "browserPort":  3187,
+                  "browserStopped":  true
+              },
+    "redGreen":  {
+                     "messageHashRedReproduced":  true,
+                     "greenPassed":  true,
+                     "concurrentCapPassed":  true
+                 },
+    "realCalls":  0,
+    "realTokens":  0,
+    "historicalBudgetUnlocked":  false,
+    "physicalCustodyProvisioned":  false,
+    "realProviderIntegrated":  false,
+    "realInferenceEnabled":  false,
+    "chx010":  false,
+    "receiptKind":  "local observed test summary, not an external signed attestation"
+}

@@ -1,0 +1,38 @@
+{
+    "schema":  "CHX009T-COLLOQUIUM-0004-VALIDATION-1",
+    "base":  "f80695ee0519b2934e5dbd4069a2cc9450561158",
+    "baselineEvidence":  "docs/evidence/COLLOQUIUM-0003-OBSERVED.json",
+    "baselineKnownTokens":  779,
+    "totalKnownPilotTokens":  2508,
+    "tests":  {
+                  "passed":  166,
+                  "failed":  0,
+                  "skipped":  0,
+                  "focusedPassed":  25,
+                  "newCases":  3,
+                  "browserPassed":  7,
+                  "postgresPort":  55492,
+                  "postgresStopped":  true,
+                  "browserPort":  3190,
+                  "browserStopped":  true
+              },
+    "pilot4":  {
+                   "realCalls":  0,
+                   "knownTokens":  0,
+                   "grantRequired":  true,
+                   "requiredFields":  4,
+                   "sameModel":  true,
+                   "sameSources":  true,
+                   "promptChanged":  true,
+                   "schemaChanged":  true,
+                   "maxCalls":  1,
+                   "totalTokens":  3000,
+                   "maxInputTokens":  1400,
+                   "maxOutputTokens":  512,
+                   "liveTrialPending":  true,
+                   "semanticTruthVerified":  false
+               },
+    "historicalBudgetUnlocked":  false,
+    "chx010":  false,
+    "receiptKind":  "local observed validation summary, not an independent provider attestation"
+}

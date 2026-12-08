@@ -36,3 +36,45 @@ export class LocalProvider implements Provider{
   return{model:String(data['model']),text:choice.message.content,inputTokens:usage.prompt_tokens as number,outputTokens:usage.completion_tokens as number,finishReason:String(choice.finish_reason)};
  }
 }
+
+export interface ConversationInput {
+ readonly model: string;
+ readonly messages: readonly {role:'system'|'user';content:string}[];
+ readonly evidenceIds: readonly string[];
+ readonly maxOutputTokens: number;
+ readonly responseShape?:'sections-v1';
+}
+export interface ConversationProvider {
+ readonly endpoint: string;
+ count(input:ConversationInput,signal:AbortSignal):Promise<number>;
+ chat(input:ConversationInput,signal:AbortSignal):Promise<ProviderResponse>;
+}
+// Same bounded JSON transport and loopback validation as the existing adapter.
+// No tool definitions, no redirects, no external endpoints.
+export class LocalConversationProvider implements ConversationProvider {
+ constructor(readonly endpoint:string,private readonly apiKey?:string,private readonly loadedModel='qwen2.5-0.5b-instruct'){validateEndpoint(endpoint);}
+ get configured(){return typeof this.apiKey==='string'&&/^[a-f0-9]{64}$/.test(this.apiKey);}
+ supports(model:string){return this.configured&&model===this.loadedModel;}
+ private post(path:string,body:unknown,signal:AbortSignal){
+  if(!this.configured)throw new Error('Local pilot runtime not configured');
+  validateEndpoint(this.endpoint);
+  return fetch(new URL(path,this.endpoint),{method:'POST',redirect:'error',headers:{'Content-Type':'application/json',Authorization:'Bearer '+this.apiKey},body:JSON.stringify(body),signal}).then(jsonResponse);
+ }
+ async count(input:ConversationInput,signal:AbortSignal){
+  if(!this.supports(input.model))throw new Error('Local pilot runtime not configured for model');
+  const f=await this.post('/apply-template',{messages:input.messages},signal);
+  if(typeof f['prompt']!=='string')throw new Error('Invalid chat template');
+  const r=await this.post('/tokenize',{content:f['prompt'],add_special:false,parse_special:true},signal);
+  if(!Array.isArray(r['tokens'])||!r['tokens'].length||r['tokens'].some(n=>!Number.isSafeInteger(n)))throw new Error('Invalid tokenizer receipt');
+  return r['tokens'].length;
+ }
+ async chat(input:ConversationInput,signal:AbortSignal):Promise<ProviderResponse>{
+  if(!this.supports(input.model))throw new Error('Local pilot runtime not configured for model');
+  const schema=input.responseShape==='sections-v1'?{type:'object',properties:{identity:{type:'string'},capabilities:{type:'string'},limits:{type:'string'},nextStep:{type:'string'},evidenceIds:{type:'array',items:{type:'string',enum:input.evidenceIds},minItems:1,maxItems:input.evidenceIds.length}},required:['identity','capabilities','limits','nextStep','evidenceIds'],additionalProperties:false}:{type:'object',properties:{answer:{type:'string',maxLength:2000},evidenceIds:{type:'array',items:{type:'string',enum:input.evidenceIds},minItems:1,maxItems:input.evidenceIds.length}},required:['answer','evidenceIds'],additionalProperties:false};
+  const r=await this.post('/v1/chat/completions',{model:input.model,messages:input.messages,stream:false,temperature:0,max_tokens:input.maxOutputTokens,response_format:{type:'json_schema',json_schema:{name:'colloquium_reply',strict:true,schema}}},signal);
+  const choices=r['choices'] as {message?:{content?:string;tool_calls?:unknown;function_call?:unknown};finish_reason?:string}[]|undefined;
+  const c=choices?.[0],u=r['usage'] as {prompt_tokens?:number;completion_tokens?:number}|undefined;
+  if(!Array.isArray(choices)||choices.length!==1||!c?.message||typeof c.message.content!=='string'||c.message.tool_calls!==undefined||c.message.function_call!==undefined||!u)throw new Error('Invalid local chat receipt');
+  return {model:String(r['model']),text:c.message.content,inputTokens:u.prompt_tokens as number,outputTokens:u.completion_tokens as number,finishReason:String(c.finish_reason)};
+ }
+}

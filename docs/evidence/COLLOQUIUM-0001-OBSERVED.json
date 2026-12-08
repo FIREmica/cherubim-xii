@@ -1,0 +1,72 @@
+{
+  "schema": "CHX009T-COLLOQUIUM-0001-OBSERVED-BASELINE-1",
+  "commit": "a9ec05113f687d3a9474c5c45d658e3f260b6093",
+  "conversationId": "COLLOQUIUM-0001",
+  "revision": 4,
+  "stateHash": "07394d4c39ae56e07158d829cb13f5d744833f9aa48280754632ac864570df18",
+  "planHash": "e7955bafab8bfbd6eafb9345ad3cf4521fe21d9d31b6010287fae27564a6ba8f",
+  "receiptHash": "afcd61db1f6f284e1243bcc55c5395461115e566bc4617c903971586ad0f7fc7",
+  "verified": {
+    "supervisorSignature": true,
+    "accounting": true,
+    "state": true,
+    "integrityAnchor": true,
+    "sources": true
+  },
+  "model": "qwen2.5-0.5b-instruct",
+  "modelSha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "question": "¿Quién eres, cuáles son las funciones de tus doce agentes, qué capacidades tienes actualmente y qué necesitas desarrollar para mejorar?",
+  "reply": {
+    "answer": "CHX-09 MENSAJERO: Comunicación y coordinación",
+    "evidenceIds": [
+      "S1",
+      "S2"
+    ]
+  },
+  "usage": {
+    "inputTokens": 914,
+    "outputTokens": 48
+  },
+  "knownTokens": 962,
+  "heldTokens": 0,
+  "rolesMentioned": 1,
+  "quality": "insufficient",
+  "semanticTruthVerified": false,
+  "sources": [
+    {
+      "id": "S1",
+      "path": "src/core/registry.ts",
+      "worktreeSha256": "baaa7285c4e953e5278f1f4532af67616b43252d6afd982d87f9b86c6a7493f8",
+      "gitBlobSha256": "baaa7285c4e953e5278f1f4532af67616b43252d6afd982d87f9b86c6a7493f8",
+      "crlfLineIndexes": [],
+      "exactReconstruction": true
+    },
+    {
+      "id": "S2",
+      "path": "docs/CHX009R_ACCEPTED.md",
+      "worktreeSha256": "af11b4a5e0decfd01fac4fcaed0fdd16038ea6fe8dfa7001612fdd217b757d6e",
+      "gitBlobSha256": "af11b4a5e0decfd01fac4fcaed0fdd16038ea6fe8dfa7001612fdd217b757d6e",
+      "crlfLineIndexes": [],
+      "exactReconstruction": true
+    },
+    {
+      "id": "S3",
+      "path": "DEVELOPMENT_CHECKPOINT.json",
+      "worktreeSha256": "57d7987da3d7a9403891cf93078095709e1a4969a4d03f8ac69628d2a5c950fd",
+      "gitBlobSha256": "a39851dd19b5e1b356b63f2800d485604cbbecf568102593e59e7930e679d09b",
+      "crlfLineIndexes": [
+        2,
+        3
+      ],
+      "exactReconstruction": true
+    }
+  ],
+  "coordinatedPlanPreparation": {
+    "rolesVerified": 12,
+    "baselineBound": true,
+    "persisted": false,
+    "providerContact": false
+  },
+  "note": "Read-only observation of the local signed grant and anchored ledger; not an independently signed provider attestation.",
+  "followupObservation": {"revision":5,"sameStateHash":true,"sameGrantPlanReceiptUsageReply":true,"secondPilotPersisted":false,"causeOfRevisionIncrement":"not determined"}
+}

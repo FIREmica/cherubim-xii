@@ -1,0 +1,96 @@
+{
+  "schema": "CHX009T-COLLOQUIUM-0004-OBSERVED-1",
+  "commit": "bc0b1cb786834d53671c44977f68dcb2052cdf46",
+  "id": "chx009t-live-pilot-0004",
+  "revision": 4,
+  "stateHash": "3637a9d4ef72418b8289675f6b1030579a85e6743fe8b7f3331cd81a2f966d99",
+  "receiptHash": "0a19411758bf2a8459b7dafa8e3c4dbe9c31a64279136270d6b44a00b9764a97",
+  "planHash": "14addf32c0fdbd4a251850adc25c90bbbff7aa85fbc66c79c26b973ec8eeaf02",
+  "model": "qwen2.5-1.5b-instruct",
+  "modelSha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "question": "¿Quién eres, cuáles son las funciones de tus doce agentes, qué capacidades tienes actualmente y qué necesitas desarrollar para mejorar?",
+  "promptHash": "cb12453fe691c4156e985f1d25e6b396cc82688c860b6cc521094c581786c35c",
+  "sources": [
+    {
+      "id": "S1",
+      "path": "src/core/registry.ts",
+      "sha256": "baaa7285c4e953e5278f1f4532af67616b43252d6afd982d87f9b86c6a7493f8"
+    },
+    {
+      "id": "S2",
+      "path": "docs/CHX009R_ACCEPTED.md",
+      "sha256": "af11b4a5e0decfd01fac4fcaed0fdd16038ea6fe8dfa7001612fdd217b757d6e"
+    },
+    {
+      "id": "S3",
+      "path": "DEVELOPMENT_CHECKPOINT.json",
+      "sha256": "572e5f0e7dcb7cdd8ae7fc0233d0cadeb55c0cf765f08db86513952c10cedcb9"
+    }
+  ],
+  "status": "rejected",
+  "usage": {
+    "inputTokens": 694,
+    "outputTokens": 307
+  },
+  "knownTokens": 1001,
+  "heldTokens": 0,
+  "reply": null,
+  "assessment": null,
+  "rawStructuredPresent": false,
+  "suspended": false,
+  "cancelled": false,
+  "events": [
+    "reservation",
+    "attempt",
+    "receipt"
+  ],
+  "structured": {
+    "stateHash": "d79fff97bfe7c3500932e6e28d3b1dd1eed6a424546189ddb8d27213de0225e6",
+    "receiptHash": "b22b6f2d06e4b866c9d24f3676482744091dcf26d307f1bdd666ecae47def26b",
+    "promptHash": "0f608b535b3600753b250a46dea05ab1d564b2c01cb7bfda1e7f834a1d634966",
+    "knownTokens": 779,
+    "sections": 1,
+    "architect": {
+      "agentId": "CHX-08",
+      "tasks": [
+        {
+          "field": "identity",
+          "label": "IDENTIDAD",
+          "sourceId": "S1"
+        },
+        {
+          "field": "capabilities",
+          "label": "CAPACIDADES",
+          "sourceId": "S3"
+        },
+        {
+          "field": "limits",
+          "label": "LIMITES",
+          "sourceId": "S2"
+        },
+        {
+          "field": "nextStep",
+          "label": "SIGUIENTE",
+          "sourceId": "S3"
+        }
+      ]
+    }
+  },
+  "comparison": {
+    "stateHash": "2205ad960313f913af82b68e6d3b6852ba8ef9ca45a230a58acad9a38499269f",
+    "receiptHash": "065ec93ba3fc20a4dc5512cafa4b3915ba0ccf68a712773660ae52a17f0e20c5",
+    "promptHash": "0f608b535b3600753b250a46dea05ab1d564b2c01cb7bfda1e7f834a1d634966",
+    "knownTokens": 767,
+    "sections": 1,
+    "citations": false
+  },
+  "integrityVerified": true,
+  "sourceEvidence": "docs/evidence/COLLOQUIUM-0003-OBSERVED.json",
+  "previousPilotsUnchanged": true,
+  "rejectionCause": null,
+  "rejectionStageInferred": "post-receipt plan or response validation; exact reason not persisted",
+  "rawRejectedOutputRetained": false,
+  "totalKnownPilotTokens": 3509,
+  "fifthPilotStarted": false,
+  "note": "Local read-only observation of signed grant and anchored ledger; no independently signed provider attestation. Rejected output unavailable; no claim of actual section coverage or semantic truth."
+}

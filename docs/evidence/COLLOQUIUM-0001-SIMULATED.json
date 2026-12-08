@@ -1,0 +1,55 @@
+{
+  "schema": "CHX009T-COLLOQUIUM-SIMULATED-1",
+  "conversationId": "COLLOQUIUM-0001",
+  "experiment": "PRIMUM COLLOQUIUM",
+  "status": "SIMULATED_ONLY",
+  "realProviderContact": false,
+  "realInferenceCalls": 0,
+  "realInferenceTokens": 0,
+  "mode": "deterministic-synthetic",
+  "humanAuthorizationForDevelopment": "94f7bb48dbabccaca74061b023ed9650a0d051e5",
+  "participants": [
+    "CHX-01",
+    "CHX-02",
+    "CHX-03",
+    "CHX-04",
+    "CHX-05",
+    "CHX-06",
+    "CHX-07",
+    "CHX-08",
+    "CHX-09",
+    "CHX-10",
+    "CHX-11",
+    "CHX-12"
+  ],
+  "participantImplementation": "contract-only",
+  "sources": [
+    "AGENTS.md",
+    "CONSTITUTION.md",
+    "docs/AGENT_CONTRACTS.md",
+    "docs/CHX009R_ACCEPTED.md",
+    "docs/COLLECTIVE_INTELLIGENCE_REPORT.md",
+    "docs/SECURITY_MODEL.md",
+    "DEVELOPMENT_CHECKPOINT.json"
+  ],
+  "actions": [
+    "ask",
+    "cancel",
+    "prepare-mission-proposal",
+    "prepare-separate-real-inference-grant"
+  ],
+  "verification": {
+    "unitTests": "PASS",
+    "consoleIntegrationTests": "PASS",
+    "browserTests": "PASS",
+    "browserTestCount": 7,
+    "fullSuite": "143 passed, 7 PostgreSQL skipped",
+    "maliciousInputRejected": true,
+    "cliNotRequired": true
+  },
+  "maliciousInputRejected": true,
+  "missionProposalsAuthorized": false,
+  "chx010Started": false,
+  "paidServicesUsed": false,
+  "servicesStopped": true
+}

@@ -26,6 +26,30 @@ test('consola autentica, limita origen/CSRF/rol y ejecuta solo misión autorizad
   await post('/api/logout',{},cookie,auth.csrf);assert.equal((await fetch(f.origin+'/api/state',{headers:{Cookie:cookie}})).status,401);
  }finally{await f.cleanup();}
 });
+test('PRIMUM COLLOQUIUM se integra a la consola como conversación simulada persistida',async()=>{
+ const f=await fixture();try{
+  const post=async(path:string,body:unknown,cookie='',csrf='')=>fetch(f.origin+path,{method:'POST',headers:{Origin:f.origin,'Content-Type':'application/json',Cookie:cookie,'X-CSRF-Token':csrf},body:JSON.stringify(body)});
+  await post('/api/setup',{passphrase:password});const login=await post('/api/login',{passphrase:password});const cookie=login.headers.get('set-cookie')!.split(';')[0]!;const auth=await login.json() as {csrf:string};
+  const question='¿Quién eres, cuáles son las funciones de tus doce agentes, qué capacidades tienes actualmente y qué necesitas desarrollar para mejorar?';
+  assert.equal((await post('/api/action',{kind:'colloquium-ask',question},cookie,auth.csrf)).status,200);
+  const state=await(await fetch(f.origin+'/api/state',{headers:{Cookie:cookie}})).json() as {colloquium:{conversationId:string;budget:{calls:number;reserved:number;realCalls:number;realInferenceEnabled:boolean};history:{participants:unknown[];evidence:unknown[];answer:string}[];providerStatus:string}};
+  assert.equal(state.colloquium.conversationId,'COLLOQUIUM-0001');
+  assert.equal(state.colloquium.budget.calls,1);
+  assert.equal(state.colloquium.budget.reserved,512);
+  assert.equal(state.colloquium.budget.realCalls,0);
+  assert.equal(state.colloquium.budget.realInferenceEnabled,false);
+  assert.equal(state.colloquium.providerStatus,'simulated-only');
+  assert.equal(state.colloquium.history[0]?.participants.length,12);
+  assert.ok(state.colloquium.history[0]?.evidence.length);
+  assert.match(state.colloquium.history[0]!.answer,/Limitaciones actuales/);
+  assert.equal((await post('/api/action',{kind:'colloquium-cancel'},cookie,auth.csrf)).status,200);
+  assert.equal((await post('/api/action',{kind:'colloquium-propose',question:'Analizar documentación y preparar una propuesta'},cookie,auth.csrf)).status,200);
+  assert.equal((await post('/api/action',{kind:'colloquium-authorize-real',nonce:'COLLOQUIUM-HUMAN-TEST'},cookie,auth.csrf)).status,200);
+  const after=await(await fetch(f.origin+'/api/state',{headers:{Cookie:cookie}})).json() as {colloquium:{realAuthorization:{conversationId:string}|null;realProviderContact:boolean}};
+  assert.equal(after.colloquium.realAuthorization?.conversationId,'COLLOQUIUM-0001');
+  assert.equal(after.colloquium.realProviderContact,false);
+ }finally{await f.cleanup();}
+});
 test('suspensión persistente, recuperación explícita y memoria requieren controles humanos',async()=>{
  const f=await fixture();try{
   const send=async(path:string,body:unknown,cookie='',csrf='')=>fetch(f.origin+path,{method:'POST',headers:{Origin:f.origin,'Content-Type':'application/json',Cookie:cookie,'X-CSRF-Token':csrf},body:JSON.stringify(body)});

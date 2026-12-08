@@ -1,0 +1,87 @@
+{
+  "schema": "CHX009T-CLOSURE-1",
+  "base": "94f7bb48dbabccaca74061b023ed9650a0d051e5",
+  "testedImplementation": "bc0b1cb786834d53671c44977f68dcb2052cdf46",
+  "pullRequest": 11,
+  "acceptance": "supervised experimental implementation only",
+  "pilots": [
+    {
+      "id": "chx009t-live-pilot",
+      "revision": 5,
+      "stateHash": "07394d4c39ae56e07158d829cb13f5d744833f9aa48280754632ac864570df18",
+      "receiptHash": "afcd61db1f6f284e1243bcc55c5395461115e566bc4617c903971586ad0f7fc7",
+      "model": "qwen2.5-0.5b-instruct",
+      "status": "completed",
+      "usage": {
+        "inputTokens": 914,
+        "outputTokens": 48
+      },
+      "knownTokens": 962,
+      "heldTokens": 0,
+      "sections": null
+    },
+    {
+      "id": "chx009t-live-pilot-0002",
+      "revision": 4,
+      "stateHash": "2205ad960313f913af82b68e6d3b6852ba8ef9ca45a230a58acad9a38499269f",
+      "receiptHash": "065ec93ba3fc20a4dc5512cafa4b3915ba0ccf68a712773660ae52a17f0e20c5",
+      "model": "qwen2.5-0.5b-instruct",
+      "status": "completed",
+      "usage": {
+        "inputTokens": 716,
+        "outputTokens": 51
+      },
+      "knownTokens": 767,
+      "heldTokens": 0,
+      "sections": 1
+    },
+    {
+      "id": "chx009t-live-pilot-0003",
+      "revision": 4,
+      "stateHash": "d79fff97bfe7c3500932e6e28d3b1dd1eed6a424546189ddb8d27213de0225e6",
+      "receiptHash": "b22b6f2d06e4b866c9d24f3676482744091dcf26d307f1bdd666ecae47def26b",
+      "model": "qwen2.5-1.5b-instruct",
+      "status": "completed",
+      "usage": {
+        "inputTokens": 716,
+        "outputTokens": 63
+      },
+      "knownTokens": 779,
+      "heldTokens": 0,
+      "sections": 1
+    },
+    {
+      "id": "chx009t-live-pilot-0004",
+      "revision": 4,
+      "stateHash": "3637a9d4ef72418b8289675f6b1030579a85e6743fe8b7f3331cd81a2f966d99",
+      "receiptHash": "0a19411758bf2a8459b7dafa8e3c4dbe9c31a64279136270d6b44a00b9764a97",
+      "model": "qwen2.5-1.5b-instruct",
+      "status": "rejected",
+      "usage": {
+        "inputTokens": 694,
+        "outputTokens": 307
+      },
+      "knownTokens": 1001,
+      "heldTokens": 0,
+      "sections": null
+    }
+  ],
+  "totalKnownTokens": 3509,
+  "knownInputTokens": 3040,
+  "knownOutputTokens": 469,
+  "heldTokens": 0,
+  "unknownUsageInThesePilots": false,
+  "priorHistoricalUnknownUsagePreserved": true,
+  "newInferenceCalls": 0,
+  "qualitySatisfactory": false,
+  "fifthPilotStarted": false,
+  "tests": {
+    "engine": 166,
+    "browser": 7,
+    "focused": 25,
+    "failures": 0,
+    "skipped": 0,
+    "scope": "prior tested implementation; closure documentation only"
+  },
+  "next": "COLLOQUIUM-0005 proposed, not authorized to run or develop until continuation; bounded rejection evidence and diagnosis before another inference"
+}

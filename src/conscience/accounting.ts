@@ -1,17 +1,18 @@
 import {digest,verifySigned,type Signed} from '../genesis/model.js';
-import type {State,Usage} from './types.js';
+import type {State,Usage,Receipt} from './types.js';
 export type AccountingKind='reservation'|'attempt'|'receipt'|'error'|'timeout'|'interruption'|'reconciliation';
 export interface AccountingEntry {seq:number;kind:AccountingKind;callId:string;requestHash:string;reservedTokens:number;usage:Usage|null;evidenceHash:string|null;reason:string;previous:string;hash:string}
 export interface Accounting {schema:1;entries:AccountingEntry[]}
 export interface UsageEvidence {kind:'usage-evidence';callId:string;requestHash:string;model:string;type:'receipt'|'not-started';usage:Usage;receiptHash:string}
 export interface Reconciliation {kind:'reconcile';callId:string;evidence:Signed<UsageEvidence>;justificationHash:string;nonce:string}
-export function account(s:State,kind:AccountingKind,callId:string,reason:string,usage:Usage|null=null,evidenceHash:string|null=null){
+export type AccountingState={accounting?:Accounting;calls:Record<string,Pick<Receipt,"requestHash"|"reservedTokens"|"attempted"|"usage">>};
+export function account(s:AccountingState,kind:AccountingKind,callId:string,reason:string,usage:Usage|null=null,evidenceHash:string|null=null){
  if(!s.accounting||s.accounting.entries.length>=256)throw new Error('Ledger contable ausente o completo');
  const c=s.calls[callId];if(!c)throw new Error('Reserva desconocida');
  const event={seq:s.accounting.entries.length+1,kind,callId,requestHash:c.requestHash,reservedTokens:c.reservedTokens,usage,evidenceHash,reason,previous:s.accounting.entries.at(-1)?.hash??'ROOT'};
  s.accounting.entries.push({...event,hash:digest(event)});
 }
-export function verifyAccounting(s:State):boolean {
+export function verifyAccounting(s:AccountingState):boolean {
  try{
   if(!s.accounting)return true; // Verificación histórica; no habilita ejecución nueva.
   if(s.accounting.schema!==1||s.accounting.entries.length>256)return false;
