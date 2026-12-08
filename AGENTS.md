@@ -1,5 +1,21 @@
 # Instrucciones permanentes — CHERUBIM XII
 
+## CHX-009-T — PRIMUM COLLOQUIUM autorizado
+
+- Orden humana expresa: iniciar CHX-009-T desde
+  `94f7bb48dbabccaca74061b023ed9650a0d051e5`.
+- Rama de desarrollo: `feat/chx-009t-primum-colloquium`.
+- Una única PR en borrador al cerrar.
+- Implementación inicial exclusivamente determinista/simulada. No contactar modelos,
+  inferir, descargar pesos, usar APIs pagas ni activar servicios permanentes.
+- Presupuesto piloto independiente: 3000 tokens máximos, tres llamadas máximas,
+  512 tokens de salida por llamada y cero reintentos automáticos.
+- Cualquier inferencia real requiere concesión humana específica posterior y un
+  registro firmado independiente. El presupuesto histórico no se desbloquea.
+- No modificar la Constitución, las doce identidades, claves reales ni evidencias
+  históricas. No utilizar el USB defectuoso.
+- La autorización de CHX-009-T no inicia CHX-010.
+
 ## Estado vigente — CHX-009-R aceptada y fusionada condicionalmente
 
 - Orden humana expresa de aceptación y fusión: HEAD autorizado y fusionado

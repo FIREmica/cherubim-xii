@@ -15,6 +15,8 @@ import { AGENTS, identify } from '../core/registry.js';
 import { digest, verifySigned, fingerprint, type Signed } from '../genesis/model.js';
 import { verifyEvolutionEvidence, type EvolutionProof } from '../evolution/evidence.js';
 import { readIncorporation } from './evidence.js';
+import {Colloquium}from'../colloquium/engine.js';
+import type {ColloquiumRealGrantPayload}from'../colloquium/engine.js';
 import {ConsoleOperation} from './operation.js';
 import {planObjective}from'../collective/planner.js';
 import {verifyAIProof}from'../conscience/rules.js';
@@ -26,6 +28,8 @@ export class ConsoleService {
  private data:DocumentStore;get store(){return this.data;}private config:Config|undefined;private settingUp=false;private stopped=false;
  private operationController:ConsoleOperation|undefined;
  private councilController:ConsoleCouncil|undefined;
+ private colloquiumController:Colloquium|undefined;
+ private colloquium(){if(!this.config)throw new Error('Configurar primero');return this.colloquiumController??=new Colloquium(this.store);}
  private council(){if(!this.config)throw new Error('Configurar primero');return this.councilController??=new ConsoleCouncil(this.store,this.config.rootPublic,this.config.humanPublic,this.operation());}
  private operation(){if(!this.config)throw new Error('Configurar primero');return this.operationController??=new ConsoleOperation(this.store,this.directory,this.config.rootPublic);}
  constructor(readonly directory:string){mkdirSync(directory,{recursive:true});this.data=new SQLiteStore(join(directory,'console.sqlite'));if(existsSync(join(directory,'public.json'))){this.config=JSON.parse(readFileSync(join(directory,'public.json'),'utf8')) as Config;this.data=new IntegrityStore(this.data,join(directory,'integrity-reference'),fingerprint(this.config.rootPublic));}}
@@ -61,6 +65,7 @@ export class ConsoleService {
  async state(readOnly:boolean){
   const ledger=await this.ledger(),meta=await this.meta(),memory=await this.memory().snapshot();
   const operation=await this.operation().view();
+  const colloquium=await this.colloquium().view();
   let liveTokens=0,liveEvidence=false;
   for(const [evidence,keyFile] of [
    ['CHX008-LIVE-0001.json','CHX008_LIVE_ROOT.public.pem'],
@@ -86,6 +91,7 @@ export class ConsoleService {
    }
   }
   return{
+   colloquium,
    council:await this.council().view(),
    operation,
    role:readOnly?'observer':'supervisor',
@@ -117,17 +123,53 @@ export class ConsoleService {
  }
  async action(input:Record<string,unknown>,keys:Keys){
   const kind=input['kind'];if(typeof kind!=='string')throw new TypeError('Acción inválida');
-  const allowed:Record<string,string[]>={'council-conflict':['kind','id'],'council-open':['kind'],'council-observe':['kind','id','scenario','strategy'],'council-authorize':['kind','id','proposalId'],'council-cancel':['kind','id'],'council-learn':['kind','id'],'council-admit':['kind','id'],create:['kind','id','route'],authorize:['kind','id'],execute:['kind','id'],cancel:['kind','id'],suspend:['kind'],recover:['kind'],'memory-propose':['kind','id','agentId','scope','shared','subject','state','impact'],'memory-admit':['kind','id'],review:['kind','id'],'operation-open':['kind'],'operation-propose':['kind','id','taskKind'],'operation-collective-propose':['kind','id','objective'],'operation-authorize':['kind','id'],'operation-start':['kind'],'operation-cancel':['kind','id'],'operation-stop':['kind'],'operation-resume':['kind'],'certificate-renew':['kind']};
+  const allowed:Record<string,string[]>={'council-conflict':['kind','id'],'council-open':['kind'],'council-observe':['kind','id','scenario','strategy'],'council-authorize':['kind','id','proposalId'],'council-cancel':['kind','id'],'council-learn':['kind','id'],'council-admit':['kind','id'],create:['kind','id','route'],authorize:['kind','id'],execute:['kind','id'],cancel:['kind','id'],suspend:['kind'],recover:['kind'],'memory-propose':['kind','id','agentId','scope','shared','subject','state','impact'],'memory-admit':['kind','id'],review:['kind','id'],'operation-open':['kind'],'operation-propose':['kind','id','taskKind'],'operation-collective-propose':['kind','id','objective'],'operation-authorize':['kind','id'],'operation-start':['kind'],'operation-cancel':['kind','id'],'operation-stop':['kind'],'operation-resume':['kind'],'certificate-renew':['kind'],'colloquium-ask':['kind','question'],'colloquium-cancel':['kind'],'colloquium-propose':['kind','question'],'colloquium-authorize-real':['kind','nonce']};
   if(!Object.hasOwn(allowed,kind)||Object.keys(input).some(k=>!allowed[kind]!.includes(k)))throw new TypeError('Acción fuera de alcance');
   const id=typeof input['id']==='string'?input['id']:'';
-  if(kind==='suspend'){this.stopped=true;await this.operation().stop(keys);await this.change(keys,'console.suspended','human',m=>{m.suspended=true;});return;}
-  if(kind==='recover'){await this.ledger();await this.memory().snapshot();await this.change(keys,'console.recovered','human',m=>{m.suspended=false;});this.stopped=false;return;}
+  if(kind==='suspend'){this.stopped=true;await this.operation().stop(keys);await this.colloquium().suspend();await this.change(keys,'console.suspended','human',m=>{m.suspended=true;});return;}
+  if(kind==='recover'){await this.ledger();await this.memory().snapshot();await this.colloquium().recover();await this.change(keys,'console.recovered','human',m=>{m.suspended=false;});this.stopped=false;return;}
   if(kind==='operation-stop'){await this.operation().stop(keys);await this.change(keys,'operation.stopped','human');return;}
   if(kind==='certificate-renew'){
    const cert=(await this.ledger()).certificates.at(-1)!.payload;const next={...cert,epoch:cert.epoch+1,notBefore:Date.now()-1000,notAfter:Date.now()+86400000};
    await this.custody().renew(keys.root.signed({kind:'renew-certificate',nonce:randomUUID(),certificate:keys.root.signed(next)}));await this.operation().renew(keys,next);await this.change(keys,'certificate.renewed','same-key-scope-budget');return;
   }
   await this.active();const engine=this.custody();
+  if(kind==='colloquium-ask'){
+   if(typeof input['question']!=='string')throw new TypeError('Pregunta inválida');
+   await this.colloquium().ask(input['question']);
+   await this.change(keys,kind,digest(input['question']));
+   return;
+  }
+  if(kind==='colloquium-cancel'){
+   await this.colloquium().cancel();
+   await this.change(keys,kind,'human');
+   return;
+  }
+  if(kind==='colloquium-propose'){
+   if(typeof input['question']!=='string')throw new TypeError('Pregunta inválida');
+   await this.colloquium().proposeMission(input['question']);
+   await this.change(keys,kind,digest(input['question']));
+   return;
+  }
+  if(kind==='colloquium-authorize-real'){
+   const nonce=typeof input['nonce']==='string'?input['nonce']:'';
+   if(!/^[A-Za-z0-9-]{1,80}$/.test(nonce))throw new TypeError('Nonce inválido');
+   const now=Date.now();
+   const grant=keys.human.signed<ColloquiumRealGrantPayload>({
+    kind:'colloquium-real-inference-grant',
+    id:'COLLOQUIUM-REAL-'+nonce,
+    conversationId:'COLLOQUIUM-0001',
+    issuedAt:now,
+    expiresAt:now+600000,
+    maxCalls:3,
+    totalTokens:3000,
+    maxOutputTokens:512,
+    nonce,
+   });
+   await this.colloquium().authorizeRealAuthorization(grant,this.config!.humanPublic);
+   await this.change(keys,kind,nonce);
+   return;
+  }
   if(kind.startsWith('council-')){
    const council=this.council();
    if(kind==='council-open')await council.open(keys,(await this.ledger()).certificates.at(-1)!);

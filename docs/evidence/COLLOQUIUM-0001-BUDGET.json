@@ -1,0 +1,18 @@
+{
+  "schema": "CHX009T-COLLOQUIUM-BUDGET-1",
+  "conversationId": "COLLOQUIUM-0001",
+  "independentLedger": true,
+  "historicalBudgetUnlocked": false,
+  "historicalBudgetSeparated": true,
+  "limitTokens": 3000,
+  "maxCalls": 3,
+  "maxOutputTokensPerCall": 512,
+  "automaticRetries": 0,
+  "realCalls": 0,
+  "usedTokens": 0,
+  "reservedTokens": 0,
+  "proposedReservationModel": "input plus 512 output in a future real call",
+  "humanSpecificGrantRequired": true,
+  "realInferenceEnabled": false,
+  "paidSpend": 0
+}

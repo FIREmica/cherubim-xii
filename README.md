@@ -1,5 +1,13 @@
 # Estado vigente — CHX-009-R aceptada condicionalmente
 
+## CHX-009-T — PRIMUM COLLOQUIUM
+
+Orden humana autorizada desde `94f7bb48dbabccaca74061b023ed9650a0d051e5`, en la
+rama `feat/chx-009t-primum-colloquium`. Implementación local simulada con presupuesto
+piloto independiente de hasta 3000 tokens, tres llamadas y 512 tokens de salida.
+No contacta proveedores reales ni desbloquea presupuesto histórico. Una inferencia
+real requiere concesión específica posterior. CHX-010 no está autorizado.
+
 LIBERUM ARBITRIUM aceptado por orden humana para desarrollo y operación determinista
 local supervisada bajo controles existentes. [Acta de cierre](docs/CHX009R_ACCEPTED.md).
 PR #10 fusionada mediante merge commit `859a43056e3a8dfe820d0c36e3d7c6725de0a74f`,

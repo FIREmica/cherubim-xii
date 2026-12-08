@@ -1,8 +1,11 @@
 {
   "project": "CHERUBIM XII",
+  "currentPhase": "CHX-009-T — PRIMUM COLLOQUIUM",
+  "branch": "feat/chx-009t-primum-colloquium",
+  "phaseAnchor": "94f7bb48dbabccaca74061b023ed9650a0d051e5",
   "order": "CHX-009-R — ACEPTACIÓN CONDICIONADA Y FUSIÓN",
   "date": "2026-12-07",
-  "status": "ACEPTADA CONDICIONALMENTE por orden humana; PR #10 fusionada; custodia física pendiente",
+  "status": "CHX-009-R aceptada; CHX-009-T autorizado y en desarrollo en rama aislada; custodia física pendiente",
   "policy": "CHX-POL-001",
   "git": {
     "branch": "main",
@@ -31,6 +34,7 @@
     "originalTests": 110,
     "postgres": "146/146 históricas conservadas; no repetidas al fusionar árbol idéntico",
     "reconciliacion": "npm run verify: 139 aprobadas, 0 fallidas, 7 pruebas PostgreSQL omitidas; ALBEDRIO no repetido",
+    "chx009t": "npm run verify: 143 aprobadas, 0 fallidas, 7 PostgreSQL omitidas; Playwright: 7 aprobadas",
     "browser": "6/6 históricas conservadas; no repetidas, sin cambios de UI",
     "typeScriptStrict": "aprobado",
     "npmCiIgnoreScripts": "aprobado en cierre anterior; sin cambios de dependencias",
@@ -70,10 +74,10 @@
     "paidApi": false,
     "deployment": false,
     "automaticCodeApplication": false,
-    "chx009t": false
+    "chx009t": "desarrollo autorizado desde 94f7bb48dbabccaca74061b023ed9650a0d051e5"
   },
   "next": [
-    "Esperar una orden nueva específica; aceptación/fusión no inician otra fase",
+    "Completar CHX-009-T con pruebas simuladas, documentación y PR en borrador",
     "Custodia física externa sigue pendiente; no utilizar el USB defectuoso ni exportar secretos",
     "Mantener inferencia y operaciones sensibles bloqueadas, riesgos raíz/SO/ancla y cuarentena; no CHX-010 ni CHX-009-T"
   ],

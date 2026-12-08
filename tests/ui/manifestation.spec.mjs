@@ -3,6 +3,23 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 const passphrase='manifestacion-synthetic-demo-passphrase';
 test.describe.configure({mode:'serial'});
 async function login(page,observer=false){await page.goto('/');await page.getByLabel('Frase de acceso').fill(passphrase);if(observer)await page.getByLabel('Abrir en modo observador').check();await page.getByRole('button',{name:/^(Abrir consola|Crear autoridad local)$/}).click();await expect(page.locator('[data-module="dashboard"]')).toBeVisible();}
+test('PRIMUM COLLOQUIUM: conversación simulada, cancelación y concesión real sin contacto',async({page})=>{
+ await login(page);
+ await page.locator('[data-module="colloquium"]').click();
+ await page.getByLabel('Pregunta al supervisor local').fill('¿Quién eres, cuáles son las funciones de tus doce agentes, qué capacidades tienes actualmente y qué necesitas desarrollar para mejorar?');
+ await page.getByRole('button',{name:'Consultar CHERUBIM XII'}).click();
+ await expect(page.getByText(/Identidad conceptual:/)).toBeVisible();
+ await expect(page.getByText(/512 \/ 3000/)).toBeVisible();
+ await page.getByRole('button',{name:'Cancelar conversación'}).click();
+ await expect(page.getByText('Conversación cancelada por el supervisor humano.',{exact:true}).first()).toBeVisible();
+ await page.getByRole('button',{name:'Preparar concesión piloto real'}).click();
+ await expect(page.locator('#message')).toContainText('confirmada');
+ const state=await(await page.request.get('/api/state')).json();
+ expect(state.colloquium.realProviderContact).toBe(false);
+ expect(state.colloquium.budget.realInferenceEnabled).toBe(false);
+ await page.setViewportSize({width:390,height:844});
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
+});
 test('MANIFESTACION-0001: creación, rechazo, autorización, ejecución y revisión desde interfaz',async({page})=>{
  const errors=[];page.on('pageerror',error=>errors.push(error.message));await login(page);
  await expect(page.getByText('Sin actividad registrada. Nada se ejecuta en segundo plano.')).toBeVisible();
