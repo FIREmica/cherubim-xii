@@ -118,6 +118,7 @@ export async function executeCollectiveMission(
   memory: readonly CollectiveMemoryFact[] = [],
   registry: ToolRegistry = createToolRegistry(),
   liveEvidence: { evidence: string; tokens: number } | null = null,
+  onTask: ((task: PlannedTask, status: 'running'|'completed'|'blocked', resultHash: string|null)=>void|Promise<void>)|null=null,
 ): Promise<CollectiveExecution> {
   if (!validatePlan(plan) || !plan.executable || !plan.kind) throw new Error('Plan no autorizado para ejecución');
   const context: ToolContext = { repository, missionId: plan.missionId, reportDirectory: 'var/console/reports', memory };
@@ -127,6 +128,7 @@ export async function executeCollectiveMission(
   let report: CollectiveExecution['report'] | undefined;
 
   for (const task of plan.tasks) {
+    await onTask?.(task,'running',null);
     if (task.dependsOn.some(id => !results.has(id))) throw new Error('Dependencia de tarea no satisfecha');
     for (const dependency of task.dependsOn) {
       const upstream = results.get(dependency)!;
@@ -153,6 +155,7 @@ export async function executeCollectiveMission(
     };
     tasks.push(taskResult);
     results.set(task.id, taskResult);
+    await onTask?.(task,'completed',taskResult.resultHash);
   }
 
   if (!report || tasks.length !== plan.tasks.length || messages.length > plan.limits.maxMessages) throw new Error('Ejecución incompleta');

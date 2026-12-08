@@ -1,3 +1,4 @@
+import {requireReconciledBudget} from './inference-hold.js';
 import { randomBytes, createHash } from 'node:crypto';
 import { existsSync, mkdirSync, openSync, closeSync, readFileSync, writeFileSync, createReadStream } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -13,6 +14,7 @@ import type { Receipt } from './types.js';
 
 async function fileHash(path:string):Promise<string>{const hash=createHash('sha256');for await(const chunk of createReadStream(path))hash.update(chunk);return hash.digest('hex');}
 async function main(){
+ requireReconciledBudget();
  const rootPath=resolve('.'),folder=resolve(process.argv[2]??'var/consciencia-0001');
  if(!folder.startsWith(join(rootPath,'var')+String.fromCharCode(92))&&!folder.startsWith(join(rootPath,'var')+'/'))throw new Error('Usar directorio nuevo bajo var/');
  if(existsSync(join(folder,'evidence.json'))||existsSync(join(folder,'root.pem')))throw new Error('No repetir demostracion existente');

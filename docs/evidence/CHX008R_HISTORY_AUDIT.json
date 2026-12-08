@@ -1,0 +1,102 @@
+{
+  "schema": "CHX008R-HISTORY-AUDIT-1",
+  "signedEvidence": [
+    {
+      "file": "CHX008-LIVE-0001.json",
+      "sha256": "121948ff744a615b82a13e388e5e6e3c59b0310183f73dd744d72ebc0da7751b",
+      "calls": 3,
+      "knownTokens": 514,
+      "withoutUsage": 0,
+      "serverStopped": true
+    },
+    {
+      "file": "CHX008-CONSOLIDATION-LIVE-0001.json",
+      "sha256": "48ad4af7932cdd438649338ac777bc571487caa8f27f0eed83ea586ce30f73ee",
+      "calls": 3,
+      "knownTokens": 563,
+      "withoutUsage": 0,
+      "serverStopped": true
+    }
+  ],
+  "knownTokens": 1077,
+  "phaseCeiling": 3000,
+  "unknownFailedAttemptTokens": null,
+  "effectiveRemainingTokens": null,
+  "inferenceBlocked": true,
+  "localDatabasesReadOnly": [
+    {
+      "path": "var\\consciencia-0001\\ai.sqlite",
+      "sha256": "e378562bd2b2b7e3c31c692368075e545f159d7f2feb18ab2405438e83b7bfc0",
+      "relevantLedgers": 0,
+      "calls": []
+    },
+    {
+      "path": "var\\console\\console.sqlite",
+      "sha256": "f1c1d714b195aa1795c50ed2db1795613d868a07340cbf0b1a563384fdfebdcf",
+      "relevantLedgers": 0,
+      "calls": []
+    },
+    {
+      "path": "var\\console-ui-1796540193627\\console.sqlite",
+      "sha256": "f1c1d714b195aa1795c50ed2db1795613d868a07340cbf0b1a563384fdfebdcf",
+      "relevantLedgers": 0,
+      "calls": []
+    },
+    {
+      "path": "var\\console-ui-1796540288257\\console.sqlite",
+      "sha256": "f1c1d714b195aa1795c50ed2db1795613d868a07340cbf0b1a563384fdfebdcf",
+      "relevantLedgers": 0,
+      "calls": []
+    },
+    {
+      "path": "var\\console-ui-1796540413010\\console.sqlite",
+      "sha256": "f1c1d714b195aa1795c50ed2db1795613d868a07340cbf0b1a563384fdfebdcf",
+      "relevantLedgers": 0,
+      "calls": []
+    },
+    {
+      "path": "var\\console-ui-1796540688965\\console.sqlite",
+      "sha256": "f1c1d714b195aa1795c50ed2db1795613d868a07340cbf0b1a563384fdfebdcf",
+      "relevantLedgers": 0,
+      "calls": []
+    },
+    {
+      "path": "var\\console-ui-1796541204434\\console.sqlite",
+      "sha256": "f1c1d714b195aa1795c50ed2db1795613d868a07340cbf0b1a563384fdfebdcf",
+      "relevantLedgers": 0,
+      "calls": []
+    },
+    {
+      "path": "var\\console-ui-1796542472453\\console.sqlite",
+      "sha256": "f1c1d714b195aa1795c50ed2db1795613d868a07340cbf0b1a563384fdfebdcf",
+      "relevantLedgers": 0,
+      "calls": []
+    },
+    {
+      "path": "var\\console-ui-1796543696519\\console.sqlite",
+      "sha256": "f1c1d714b195aa1795c50ed2db1795613d868a07340cbf0b1a563384fdfebdcf",
+      "relevantLedgers": 0,
+      "calls": []
+    },
+    {
+      "path": "var\\console-ui-1796543737785\\console.sqlite",
+      "sha256": "f1c1d714b195aa1795c50ed2db1795613d868a07340cbf0b1a563384fdfebdcf",
+      "relevantLedgers": 0,
+      "calls": []
+    },
+    {
+      "path": "var\\console-ui-1796690268925\\console.sqlite",
+      "sha256": "f1c1d714b195aa1795c50ed2db1795613d868a07340cbf0b1a563384fdfebdcf",
+      "relevantLedgers": 0,
+      "calls": []
+    },
+    {
+      "path": "var\\memoria-0001\\state.sqlite",
+      "sha256": "b3d8ae6cb4f4b1301c57756a47240d460ca06784e8e190c1c4733b3c8d4282a3",
+      "relevantLedgers": 0,
+      "calls": []
+    }
+  ],
+  "scopeLimit": "Solo repositorio autorizado, evidencias versionadas y SQLite locales enumerados; no se presume acceso a almacenamiento efímero de ejecuciones remotas.",
+  "additionalInferenceCalls": 0
+}

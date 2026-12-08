@@ -1,4 +1,4 @@
-import{readFileSync,realpathSync,existsSync}from'node:fs';
+import{readFileSync,realpathSync}from'node:fs';
 import{join,sep}from'node:path';
 import{randomUUID}from'node:crypto';
 import{performance}from'node:perf_hooks';
@@ -10,8 +10,6 @@ import{FileStop}from'./stop.js';
 import{executeCollectiveSpec,executeSpec}from'./tasks.js';
 import{Memory}from'../memory/engine.js';
 import type{CollectiveMemoryFact}from'../collective/tools.js';
-import{verifyAIProof}from'../conscience/rules.js';
-import type{SignedAIProof}from'../conscience/types.js';
 export interface Bootstrap{directory:string;database:'operation.sqlite'|'console.sqlite';queueId:string;workerId:string;passphrase:string;holdMs?:number}
 async function main(){
  let input='';for await(const chunk of process.stdin){input+=String(chunk);if(input.length>16384)throw new Error('Bootstrap excede límite');}const b=JSON.parse(input) as Bootstrap;
@@ -27,30 +25,21 @@ async function main(){
    let claim;try{claim=await queue.claim(key.signed(command('claim')));}catch{console.log(JSON.stringify({stopped:true}));break;}
    if(!claim){const s=await queue.snapshot();if(!Object.values(s.jobs).some(j=>['queued','running'].includes(j.status))||performance.now()-idleStart>3000)break;await pause(100);continue;}
    idleStart=performance.now();console.log(JSON.stringify({claimed:claim.spec.id,fence:claim.fence,pid:process.pid}));
+   let heartbeatTimer:NodeJS.Timeout|undefined;
    try{
     const holdStart=performance.now();do{await queue.heartbeat(key.signed(command('heartbeat',claim.spec.id,claim.fence)));console.log(JSON.stringify({heartbeat:claim.spec.id,fence:claim.fence}));if(performance.now()-holdStart>=(b.holdMs??0))break;await pause(Math.max(50,Math.floor(policy.leaseMs/3)));}while(performance.now()-start<deadline);
+   heartbeatTimer=setInterval(()=>{void queue.heartbeat(key.signed(command('heartbeat',claim.spec.id,claim.fence))).catch(()=>{});},Math.max(250,Math.floor(policy.leaseMs/3)));
     let result;
     if(claim.spec.kind==='collective-mission'){
      const config=JSON.parse(readFileSync(join(directory,'public.json'),'utf8')) as {humanPublic?:unknown};
      if(typeof config.humanPublic!=='string')throw new Error('Ancla de memoria ausente');
      const memoryState=await new Memory(store,'console-memory',config.humanPublic).snapshot();
      const facts:CollectiveMemoryFact[]=memoryState.records.filter((r):r is typeof r&{confidence:'verified'|'reviewed'}=>r.scope==='collective'&&r.status==='valid'&&(r.confidence==='verified'||r.confidence==='reviewed')).map(r=>({id:r.id,scope:'collective',confidence:r.confidence,fact:r.fact,sourceHash:r.source.digest}));
-    let liveEvidence:null|{evidence:string;tokens:number}=null;
-    try{
-     const proofPath=join(process.cwd(),'docs','evidence','CHX008-LIVE-0001.json');
-     const keyPath=join(process.cwd(),'docs','evidence','CHX008_LIVE_ROOT.public.pem');
-     if(existsSync(proofPath)&&existsSync(keyPath)){
-      const proof=JSON.parse(readFileSync(proofPath,'utf8')) as SignedAIProof;
-      if(verifyAIProof(proof,readFileSync(keyPath,'utf8'))){
-       const known=Object.values(proof.payload.state.calls).reduce((sum,call)=>sum+(call.usage?call.usage.inputTokens+call.usage.outputTokens:0),0);
-       liveEvidence={evidence:'CHX008-LIVE-0001',tokens:known};
-      }
-     }
-    }catch{}
-    result=await executeCollectiveSpec(claim.spec,policy.repository,facts,liveEvidence);
+     // Presupuesto bloqueado: nunca arrancar proveedor ni reutilizar grants históricos.
+     result=await executeCollectiveSpec(claim.spec,policy.repository,facts,null,async(task,status,resultHash)=>{await queue.progress(key.signed({...command('progress',claim.spec.id,claim.fence),progress:{taskId:task.id,agentId:task.agentId,status,startedAt:null,completedAt:null,resultHash}}));});
     }else result=executeSpec(claim.spec,policy.repository);
-    await queue.complete(key.signed({...command('complete',claim.spec.id,claim.fence),result}));console.log(JSON.stringify({completed:claim.spec.id,fence:claim.fence}));
-   }catch{console.log(JSON.stringify({discarded:claim.spec.id}));break;}
+    await queue.complete(key.signed({...command('complete',claim.spec.id,claim.fence),result}));if(heartbeatTimer)clearInterval(heartbeatTimer);console.log(JSON.stringify({completed:claim.spec.id,fence:claim.fence}));
+   }catch{if(heartbeatTimer)clearInterval(heartbeatTimer);console.log(JSON.stringify({discarded:claim.spec.id}));break;}
   }
  }finally{await store.close();}
 }

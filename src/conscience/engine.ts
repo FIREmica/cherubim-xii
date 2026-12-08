@@ -1,4 +1,6 @@
 import type { DocumentStore } from '../persistence/store.js';
+import {LocalProvider} from './providers.js';
+import {requireReconciledBudget} from './inference-hold.js';
 import { identify } from '../core/registry.js';
 import { digest, verifySigned, type Signed } from '../genesis/model.js';
 import { parseReply, seal, validatePolicy, validateRequest, verifyAIProof, verifyState } from './rules.js';
@@ -38,6 +40,8 @@ export class Conscience {
   for(const [id,controller]of this.aborts)if(id.startsWith(command.payload.missionId+':'))controller.abort();
  }
  async infer(input:Request):Promise<Receipt>{
+  // Los proveedores simulados conservan las pruebas del motor sin generar tokens.
+  if(this.provider instanceof LocalProvider)requireReconciledBudget();
   const request=structuredClone(input);validateRequest(request);const hash=digest(request);
   const reserved=await this.change(s=>{
    const p=s.policy.payload,m=s.missions[request.missionId];

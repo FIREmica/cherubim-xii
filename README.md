@@ -1,4 +1,19 @@
-# Estado vigente — CHX-006
+# Estado vigente — CHX-008-R
+
+Recuperación y aceptación local de la PR #9, conservada en borrador y sin fusión.
+`main` sincronizada por fast-forward con CHX-008 ya fusionada. Ver
+[informe de aceptación](docs/CHX008R_ACCEPTANCE_REPORT.md) y
+[checkpoint](DEVELOPMENT_CHECKPOINT.json).
+
+Las misiones actuales son deterministas y requieren autorización humana. Hay
+1.077 tokens históricos firmados; consumo fallido sin conciliar y saldo bloqueado.
+No iniciar inferencia, CHX-009 ni servicios permanentes. La comprobación Windows
+de llama.cpp usa `--version`, sin cargar el modelo.
+
+Los apartados inferiores conservan hechos y procedimientos de fases anteriores;
+sus referencias a capacidades pendientes o permisos no sustituyen este estado.
+
+# Historia — CHX-006
 
 Consola local ES/EN: `npm run build` y `npm run console`, luego
 http://127.0.0.1:3186. Crear una frase propia; no hay claves por defecto.
@@ -6,7 +21,7 @@ http://127.0.0.1:3186. Crear una frase propia; no hay claves por defecto.
 Parche de alias autorizado incorporado; 92 pruebas de motor/API y 3 de navegador.
 0 inferencia, sin despliegues o servicios permanentes. Historia previa a continuación.
 
-# Estado vigente — CHX-005
+# Historia — CHX-005
 
 Autodesarrollo supervisado determinista: [informe](docs/EVOLUTION_REPORT.md) y
 [arquitectura](docs/EVOLUTION_ARCHITECTURE.md). EVOLUCION-0001: mejora aislada 9→12
@@ -14,7 +29,7 @@ de 12 comprobaciones y regresión rechazada 9→8. 0 tokens de inferencia.
 El parche permanece separado; la consulta principal conserva su comportamiento.
 `npm run evolucion:verify` verifica evidencia offline. Historia previa a continuación.
 
-# Estado vigente — CHX-004
+# Historia — CHX-004
 
 Memoria con permisos, conocimiento validado y caché versionada: [sistema](docs/MEMORY_SYSTEM.md).
 [Evaluación real](docs/MEMORY_EFFICIENCY_REPORT.md): 920/5000 tokens; código 3/3, individual
@@ -22,7 +37,7 @@ Memoria con permisos, conocimiento validado y caché versionada: [sistema](docs/
 `npm run memoria:verify` verifica evidencia offline; no inicia inferencia.
 Los apartados siguientes conservan el contexto de fases anteriores.
 
-# Estado actual: CONSCIENCIA local supervisada
+# Historia — CONSCIENCIA local supervisada
 
 CHX-003 incorpora inferencia real llama.cpp/Qwen bajo demanda y adaptador Ollama
 probado con mocks. Sin servicios permanentes ni API paga. Las doce identidades siguen

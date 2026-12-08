@@ -1,8 +1,9 @@
 import { createHash } from 'node:crypto';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { cpus, freemem, totalmem } from 'node:os';
-import { existsSync, lstatSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { isAbsolute, join, relative, resolve, sep } from 'node:path';
+import { tmpdir } from 'node:os';
 import { canonical, digest } from '../genesis/model.js';
 
 export interface CollectiveMemoryFact {
@@ -309,13 +310,44 @@ export function createToolRegistry(): ToolRegistry {
     run: (input, context) => {
       const proposal = String(input['proposal']);
       const findingId = String(input['findingId']);
+      const originalPath = assertSafeFile(context.repository, 'src/operation/runtime.ts', sourceFiles);
+      const original = readFileSync(originalPath, 'utf8');
+      if (!original.includes("let buffer='',failed=false;") || !original.includes("child.stderr.on('data',()=>{failed=true;});") || !original.includes("get failed(){return failed;},")) throw new Error('Deficiencia ya no coincide');
+      const patched = original
+        .replace("let buffer='',failed=false;", "let buffer='',failed=false,errorCategory:string|null=null;")
+        .replace("child.stderr.on('data',()=>{failed=true;});", "child.stderr.on('data',()=>{failed=true;errorCategory='worker-stderr';});")
+        .replace("get failed(){return failed;},stop()", "get failed(){return failed;},get errorCategory(){return errorCategory;},stop()");
+      const isolated = mkdtempSync(join(tmpdir(), 'chx008-isolated-'));
+      try {
+        writeFileSync(join(isolated, 'runtime.ts'), patched, { mode: 0o600 });
+        writeFileSync(join(isolated, 'worker.d.ts'), 'export interface Bootstrap { directory:string; database:string; queueId:string; workerId:string; passphrase:string; holdMs?:number }\n', { mode: 0o600 });
+        const tsc = spawnSync(process.execPath, [
+          resolve(context.repository, 'node_modules', 'typescript', 'bin', 'tsc'),
+          '--noEmit',
+          '--ignoreConfig',
+          '--strict',
+          '--target', 'ES2023',
+          '--module', 'ESNext',
+          '--moduleResolution', 'bundler',
+          '--skipLibCheck',
+          '--types', 'node',
+          join(isolated, 'runtime.ts'),
+          join(isolated, 'worker.d.ts'),
+        ], { cwd: context.repository, timeout: 30000, maxBuffer: 16384, windowsHide: true });
+        if (tsc.status !== 0 || tsc.error) throw new Error('Propuesta aislada no supera validación sintáctica');
+      } finally {
+        rmSync(isolated, { recursive: true, force: true });
+      }
       const patch = [
         '--- a/src/operation/runtime.ts',
         '+++ b/src/operation/runtime.ts',
         '@@',
-        '-  // Preserve boolean failure state only.',
-        '+  // Record an error category and exit code without storing stderr text.',
-        '+  // The runtime remains unchanged until human review and isolated testing.',
+        "-let buffer='',failed=false;",
+        "+let buffer='',failed=false,errorCategory:string|null=null;",
+        "- child.stderr.on('data',()=>{failed=true;});",
+        "+ child.stderr.on('data',()=>{failed=true;errorCategory='worker-stderr';});",
+        "-get failed(){return failed;},stop(){",
+        "+get failed(){return failed;},get errorCategory(){return errorCategory;},stop(){",
       ].join('\n') + '\n';
       const directory = resolve(realpathSync(context.repository), 'var', 'console', 'proposals');
       mkdirSync(directory, { recursive: true });
@@ -329,6 +361,7 @@ export function createToolRegistry(): ToolRegistry {
         proposal,
         patch: { path: relative(context.repository, path).split(sep).join('/'), sha256: hash(patch), bytes: Buffer.byteLength(patch) },
         applied: false,
+        validation: { isolated: true, syntax: 'passed', testSuite: 'not-applied', workingTreeChanged: false },
       };
     },
   });

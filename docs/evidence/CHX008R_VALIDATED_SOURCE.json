@@ -1,0 +1,380 @@
+{
+  "schema": "CHX008R-VALIDATED-SOURCE-1",
+  "reviewBase": "d0285ff5bf427f564c18f85a2b6ee37551a8f65e",
+  "isolatedDirectory": "var/chx008r-acceptance",
+  "normalization": "LF; evidencia original firmada no normalizada",
+  "files": [
+    {
+      "path": "src/adapters/audit.ts",
+      "sha256LF": "754de3e33d7da2c73953794fa81b54094e455a72a11ebf751e62d5b7dabe9d8e"
+    },
+    {
+      "path": "src/cli.ts",
+      "sha256LF": "37875f85b71308f9ddfe4002e08f9e74ebe2da6fa535be81b0c620b8aaa2fccb"
+    },
+    {
+      "path": "src/collective/engine.ts",
+      "sha256LF": "911078c06e1e08affe5a9b4b1af647c4ebbbac25fcc29afbdda5ababbf6cfe03"
+    },
+    {
+      "path": "src/collective/knowledge-admission.ts",
+      "sha256LF": "d188912b9ad20228e6af54ccccb5af48a6fac61bc9bdc18641479b8efa100a8f"
+    },
+    {
+      "path": "src/collective/live-demo.ts",
+      "sha256LF": "484e2355f6fb881d7681b0b98d249844775a4244d830a93b9caeeef3cd4f0d15"
+    },
+    {
+      "path": "src/collective/planner.ts",
+      "sha256LF": "26a57a8273614e680f4bbab868ca3bccd1b95c94aa2b4df6f4ffae385e7eaec3"
+    },
+    {
+      "path": "src/collective/provider.ts",
+      "sha256LF": "2e22946f2a4e3d18bb62073fd44dbc6d81427bbe20375e7354b0d77f1b1e4c35"
+    },
+    {
+      "path": "src/collective/tools.ts",
+      "sha256LF": "a88b90fa8bb12d0cbb2b157a7ee5c9a3da79dbada749631dd305c2766261cb89"
+    },
+    {
+      "path": "src/conscience/demo.ts",
+      "sha256LF": "fcae43688fb43d1a304cbcb524a388a22192950993e4ace7af452499abce9d7f"
+    },
+    {
+      "path": "src/conscience/engine.ts",
+      "sha256LF": "6e48e468b649ca382ff3ec459831ff6f14d54086461068c0541f6dc8d1c0487f"
+    },
+    {
+      "path": "src/conscience/inference-hold.ts",
+      "sha256LF": "b5a19e6261350b472931d13a98844ff2e14f9d13f904537cbbc460631d1f33ef"
+    },
+    {
+      "path": "src/conscience/providers.ts",
+      "sha256LF": "6f39d56a72c150a6533a7306ea8627ab1ee50042dc05d6c7f4e9eb2075898d91"
+    },
+    {
+      "path": "src/conscience/rules.ts",
+      "sha256LF": "39bd18c2a7a77b03b907d71d631d2fd804304b3dcdb9d170f8219ae93a3fab61"
+    },
+    {
+      "path": "src/conscience/types.ts",
+      "sha256LF": "bca9735956454cedb429afcf549033538d61dc9b4c5eb16c10be990cfb01fd55"
+    },
+    {
+      "path": "src/conscience/verify-cli.ts",
+      "sha256LF": "ba323c783136be89bda8616060f25a2faabf1ddeade0dc7c096cdf37abfe9142"
+    },
+    {
+      "path": "src/console/cli.ts",
+      "sha256LF": "43672baf25cece02f55e1fbef44d7f4907a1d775a14ceaa3b6aa1db2e65857cf"
+    },
+    {
+      "path": "src/console/client.ts",
+      "sha256LF": "d191f1a1500c298034338616f977745e0c7d7cdfbc52601081376ad19bda489f"
+    },
+    {
+      "path": "src/console/evidence.ts",
+      "sha256LF": "fce0d572b4670849f0483d7fb70d206e4c4229cb3fa7af9719bb3e5dc1fcb75d"
+    },
+    {
+      "path": "src/console/operation.ts",
+      "sha256LF": "af08744fb88475548dbc9a68e3f6acc2273acb44c886d1d9355d36b47661b9e0"
+    },
+    {
+      "path": "src/console/server.ts",
+      "sha256LF": "ba934b9d51d900e78ad71e7b3e37a2687ffb57111769089ab84f9f7fb3a69682"
+    },
+    {
+      "path": "src/console/service.ts",
+      "sha256LF": "aea3965582a8bf2e23d6629a3a55d5c468148fea50450ae9cb2d036a8c0da8e7"
+    },
+    {
+      "path": "src/console/verify-cli.ts",
+      "sha256LF": "efd0435db5bc4aedcf8ef9791c4d83536b6ee4bbcbac7fde45984ec71e2e8f84"
+    },
+    {
+      "path": "src/console/web/collective.css",
+      "sha256LF": "26d63aa45e09e7cc45b5c5036dbff33822b45eef35d5393b5b64c75cb36ce056"
+    },
+    {
+      "path": "src/console/web/index.html",
+      "sha256LF": "9cf96f6f21dfb4448a6fcbc34e8f558bd4cd196d76045780ee9a952093bdb9be"
+    },
+    {
+      "path": "src/console/web/style.css",
+      "sha256LF": "93535eddca0b2cb4c28c7a90bbe46a7aee41e188e75aa484d8a8512058b48ded"
+    },
+    {
+      "path": "src/contracts/types.ts",
+      "sha256LF": "7f9eeeebcd8ec03671e44594ca042a4e23b76efd62f0d71bab336adc97529ac7"
+    },
+    {
+      "path": "src/core/kernel.ts",
+      "sha256LF": "9fc4abae5f2c61dcaaa2c045c2abca14cace701edabda5159c15b14d031a2354"
+    },
+    {
+      "path": "src/core/registry.ts",
+      "sha256LF": "baaa7285c4e953e5278f1f4532af67616b43252d6afd982d87f9b86c6a7493f8"
+    },
+    {
+      "path": "src/custody/demo.ts",
+      "sha256LF": "c8f60e88f81d44ce8e3328f6aa879e958bdfebce243f9371f9a9dfd1dfed851b"
+    },
+    {
+      "path": "src/custody/engine.ts",
+      "sha256LF": "99a38fc24ef91dbcfa3fb02a75413913ea9c254efcb8f6777674703c61415416"
+    },
+    {
+      "path": "src/custody/types.ts",
+      "sha256LF": "d7ec9ecc70a5ff4ade703299fcb365179ef7631747e1a9694bd69d73ab802eba"
+    },
+    {
+      "path": "src/custody/vault.ts",
+      "sha256LF": "755c0ef67a2ab55d40b4780aa3e122bad93c76ef57a69106779d2936124d4667"
+    },
+    {
+      "path": "src/custody/verify-cli.ts",
+      "sha256LF": "87c988697988a576a9bb05464d73d57ea0124ab68c319e5d8d4af40182ccc14a"
+    },
+    {
+      "path": "src/custody/verify.ts",
+      "sha256LF": "8ad622c7a7e2f95ee2bd082b2bea4b4104d39763dbb6465506f88183a576484b"
+    },
+    {
+      "path": "src/evolution/benchmark.ts",
+      "sha256LF": "8807b6939e8a7d44b7e8a17f50b9b15ee3d1e8828c12226adb5fa6df256d8766"
+    },
+    {
+      "path": "src/evolution/demo.ts",
+      "sha256LF": "0b07d73998447e27c244073fb50b2debaa2acc807d86896ff8774af1b4fa875e"
+    },
+    {
+      "path": "src/evolution/engine.ts",
+      "sha256LF": "36dbc167f88f15000a80b82b2cdda7770a9bef5b8154cf1271c924a449b64008"
+    },
+    {
+      "path": "src/evolution/evidence.ts",
+      "sha256LF": "1bc564c1513f4fd5be5d27cab2a09ed754d8d5d25d6e59a7c13cdd328892f956"
+    },
+    {
+      "path": "src/evolution/verify-cli.ts",
+      "sha256LF": "f08873e2b59eac6647a876d2ef9f6b2903c563ce256227dd26ad1f205ebcba25"
+    },
+    {
+      "path": "src/genesis/cli.ts",
+      "sha256LF": "2ac7aaa30edfe8098d4d1ba97f3c438c8fe0c8c5910c159a2ee7eadc529422bc"
+    },
+    {
+      "path": "src/genesis/engine.ts",
+      "sha256LF": "e926b9071cbd855418363703f90a91a2baf4d9a64f0446976decd39883600143"
+    },
+    {
+      "path": "src/genesis/evidence.ts",
+      "sha256LF": "766bdd9e55b9959fb73f625f6916f96cb72c1a59b72d5ae47823666c453452ff"
+    },
+    {
+      "path": "src/genesis/model.ts",
+      "sha256LF": "11cf5b1d3a57b36e40845c06add4b18762f63406adb5dc20d1be7c34d6ad715f"
+    },
+    {
+      "path": "src/genesis/synthetic.ts",
+      "sha256LF": "46c045a2ecb5c5604f1fe314a82196997ec8b3f4a6c5af10281d3e6dc925b9e7"
+    },
+    {
+      "path": "src/memory/efficiency.ts",
+      "sha256LF": "f30acfd02642b5109b3ede15ad77766e6f3395f4c42794e31961f5e0130c5520"
+    },
+    {
+      "path": "src/memory/engine.ts",
+      "sha256LF": "f18a55dbaf7e1a874db2cba98b6e3e81a9592941af773ec05c27f2e23e64b8b6"
+    },
+    {
+      "path": "src/memory/evidence.ts",
+      "sha256LF": "8dc7832caa92919090005e3edfd345550970f74a77defb33f0bcfdf5a733245b"
+    },
+    {
+      "path": "src/memory/experiment.ts",
+      "sha256LF": "955c81d2024f5cda211b05699635e9c52dcf9640cc42b5c575f9d33c5f804a93"
+    },
+    {
+      "path": "src/memory/verify-cli.ts",
+      "sha256LF": "1cc1295b1e162f096d0f26074eb48665908b0d240d6c558edeecbbd0f25ad1e0"
+    },
+    {
+      "path": "src/operation/demo.ts",
+      "sha256LF": "d9fd3d11eb0bc3a7bc098b9bcc16d838eb23f386e7b7f1efe7a9e729c48a2ce1"
+    },
+    {
+      "path": "src/operation/queue.ts",
+      "sha256LF": "25134fa037b35e6e9cabc5cf1c69f3accb7595c667b288ea3166b64d40566e12"
+    },
+    {
+      "path": "src/operation/runtime.ts",
+      "sha256LF": "dc531af0a4be511e01e6431508a06463e4ed01f7c84a687ed0bf0d9f0c063e9d"
+    },
+    {
+      "path": "src/operation/stop.ts",
+      "sha256LF": "2a920a16743fe38acd8af869eabe3ba8af143f4d525769d78e68f8279b31f77f"
+    },
+    {
+      "path": "src/operation/tasks.ts",
+      "sha256LF": "19f4c5e4e2973486ddbea28a0b8aa0cb5dabe7ac61cf3e28d239350237f148d7"
+    },
+    {
+      "path": "src/operation/worker.ts",
+      "sha256LF": "d96e11a4463f93a4a5661c1a1da002e57dc2cccf28d5c6414c7119b3e68e4258"
+    },
+    {
+      "path": "src/persistence/store.ts",
+      "sha256LF": "bc54905ede9c1274ff82e1945d958aa39d251b586239b6b5557a2f1f9ee14f39"
+    },
+    {
+      "path": "tests/alias-incorporation.test.ts",
+      "sha256LF": "15ac6cce02768233f83d4afb6f5721c93b2f2dba7fb430b254a76dac31db9d5c"
+    },
+    {
+      "path": "tests/certificate-renewal.test.ts",
+      "sha256LF": "13756688859f55356e63a270d811d0abe1a6c5ae985feb3c459557d5c127d752"
+    },
+    {
+      "path": "tests/collective.test.ts",
+      "sha256LF": "99903b1dad35603a512f04149c0245bfa30040a17e9189b04ca25feaeb2b862c"
+    },
+    {
+      "path": "tests/conscience-evidence.test.ts",
+      "sha256LF": "06720a1bd6b927b016c88abdbb11645e82c9be92f47264e7a54d674ca52e6114"
+    },
+    {
+      "path": "tests/conscience-provider.test.ts",
+      "sha256LF": "169067535823bf61f79a0b3195a35d4ab3dae74680e888dca816f359fd307526"
+    },
+    {
+      "path": "tests/conscience.test.ts",
+      "sha256LF": "644216c8006649015746707b968d223f411e920c98193191cd8997670ab1e820"
+    },
+    {
+      "path": "tests/console.test.ts",
+      "sha256LF": "e436e8ee1f70785e984e57dffaf802ed400ad4e220c43cdf55419fe5b0d8445e"
+    },
+    {
+      "path": "tests/custody-conformance.test.ts",
+      "sha256LF": "12d04855227ba842023ff3949a5e73e8a11c954cf617b39608224cc4f46b11ff"
+    },
+    {
+      "path": "tests/custody-evidence.test.ts",
+      "sha256LF": "acfc63d3568407a2472c08118c4c88ff8c5a8112359746c2b2c663a992b15db2"
+    },
+    {
+      "path": "tests/custody.test.ts",
+      "sha256LF": "d4d6ddee96acc0cf2ffe9ec29c4f881ba9cb41379c6740212b2815a325255f76"
+    },
+    {
+      "path": "tests/efficiency.test.ts",
+      "sha256LF": "69583823ee8f5587400db30232f4213ca82c8cfa0cfc905d6ab00151f8b1dad7"
+    },
+    {
+      "path": "tests/evolution-benchmark.test.ts",
+      "sha256LF": "25af6cb67ea91953df10108d177dfb19b589d0ea792be19964f16319e0f41e71"
+    },
+    {
+      "path": "tests/evolution-evidence.test.ts",
+      "sha256LF": "7886cb1bfde7ecf058058f779dea80c6988f25333cb7c63142d1a93e01dda781"
+    },
+    {
+      "path": "tests/evolution.test.ts",
+      "sha256LF": "82e91fc4ece54a828874ecadd429e66607f325a1e4b8009359dc8438b74c2d99"
+    },
+    {
+      "path": "tests/fixtures/evolution-queries.json",
+      "sha256LF": "72572f939a6f76aa53be5b1abfca3f36eb3c12ab3f373a7c584f7bf7d08797d1"
+    },
+    {
+      "path": "tests/fixtures/evolution-regression.json",
+      "sha256LF": "0124b740d2a1fa58b151061ee89009f9b36d2b52410d699729c451caf5d491fa"
+    },
+    {
+      "path": "tests/foundation.test.ts",
+      "sha256LF": "145abe2cb46a10786029eae94efa432152d8a08ffbb62704870dbd3ac7f8c0cc"
+    },
+    {
+      "path": "tests/genesis-cli.test.ts",
+      "sha256LF": "845bf6bc5872b53ab3937c42a60a622703fc9ed170aea8a6924d3def51079919"
+    },
+    {
+      "path": "tests/genesis-evidence.test.ts",
+      "sha256LF": "27898fbaf34f934836178eeeaa0db4392978826eff9abcdce49dfdf3706f579f"
+    },
+    {
+      "path": "tests/genesis-process.test.ts",
+      "sha256LF": "eac67d57127569626f0a8ad9281a838c339af438c98b3b898d555c8994c73d10"
+    },
+    {
+      "path": "tests/genesis.test.ts",
+      "sha256LF": "198a960e5fbab91a1d6ecda83adc7d13a8206cba7626aab17a6f2816eea8b2a1"
+    },
+    {
+      "path": "tests/helpers/no-external.ts",
+      "sha256LF": "451bddb8e0a2c8fe742ef75a9802a1a5617e48546b25857f02019b4ce52f25bf"
+    },
+    {
+      "path": "tests/inference-hold.test.ts",
+      "sha256LF": "3c9757fcb8e8c12cd10e757a6bffce5b32d0dd97a94f0b78a52ddc7cc464731f"
+    },
+    {
+      "path": "tests/manifestation-evidence.test.ts",
+      "sha256LF": "8c1ecfc0985555e0581492ea5974f5e620a7cafb89bc444519489c7554150f34"
+    },
+    {
+      "path": "tests/memory-evidence.test.ts",
+      "sha256LF": "255bb86503144293a1ab0025f200bc8b1eb2b766bd62ecc24506e2851981135f"
+    },
+    {
+      "path": "tests/memory.test.ts",
+      "sha256LF": "858e4e85182ca748c2ce3b23ce9f58dd543e3bc4e2fd12b40477ee6d8e888964"
+    },
+    {
+      "path": "tests/operation-evidence.test.ts",
+      "sha256LF": "0d5626b05b2fc4f6c92c2daa04b90c99c7eb25b523ff6b1520276373500dba42"
+    },
+    {
+      "path": "tests/operation.test.ts",
+      "sha256LF": "eb32f903d61200fde43e765251b50dd70125152d3f8cec62d6714a232415a0ec"
+    },
+    {
+      "path": "tests/persistence.test.ts",
+      "sha256LF": "fb281386757f92f27400ecccc793cd0b9252c09455275fd85b4c54a7d129977d"
+    },
+    {
+      "path": "tests/ui/manifestation.spec.mjs",
+      "sha256LF": "0d547346e277f5d1d942c31a3425139f8fe02c66e5f16ce5fe9e0cee108a5eb9"
+    },
+    {
+      "path": "tests/ui/operation.spec.mjs",
+      "sha256LF": "4a0d4fdf7b0ee4ccc1469ec47fae26b79417bac2d36d955a1cf970c89f71c495"
+    },
+    {
+      "path": "tests/vault.test.ts",
+      "sha256LF": "85f83a76d093b931eeb66c1a52f903c388e061ce1b080b5c4937c94725c3cfab"
+    },
+    {
+      "path": "package.json",
+      "sha256LF": "0f23dcac06a44f1254e021ff9f663214fdf55b261997b130052f7f33ade9e0ec"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256LF": "01f0d68e898cb439e0b6bcdb212c34f2452e41b21d3a95360df9d646495cf11b"
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256LF": "c6a7ac12acdb289b9105325be46fcc163b5476a09eb71b22e7fcabac67f8943e"
+    },
+    {
+      "path": "playwright.config.mjs",
+      "sha256LF": "f074e4d812f7c6d3c913c4f35f7ce9bd5876ff29766cffb6490241e2d5ee087e"
+    },
+    {
+      "path": "scripts/verify-operation.mjs",
+      "sha256LF": "199ab9891c96c80cb8d027f0b6a1ceae5b519ccd8d10895a9a9a2aec104a8929"
+    }
+  ]
+}
