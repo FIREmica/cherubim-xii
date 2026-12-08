@@ -202,3 +202,9 @@ probados con mocks; la generación real requiere una firma específica.
 En Windows: `node scripts/colloquium-local-runner.mjs --check` verifica
 offline los artefactos instalados; `--start` prepara una sesión temporal
 para autorización humana. Ver docs/CHX009T_LIVE_PILOT.md.
+### COLLOQUIUM-0002
+
+La primera llamada local observada consumió 962 tokens y respondió de forma
+incompleta. La siguiente prueba coordina MENSAJERO, SABIO y JUSTICIA en un
+único motor, con una nueva firma y una sola llamada. Se conserva el ledger
+original. Ver docs/CHX009T_COORDINATED_PILOT.md.

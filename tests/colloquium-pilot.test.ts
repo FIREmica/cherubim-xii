@@ -7,7 +7,7 @@ import {SQLiteStore} from '../src/persistence/store.js';
 import {IntegrityStore} from '../src/persistence/integrity.js';
 import {KeyVault} from '../src/custody/vault.js';
 import {fingerprint} from '../src/genesis/model.js';
-import {LivePilot,makePilotPlan,pilotGrant,PILOT_MODEL,PILOT_ENDPOINT} from '../src/colloquium/pilot.js';
+import {LivePilot,makePilotPlan,pilotGrant,assessReply,PILOT_MODEL,PILOT_ENDPOINT} from '../src/colloquium/pilot.js';
 import {LocalConversationProvider,type ConversationProvider,type ConversationInput} from '../src/conscience/providers.js';
 import {requireReconciledBudget} from '../src/conscience/inference-hold.js';
 
@@ -73,4 +73,68 @@ test('local conversation adapter uses same template and closed schema, with no t
  assert.equal(await p.count(input,signal),3);assert.equal((await p.chat(input,signal)).inputTokens,3);
  assert.deepEqual(requests.map(r=>new URL(r.url).pathname),['/apply-template','/tokenize','/v1/chat/completions']);assert.ok(requests.every(r=>r.redirect==='error'&&r.url.startsWith(PILOT_ENDPOINT)));
  assert.deepEqual(requests[0]?.body.messages,requests[2]?.body.messages);assert.equal(requests[2]?.body.max_tokens,512);assert.equal(Object.hasOwn(requests[2]!.body,'tools'),false);
+});
+
+test('COLLOQUIUM-0002 needs a completed baseline; its grant and ledger cannot be reused across pilots',async()=>{
+ let counts=0,chats=0;
+ await fixture(async({pilot,store,human,provider,authorize})=>{
+  const cp=new LivePilot(store,human.publicKey,provider,'chx009t-live-pilot-0002');
+  await assert.rejects(cp.prepareCoordinated(),/Completed baseline/);
+  await assert.rejects(cp.run(),/not authorized/);
+  assert.equal(counts,0);
+  await authorize();await pilot.run();
+  const original=await store.read('chx009t-live-pilot');
+  const plan=await cp.prepareCoordinated();
+  assert.equal(plan.question,question);
+  assert.equal(plan.coordination?.baseline.knownTokens,900);
+  assert.equal(plan.coordination?.knowledge.roles.length,12);
+  assert.equal(plan.coordination?.review.rolesVerified,12);
+  assert.equal(plan.coordination?.review.scope,'structural-only');
+  assert.deepEqual(plan.coordination?.knowledge.sourceHashes.map(x=>x.id),['S1','S2','S3']);
+  const grant=human.signed(pilotGrant(plan,'COORDINATED-1'));
+  assert.equal(grant.payload.conversationId,'COLLOQUIUM-0002');
+  await assert.rejects(pilot.authorize(plan,grant),/Invalid/);
+  const changed=structuredClone(plan);changed.coordination!.knowledge.roles.pop();
+  await assert.rejects(cp.authorize(changed,grant),/Invalid/);
+  await cp.authorize(plan,grant);
+  assert.equal(chats,1);
+  const outcomes=await Promise.allSettled([cp.run(),cp.run()]);
+  assert.equal(outcomes.filter(x=>x.status==='fulfilled').length,1);
+  const v=await cp.view();
+  assert.equal(v.status,'completed');
+  assert.equal(v.quality?.status,'insufficient');
+  assert.equal(v.quality?.semanticTruthVerified,false);
+  assert.equal(v.knownTokens,900);
+  assert.equal(v.heldTokens,0);
+  assert.deepEqual(v.accounting.map(e=>e.callId),Array(3).fill('COLLOQUIUM-0002-CALL-1'));
+  assert.equal(chats,2);
+  await pilot.cancel(true);await pilot.recover();
+  assert.deepEqual(await store.read('chx009t-live-pilot'),original);
+  const reopened=new LivePilot(store,human.publicKey,provider,'chx009t-live-pilot-0002');
+  assert.equal((await reopened.view()).quality?.status,'insufficient');
+  await assert.rejects(reopened.run(),/not authorized/);
+ },{count:async()=>{counts++;return 800;},chat:async()=>{chats++;return result();}});
+});
+
+test('COLLOQUIUM-0002 blocks unknown baseline consumption',async()=>{
+ await fixture(async({pilot,store,human,provider,authorize})=>{
+  await authorize();await pilot.run();assert.equal((await pilot.view()).usageUnknown,true);
+  const cp=new LivePilot(store,human.publicKey,provider,'chx009t-live-pilot-0002');
+  await assert.rejects(cp.prepareCoordinated(),/Completed baseline/);
+  assert.equal(await store.read('chx009t-live-pilot-0002'),undefined);
+ },{count:async()=>800,chat:async()=>{throw new Error('unknown usage');}});
+});
+
+test('JUSTICIA checks section coverage and citations without certifying semantic truth',()=>{
+ const short=assessReply({answer:'CHX-09 MENSAJERO: Comunicacion y coordinacion',evidenceIds:['S1','S2']});
+ assert.equal(short.rolesMentioned,1);
+ assert.equal(short.status,'insufficient');
+ const answer='IDENTIDAD: Un sistema de infraestructura local supervisada. CAPACIDADES: Tiene contratos y cola persistente. LIMITES: No existe autonomia operativa permanente. SIGUIENTE: Revisar resultados antes de autorizar cambios.';
+ const report=assessReply({answer,evidenceIds:['S1','S3']});
+ assert.deepEqual(report.sections,['IDENTIDAD','CAPACIDADES','LIMITES','SIGUIENTE']);
+ assert.equal(report.status,'human-review-required');
+ assert.equal(report.semanticTruthVerified,false);
+ assert.equal(assessReply({answer,evidenceIds:['S2']}).status,'insufficient');
+ assert.equal(assessReply({answer:'IDENTIDAD: A CAPACIDADES: B LIMITES: C SIGUIENTE: D',evidenceIds:['S1','S3']}).status,'insufficient');
+ assert.equal(assessReply({answer:answer+' IDENTIDAD: Repetida con palabras suficientes',evidenceIds:['S1','S3']}).status,'insufficient');
 });

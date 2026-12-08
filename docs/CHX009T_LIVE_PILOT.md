@@ -88,3 +88,11 @@ por instancia de almacenamiento, posible respuesta infundada del modelo,
 lanzador sin prueba de carga real. Eliminar DB y referencia o copiar el sistema
 fuera del modelo de confianza no está permitido. No hay garantía de
 resistencia a un administrador hostil ni conciliación de recibos desconocidos.
+
+## Resultado observado y continuidad
+
+COLLOQUIUM-0001 se ejecutó realmente con 962 tokens y cero reserva pendiente.
+La respuesta fue estructuralmente válida pero insuficiente. Ver
+docs/evidence/COLLOQUIUM-0001-OBSERVED.json. COLLOQUIUM-0002 reutiliza el
+mismo modelo con coordinación determinista de tres roles y presupuesto
+separado: docs/CHX009T_COORDINATED_PILOT.md. No hay segunda inferencia real aún.

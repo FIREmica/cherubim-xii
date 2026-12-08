@@ -2,6 +2,14 @@
 
 ## CHX-009-T — PRIMUM COLLOQUIUM autorizado
 
+- Continuación humana expresa: desarrollar COLLOQUIUM-0002 en la misma PR #11,
+  conservando COLLOQUIUM-0001, su concesión, respuesta y 962 tokens observados.
+  Un nuevo piloto independiente, una llamada máxima, 1400 tokens de entrada y
+  512 de salida; reserva previa de 1912, techo 3000, cero reintentos. La ejecución
+  real requiere nueva firma humana vinculada a la pregunta original y fuentes.
+  Las pruebas de desarrollo no contactan modelos. No reutilizar la concesión
+  anterior ni borrar su ledger; no CHX-010, despliegues, gastos o fusión.
+
 - Orden humana expresa: iniciar CHX-009-T desde
   `94f7bb48dbabccaca74061b023ed9650a0d051e5`.
 - Rama de desarrollo: `feat/chx-009t-primum-colloquium`.

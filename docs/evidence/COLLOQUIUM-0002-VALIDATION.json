@@ -1,0 +1,38 @@
+{
+    "schema":  "CHX009T-COLLOQUIUM-0002-VALIDATION-1",
+    "base":  "a9ec05113f687d3a9474c5c45d658e3f260b6093",
+    "baselineEvidence":  "docs/evidence/COLLOQUIUM-0001-OBSERVED.json",
+    "baselineKnownTokens":  962,
+    "baselineRolesMentioned":  1,
+    "baselineRevision":  4,
+    "platform":  "win32",
+    "tests":  {
+                  "passed":  161,
+                  "failed":  0,
+                  "skipped":  0,
+                  "focusedPassed":  20,
+                  "newCases":  3,
+                  "browserPassed":  7,
+                  "postgresPort":  55492,
+                  "postgresStopped":  true,
+                  "browserPort":  3190,
+                  "browserStopped":  true,
+                  "browserIsolation":  "temporary configuration with isolated data; standard port 3187 occupied by existing user session"
+              },
+    "pilot2":  {
+                   "realCalls":  0,
+                   "knownTokens":  0,
+                   "grantRequired":  true,
+                   "maxCalls":  1,
+                   "totalTokens":  3000,
+                   "maxInputTokens":  1400,
+                   "maxOutputTokens":  512,
+                   "liveTrialPending":  true
+               },
+    "historicalBudgetUnlocked":  false,
+    "physicalCustodyProvisioned":  false,
+    "chx010":  false,
+    "receiptKind":  "local observed test summary, not independently signed provider attestation",
+  "baselineFollowupRevision": 5,
+  "baselineFollowupStateUnchanged": true
+}
