@@ -11,6 +11,7 @@ docs/evidence/OPERACION-0001.json -text
 docs/evidence/OPERACION_ROOT.public.pem -text
 
 # Aceptación CHX-008-R: hashes de archivos y logs locales conservan sus bytes.
-docs/AUDIT_20261207.md -text
-docs/evidence/CHX008R_*.json -text
-docs/evidence/chx008r-*.txt -text
+docs/AUDIT_20261207.md -text whitespace=cr-at-eol
+docs/evidence/CHX008R_*.json -text whitespace=cr-at-eol
+# Los logs originales incluyen espacios del reportero; no reformatear evidencia.
+docs/evidence/chx008r-*.txt -text -whitespace
