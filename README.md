@@ -10,7 +10,7 @@ de secretos**. Deep y revisiones mediante servicios pagos retirados como requisi
 futuros; registros históricos conservados. Aceptación propuesta solo para desarrollo
 y operación determinista local supervisada bajo controles existentes. Se mantienen
 riesgos residuales, cuarentena y bloqueo de inferencia/operaciones sensibles. PR #10
-en borrador; sin fusión ni CHX-010. Antecedente documental a continuación.
+ya fue fusionada mediante `859a43056e3a8dfe820d0c36e3d7c6725de0a74f`; no CHX-010.
 
 # Antecedente — consolidación CHX-009-R
 
@@ -19,7 +19,7 @@ deliberación y selección funcional de propuestas bajo autoridad humana.
 Ledger durable, referencias contra rollback, conflicto del supervisor, verificador
 de lectura y respaldo cifrado con restauración aislada en cuarentena.
 **143/143 pruebas con PostgreSQL y 6/6 navegador.** Cero nuevas inferencias; saldo
-histórico indeterminado y bloqueado. PR #10 en borrador, sin fusión ni CHX-010.
+histórico indeterminado y bloqueado. PR #10 fusionada, sin CHX-010.
 
 [Informe y límites](docs/CHX009R_CONSOLIDATION_REPORT.md) ·
 [Matriz de riesgos](docs/CHX009R_RISK_MATRIX.md) ·
@@ -46,7 +46,8 @@ ALBEDRIO-0001: seis ciclos, 60 decisiones, dos informes reales con referencia
 convencional y cero solicitudes de modelos. Misma calidad observada y mayor
 coordinación; no hay superioridad colectiva demostrada. `npm run council:verify`
 comprueba evidencia sin repetir el experimento. 126/126 pruebas con PostgreSQL y
-6/6 de navegador. PR #10 en borrador; no fusionar ni iniciar CHX-010.
+6/6 de navegador. PR #10 fusionada mediante `859a43056e3a8dfe820d0c36e3d7c6725de0a74f`;
+no iniciar CHX-010.
 
 Presupuesto adicional CHX-009: **0 tokens**. Se conserva el saldo histórico
 indeterminado y bloqueado. Ninguna de estas capacidades demuestra voluntad humana,

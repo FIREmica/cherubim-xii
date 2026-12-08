@@ -2,8 +2,8 @@
 
 Estado: **PREPARADA; PENDIENTE DE REVISIÓN HUMANA**. Fecha: 07/12/2026,
 America/Montevideo. Exclusivamente FIREmica/cherubim-xii, `C:\CHERUBIM-XII.C`,
-`feat/chx-009-libre-albedrio`, PR #10 borrador. Referencia de esta orden:
-`24d23d1ec89b3981a7795eb488038cba6a94642f`. Main no se modifica.
+`feat/chx-009-libre-albedrio`, PR #10 ya fusionada mediante `859a43056e3a8dfe820d0c36e3d7c6725de0a74f`. Main remoto está en `c016aeed6a988f06ca0dc9222b163fde2138436a`. Referencia de esta orden:
+`24d23d1ec89b3981a7795eb488038cba6a94642f`. Main avanzado a `c016aeed6a988f06ca0dc9222b163fde2138436a`.
 
 ## Decisión propuesta y alcance
 
@@ -64,8 +64,10 @@ específica y evidencia física; la documentación no sustituye esa evidencia.
 
 Inferencias, APIs pagas, exportación de secretos, cambios de claves operativas,
 ampliación de privilegios, efectos externos, despliegue, servicios permanentes y
-CHX-010 permanecen fuera de autorización. PR #10 no se fusiona ni se marca lista
-automáticamente. La aceptación propuesta no elimina controles existentes.
+CHX-010 permanecen fuera de autorización. PR #10 fue fusionada mediante
+`859a43056e3a8dfe820d0c36e3d7c6725de0a74f`; no se reabre esa fase ni se marca
+la aceptación como autorización de CHX-010. La aceptación propuesta no elimina
+controles existentes.
 
 ## Validación y conservación
 
@@ -105,8 +107,8 @@ npm run council:verify
 | Repetición entre ciclos y no duplicación no autorizada | APROBADO en escenarios descritos | Revisar evidencia; causa exacta del incidente manual sigue indeterminada |
 | Custodia USB | PROCEDIMIENTO PREPARADO; aprovisionamiento NO REALIZADO | Si se desea, ordenar después una operación física específica sin exportación implícita de secretos |
 | Operaciones sensibles/recuperación activa/inferencia | BLOQUEADO | Esta aceptación no las habilita |
-| Fusión de PR #10 | NO AUTORIZADA | Requiere orden distinta; no se solicita como parte de esta entrega |
+| Fusión de PR #10 | COMPLETADA | Merge commit `859a43056e3a8dfe820d0c36e3d7c6725de0a74f`; no autoriza CHX-010 |
 
-SHA final, estado draft/privacidad, cotejo local/remoto, árbol limpio y procesos
+SHA final, estado fusionado/privacidad, cotejo local/remoto, árbol limpio y procesos
 detenidos se registran en `.git/chx009r-conditional-delivery.json`. La firma de esta
 acta humana no está simulada ni sustituida por una salida de tests o de Codex.

@@ -2,14 +2,16 @@
   "project": "CHERUBIM XII",
   "order": "CHX-009-R — CIERRE TÉCNICO CONDICIONADO",
   "date": "2026-12-07",
-  "status": "aceptación técnica condicionada preparada para revisión humana; USB no aprovisionado; PR #10 draft",
+  "status": "CHX-009-R cerrada documentalmente; PR #10 fusionada; USB no aprovisionado",
   "policy": "CHX-POL-001",
   "git": {
-    "branch": "feat/chx-009-libre-albedrio",
+    "branch": "main",
     "base": "37525f15195c49e140d302c126ac28b689347e3b",
     "implementationHead": null,
     "implementationShaScope": "SHA final en recibo local, sin autorreferencia",
     "pullRequest": "https://github.com/FIREmica/cherubim-xii/pull/10",
+    "mergeCommit": "859a43056e3a8dfe820d0c36e3d7c6725de0a74f",
+    "mainHead": "c016aeed6a988f06ca0dc9222b163fde2138436a",
     "finalReceipt": ".git/chx009r-conditional-delivery.json",
     "repository": "private, revalidar al entregar"
   },
@@ -70,7 +72,7 @@
     "automaticCodeApplication": false
   },
   "next": [
-    "Revisión humana de aceptación condicionada, PR #10 sigue draft sin fusionar",
+    "Revisión humana de aceptación condicionada completa; PR #10 ya fusionada",
     "Custodia USB física solo mediante orden específica; no exportar secretos",
     "Conservar bloqueos sensibles, saldo indeterminado y cuarentena; no CHX-010"
   ],

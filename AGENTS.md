@@ -30,9 +30,10 @@
   permitidas y fixtures rotulados. Sin scheduler ni autoautorización.
 - Presupuesto adicional de inferencia 0; conservar los bloqueos de CHX-008-R.
   No reinterpretar el consumo histórico indeterminado ni conectar modelos.
-- Una PR borrador, sin fusión. No modificar main ni iniciar CHX-010.
+- PR #10 fusionada mediante `859a43056e3a8dfe820d0c36e3d7c6725de0a74f`.
+  No iniciar CHX-010 ni modificar history por reconstrucción de cierre.
 - Consultar docs/CHX009_PLAN.md y los criterios previos al experimento.
-- Entrega CHX-009: PR #10 en borrador. ALBEDRIO-0001 ya ejecutado una vez y firmado;
+- Entrega CHX-009: PR #10 fusionada. ALBEDRIO-0001 ya ejecutado una vez y firmado;
   verificar con npm run council:verify, no borrar run.lock ni repetirlo. Consultar
   docs/CHX009_ALBEDRIO_REPORT.md y docs/CONSEJO_XII.md. Validación local 126/126
   con PostgreSQL aislado y 6/6 Chrome; no atribuir estos resultados a CI remota.
