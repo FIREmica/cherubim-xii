@@ -15,3 +15,8 @@ docs/AUDIT_20261207.md -text whitespace=cr-at-eol
 docs/evidence/CHX008R_*.json -text whitespace=cr-at-eol
 # Los logs originales incluyen espacios del reportero; no reformatear evidencia.
 docs/evidence/chx008r-*.txt -text -whitespace
+
+# ALBEDRIO-0001: preservar evidencia firmada y clave pública de la demostración.
+docs/evidence/ALBEDRIO-0001.json -text whitespace=cr-at-eol
+docs/evidence/ALBEDRIO_ROOT.public.pem -text whitespace=cr-at-eol
+docs/evidence/chx009-*.txt -text -whitespace
