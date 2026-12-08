@@ -3,7 +3,8 @@ import{fileURLToPath}from'node:url';
 import{setTimeout as pause}from'node:timers/promises';
 import type{Bootstrap}from'./worker.js';
 export function launchWorker(bootstrap:Bootstrap){
- const child=spawn(process.execPath,[fileURLToPath(new URL('./worker.js',import.meta.url))],{cwd:process.cwd(),windowsHide:true,stdio:['pipe','pipe','pipe']});const events:Record<string,unknown>[]=[];let buffer='',failed=false;
+ const timeout=bootstrap.maxRunMs??1800000;if(!Number.isSafeInteger(timeout)||timeout<1||timeout>1800000)throw new Error('Límite temporal de proceso inválido');
+ const child=spawn(process.execPath,[fileURLToPath(new URL('./worker.js',import.meta.url))],{cwd:process.cwd(),windowsHide:true,timeout,stdio:['pipe','pipe','pipe']});const events:Record<string,unknown>[]=[];let buffer='',failed=false;
  child.stdout.on('data',data=>{buffer+=String(data);let n;while((n=buffer.indexOf('\n'))>=0){const line=buffer.slice(0,n);buffer=buffer.slice(n+1);try{if(events.length<128)events.push(JSON.parse(line) as Record<string,unknown>);}catch{failed=true;}}});child.stderr.on('data',()=>{failed=true;});
  const done=new Promise<{code:number|null;signal:NodeJS.Signals|null}>(resolve=>{child.on('error',()=>{failed=true;resolve({code:1,signal:null});});child.on('exit',(code,signal)=>resolve({code,signal}));});
  child.stdin.on('error',()=>{failed=true;});child.stdin.end(JSON.stringify(bootstrap));bootstrap.passphrase='';

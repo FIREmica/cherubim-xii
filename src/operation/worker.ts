@@ -10,7 +10,8 @@ import{FileStop}from'./stop.js';
 import{executeCollectiveSpec,executeSpec}from'./tasks.js';
 import{Memory}from'../memory/engine.js';
 import type{CollectiveMemoryFact}from'../collective/tools.js';
-export interface Bootstrap{directory:string;database:'operation.sqlite'|'console.sqlite';queueId:string;workerId:string;passphrase:string;holdMs?:number}
+import {Council} from '../council/engine.js';
+export interface Bootstrap{directory:string;database:'operation.sqlite'|'console.sqlite';queueId:string;workerId:string;passphrase:string;holdMs?:number;maxRunMs?:number}
 async function main(){
  let input='';for await(const chunk of process.stdin){input+=String(chunk);if(input.length>16384)throw new Error('Bootstrap excede límite');}const b=JSON.parse(input) as Bootstrap;
  const directory=realpathSync(b.directory);if(!directory.startsWith(realpathSync('var')+sep)||!['operation.sqlite','console.sqlite'].includes(b.database)||!/^[a-z0-9-]{1,64}$/.test(b.workerId)||!/^[a-zA-Z0-9-]{1,80}$/.test(b.queueId))throw new Error('Bootstrap fuera del proyecto');
@@ -19,7 +20,8 @@ async function main(){
  try{
  const initial=await queue.snapshot(),policy=initial.policy.payload;
  if(!initial.workers[b.workerId]||initial.workers[b.workerId]!.registration.payload.publicKey!==key.publicKey||!Number.isSafeInteger(b.holdMs??0)||(b.holdMs??0)<0||(b.holdMs??0)>2000||((b.holdMs??0)>0&&!policy.testMode))throw new Error('Trabajador no registrado o fallo no autorizado');
- const start=performance.now(),deadline=Math.min(1800000,policy.endsAt-Date.now());let idleStart=performance.now();
+ if(!Number.isSafeInteger(b.maxRunMs??1800000)||(b.maxRunMs??1800000)<1||(b.maxRunMs??1800000)>1800000)throw new Error('Tiempo de trabajador fuera de alcance');
+ const start=performance.now(),deadline=Math.min(b.maxRunMs??1800000,policy.endsAt-Date.now());let idleStart=performance.now();
  const command=(kind:WorkerCommand['kind'],jobId='',fence=0):WorkerCommand=>({kind,workerId:b.workerId,jobId,fence,nonce:randomUUID()});
   while(performance.now()-start<deadline){
    let claim;try{claim=await queue.claim(key.signed(command('claim')));}catch{console.log(JSON.stringify({stopped:true}));break;}
@@ -31,12 +33,14 @@ async function main(){
    heartbeatTimer=setInterval(()=>{void queue.heartbeat(key.signed(command('heartbeat',claim.spec.id,claim.fence))).catch(()=>{});},Math.max(250,Math.floor(policy.leaseMs/3)));
     let result;
     if(claim.spec.kind==='collective-mission'){
+     if(claim.spec.council)await new Council(store,claim.spec.council.ledgerId,root).assertExecution(claim.spec.council,claim.spec.collectivePlan,policy.repository,policy.storeId);
      const config=JSON.parse(readFileSync(join(directory,'public.json'),'utf8')) as {humanPublic?:unknown};
      if(typeof config.humanPublic!=='string')throw new Error('Ancla de memoria ausente');
      const memoryState=await new Memory(store,'console-memory',config.humanPublic).snapshot();
      const facts:CollectiveMemoryFact[]=memoryState.records.filter((r):r is typeof r&{confidence:'verified'|'reviewed'}=>r.scope==='collective'&&r.status==='valid'&&(r.confidence==='verified'||r.confidence==='reviewed')).map(r=>({id:r.id,scope:'collective',confidence:r.confidence,fact:r.fact,sourceHash:r.source.digest}));
      // Presupuesto bloqueado: nunca arrancar proveedor ni reutilizar grants históricos.
      result=await executeCollectiveSpec(claim.spec,policy.repository,facts,null,async(task,status,resultHash)=>{await queue.progress(key.signed({...command('progress',claim.spec.id,claim.fence),progress:{taskId:task.id,agentId:task.agentId,status,startedAt:null,completedAt:null,resultHash}}));});
+     if(claim.spec.council)await new Council(store,claim.spec.council.ledgerId,root).assertExecution(claim.spec.council,claim.spec.collectivePlan,policy.repository,policy.storeId);
     }else result=executeSpec(claim.spec,policy.repository);
     await queue.complete(key.signed({...command('complete',claim.spec.id,claim.fence),result}));if(heartbeatTimer)clearInterval(heartbeatTimer);console.log(JSON.stringify({completed:claim.spec.id,fence:claim.fence}));
    }catch{if(heartbeatTimer)clearInterval(heartbeatTimer);console.log(JSON.stringify({discarded:claim.spec.id}));break;}

@@ -47,7 +47,7 @@ function invocations(task: PlannedTask, plan: CollectivePlan, prior: Map<string,
   ];
   if (task.id === 'diagnosis-repository') return [
     { id: 'read-authorized-file', input: { path: 'package.json' } },
-    { id: 'analyze-source', input: { path: 'src/operation/tasks.ts' } },
+    { id: 'analyze-source', input: { path: plan.missionId.startsWith('CHX008-ALBEDRIO-') ? 'src/operation/runtime.ts' : 'src/operation/tasks.ts' } },
   ];
   if (task.id === 'knowledge-documents') return [
     { id: 'analyze-documents', input: { paths: ['docs/ARCHITECTURE.md', 'docs/SECURITY_MODEL.md', 'docs/MEMORY_SYSTEM.md'] } },

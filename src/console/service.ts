@@ -1,3 +1,5 @@
+import {ConsoleCouncil} from './council.js';
+import type {Scenario,Cycle} from '../council/model.js';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
@@ -21,6 +23,8 @@ interface Meta {suspended:boolean;events:Event[];reviews:{id:string;patchHash:st
 export class ConsoleService {
  readonly store:SQLiteStore;private config:Config|undefined;private settingUp=false;private stopped=false;
  private operationController:ConsoleOperation|undefined;
+ private councilController:ConsoleCouncil|undefined;
+ private council(){if(!this.config)throw new Error('Configurar primero');return this.councilController??=new ConsoleCouncil(this.store,this.config.rootPublic,this.config.humanPublic,this.operation());}
  private operation(){if(!this.config)throw new Error('Configurar primero');return this.operationController??=new ConsoleOperation(this.store,this.directory,this.config.rootPublic);}
  constructor(readonly directory:string){mkdirSync(directory,{recursive:true});this.store=new SQLiteStore(join(directory,'console.sqlite'));if(existsSync(join(directory,'public.json')))this.config=JSON.parse(readFileSync(join(directory,'public.json'),'utf8')) as Config;}
  configured(){return !!this.config&&!this.settingUp;}
@@ -80,6 +84,7 @@ export class ConsoleService {
    }
   }
   return{
+   council:await this.council().view(),
    operation,
    role:readOnly?'observer':'supervisor',
    suspended:this.stopped||meta.payload.suspended,
@@ -110,7 +115,7 @@ export class ConsoleService {
  }
  async action(input:Record<string,unknown>,keys:Keys){
   const kind=input['kind'];if(typeof kind!=='string')throw new TypeError('Acción inválida');
-  const allowed:Record<string,string[]>={create:['kind','id','route'],authorize:['kind','id'],execute:['kind','id'],cancel:['kind','id'],suspend:['kind'],recover:['kind'],'memory-propose':['kind','id','agentId','scope','shared','subject','state','impact'],'memory-admit':['kind','id'],review:['kind','id'],'operation-open':['kind'],'operation-propose':['kind','id','taskKind'],'operation-collective-propose':['kind','id','objective'],'operation-authorize':['kind','id'],'operation-start':['kind'],'operation-cancel':['kind','id'],'operation-stop':['kind'],'operation-resume':['kind'],'certificate-renew':['kind']};
+  const allowed:Record<string,string[]>={'council-open':['kind'],'council-observe':['kind','id','scenario','strategy'],'council-authorize':['kind','id','proposalId'],'council-cancel':['kind','id'],'council-learn':['kind','id'],'council-admit':['kind','id'],create:['kind','id','route'],authorize:['kind','id'],execute:['kind','id'],cancel:['kind','id'],suspend:['kind'],recover:['kind'],'memory-propose':['kind','id','agentId','scope','shared','subject','state','impact'],'memory-admit':['kind','id'],review:['kind','id'],'operation-open':['kind'],'operation-propose':['kind','id','taskKind'],'operation-collective-propose':['kind','id','objective'],'operation-authorize':['kind','id'],'operation-start':['kind'],'operation-cancel':['kind','id'],'operation-stop':['kind'],'operation-resume':['kind'],'certificate-renew':['kind']};
   if(!Object.hasOwn(allowed,kind)||Object.keys(input).some(k=>!allowed[kind]!.includes(k)))throw new TypeError('Acción fuera de alcance');
   const id=typeof input['id']==='string'?input['id']:'';
   if(kind==='suspend'){this.stopped=true;await this.operation().stop(keys);await this.change(keys,'console.suspended','human',m=>{m.suspended=true;});return;}
@@ -121,6 +126,16 @@ export class ConsoleService {
    await this.custody().renew(keys.root.signed({kind:'renew-certificate',nonce:randomUUID(),certificate:keys.root.signed(next)}));await this.operation().renew(keys,next);await this.change(keys,'certificate.renewed','same-key-scope-budget');return;
   }
   await this.active();const engine=this.custody();
+  if(kind.startsWith('council-')){
+   const council=this.council();
+   if(kind==='council-open')await council.open(keys,(await this.ledger()).certificates.at(-1)!);
+   else if(kind==='council-observe')await council.observe(keys,id,String(input['scenario']) as 'real'|Scenario,String(input['strategy']) as Cycle['strategy']);
+   else if(kind==='council-authorize')await council.authorize(keys,id,String(input['proposalId']));
+   else if(kind==='council-cancel')await council.cancel(keys,id);
+   else if(kind==='council-learn')await council.learn(keys,id);
+   else if(kind==='council-admit')await council.admit(keys,id);
+   await this.change(keys,kind,id||'human');return;
+  }
   if(kind.startsWith('operation-')){
    const op=this.operation();
    if(kind==='operation-open')await op.open(keys,(await this.ledger()).certificates.at(-1)!);
@@ -155,6 +170,6 @@ export class ConsoleService {
   }
   await this.change(keys,'action.'+kind,id);
  }
- async evidence(keys:Keys){return keys.root.signed({schema:'CHX-MANIFESTATION-1',checkpoint:await this.custody().checkpoint(p=>keys.root.signed(p)),memory:keys.human.signed(await this.memory().snapshot()),meta:await this.meta(),humanPublic:this.config!.humanPublic,rootPublic:this.config!.rootPublic,security:(await this.store.read('console-security'))?.state??null,tokens:0});}
+ async evidence(keys:Keys){return keys.root.signed({schema:'CHX-MANIFESTATION-1',operation:(await this.operation().current())?await (await this.operation().current())!.snapshot():null,council:await this.council().view(),checkpoint:await this.custody().checkpoint(p=>keys.root.signed(p)),memory:keys.human.signed(await this.memory().snapshot()),meta:await this.meta(),humanPublic:this.config!.humanPublic,rootPublic:this.config!.rootPublic,security:(await this.store.read('console-security'))?.state??null,tokens:0});}
  async close(){await this.operationController?.close();await this.store.close();}
 }
