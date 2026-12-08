@@ -2,12 +2,21 @@
 
 ## Consolidación vigente — CHX-009-R
 
+- Cierre técnico condicionado autorizado desde HEAD 24d23d1ec89b3981a7795eb488038cba6a94642f,
+  exclusivamente PR #10. Conservar las 143 pruebas y ALBEDRIO-0001.
+- Deep y cualquier revisión mediante servicios pagos quedan retirados como requisitos
+  futuros. Conservar sus menciones y resultados históricos sin tratarlos como pendientes.
+- Preparar custodia USB offline; no aprovisionar dispositivos, modificar claves reales
+  o exportar secretos. Preparación documental no equivale a custodia física verificada.
+- Aceptación condicionada solo para desarrollo/operación determinista local supervisada;
+  revisar docs/CHX009R_CONDITIONAL_ACCEPTANCE.md. Mantener bloqueos sensibles e inferencia.
+
 - Autorizada la consolidación sobre PR #10 y feat/chx-009-libre-albedrio, HEAD inicial
   fca404c96c30314a5bd650403067ce1b7aa2bdf3. No crear otra rama/PR ni modificar main.
 - Prioridades: ledger/reservas durables, referencias independientes contra rollback,
   auditoría adversarial del Consejo, custodia y respaldo cifrado/restauración aislada.
 - Mantener 126 pruebas y evidencias de ALBEDRIO-0001 intactas; no repetir la demo.
-- Deep no disponible: no inventar informe. Clasificar hallazgos y mantener matriz
+- Registro histórico de Deep conservado, sin requisito vigente. Clasificar hallazgos y mantener matriz
   docs/CHX009R_RISK_MATRIX.md con pruebas de no recurrencia.
 - Cero inferencias, gastos y dependencias nuevas; solo claves/datos de prueba para
   fallos, custodia y respaldos. No tocar claves operativas, fusionar o iniciar CHX-010.

@@ -1,16 +1,16 @@
 {
   "project": "CHERUBIM XII",
-  "order": "CHX-009-R — CONSOLIDACIÓN VERIFICABLE",
+  "order": "CHX-009-R — CIERRE TÉCNICO CONDICIONADO",
   "date": "2026-12-07",
-  "status": "implementación técnica verificada; PR #10 borrador; cierre incondicional bloqueado por límites de custodia",
+  "status": "aceptación técnica condicionada preparada para revisión humana; USB no aprovisionado; PR #10 draft",
   "policy": "CHX-POL-001",
   "git": {
     "branch": "feat/chx-009-libre-albedrio",
     "base": "37525f15195c49e140d302c126ac28b689347e3b",
     "implementationHead": null,
-    "implementationShaScope": "SHA final en .git/chx009r-delivery.json sin autorreferencia",
+    "implementationShaScope": "SHA final en recibo local, sin autorreferencia",
     "pullRequest": "https://github.com/FIREmica/cherubim-xii/pull/10",
-    "finalReceipt": ".git/chx009r-delivery.json",
+    "finalReceipt": ".git/chx009r-conditional-delivery.json",
     "repository": "private, revalidar al entregar"
   },
   "implemented": [
@@ -28,14 +28,14 @@
   ],
   "validation": {
     "originalTests": 110,
-    "postgres": "143/143, cero omisiones; conserva las 126 anteriores",
-    "browser": "6/6, incluye conflicto del supervisor",
+    "postgres": "146/146, cero omisiones; 143 pruebas anteriores intactas y tres nuevas",
+    "browser": "6/6 históricas conservadas; no repetidas, sin cambios de UI",
     "typeScriptStrict": "aprobado",
-    "npmCiIgnoreScripts": "aprobado",
-    "npmAudit": "0 vulnerabilidades informadas",
+    "npmCiIgnoreScripts": "aprobado en cierre anterior; sin cambios de dependencias",
+    "npmAudit": "0 informado en cierre anterior; lockfile intacto, no repetido",
     "coverage": "No usada como criterio de aceptación; no se afirma una medición nueva",
-    "evidence": "docs/evidence/CHX009R_VALIDATION.json",
-    "sourceManifest": "docs/evidence/CHX009R_SOURCE_MANIFEST.json",
+    "evidence": "docs/evidence/CHX009R_CONDITIONAL_VALIDATION.json",
+    "sourceManifest": "docs/evidence/CHX009R_CLOSURE_SOURCE_MANIFEST.json",
     "temporaryServicesStopped": true
   },
   "experiment": {
@@ -58,7 +58,7 @@
     "inferenceBlocked": true,
     "codexSessionTokens": null
   },
-  "report": "docs/CHX009R_CONSOLIDATION_REPORT.md",
+  "report": "docs/CHX009R_CONDITIONAL_ACCEPTANCE.md",
   "limits": {
     "merge": false,
     "chx010": false,
@@ -70,13 +70,25 @@
     "automaticCodeApplication": false
   },
   "next": [
-    "Revisión humana de PR #10 existente, sin fusionar ni CHX-010",
-    "Verificar recibo SHA y evidencias offline; no repetir ALBEDRIO-0001",
-    "Mantener inferencia bloqueada, referencias bajo custodia y restauraciones en cuarentena"
+    "Revisión humana de aceptación condicionada, PR #10 sigue draft sin fusionar",
+    "Custodia USB física solo mediante orden específica; no exportar secretos",
+    "Conservar bloqueos sensibles, saldo indeterminado y cuarentena; no CHX-010"
   ],
   "residuals": [
-    "Compromiso conjunto de raíz/SO/ancla: impacto crítico fuera del modelo, no se declara cierre incondicional",
-    "Custodia física externa operativa no provisionada",
-    "Deep no disponible; consumo fallido histórico indeterminado"
-  ]
+    "Compromiso conjunto de raíz/SO/ancla: riesgo crítico fuera de garantías locales, suspender ante sospecha",
+    "Custodia USB preparada, no aprovisionada físicamente; recuperación sensible sigue bloqueada",
+    "Consumo fallido histórico y saldo efectivo indeterminados; inferencia bloqueada",
+    "Causa exacta de repetición en sesión manual indeterminada sin traza; dos mecanismos reproducidos y grants aislados"
+  ],
+  "acceptance": {
+    "operationalKeysTouched": false,
+    "secretsExported": false,
+    "state": "PREPARADA_PENDIENTE_REVISION_HUMANA",
+    "externalPaidReviewRequired": false,
+    "newCycleIsolationTests": 3,
+    "usbProcedurePrepared": true,
+    "usbProvisioned": false,
+    "scope": "desarrollo y operación determinista local supervisada ya autorizados",
+    "preservedTests": 143
+  }
 }

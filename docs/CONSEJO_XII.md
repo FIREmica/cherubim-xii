@@ -78,6 +78,21 @@ límites. La interfaz ES/EN conserva los datos firmados originales en sus detall
 
 ## Reproducción y comprobaciones
 
+### Iniciativa repetida entre ciclos
+
+El identificador `INI-…` deriva del efecto/objetivo tipado y SHA-256 de la fuente,
+no del ciclo. Puede reaparecer al alternar Consejo/referencia convencional o después
+de cinco minutos de vigencia. Con la misma estrategia y un ciclo vigente, el efecto
+ya registrado se deduplica. Una aparición histórica repetida no es una ejecución.
+
+Cada concesión humana vincula ciclo, iniciativa, observación, cola, plan y caducidad;
+la misión deriva además del ciclo y tiene identificador distinto. No se hereda una
+autorización entre ciclos. Repetir autorización del mismo ciclo reutiliza su job;
+otro ciclo exige una nueva decisión humana explícita. Prueba específica:
+`tests/council-cycle-isolation.test.ts`, incluidos link reciclado, grant alterado,
+caducidad y propuesta en cola que no puede autorizarse/reclamarse. Dos decisiones
+humanas válidas pueden autorizar dos diagnósticos: no se prohíbe esa revisión legítima.
+
 - `npm run council:verify`: verifica ALBEDRIO-0001 sin repetirlo ni llamar modelos.
 - `powershell.exe -NoProfile -File scripts/verify-local.ps1 -CouncilCoverage`:
   PostgreSQL propio aislado, suite integral y cobertura focalizada; se detiene al salir.

@@ -1,4 +1,18 @@
-# Estado vigente — CHX-009-R
+# Estado vigente — cierre técnico condicionado CHX-009-R
+
+[Aceptación preparada para revisión humana](docs/CHX009R_CONDITIONAL_ACCEPTANCE.md).
+146/146 pruebas con PostgreSQL: conserva143 y añade tres regresiones de aislamiento
+entre ciclos. Misma iniciativa puede reaparecer; no hereda autorizaciones ni duplica
+trabajo por repetir el botón. Código operativo y ALBEDRIO-0001 sin cambios.
+
+Custodia USB: procedimiento preparado, **sin aprovisionamiento físico ni exportación
+de secretos**. Deep y revisiones mediante servicios pagos retirados como requisitos
+futuros; registros históricos conservados. Aceptación propuesta solo para desarrollo
+y operación determinista local supervisada bajo controles existentes. Se mantienen
+riesgos residuales, cuarentena y bloqueo de inferencia/operaciones sensibles. PR #10
+en borrador; sin fusión ni CHX-010. Antecedente documental a continuación.
+
+# Antecedente — consolidación CHX-009-R
 
 Consolidación de **LIBERUM ARBITRIUM — Libre albedrío supervisado**: iniciativa,
 deliberación y selección funcional de propuestas bajo autoridad humana.

@@ -23,6 +23,68 @@ local de confianza. La separación es criptográfica y de roles, no control de d
 personas ni HSM. Proteger sesión, permisos NTFS, máquina, frase y copias offline.
 El modo observador carece de escritura; los workers no reciben autoridad raíz.
 
+## Custodia offline mediante USB desconectable — procedimiento preparado
+
+Estado: **PREPARADO / NO APROVISIONADO**. Esta orden no identifica, monta, formatea,
+escribe ni comprueba ningún dispositivo físico; tampoco firma con claves operativas.
+Usar un USB ya disponible y controlado por el propietario. Si no existe, mantener
+pendiente sin comprar, instalar dependencias o recurrir a servicios pagos. Deep y
+cualquier revisión mediante servicios pagos no son requisitos presentes ni futuros;
+sus registros históricos se conservan sin convertirlos en una tarea pendiente.
+
+### Aprovisionamiento futuro con autorización específica
+
+1. El custodio humano identifica físicamente el USB propio (marca/identificador y
+   capacidad) y su ubicación de guarda. No seleccionar una unidad solo por su letra;
+   no adoptar medios desconocidos, formatearlos ni borrar datos. Toda preparación
+   física queda pendiente de orden específica. No se presupone cifrado del USB.
+2. Definir paquete **de referencia pública**: raíz pública y huella previamente
+   contrastada por canal humano independiente, último checkpoint firmado ya válido,
+   revisiones/hashes mínimos, hashes del estado vigente de revocaciones y del bloqueo
+   presupuestario, y manifiesto SHA-256. No incluir estado completo, memoria privada,
+   objetivos, SQL, PEM privados, frases, tokens ni archivos de configuración secretos.
+   Un hash del archivo de revocaciones no sustituye conservar sus datos recuperables
+   en el respaldo cifrado bajo custodia separada.
+3. Obtener un corte consistente con el sistema supervisado suspendido. El checkpoint
+   externo debe corresponder al snapshot; si no existe uno firmado confiable, detener
+   aprovisionamiento. Generar nuevas firmas con claves operativas, exportar secretos
+   o transferir respaldos operativos cifrados requiere autorización específica y queda
+   fuera de esta preparación. No usar claves públicas de fixtures como raíz operativa.
+4. Con autorización física posterior, copiar únicamente el paquete público aprobado al
+   dispositivo identificado, con directorio nuevo por checkpoint (sin sobreescribir el
+   anterior). Calcular SHA-256 en origen y destino mediante `Get-FileHash -Algorithm
+   SHA256` y verificar firmas con las herramientas locales. SHA-256 detecta cambios,
+   pero no prueba autoría sin firma y huella raíz confiables. No abrir ejecutables del USB.
+5. El custodio registra fecha, huella del checkpoint/raíz, revisiones, hashes y resultado
+   de lectura posterior en un recibo separado. Conservar también en papel u otro medio
+   ya disponible el identificador/hash del **último** checkpoint aceptado. Esa anotación
+   permite advertir que alguien sustituyó el USB por una versión antigua válida.
+6. Expulsar mediante Windows y desconectar físicamente. Guardar fuera del equipo y
+   del conjunto restaurable, separado de la frase del respaldo y las claves privadas.
+   La copia conectada permanentemente no cumple custodia offline. No crear un watcher,
+   tarea programada, sincronización en nube o servicio de actualización del USB.
+
+### Comprobación y actualización manual
+
+Ante recuperación sensible, el humano identifica el medio, contrasta su último hash
+con la anotación externa, verifica firma/raíz y revisiones, y comprueba que no se
+reactiven revocaciones, permisos vencidos o saldo consumido. Abrir exclusivamente los
+archivos de referencia; mantener restauración en cuarentena. USB ausente, ilegible,
+antiguo, firma inválida, estado no conciliable o custodia dudosa **bloquean operaciones
+sensibles**. No convertir una revisión antigua en mínimo actual para hacerla pasar.
+
+Cada nuevo checkpoint requiere el mismo ciclo manual bajo autorización vigente;
+registrar cuál sustituye al anterior y desconectar después. Una copia offline antigua
+solo acredita el estado en su fecha: no demuestra que no hubo cambios posteriores.
+Si no puede demostrarse actualidad, no operar sensiblemente. El riesgo de sustitución
+de USB y anotación, manipulación previa en máquina comprometida, pérdida/robo del
+medio o compromiso de raíz permanece. No se afirma doble custodia ni inmutabilidad.
+
+El recibo de aprovisionamiento efectivo deberá indicar identificador físico aprobado,
+checkpoint, raíz/huella contrastada, cotejo origen/destino, fecha, custodio y confirmación
+de expulsión/desconexión. **Hoy esos datos no existen**; el procedimiento preparado
+no satisface ese recibo ni levanta bloqueos. No se exportaron secretos.
+
 ## Revocación y rotación
 
 Ante sospecha: suspender físicamente la sesión y workers propios antes de reparar

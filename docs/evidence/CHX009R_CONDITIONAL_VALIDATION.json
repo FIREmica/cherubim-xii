@@ -1,0 +1,43 @@
+{
+  "schema": "CHX009R-CONDITIONAL-VALIDATION-1",
+  "date": "2026-12-07",
+  "referenceHead": "24d23d1ec89b3981a7795eb488038cba6a94642f",
+  "postgres": {
+    "stopped": true,
+    "passed": 146,
+    "failed": 0,
+    "skipped": 0,
+    "isolated": true
+  },
+  "preservedTests": 143,
+  "newCycleIsolationTests": 3,
+  "originalTestsAndOperationalCodeUnchanged": true,
+  "historicalAuditRecordsUnchanged": true,
+  "browser": "6/6 históricas conservadas, UI sin cambios, no repetidas",
+  "typeScriptStrict": "APROBADO",
+  "runtimeModelCalls": 0,
+  "additionalRuntimeTokens": 0,
+  "externalPaidReviewRequired": false,
+  "deepRequirement": "RETIRADO; registros históricos conservados",
+  "usb": {
+    "secretsExported": false,
+    "realKeysTouched": false,
+    "physicalProvisioning": "NO REALIZADO",
+    "procedure": "PREPARADO"
+  },
+  "duplicateInitiative": {
+    "crossCycleGrantRejected": true,
+    "manualIncidentExactCause": "INDETERMINADA sin traza",
+    "appearanceReproduced": true,
+    "unauthorizedExecutionReproduced": false,
+    "repeatedAuthorizationSingleJob": true
+  },
+  "acceptance": "PREPARADA_PENDIENTE_REVISION_HUMANA, limitada a desarrollo y operación determinista local supervisada",
+  "inferenceBlocked": true,
+  "sensitiveRecoveryBlocked": true,
+  "rootCompromiseResidual": "CRÍTICO fuera del modelo local",
+  "temporaryListeners": 0,
+  "projectTemporaryProcesses": 0,
+  "merge": false,
+  "chx010": false
+}
