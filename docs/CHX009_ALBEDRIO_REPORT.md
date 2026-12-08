@@ -1,7 +1,7 @@
 # CHX-009 — iniciativa funcional supervisada
 
 Orden del 07/12/2026. Base: `37525f15195c49e140d302c126ac28b689347e3b`.
-Entrega: [PR #10, fusionada](https://github.com/FIREmica/cherubim-xii/pull/10), rama
+Entrega: [PR #10, borrador](https://github.com/FIREmica/cherubim-xii/pull/10), rama
 `feat/chx-009-libre-albedrio`. No se modificó main ni se fusionó la fase.
 
 ## Implementación y continuidad
@@ -123,7 +123,7 @@ Las firmas atestiguan una raíz de demostración local, no un testigo externo de
 La configuración local de editor que apareció durante el trabajo se conservó fuera
 de la PR mediante exclusión local; no se sobrescribió ni publicó.
 
-Pendiente: revisión humana de cierre registrada. PR #10 ya está fusionada. No hay fase siguiente, nueva fusión, scheduler,
+Pendiente: revisión humana de PR #10. No hay fase siguiente, fusión, scheduler,
 servicio permanente, gasto o despliegue activado. Ampliar fuentes, renovar políticas
 o habilitar modelos requiere otro alcance; no son capacidades declaradas como hechas.
 

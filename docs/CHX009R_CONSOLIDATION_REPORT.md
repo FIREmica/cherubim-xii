@@ -1,8 +1,8 @@
 # CHX-009-R — consolidación verificable de LIBERUM ARBITRIUM
 
 Fecha: 07/12/2026 (America/Montevideo). Repositorio FIREmica/cherubim-xii;
-directorio `C:\CHERUBIM-XII.C`; rama histórica `feat/chx-009-libre-albedrio`, PR #10 fusionada.
-Main avanzado a `c016aeed6a988f06ca0dc9222b163fde2138436a`. HEAD inicial local/remoto
+directorio `C:\CHERUBIM-XII.C`; rama `feat/chx-009-libre-albedrio`, PR #10 borrador.
+Main permanece `37525f15195c49e140d302c126ac28b689347e3b`. HEAD inicial local/remoto
 `fca404c96c30314a5bd650403067ce1b7aa2bdf3`, revalidado antes de publicar.
 SHA final y cotejo remoto en `.git/chx009r-delivery.json`, sin autorreferencia Git.
 
@@ -63,7 +63,7 @@ observación INDETERMINADA, sin contenido inventado.
 | Conciliar consumo histórico/desbloquear saldo | BLOQUEADO | Faltan recibos; conocido1077, fallido/saldo null; no autorizado desbloquear |
 | Anexo de Deep | NO APLICABLE | Informe ausente, observación INDETERMINADA |
 | Validación integral y procesos detenidos | APROBADO | Logs y recibo final; sin nuevos servicios permanentes |
-| Documentación, fuentes, checkpoint y PR10 fusionada | APROBADO | Entrega y cotejo local/remoto del recibo final |
+| Documentación, fuentes, checkpoint y PR10 draft | APROBADO | Entrega y cotejo local/remoto del recibo final |
 
 ## Validación reproducible
 
@@ -112,5 +112,5 @@ runtime CHERUBIM; no se cuantifican ni declaran cero.
 Runtime: **cero llamadas reales y cero tokens nuevos**. Histórico CHX-008:1.077
 conocidos, intentos fallidos y saldo desconocidos, bloqueo activo. Revisar checkpoint
 y recibo SHA antes de otra orden. No levantar cuarentena, conciliar sin recibos,
-repetir ALBEDRIO, reabrir PR10 o iniciar CHX-010. Sin scheduler, servicio permanente,
+repetir ALBEDRIO, fusionar PR10 o iniciar CHX-010. Sin scheduler, servicio permanente,
 despliegue o autorizaciones nuevas.

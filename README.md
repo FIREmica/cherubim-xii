@@ -1,7 +1,23 @@
-# Estado vigente — cierre técnico condicionado CHX-009-R
+# Estado vigente — CHX-009-R aceptada condicionalmente
+
+LIBERUM ARBITRIUM aceptado por orden humana para desarrollo y operación determinista
+local supervisada bajo controles existentes. [Acta de cierre](docs/CHX009R_ACCEPTED.md).
+PR #10 fusionada mediante merge commit `859a43056e3a8dfe820d0c36e3d7c6725de0a74f`,
+desde el HEAD autorizado `ec63b03c8d07ff1eb093f2b5cc14c285b2faf929`.
+main sincronizada por fast-forward; reconciliación posterior separada, con corrección
+del import del CLI y sin cambios al motor de misiones.
+
+Se conserva la evidencia histórica 146/146 y no se repitió ALBEDRIO-0001. Tras
+corregir el CLI, `npm run verify` pasó: 139 pruebas, 7 omisiones PostgreSQL, 0 fallos.
+Custodia física externa pendiente; **no utilizar el USB defectuoso**. Inferencias,
+recuperación sensible y cambios de claves reales no quedan autorizados. Persisten
+riesgos raíz/OS/ancla y saldo histórico indeterminado. No iniciar CHX-010 ni CHX-009-T.
+Los apartados inferiores son antecedentes, no permisos nuevos.
+
+# Antecedente — cierre técnico condicionado CHX-009-R
 
 [Aceptación preparada para revisión humana](docs/CHX009R_CONDITIONAL_ACCEPTANCE.md).
-146/146 pruebas con PostgreSQL: conserva143 y añade tres regresiones de aislamiento
+146/146 pruebas con PostgreSQL: conserva 143 y añade tres regresiones de aislamiento
 entre ciclos. Misma iniciativa puede reaparecer; no hereda autorizaciones ni duplica
 trabajo por repetir el botón. Código operativo y ALBEDRIO-0001 sin cambios.
 

@@ -12,7 +12,7 @@
     {
       "path": "AGENTS.md",
       "normalizedLF": true,
-      "sha256": "cb39a194d0b395d4330553b47da4e5c67c4ba9fb08d5aa02f9e12f8a1120bbf9"
+      "sha256": "977f07dd67c47e9517b55453887cd98410c72cc8fefff71767eec1cd02d4962b"
     },
     {
       "path": "CONSTITUTION.md",
@@ -22,12 +22,12 @@
     {
       "path": "DEVELOPMENT_CHECKPOINT.json",
       "normalizedLF": true,
-      "sha256": "3deda9d96073ffc35d84a7f3bf4c0e4f52e61ed0a9fee5e03c98baf9d78ef384"
+      "sha256": "c8c69805c28b7306547936f7fa64eee0d930a507520a2bbedac7c2691edeb66d"
     },
     {
       "path": "README.md",
       "normalizedLF": true,
-      "sha256": "87641a24640bcf345339c65ca32174743fc6b566c7a7b688a9fbb696619dd53a"
+      "sha256": "5d1008c2b513bb8f372fb96afffb0cc0c9d468c719a18e0dec70d4e5d0b95bb5"
     },
     {
       "path": "docs/AGENT_CONTRACTS.md",
@@ -82,12 +82,12 @@
     {
       "path": "docs/CHX009R_CONDITIONAL_ACCEPTANCE.md",
       "normalizedLF": true,
-      "sha256": "a1b0fff9402fbf540f679390e6ec2232248217bf22ec191382d5c59360a20262"
+      "sha256": "e331b4331ee6d702c0d8d184dc633b7502898cc037cddf7f3d7ea4f7b6cd9904"
     },
     {
       "path": "docs/CHX009R_CONSOLIDATION_REPORT.md",
       "normalizedLF": true,
-      "sha256": "36b324f12335e5cc6babdbf92d3a59c5b9d1939ead9de5b43421f2875f635200"
+      "sha256": "3cfe2341459cafcd7dd20d6162714e0914cd1e86c0cf643589ec4dde1de0e32e"
     },
     {
       "path": "docs/CHX009R_LEDGER.md",
@@ -97,12 +97,12 @@
     {
       "path": "docs/CHX009R_RISK_MATRIX.md",
       "normalizedLF": true,
-      "sha256": "be9a6421cc9b7ff36bc499524250885a0fc00990dbbb4e638fb371a612ea8d19"
+      "sha256": "7e92b8adf4e03295adba7afc81a243633b52711c7a68210dcfa20836e3f6c38b"
     },
     {
       "path": "docs/CHX009_ALBEDRIO_REPORT.md",
       "normalizedLF": true,
-      "sha256": "ba42d090e34959276c669b6a33ce77cda98171ae9877d24a6dbbdf1064922266"
+      "sha256": "4526f67960a2994484374552da4ca90a93101941a1090f96e3496c49839e4f59"
     },
     {
       "path": "docs/CHX009_PLAN.md",
@@ -382,7 +382,7 @@
     {
       "path": "docs/evidence/CHX009R_CONDITIONAL_VALIDATION.json",
       "normalizedLF": true,
-      "sha256": "abcefd20f6dece75cf0c0f2791db463489859f826abcc7949f502d1fb439d93a"
+      "sha256": "5039ccda18c4a54fd92bc4540b8031d5955c868f718ff6c8c74a401c938239ab"
     },
     {
       "path": "docs/evidence/CHX009R_SOURCE_MANIFEST.json",
@@ -392,7 +392,7 @@
     {
       "path": "docs/evidence/CHX009R_VALIDATION.json",
       "normalizedLF": true,
-      "sha256": "04d615df033f9beebe1ecde265e8975c58e3baa4941c2608df5a53f1d3acdd1b"
+      "sha256": "fbbd55c1fe2e685482a77b70d4d6379833a6585bfda996202ac027f4c1466301"
     },
     {
       "path": "docs/evidence/CHX009_SOURCE_MANIFEST.json",
@@ -933,11 +933,6 @@
       "path": "src/conscience/verify-cli.ts",
       "normalizedLF": true,
       "sha256": "ba323c783136be89bda8616060f25a2faabf1ddeade0dc7c096cdf37abfe9142"
-    },
-    {
-      "path": "src/console/cli.js",
-      "normalizedLF": true,
-      "sha256": "e4558c0625a6a8f6de814fe426f9d7caf732305a2ed746913529890c11803aa1"
     },
     {
       "path": "src/console/cli.ts",

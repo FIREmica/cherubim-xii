@@ -1,6 +1,6 @@
 # CHX-009-R — matriz de riesgos y aceptación
 
-Base: `fca404c96c30314a5bd650403067ce1b7aa2bdf3`; PR #10 fusionada mediante `859a43056e3a8dfe820d0c36e3d7c6725de0a74f`.
+Base: `fca404c96c30314a5bd650403067ce1b7aa2bdf3`, PR #10 borrador.
 Actualizada durante desarrollo y después de validar. Severidad: crítica permite
 ejecución/gasto sin autoridad; alta compromete presupuesto, revocación, evidencia
 o recuperación; media afecta disponibilidad/trazabilidad sin conceder autoridad;

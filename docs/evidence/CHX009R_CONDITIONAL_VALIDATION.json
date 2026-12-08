@@ -38,8 +38,6 @@
   "rootCompromiseResidual": "CRÍTICO fuera del modelo local",
   "temporaryListeners": 0,
   "projectTemporaryProcesses": 0,
-  "merge": true,
-  "mergeCommit": "859a43056e3a8dfe820d0c36e3d7c6725de0a74f",
-  "mainHead": "c016aeed6a988f06ca0dc9222b163fde2138436a",
+  "merge": false,
   "chx010": false
 }

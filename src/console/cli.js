@@ -1,6 +1,6 @@
 
 import { resolve, sep } from 'node:path';
-import { startConsole } from './server.js';
+import { startConsole } from '../../dist/src/console/server.js';
 
 const directory = resolve(
     process.env.CHX_CONSOLE_DIRECTORY ?? 'var/console'

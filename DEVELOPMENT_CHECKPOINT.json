@@ -1,20 +1,18 @@
 {
   "project": "CHERUBIM XII",
-  "order": "CHX-009-R — CIERRE TÉCNICO CONDICIONADO",
+  "order": "CHX-009-R — ACEPTACIÓN CONDICIONADA Y FUSIÓN",
   "date": "2026-12-07",
-  "status": "CHX-009-R cerrada documentalmente; PR #10 fusionada; USB no aprovisionado",
+  "status": "ACEPTADA CONDICIONALMENTE por orden humana; PR #10 fusionada; custodia física pendiente",
   "policy": "CHX-POL-001",
   "git": {
     "branch": "main",
     "base": "37525f15195c49e140d302c126ac28b689347e3b",
-    "implementationHead": null,
-    "implementationShaScope": "SHA final en recibo local, sin autorreferencia",
+    "implementationHead": "ec63b03c8d07ff1eb093f2b5cc14c285b2faf929",
+    "implementationShaScope": "HEAD autorizado, árbol idéntico al merge; continuidad posterior y corrección CLI ESM, sin cambios al motor de misiones",
     "pullRequest": "https://github.com/FIREmica/cherubim-xii/pull/10",
-    "mergeCommit": "859a43056e3a8dfe820d0c36e3d7c6725de0a74f",
-    "mainHead": "c016aeed6a988f06ca0dc9222b163fde2138436a",
-    "closureCommit": "8c4a1b9",
-    "finalReceipt": ".git/chx009r-conditional-delivery.json",
-    "repository": "private, revalidar al entregar"
+    "finalReceipt": ".git/chx009r-merge-delivery.json",
+    "repository": "private, cotejar SHA final local/remoto al entregar",
+    "mergeCommit": "859a43056e3a8dfe820d0c36e3d7c6725de0a74f"
   },
   "implemented": [
     "Consejo determinista sobre DocumentStore, doce propósitos derivados y versionados",
@@ -31,14 +29,15 @@
   ],
   "validation": {
     "originalTests": 110,
-    "postgres": "146/146, cero omisiones; 143 pruebas anteriores intactas y tres nuevas",
+    "postgres": "146/146 históricas conservadas; no repetidas al fusionar árbol idéntico",
+    "reconciliacion": "npm run verify: 139 aprobadas, 0 fallidas, 7 pruebas PostgreSQL omitidas; ALBEDRIO no repetido",
     "browser": "6/6 históricas conservadas; no repetidas, sin cambios de UI",
     "typeScriptStrict": "aprobado",
     "npmCiIgnoreScripts": "aprobado en cierre anterior; sin cambios de dependencias",
     "npmAudit": "0 informado en cierre anterior; lockfile intacto, no repetido",
     "coverage": "No usada como criterio de aceptación; no se afirma una medición nueva",
-    "evidence": "docs/evidence/CHX009R_CONDITIONAL_VALIDATION.json",
-    "sourceManifest": "docs/evidence/CHX009R_CLOSURE_SOURCE_MANIFEST.json",
+    "evidence": "docs/evidence/CHX009R_MERGE_ACCEPTANCE.json",
+    "sourceManifest": "docs/evidence/CHX009R_MERGE_SOURCE_MANIFEST.json",
     "temporaryServicesStopped": true
   },
   "experiment": {
@@ -61,7 +60,7 @@
     "inferenceBlocked": true,
     "codexSessionTokens": null
   },
-  "report": "docs/CHX009R_CONDITIONAL_ACCEPTANCE.md",
+  "report": "docs/CHX009R_ACCEPTED.md",
   "limits": {
     "merge": false,
     "chx010": false,
@@ -70,28 +69,33 @@
     "scheduler": false,
     "paidApi": false,
     "deployment": false,
-    "automaticCodeApplication": false
+    "automaticCodeApplication": false,
+    "chx009t": false
   },
   "next": [
-    "Revisión humana de aceptación condicionada completa; PR #10 ya fusionada",
-    "Custodia USB física solo mediante orden específica; no exportar secretos",
-    "Conservar bloqueos sensibles, saldo indeterminado y cuarentena; no CHX-010"
+    "Esperar una orden nueva específica; aceptación/fusión no inician otra fase",
+    "Custodia física externa sigue pendiente; no utilizar el USB defectuoso ni exportar secretos",
+    "Mantener inferencia y operaciones sensibles bloqueadas, riesgos raíz/SO/ancla y cuarentena; no CHX-010 ni CHX-009-T"
   ],
   "residuals": [
     "Compromiso conjunto de raíz/SO/ancla: riesgo crítico fuera de garantías locales, suspender ante sospecha",
     "Custodia USB preparada, no aprovisionada físicamente; recuperación sensible sigue bloqueada",
     "Consumo fallido histórico y saldo efectivo indeterminados; inferencia bloqueada",
-    "Causa exacta de repetición en sesión manual indeterminada sin traza; dos mecanismos reproducidos y grants aislados"
+    "Causa exacta de repetición en sesión manual indeterminada sin traza; dos mecanismos reproducidos y grants aislados",
+    "USB defectuoso excluido expresamente, sin utilización; custodia física no aprovisionada"
   ],
   "acceptance": {
     "operationalKeysTouched": false,
     "secretsExported": false,
-    "state": "PREPARADA_PENDIENTE_REVISION_HUMANA",
+    "state": "ACEPTADA_CONDICIONALMENTE_POR_ORDEN_HUMANA",
     "externalPaidReviewRequired": false,
     "newCycleIsolationTests": 3,
     "usbProcedurePrepared": true,
     "usbProvisioned": false,
     "scope": "desarrollo y operación determinista local supervisada ya autorizados",
-    "preservedTests": 143
+    "preservedTests": 146,
+    "authorizedHead": "ec63b03c8d07ff1eb093f2b5cc14c285b2faf929",
+    "mergeAuthorizationConsumed": true,
+    "defectiveUsbForbidden": true
   }
 }

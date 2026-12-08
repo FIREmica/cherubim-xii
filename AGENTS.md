@@ -1,6 +1,24 @@
 # Instrucciones permanentes — CHERUBIM XII
 
-## Consolidación vigente — CHX-009-R
+## Estado vigente — CHX-009-R aceptada y fusionada condicionalmente
+
+- Orden humana expresa de aceptación y fusión: HEAD autorizado y fusionado
+  ec63b03c8d07ff1eb093f2b5cc14c285b2faf929, PR #10, merge commit
+  859a43056e3a8dfe820d0c36e3d7c6725de0a74f. main actualizada por fast-forward;
+  reconciliación posterior añade continuidad, verificación y corrección del import
+  ESM del CLI, sin cambios al motor de misiones. Conservar las 146 pruebas, commits y ramas.
+- Aceptación limitada a desarrollo y operación determinista local supervisada bajo
+  controles existentes. Ver docs/CHX009R_ACCEPTED.md y checkpoint.
+- Custodia física externa pendiente. No utilizar, montar ni intentar reparar el USB
+  defectuoso. No modificar claves reales ni exportar secretos por esta aceptación.
+- Inferencias y operaciones sensibles siguen bloqueadas. Conservar riesgos raíz/OS/ancla,
+  revocaciones, cuarentena y saldo histórico indeterminado. Ningún permiso nuevo.
+- No iniciar CHX-010 ni CHX-009-T, servicios permanentes o pruebas redundantes.
+  La autorización de fusionar PR #10 quedó consumida y no autoriza otras fusiones.
+- Deep y revisiones pagas no son requisitos. Apartados inferiores son historia;
+  sus estados de PR pendiente/borrador no describen el cierre vigente.
+
+## Antecedente — consolidación CHX-009-R
 
 - Cierre técnico condicionado autorizado desde HEAD 24d23d1ec89b3981a7795eb488038cba6a94642f,
   exclusivamente PR #10. Conservar las 143 pruebas y ALBEDRIO-0001.

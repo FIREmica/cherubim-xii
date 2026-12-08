@@ -27,6 +27,9 @@ El modo observador carece de escritura; los workers no reciben autoridad raíz.
 
 Estado: **PREPARADO / NO APROVISIONADO**. Esta orden no identifica, monta, formatea,
 escribe ni comprueba ningún dispositivo físico; tampoco firma con claves operativas.
+La aceptación humana condicionada y fusión de PR #10 no aprovisionan esta custodia.
+El **USB defectuoso queda expresamente excluido**: no utilizarlo, montarlo, repararlo,
+formatearlo ni ensayar recuperación con él. No se comprobó ni tocó ningún dispositivo.
 Usar un USB ya disponible y controlado por el propietario. Si no existe, mantener
 pendiente sin comprar, instalar dependencias o recurrir a servicios pagos. Deep y
 cualquier revisión mediante servicios pagos no son requisitos presentes ni futuros;

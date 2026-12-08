@@ -30,9 +30,7 @@
   "deep": "INDETERMINADA: no disponible",
   "unconditionalClosure": "BLOQUEADO: custodia externa y compromiso conjunto de raiz/SO/ancla",
   "pr": 10,
-  "draft": false,
-  "merge": true,
-  "mergeCommit": "859a43056e3a8dfe820d0c36e3d7c6725de0a74f",
-  "mainHead": "c016aeed6a988f06ca0dc9222b163fde2138436a",
+  "draft": true,
+  "merge": false,
   "chx010": false
 }
