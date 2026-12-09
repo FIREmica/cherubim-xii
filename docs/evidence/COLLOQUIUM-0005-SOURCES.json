@@ -1,0 +1,158 @@
+{
+  "schema": "COLLOQUIUM-0005-SOURCES-1",
+  "base": "0fe769dadbaecd7db53f8c3fca6c79e76e1ccd34",
+  "testedImplementation": "85bfe253c06b6c06859d7e3506d712a10ef1097e",
+  "scope": "Cambios contra base y fuentes inmutables explícitas; excluye este manifiesto, normalización LF indicada. Pruebas/evidencias históricas sin modificación.",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "normalizedLF": true,
+      "sha256": "227c2e80cc971bd84251009c8a137cae658b9b523492b76e62da799c72ac1103"
+    },
+    {
+      "path": "AGENTS.md",
+      "normalizedLF": true,
+      "sha256": "994bff7e52d6496096f484b87431795096581f502e3ba315fd38f48250135014"
+    },
+    {
+      "path": "CONSTITUTION.md",
+      "normalizedLF": true,
+      "sha256": "e2260dee2c5074b194e969cb711225608e97083efe3e31273b23039f9af48139"
+    },
+    {
+      "path": "DEVELOPMENT_CHECKPOINT.json",
+      "normalizedLF": true,
+      "sha256": "506604b31a5b99569c17cc58366a5bbafcab44439f17924cd988fa7efe87bdaf"
+    },
+    {
+      "path": "README.md",
+      "normalizedLF": true,
+      "sha256": "9bd8f21092b2b3e801a6c188685123c8e00fbdd888a1f76d8bd5cd77501f43d3"
+    },
+    {
+      "path": "docs/CHX009R_ACCEPTED.md",
+      "normalizedLF": true,
+      "sha256": "af11b4a5e0decfd01fac4fcaed0fdd16038ea6fe8dfa7001612fdd217b757d6e"
+    },
+    {
+      "path": "docs/COLLOQUIUM_0005.md",
+      "normalizedLF": true,
+      "sha256": "07edfddc1e5739480e67156c17a00a7344e3f5c773dd6c3f7f775d5d352f34e4"
+    },
+    {
+      "path": "docs/evidence/CHX009T_CLOSURE.json",
+      "normalizedLF": true,
+      "sha256": "1dc39c64cb9dfa3c9045c330cf9698b772c8ecb4012f75f998e8bfdc6f4136f7"
+    },
+    {
+      "path": "docs/evidence/COLLOQUIUM-0001-OBSERVED.json",
+      "normalizedLF": true,
+      "sha256": "40cb3d5331509e188e979ea97deea260e522f5caee3871413915ef98219fdbee"
+    },
+    {
+      "path": "docs/evidence/COLLOQUIUM-0002-OBSERVED.json",
+      "normalizedLF": true,
+      "sha256": "6ca9455880332ecba17e32c6faf0f20e252c7d36e8150e654396c29623b42667"
+    },
+    {
+      "path": "docs/evidence/COLLOQUIUM-0003-OBSERVED.json",
+      "normalizedLF": true,
+      "sha256": "18dd5956ca3fdbc1578870e7fcd55f895f312f49e2028c21a8ecb61f3fe39bb1"
+    },
+    {
+      "path": "docs/evidence/COLLOQUIUM-0004-OBSERVED.json",
+      "normalizedLF": true,
+      "sha256": "631215c391a654189778df0804f4adcb3f743b7ebad7d00127e0cb3acd191e61"
+    },
+    {
+      "path": "docs/evidence/COLLOQUIUM-0005-HISTORY-CHECK.json",
+      "normalizedLF": true,
+      "sha256": "9c2190b2682e475cca739fa310417c6095683a6b24aec36c2efdceff76d3f0cf"
+    },
+    {
+      "path": "docs/evidence/COLLOQUIUM-0005-VALIDATION.json",
+      "normalizedLF": true,
+      "sha256": "dd084cac502a07a32fe1945474b9f259d9e6d09e3cfbe41c9bed3cdfa7e12375"
+    },
+    {
+      "path": "docs/evidence/colloquium-0005-browser.txt",
+      "normalizedLF": false,
+      "sha256": "282961efd222474ba1ab6155b0ce6477406b3d2b8a50873173cd23b7966d6273"
+    },
+    {
+      "path": "docs/evidence/colloquium-0005-cancel-red.txt",
+      "normalizedLF": false,
+      "sha256": "e01fcfdb9051189b059fbc4679a9d5ae5d0926116a0771b3569538f197d82ff2"
+    },
+    {
+      "path": "docs/evidence/colloquium-0005-focused-green.txt",
+      "normalizedLF": false,
+      "sha256": "6a18220b7b6ab793704d51607da2a9affa96363ff7730614d9bb6df06b947b89"
+    },
+    {
+      "path": "docs/evidence/colloquium-0005-suite.txt",
+      "normalizedLF": false,
+      "sha256": "02ee76380870a48df74cb946d284de02cd005557c4ed978fa18d8ab19115388b"
+    },
+    {
+      "path": "package-lock.json",
+      "normalizedLF": true,
+      "sha256": "01f0d68e898cb439e0b6bcdb212c34f2452e41b21d3a95360df9d646495cf11b"
+    },
+    {
+      "path": "package.json",
+      "normalizedLF": true,
+      "sha256": "3c90d4bf2265f3a61e12761790a0861539adce54b3c0766954582be8058ae706"
+    },
+    {
+      "path": "scripts/verify-colloquium-history.mjs",
+      "normalizedLF": true,
+      "sha256": "800d4bc977a34ad9db6cfecdd4b8e1568f4e71c16443b914983788289f11bb7e"
+    },
+    {
+      "path": "src/colloquium/correction.ts",
+      "normalizedLF": true,
+      "sha256": "f3ad7dfd2309e35d0ffb45f09ba156ac1c49e8c8ce07a6e0e71a662cde1f7cc3"
+    },
+    {
+      "path": "src/colloquium/diagnostics.ts",
+      "normalizedLF": true,
+      "sha256": "2dca8b4d29cffb30d2d80d64919ffe6502c1528500f001e71563335585808d12"
+    },
+    {
+      "path": "src/colloquium/pilot.ts",
+      "normalizedLF": true,
+      "sha256": "d9c5deb57bc66beebd42f498210f96fc618f2ff3fcc0d17a7c9af156a9c00554"
+    },
+    {
+      "path": "src/console/client.ts",
+      "normalizedLF": true,
+      "sha256": "7be626f187c020a0e879e6e1dbeff4c0ee77be68a79db3e6220db15b19610c5a"
+    },
+    {
+      "path": "src/console/server.ts",
+      "normalizedLF": true,
+      "sha256": "5d8cad65459bbaa0871fac68577b1fd4a3f51335be4e81a78afd14fa5a88c97c"
+    },
+    {
+      "path": "src/console/service.ts",
+      "normalizedLF": true,
+      "sha256": "30aad82e031d9de1a0df102dd9b910ed21fc6ef35358be73fb976af11491ff9b"
+    },
+    {
+      "path": "src/core/registry.ts",
+      "normalizedLF": true,
+      "sha256": "baaa7285c4e953e5278f1f4532af67616b43252d6afd982d87f9b86c6a7493f8"
+    },
+    {
+      "path": "tests/colloquium-correction.test.ts",
+      "normalizedLF": true,
+      "sha256": "1e7879ac804b7c2e233101a194b30ed3c43e3a9a50f0d7321d93f7082b539ad3"
+    },
+    {
+      "path": "tests/ui/autocorrection.spec.mjs",
+      "normalizedLF": true,
+      "sha256": "c278bbcd0896740aa8d1859a0914cd1ff3437642bffbae542ce7f5ef47e5563b"
+    }
+  ]
+}

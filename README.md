@@ -1,3 +1,29 @@
+# Continuidad actual — COLLOQUIUM-0006
+
+[Checkpoint operativo](docs/CONTINUITY_CURRENT.json) ·
+[Preparación y firma pendiente](docs/COLLOQUIUM_0006_CONTINUITY.md) ·
+[Madurez de los doce agentes](docs/AGENT_MATURITY_20261208.md) ·
+[Hoja de ruta App, solo diseño](docs/GITHUB_APP_TECHNICAL_ROADMAP.md).
+Cinco pilotos íntegros:4562 tokens conocidos, reservas0. Falta el registro humano de
+EVOLUCIÓN;0006 no está autorizado ni ejecutado. Conservar S3 congelada, usar el nuevo
+checkpoint operativo y `node scripts/verify-colloquium-history.mjs --current`.
+PR #12 continúa en borrador. Apartados inferiores son antecedentes, no órdenes de
+repetir pilotos consumidos. Sin CHX-010, permisos nuevos o presupuesto histórico libre.
+
+# Estado vigente — COLLOQUIUM-0005 en desarrollo supervisado
+
+[Informe y procedimiento del piloto](docs/COLLOQUIUM_0005.md) ·
+[PR #12 en borrador](https://github.com/FIREmica/cherubim-xii/pull/12).
+Diagnóstico persistente, evidencia acotada en cuarentena, propuestas de SANADOR,
+validación de JUSTICIA y aprendizaje episódico de EVOLUCIÓN sin aplicación/admisión
+automáticas. ARQUITECTO, SABIO y MENSAJERO reutilizan una sola generación potencial.
+178/178 pruebas con PostgreSQL y 8/8 navegador; main permanece intacta en0fe769d.
+Piloto real0005 preparado, sin firmar ni ejecutar: Qwen1.5B existente, techo3000,
+una llamada máxima, entrada1400/salida512, nueva concesión criptográfica humana.
+Cuatro pilotos históricos intactos:3509 tokens conocidos, reservas0; causa0004
+desconocida. Cero inferencias nuevas de desarrollo. Sin CHX-010, fusión o servicios.
+Los apartados siguientes conservan antecedentes y sus autorizaciones históricas.
+
 # Estado vigente — CHX-009-R aceptada condicionalmente
 
 ## CHX-009-T — PRIMUM COLLOQUIUM

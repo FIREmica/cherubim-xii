@@ -1,0 +1,98 @@
+{
+  "schema": "COLLOQUIUM-0007-MANIFEST-1",
+  "base": "32c8e2b5b5cd08c340ba8e1d2cb002333c991476",
+  "files": [
+    {
+      "path": "src/colloquium/pilot.ts",
+      "sha256": "1608f3c6336abd20872e1dfa73728c84e08ac08f71c3e71fc8f27e517c882d55",
+      "hashMode": "utf8-lf"
+    },
+    {
+      "path": "src/colloquium/hybrid.ts",
+      "sha256": "c7991784401127a3e432e1908a433f30e32a65d14093ee1cd0aee121befdafd7",
+      "hashMode": "utf8-lf"
+    },
+    {
+      "path": "src/conscience/providers.ts",
+      "sha256": "c157a9a535ec1d580c7224a5918cef37e68b2619fa7855ae007c6488f4c6a42d",
+      "hashMode": "utf8-lf"
+    },
+    {
+      "path": "src/console/service.ts",
+      "sha256": "b79562f4f4699d13b1a24a85c7ed7a0ed1aec5edb1f30f84b82e5d3e1693b998",
+      "hashMode": "utf8-lf"
+    },
+    {
+      "path": "src/console/client.ts",
+      "sha256": "105854f576448702feb6e9b0a8d8a07804711acda1761f4a120b9a31000c5dc5",
+      "hashMode": "utf8-lf"
+    },
+    {
+      "path": "scripts/verify-colloquium-history.mjs",
+      "sha256": "1bf9679488ed813654e315231cb8ca312a40771480b8c6c1909ace0f7761bb74",
+      "hashMode": "utf8-lf"
+    },
+    {
+      "path": "tests/colloquium-hybrid.test.ts",
+      "sha256": "808a0621a77a1c4553f1e122d1413f8d2d654107e61a8043507411e542540e77",
+      "hashMode": "utf8-lf"
+    },
+    {
+      "path": "tests/ui/hybrid.spec.mjs",
+      "sha256": "b1343f628100273be069fce974a100f41c3b4fb5db0642743558ed1054a40b7c",
+      "hashMode": "utf8-lf"
+    },
+    {
+      "path": "docs/evidence/COLLOQUIUM-0007-PLAN-PENDING.json",
+      "sha256": "2925523a45a398f8cdff03eea682c908a002641e8b8f00494a2a25fa3b340b58",
+      "hashMode": "utf8-lf"
+    },
+    {
+      "path": "docs/evidence/COLLOQUIUM-0007-VALIDATION.json",
+      "sha256": "8a6a8fe79b188e5eb8f4d9a8375c7a092883e6e959b2ccab592abfd1deceb0e2",
+      "hashMode": "utf8-lf"
+    },
+    {
+      "path": "docs/evidence/colloquium-0007-full.txt",
+      "sha256": "96f37e03effb065add52e18da399487135e4345daa580eef28e7cff49b53413c",
+      "hashMode": "raw-bytes"
+    },
+    {
+      "path": "docs/evidence/colloquium-0007-browser.txt",
+      "sha256": "f8c3874ffcd52c6a42b5908b07580e06206d9f69cb73496636ca4568618a297a",
+      "hashMode": "raw-bytes"
+    },
+    {
+      "path": "tests/colloquium-learning.test.ts",
+      "sha256": "fc721ce9a74e25e6abd799cd6019da0adea41ca3a88de26adb531abb19c2675d",
+      "hashMode": "utf8-lf"
+    },
+    {
+      "path": "docs/evidence/colloquium-0007-inspection-test.txt",
+      "sha256": "f47b4592ddf8ee4c9c1b6712291b6435af96c947fb7cfadd497ce310f8741039",
+      "hashMode": "raw-bytes"
+    },
+    {
+      "path": "docs/evidence/COLLOQUIUM-0006-SEMANTIC-REVIEW.json",
+      "hashMode": "utf8-lf",
+      "sha256": "f2736d77512ebc87267be019b6b274958802647befe786398266758f13d08b27"
+    },
+    {
+      "path": "docs/evidence/COLLOQUIUM-0007-READY.json",
+      "hashMode": "utf8-lf",
+      "sha256": "851222c09d7f87ad1830e5464699fd38872c7030cc433dc72c775c58e57722dd"
+    },
+    {
+      "path": "docs/evidence/COLLOQUIUM-0007-OBSERVED.json",
+      "hashMode": "utf8-lf",
+      "sha256": "ea035ddb22df39b229178d68cbfa4163162e0d33365c3ef7f825b6115a5629f5"
+    },
+    {
+      "path": "docs/COLLOQUIUM_0007_RESULT.md",
+      "hashMode": "utf8-lf",
+      "sha256": "53c2ed1b380eb4c89e5d20fbd26675d1ae264f7ced5a43727e65c041c88588c3"
+    }
+  ],
+  "signed": false,
+  "scope": "Manifiesto reproducible de fuentes y resultados de desarrollo, no firma humana ni certificación externa"
+}

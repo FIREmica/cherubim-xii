@@ -1,0 +1,23 @@
+
+> cherubim-xii@0.1.0-alpha test:ui
+> playwright test
+
+[WebServer] (node:14096) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 10 tests using 1 worker
+
+(node:4608) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\ui\autocorrection.spec.mjs:6:1 › COLLOQUIUM-0005: diagnóstico simulado, cuarentena segura, propuesta, memoria y observador en móvil (2.6s)
+  ok  2 tests\ui\council.spec.mjs:6:1 › CONSEJO XII: observaciones controladas, abstención, veto, móvil EN y observador (2.2s)
+  ok  3 tests\ui\hybrid.spec.mjs:5:1 › 0007 muestra referencia y procedencia sin permitir inferencia no configurada (781ms)
+  ok  4 tests\ui\learning.spec.mjs:6:1 › 0006: aprendizaje firmado pendiente bloquea autorización en módulo 12 y observador (1.7s)
+  ok  5 tests\ui\manifestation.spec.mjs:6:1 › PRIMUM COLLOQUIUM: conversación simulada, cancelación y concesión real sin contacto (1.8s)
+  ok  6 tests\ui\manifestation.spec.mjs:48:1 › MANIFESTACION-0001: creación, rechazo, autorización, ejecución y revisión desde interfaz (2.6s)
+  ok  7 tests\ui\manifestation.spec.mjs:65:1 › móvil inglés, observador sin escritura y sin desbordamiento horizontal (1.2s)
+  ok  8 tests\ui\manifestation.spec.mjs:72:1 › suspensión y recuperación explícita desde diagnóstico (1.2s)
+  ok  9 tests\ui\operation.spec.mjs:5:1 › CHX-007: ventana, autorización explícita, trabajador y parada desde consola (2.3s)
+  ok 10 tests\ui\operation.spec.mjs:32:1 › CHX-008: objetivo natural genera plan revisable, autorización humana y worker local (2.9s)
+
+  10 passed (22.2s)

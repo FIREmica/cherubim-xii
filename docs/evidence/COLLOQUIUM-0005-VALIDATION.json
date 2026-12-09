@@ -1,0 +1,75 @@
+{
+  "schema": "COLLOQUIUM-0005-VALIDATION-1",
+  "date": "2026-12-08",
+  "base": "0fe769dadbaecd7db53f8c3fca6c79e76e1ccd34",
+  "testedImplementation": "85bfe253c06b6c06859d7e3506d712a10ef1097e",
+  "pr": 12,
+  "draft": true,
+  "engine": {
+    "postgresIsolated": true,
+    "previousPreserved": 166,
+    "postgresStopped": true,
+    "failed": 0,
+    "passed": 178,
+    "newCases": 12,
+    "skipped": 0
+  },
+  "browser": {
+    "newCases": 1,
+    "desktopMobile": true,
+    "failed": 0,
+    "passed": 8,
+    "previousPreserved": 7
+  },
+  "strictTypeScript": "APROBADO",
+  "dependenciesChanged": false,
+  "constitutionOrCanonicalIdentitiesChanged": false,
+  "cancelAfterReceipt": {
+    "redReproduced": true,
+    "receiptRetained": true,
+    "greenPassed": true
+  },
+  "history": {
+    "fourArchivedObservationsVerified": true,
+    "knownTokens": 3509,
+    "fourSignedAnchoredLedgersVerified": true,
+    "repeatedPilots": 0,
+    "pilot0004ExactCause": null,
+    "sqliteUnchanged": true,
+    "heldTokens": 0
+  },
+  "pilot0005": {
+    "model": "qwen2.5-1.5b-instruct",
+    "reserve": 1912,
+    "automaticRetries": 0,
+    "historicalBudgetUnlocked": false,
+    "output": 512,
+    "operationalGrantSigned": false,
+    "realCalls": 0,
+    "newRuntimeTokens": 0,
+    "operationalLedgerCreated": false,
+    "input": 1400,
+    "maxCalls": 1,
+    "ceiling": 3000
+  },
+  "participants": [
+    "CHX-08",
+    "CHX-07",
+    "CHX-09",
+    "CHX-03",
+    "CHX-06",
+    "CHX-12"
+  ],
+  "correctionAutomaticApplication": false,
+  "memoryAutomaticAdmission": false,
+  "quarantineEncrypted": false,
+  "quarantineIntegrityAndOsProtection": true,
+  "semanticTruthVerified": false,
+  "collectiveSuperiorityDemonstrated": false,
+  "temporaryListeners": 0,
+  "projectTemporaryProcesses": 0,
+  "mainChanged": false,
+  "merged": false,
+  "chx010": false,
+  "commercialGitHubAppImplemented": false
+}

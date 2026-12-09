@@ -1,0 +1,10 @@
+✔ 0006 exige aprendizaje firmado; conserva plan y fuentes; una llamada independiente y sin admisión automática (455.5163ms)
+✔ 0006 deniega firma ajena y aprendizaje vencido sin contactar proveedor (274.8054ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 974.9047

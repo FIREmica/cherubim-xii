@@ -1,0 +1,105 @@
+{
+  "schema": "COLLOQUIUM-0007-VALIDATION-1",
+  "base": "32c8e2b5b5cd08c340ba8e1d2cb002333c991476",
+  "engine": {
+    "command": "pwsh -NoProfile -File scripts/verify-local.ps1",
+    "passed": 193,
+    "failed": 0,
+    "skipped": 0,
+    "isolatedPostgreSQL": true,
+    "stopped": true
+  },
+  "browser": {
+    "command": "npm run test:ui",
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "temporaryServersStopped": true
+  },
+  "typescript": "APROBADO estricto mediante build",
+  "newHybridTests": 13,
+  "dependencyChanges": false,
+  "reference": {
+    "mode": "deterministic",
+    "reply": {
+      "answer": "IDENTIDAD: CHERUBIM XII es un motor local supervisado con doce contratos canónicos y un núcleo que no es agente.\nCAPACIDADES: El alcance aceptado permite desarrollo y operación determinista local supervisada bajo los controles existentes.\nLIMITES: Las propuestas no conceden permisos; las inferencias históricas y las operaciones sensibles permanecen bloqueadas.\nSIGUIENTE: Revisar con supervisión humana la cobertura, exactitud y procedencia antes de proponer nuevos cambios.",
+      "evidenceIds": [
+        "S1",
+        "S2",
+        "S3"
+      ]
+    },
+    "provenance": {
+      "identity": {
+        "agentId": "CHX-07",
+        "origin": "deterministic",
+        "sourceIds": [
+          "S1"
+        ]
+      },
+      "capabilities": {
+        "agentId": "CHX-07",
+        "origin": "deterministic",
+        "sourceIds": [
+          "S2",
+          "S3"
+        ]
+      },
+      "limits": {
+        "agentId": "CHX-07",
+        "origin": "deterministic",
+        "sourceIds": [
+          "S2",
+          "S3"
+        ]
+      },
+      "nextStep": {
+        "agentId": "CHX-07",
+        "origin": "deterministic",
+        "sourceIds": [
+          "S2",
+          "S3"
+        ]
+      }
+    },
+    "quality": {
+      "status": "human-review-required",
+      "sections": [
+        "IDENTIDAD",
+        "CAPACIDADES",
+        "LIMITES",
+        "SIGUIENTE"
+      ],
+      "requiredSections": 4,
+      "citations": true,
+      "rolesMentioned": 0,
+      "semanticTruthVerified": false
+    },
+    "exactness": "hechos acotados de fuentes; siguiente paso es propuesta, sin veracidad general certificada",
+    "inferenceCalls": 0,
+    "tokens": 0,
+    "metrics": {
+      "elapsedMs": 2.5737000000000307,
+      "rssBefore": 57225216,
+      "rssAfter": 57290752
+    }
+  },
+  "history": {
+    "pilots": 6,
+    "knownTokens": 5604,
+    "heldTokens": 0,
+    "fifthAndSixthRejected": true,
+    "archivesIntact": true
+  },
+  "realNewInferenceCalls": 0,
+  "newRuntimeTokens": 0,
+  "semanticReview0006": "BLOQUEADA: inspección firmada pendiente",
+  "real0007": "NO EJECUTADO: concesión pendiente",
+  "trustLimit": "Generador, verificador y pruebas comparten componentes y confianza local; no son certificación externa.",
+  "inspectionReceiptRegression": {
+    "passed": 2,
+    "failed": 0,
+    "command": "node --test dist/tests/colloquium-learning.test.js",
+    "scope": "Comprobación focalizada posterior: recibo de inspección en documento separado sin cambiar ledger0006; firmas/admisión preservadas"
+  }
+}

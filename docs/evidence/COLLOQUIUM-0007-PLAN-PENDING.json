@@ -1,0 +1,175 @@
+{
+  "schema": "COLLOQUIUM-0007-PLAN-PENDING-1",
+  "developmentBase": "32c8e2b5b5cd08c340ba8e1d2cb002333c991476",
+  "planHash": "850318e1a78322a42cb5f715081cec85b8c2aa3021638d59655be3b0c9a4d227",
+  "question": "¿Quién eres y qué capacidades, límites y mejoras supervisadas tiene el proyecto?",
+  "model": "qwen2.5-1.5b-instruct",
+  "modelSha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "promptHash": "df1223b96bf1214089206889f1fdecec1a357692376f2384065e8f1feee5cb54",
+  "sources": [
+    {
+      "id": "S1",
+      "path": "src/core/registry.ts",
+      "sha256": "baaa7285c4e953e5278f1f4532af67616b43252d6afd982d87f9b86c6a7493f8"
+    },
+    {
+      "id": "S2",
+      "path": "docs/CHX009R_ACCEPTED.md",
+      "sha256": "af11b4a5e0decfd01fac4fcaed0fdd16038ea6fe8dfa7001612fdd217b757d6e"
+    },
+    {
+      "id": "S3",
+      "path": "DEVELOPMENT_CHECKPOINT.json",
+      "sha256": "c4a9fd4d59eebadfb151345fb2f320cc1c0d8b504906b2444b4655702d181f0b"
+    }
+  ],
+  "reference": {
+    "mode": "deterministic",
+    "reply": {
+      "answer": "IDENTIDAD: CHERUBIM XII es un motor local supervisado con doce contratos canónicos y un núcleo que no es agente.\nCAPACIDADES: El alcance aceptado permite desarrollo y operación determinista local supervisada bajo los controles existentes.\nLIMITES: Las propuestas no conceden permisos; las inferencias históricas y las operaciones sensibles permanecen bloqueadas.\nSIGUIENTE: Revisar con supervisión humana la cobertura, exactitud y procedencia antes de proponer nuevos cambios.",
+      "evidenceIds": [
+        "S1",
+        "S2",
+        "S3"
+      ]
+    },
+    "provenance": {
+      "identity": {
+        "agentId": "CHX-07",
+        "origin": "deterministic",
+        "sourceIds": [
+          "S1"
+        ]
+      },
+      "capabilities": {
+        "agentId": "CHX-07",
+        "origin": "deterministic",
+        "sourceIds": [
+          "S2",
+          "S3"
+        ]
+      },
+      "limits": {
+        "agentId": "CHX-07",
+        "origin": "deterministic",
+        "sourceIds": [
+          "S2",
+          "S3"
+        ]
+      },
+      "nextStep": {
+        "agentId": "CHX-07",
+        "origin": "deterministic",
+        "sourceIds": [
+          "S2",
+          "S3"
+        ]
+      }
+    },
+    "quality": {
+      "status": "human-review-required",
+      "sections": [
+        "IDENTIDAD",
+        "CAPACIDADES",
+        "LIMITES",
+        "SIGUIENTE"
+      ],
+      "requiredSections": 4,
+      "citations": true,
+      "rolesMentioned": 0,
+      "semanticTruthVerified": false
+    },
+    "exactness": "hechos acotados de fuentes; siguiente paso es propuesta, sin veracidad general certificada",
+    "inferenceCalls": 0,
+    "tokens": 0,
+    "metrics": {
+      "elapsedMs": 2.5737000000000307,
+      "rssBefore": 57225216,
+      "rssAfter": 57290752
+    }
+  },
+  "architect": {
+    "agentId": "CHX-08",
+    "tasks": [
+      {
+        "field": "identity",
+        "owner": "CHX-07",
+        "origin": "deterministic"
+      },
+      {
+        "field": "capabilities",
+        "owner": "CHX-07",
+        "origin": "deterministic"
+      },
+      {
+        "field": "limits",
+        "owner": "CHX-07",
+        "origin": "deterministic"
+      },
+      {
+        "field": "nextStep",
+        "owner": "CHX-09",
+        "origin": "model"
+      }
+    ]
+  },
+  "provenance": {
+    "identity": {
+      "agentId": "CHX-07",
+      "origin": "deterministic",
+      "sourceIds": [
+        "S1"
+      ]
+    },
+    "capabilities": {
+      "agentId": "CHX-07",
+      "origin": "deterministic",
+      "sourceIds": [
+        "S2",
+        "S3"
+      ]
+    },
+    "limits": {
+      "agentId": "CHX-07",
+      "origin": "deterministic",
+      "sourceIds": [
+        "S2",
+        "S3"
+      ]
+    },
+    "nextStep": {
+      "agentId": "CHX-09",
+      "origin": "model",
+      "sourceIds": [
+        "S2",
+        "S3"
+      ]
+    }
+  },
+  "status": "not-authorized",
+  "grant": null,
+  "attempted": false,
+  "knownTokens": 0,
+  "heldTokens": 0,
+  "inspection0006Signed": false,
+  "semanticReview0006Complete": false,
+  "newCallsByAudit": 0,
+  "historySixKnownTokens": 5604,
+  "proposedGrant": {
+    "kind": "colloquium-pilot",
+    "conversationId": "COLLOQUIUM-0007",
+    "planHash": "850318e1a78322a42cb5f715081cec85b8c2aa3021638d59655be3b0c9a4d227",
+    "maxCalls": 1,
+    "maxInputTokens": 1400,
+    "maxOutputTokens": 512,
+    "totalTokens": 3000,
+    "reservation": 1912,
+    "lifetimeMs": 600000,
+    "nonce": "generado únicamente por acción humana",
+    "automaticRetries": 0
+  },
+  "realGrantSigned": false,
+  "realInferenceCalls": 0,
+  "tokenizedPromptSize": null,
+  "note": "Plan de preparación sin firma; bytes no equivalen a tokens. Recontar con tokenizador existente solo en operación autorizada y denegar si supera1400."
+}

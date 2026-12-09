@@ -1,0 +1,4 @@
+
+> cherubim-xii@0.1.0-alpha build
+> tsc -p tsconfig.json
+

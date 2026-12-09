@@ -1,6 +1,54 @@
 # Instrucciones permanentes — CHERUBIM XII
 
-## Cierre CHX-009-T — orden humana expresa del 8 de diciembre de 2026
+## Continuidad vigente — COLLOQUIUM-0007
+
+- Orden humana: implementar inteligencia híbrida supervisada desde32c8e2b5b5cd08c340ba8e1d2cb002333c991476 en la misma rama/PR #12; sin fusión ni CHX-010.
+- Seis pilotos previos consumidos:5604 tokens conocidos, reservas0.0006 rechazado; no repetir. Inspección humana firmada de su cuarentena verificada; revisión técnica completada, sin aceptación semántica humana.
+- Resultado posterior0007: RECHAZADO,558 tokens (540/18), reservas0; siete pilotos6162 tokens conocidos. Concesión consumida, sin reintentos. nextStep8 caracteres/1 palabra incumple mínimos originales. Ver docs/COLLOQUIUM_0007_RESULT.md. Modelo/consola temporales detenidos; nueva cuarentena requiere inspección humana propia.
+- Referencia determinista sin proveedor; SABIO entrega identidad/capacidades/límites, MENSAJERO genera solo propuesta nextStep. Procedencia por campo; mismos validadores originales para respuesta compuesta.
+-0007 independiente: una llamada máxima Qwen1.5B,1400/512,reserva1912,techo3000,cero retries. Desarrollo sin inferencia; nueva firma criptográfica requerida antes de operar. No sustituir firma ni ampliar permisos.
+- Consultar docs/COLLOQUIUM_0007.md, docs/CONTINUITY_CURRENT.json y evidencia0007. Mantener S1/S2/S3/S4 y archivos históricos literalmente intactos; DEVELOPMENT_CHECKPOINT.json sigue congelado.
+-193/193 motor con PostgreSQL aislado,10/10 navegador. Consola sin modelo solo temporal para facilitar inspección; ninguna admisión automática. Los apartados siguientes son antecedentes y no reabren pilotos.
+
+## Antecedente de continuidad — COLLOQUIUM-0006, 8 de diciembre de 2026
+
+- Orden actual: completar lo técnicamente posible en la misma rama/PR #12 desde
+  29edc21b47a598dbd86da693f6c19e58c999716c. No crear otra rama/PR, fusionar o iniciar CHX-010.
+- **DEVELOPMENT_CHECKPOINT.json es fuente S3 congelada de pilotos firmados: no editar.**
+  Leerlo como antecedente y recuperar el estado vigente desde docs/CONTINUITY_CURRENT.json
+  y docs/COLLOQUIUM_0006_CONTINUITY.md. No alterar las otras fuentes S1/S2/S4.
+- Cinco pilotos verificados:4562 tokens conocidos, reservas0.0006 requiere registro
+  humano EVOLUCIÓN y nueva concesión criptográfica, una llamada,1400/512,reserva1912,
+  techo3000, cero reintentos. No suplantar firma ni extraer claves.
+- Herramienta de preflight: node scripts/verify-colloquium-history.mjs --current,
+  solo lectura, sin proveedor. No publicar texto de cuarentena; sí metadatos acotados.
+- Modelo existente verificado; lanzamiento solo temporal foreground. No servicios
+  permanentes, APIs pagas, descargas, presupuestos históricos nuevos o USB defectuoso.
+- Madurez de los doce: docs/AGENT_MATURITY_20261208.md. GitHub App: diseño en
+  docs/GITHUB_APP_TECHNICAL_ROADMAP.md, sin instalar ni conectar terceros.
+- La operación real se detiene ante la firma humana pendiente. Obtener primero el
+  episodio en cuarentena, contrastar hashes y presentar el plan exacto antes de0006.
+
+## Orden vigente — COLLOQUIUM-0005, 8 de diciembre de 2026
+
+- Nueva autorización de desarrollo desde main 0fe769dadbaecd7db53f8c3fca6c79e76e1ccd34,
+  PR #11 ya fusionada. Una rama feat/colloquium-0005-autocorreccion y una PR draft.
+  Main permanece intacta durante esta etapa; no fusionar sin otra orden.
+- Reutilizar LivePilot, ledger, firmas y Memory. Seis funciones deterministas:
+  ARQUITECTO, SABIO, MENSAJERO, JUSTICIA, SANADOR y EVOLUCIÓN; no seis inferencias.
+- Diagnóstico persistente, evidencia rechazada acotada en cuarentena, propuestas sin
+  aplicación automática y aprendizaje episódico sin admisión automática.
+- Cero inferencias reales durante desarrollo. Preparar piloto independiente0005,
+  Qwen1.5B existente, techo3000, una llamada, entrada1400/salida512/reserva1912.
+  Requiere nueva concesión humana criptográfica, no autorización de chat ni retry.
+- Conservar166 pruebas previas, siete de navegador y cuatro pilotos (3509 tokens,
+  reservas0). La causa/salida rechazada0004 sigue desconocida; no repetir ni inventar.
+- No CHX-010, integración comercial GitHub App, nuevas dependencias, APIs pagas,
+  modelos, descargas, servicios permanentes, despliegues ni presupuesto histórico nuevo.
+  No modificar claves reales ni utilizar USB defectuoso. Aplicar ECC y CHX-POL-001.
+- La pausa del apartado siguiente es antecedente sustituido solo por esta nueva orden.
+
+## Antecedente: cierre CHX-009-T — orden humana del 8 de diciembre de 2026
 
 - Orden: "registra todo y fusiona mañana seguimos". Registrar cuatro
   pilotos reales y fusionar exclusivamente PR #11 a main, desde el motor

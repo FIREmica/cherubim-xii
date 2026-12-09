@@ -1,0 +1,146 @@
+{
+  "schema": "CHERUBIM-CURRENT-CONTINUITY-1",
+  "date": "2026-12-08",
+  "phase": "COLLOQUIUM-0007: intento único consumido, rechazado; referencia determinista conservada",
+  "repository": "FIREmica/cherubim-xii",
+  "branch": "feat/colloquium-0005-autocorreccion",
+  "pullRequest": "https://github.com/FIREmica/cherubim-xii/pull/12",
+  "draft": true,
+  "main": "0fe769dadbaecd7db53f8c3fca6c79e76e1ccd34",
+  "recoveredHead": "29edc21b47a598dbd86da693f6c19e58c999716c",
+  "frozenRootCheckpoint": {
+    "path": "DEVELOPMENT_CHECKPOINT.json",
+    "sha256": "c4a9fd4d59eebadfb151345fb2f320cc1c0d8b504906b2444b4655702d181f0b",
+    "doNotEdit": true
+  },
+  "history": {
+    "pilots": 5,
+    "knownTokens": 4562,
+    "heldTokens": 0,
+    "pilot0005": "rejected coverage-deficiency",
+    "pilot0004Cause": null,
+    "sixPilotsKnownTokens": 5604,
+    "sixPilots": 6,
+    "sevenPilots": 7,
+    "sevenPilotsKnownTokens": 6162
+  },
+  "learning": {
+    "recorded": true,
+    "memoryRecordPresent": true,
+    "expectedPayloadHash": "4eaf1b106ba94700512be9c172cf996e8d55f6e48d4b80418adbb23b7b3be62e",
+    "proposalHash": "144548578bc70dba4c0e7b041a9361744cfaf48c5db84b7e7ab94e89d5fd61a6",
+    "decision": "approved-for-future-evaluation",
+    "requiresHumanSignature": true,
+    "signatureVerified": true,
+    "memoryStatus": "quarantine",
+    "memoryVersion": 1,
+    "readers": [
+      "CHX-03",
+      "CHX-06",
+      "CHX-12"
+    ],
+    "expiresAt": 1796781010414
+  },
+  "pilot0006": {
+    "status": "rejected",
+    "newCalls": 1,
+    "newTokens": 1042,
+    "reservation": 0,
+    "maxCalls": 1,
+    "input": 1400,
+    "output": 512,
+    "reserveWhenAuthorized": 1912,
+    "ceiling": 3000,
+    "automaticRetries": 0,
+    "planHash": "bf19b6632d1e1e92bd18ff115e0c94c497d651f2b24f42c9a9c1ef8929bdb7e0",
+    "blockedBy": "Concesión consumida; prohibido repetir",
+    "readyForHumanGrant": false,
+    "promptHash": "5649503a74b261c17d7d94ab0a8f2bfcfac7feaf9b82fdf4f1e4980aab549af5",
+    "usage": {
+      "inputTokens": 920,
+      "outputTokens": 122
+    },
+    "stateHash": "fcb02c4ec31301cd7992a7797847e3f41949aa48c678c6b3a85d72a4e311e27b",
+    "receiptHash": "02032b61f6d166c41f36d2a34ff01a327578fc57fe49f8b1cdaad4cce15af47e",
+    "diagnosisHash": "3e37a77e9b0a842277fbc7589e50d4b8bf22dc8779de14669ce4caf325471388",
+    "structuralError": "Invalid section: identity",
+    "semanticTruthVerified": false,
+    "technicalSemanticReviewComplete": true,
+    "humanSemanticAcceptanceRecorded": false,
+    "inspectionSignatureVerified": true,
+    "semanticReview": "docs/evidence/COLLOQUIUM-0006-SEMANTIC-REVIEW.json"
+  },
+  "verification": {
+    "previousEngine": 180,
+    "previousBrowser": 9,
+    "fullSuitesRepeated": true,
+    "currentHistoryReadOnly": 5,
+    "sqlUnchangedByPreflight": true,
+    "providerCallsByPreflight": 0,
+    "quarantineTextExported": false,
+    "modelAnd51NativeFilesVerified": true,
+    "currentStrictTypeScriptBuildPassed": true,
+    "currentEngine": 193,
+    "currentBrowser": 10,
+    "reason": "Nueva distribución híbrida y transporte parcial; regresiones necesarias"
+  },
+  "maturity": "docs/AGENT_MATURITY_20261208.md",
+  "commercialRoadmap": "docs/GITHUB_APP_TECHNICAL_ROADMAP.md",
+  "report": "docs/COLLOQUIUM_0007_RESULT.md",
+  "runtime": {
+    "mode": "detenido tras recibo terminal",
+    "modelLoaded": false,
+    "modelApiListening": false,
+    "permanentService": false,
+    "sessionReceipt": ".git/colloquium-0007-session.json"
+  },
+  "next": [
+    "Conservar concesión0007 consumida; no reintentar",
+    "Si el supervisor requiere semántica de salida rechazada, facilitar inspección firmada0007 sin modelo",
+    "Priorizar referencia determinista para esta pregunta; propuesta separada de restricciones de esquema, sin cambiar experimento ni ejecutar nuevo piloto"
+  ],
+  "limits": {
+    "merge": false,
+    "chx010": false,
+    "paidApi": false,
+    "newModels": false,
+    "permanentServices": false,
+    "githubAppInstallation": false,
+    "thirdPartyRepos": false,
+    "historicalBudgetUnlock": false,
+    "defectiveUsbUse": false
+  },
+  "residuals": [
+    "Raíz/OS/ancla bajo confianza local; custodia física externa pendiente",
+    "Cuarentena protegida por integridad y SO, sin cifrado adicional",
+    "Resultado0006 rechazado; revisión técnica semántica completada, sin aceptación humana ni superioridad colectiva demostrada"
+  ],
+  "developmentBase": "32c8e2b5b5cd08c340ba8e1d2cb002333c991476",
+  "pilot0007": {
+    "status": "rejected",
+    "grant": null,
+    "planHash": "850318e1a78322a42cb5f715081cec85b8c2aa3021638d59655be3b0c9a4d227",
+    "promptHash": "df1223b96bf1214089206889f1fdecec1a357692376f2384065e8f1feee5cb54",
+    "maxCalls": 1,
+    "input": 1400,
+    "output": 512,
+    "reserveWhenAuthorized": 1912,
+    "ceiling": 3000,
+    "newCalls": 1,
+    "newTokens": 558,
+    "reservation": 0,
+    "automaticRetries": 0,
+    "deterministicReferencePassed": true,
+    "grantConsumed": true,
+    "knownTokens": 558,
+    "usage": {
+      "inputTokens": 540,
+      "outputTokens": 18
+    },
+    "stateHash": "ddf354932945423d547ee619ed68a6e94eb18c0c5cf03d8517e7cce7c8c0ead8",
+    "receiptHash": "69f806c13ab15448b8c29faae276a897e9f5322cc95bf86ddba96514af0b917f",
+    "diagnosisHash": "77400dc9a61eab4e48f6d5a833f1897ad20e07d8e84448f91b791944b03bf7fd",
+    "structuralError": "Invalid section: nextStep",
+    "generatedSemanticReviewPending": true
+  }
+}

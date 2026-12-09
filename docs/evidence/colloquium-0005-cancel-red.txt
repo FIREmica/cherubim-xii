@@ -1,0 +1,32 @@
+✖ cancelación después del recibo sigue efectiva si falla su auditoría antes de confirmar respuesta (130.6578ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 376.8775
+
+✖ failing tests:
+
+test at dist\tests\colloquium-correction.test.js:113:1
+✖ cancelación después del recibo sigue efectiva si falla su auditoría antes de confirmar respuesta (130.6578ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'completed'
+  - 'cancelled'
+  
+      at file:///C:/CHERUBIM-XII.C/dist/tests/colloquium-correction.test.js:118:64
+      at async fixture (file:///C:/CHERUBIM-XII.C/dist/tests/colloquium-correction.test.js:28:9)
+      at async TestContext.<anonymous> (file:///C:/CHERUBIM-XII.C/dist/tests/colloquium-correction.test.js:114:5)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'completed',
+    expected: 'cancelled',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

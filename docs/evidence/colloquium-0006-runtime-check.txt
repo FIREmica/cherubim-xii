@@ -1,0 +1,2 @@
+Verified pinned runtime and 51 native files; no model loaded or inference.
+Verified Qwen 1.5B official artifact; no inference.

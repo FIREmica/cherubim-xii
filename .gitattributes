@@ -1,5 +1,11 @@
 * text=auto eol=lf
 
+# Comprobaciones operativas de continuidad0006: no reformatear logs originales.
+docs/evidence/colloquium-0006-*.txt -text -whitespace
+
+# COLLOQUIUM-0005: conservar bytes originales de reportes RED/GREEN y suites.
+docs/evidence/colloquium-0005-*.txt -text -whitespace
+
 # Recibo firmado: preservar bytes originales incluidos CRLF del proceso Windows.
 docs/evidence/evolution-candidate-suite.txt -text
 
@@ -29,3 +35,4 @@ docs/evidence/ADVERSARIAL-0001.json -text whitespace=cr-at-eol
 docs/evidence/RESTORE-0001.json -text whitespace=cr-at-eol
 docs/evidence/RESTORE_ROOT.public.pem -text whitespace=cr-at-eol
 docs/evidence/chx009r-*.txt -text -whitespace
+docs/evidence/colloquium-0007-*.txt -text -whitespace
