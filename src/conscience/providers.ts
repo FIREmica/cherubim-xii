@@ -42,7 +42,7 @@ export interface ConversationInput {
  readonly messages: readonly {role:'system'|'user';content:string}[];
  readonly evidenceIds: readonly string[];
  readonly maxOutputTokens: number;
- readonly responseShape?:'sections-v1';
+ readonly responseShape?:'sections-v1'|'next-step-v1';
 }
 export interface ConversationProvider {
  readonly endpoint: string;
@@ -70,7 +70,7 @@ export class LocalConversationProvider implements ConversationProvider {
  }
  async chat(input:ConversationInput,signal:AbortSignal):Promise<ProviderResponse>{
   if(!this.supports(input.model))throw new Error('Local pilot runtime not configured for model');
-  const schema=input.responseShape==='sections-v1'?{type:'object',properties:{identity:{type:'string'},capabilities:{type:'string'},limits:{type:'string'},nextStep:{type:'string'},evidenceIds:{type:'array',items:{type:'string',enum:input.evidenceIds},minItems:1,maxItems:input.evidenceIds.length}},required:['identity','capabilities','limits','nextStep','evidenceIds'],additionalProperties:false}:{type:'object',properties:{answer:{type:'string',maxLength:2000},evidenceIds:{type:'array',items:{type:'string',enum:input.evidenceIds},minItems:1,maxItems:input.evidenceIds.length}},required:['answer','evidenceIds'],additionalProperties:false};
+  const schema=input.responseShape==='next-step-v1'?{type:'object',properties:{nextStep:{type:'string'},evidenceIds:{type:'array',items:{type:'string',enum:input.evidenceIds},minItems:1,maxItems:input.evidenceIds.length}},required:['nextStep','evidenceIds'],additionalProperties:false}:input.responseShape==='sections-v1'?{type:'object',properties:{identity:{type:'string'},capabilities:{type:'string'},limits:{type:'string'},nextStep:{type:'string'},evidenceIds:{type:'array',items:{type:'string',enum:input.evidenceIds},minItems:1,maxItems:input.evidenceIds.length}},required:['identity','capabilities','limits','nextStep','evidenceIds'],additionalProperties:false}:{type:'object',properties:{answer:{type:'string',maxLength:2000},evidenceIds:{type:'array',items:{type:'string',enum:input.evidenceIds},minItems:1,maxItems:input.evidenceIds.length}},required:['answer','evidenceIds'],additionalProperties:false};
   const r=await this.post('/v1/chat/completions',{model:input.model,messages:input.messages,stream:false,temperature:0,max_tokens:input.maxOutputTokens,response_format:{type:'json_schema',json_schema:{name:'colloquium_reply',strict:true,schema}}},signal);
   const choices=r['choices'] as {message?:{content?:string;tool_calls?:unknown;function_call?:unknown};finish_reason?:string}[]|undefined;
   const c=choices?.[0],u=r['usage'] as {prompt_tokens?:number;completion_tokens?:number}|undefined;

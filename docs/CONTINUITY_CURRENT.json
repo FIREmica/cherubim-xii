@@ -1,7 +1,7 @@
 {
   "schema": "CHERUBIM-CURRENT-CONTINUITY-1",
   "date": "2026-12-08",
-  "phase": "COLLOQUIUM-0006 ejecutado una vez y rechazado; evaluación semántica pendiente de inspección humana",
+  "phase": "COLLOQUIUM-0007 implementado y validado; inspección humana0006 pendiente",
   "repository": "FIREmica/cherubim-xii",
   "branch": "feat/colloquium-0005-autocorreccion",
   "pullRequest": "https://github.com/FIREmica/cherubim-xii/pull/12",
@@ -67,36 +67,32 @@
   "verification": {
     "previousEngine": 180,
     "previousBrowser": 9,
-    "fullSuitesRepeated": false,
+    "fullSuitesRepeated": true,
     "currentHistoryReadOnly": 5,
     "sqlUnchangedByPreflight": true,
     "providerCallsByPreflight": 0,
     "quarantineTextExported": false,
     "modelAnd51NativeFilesVerified": true,
-    "currentStrictTypeScriptBuildPassed": true
+    "currentStrictTypeScriptBuildPassed": true,
+    "currentEngine": 193,
+    "currentBrowser": 10,
+    "reason": "Nueva distribución híbrida y transporte parcial; regresiones necesarias"
   },
   "maturity": "docs/AGENT_MATURITY_20261208.md",
   "commercialRoadmap": "docs/GITHUB_APP_TECHNICAL_ROADMAP.md",
-  "report": "docs/COLLOQUIUM_0006_CONTINUITY.md",
+  "report": "docs/COLLOQUIUM_0007.md",
   "runtime": {
-    "policy": "sesión foreground temporal bajo supervisión, no servicio permanente",
-    "sessionReceipt": ".git/colloquium-0006-session.json",
-    "minimumAvailableRamMiB": 2100,
-    "observedAvailableRamMiB": 1853,
-    "memoryGuardMustNotBeLowered": true,
+    "mode": "consola temporal sin modelo para inspección firmada",
     "modelLoaded": false,
-    "consoleOnlyFallback": "temporal para firma EVOLUCIÓN; proveedor sin configurar, ninguna inferencia",
-    "mode": "detenido",
-    "startupGuardPassed": true,
-    "observedAvailableRamBeforeLaunchMiB": 2326,
-    "ownPreviousConsoleAndTabClosed": true,
-    "stopped": true,
-    "temporaryPortsClosed": true
+    "modelApiListening": false,
+    "permanentService": false,
+    "port": 3187,
+    "sessionReceipt": ".git/colloquium-0007-session.json"
   },
   "next": [
-    "Revisión humana firmada de cuarentena0006, sin nueva inferencia ni admisión automática",
-    "Evaluar semántica contra fuentes si la inspección se autoriza",
-    "Revisar propuesta separada de instrucción para identity; no modificar el experimento o crear otro piloto automáticamente"
+    "Supervisor inicia sesión propia y pulsa Inspeccionar cuarentena0006; sin firmar/ejecutar0007 todavía",
+    "Verificar recibo de inspección y completar evaluación semántica sin publicar texto protegido",
+    "Presentar plan0007 exacto y facilitar nueva concesión específica solo tras revisión humana; no inferir automáticamente"
   ],
   "limits": {
     "merge": false,
@@ -113,5 +109,22 @@
     "Raíz/OS/ancla bajo confianza local; custodia física externa pendiente",
     "Cuarentena protegida por integridad y SO, sin cifrado adicional",
     "Resultado0006 rechazado; semántica no revisada y superioridad colectiva no demostrada"
-  ]
+  ],
+  "developmentBase": "32c8e2b5b5cd08c340ba8e1d2cb002333c991476",
+  "pilot0007": {
+    "status": "not-authorized",
+    "grant": null,
+    "planHash": "850318e1a78322a42cb5f715081cec85b8c2aa3021638d59655be3b0c9a4d227",
+    "promptHash": "df1223b96bf1214089206889f1fdecec1a357692376f2384065e8f1feee5cb54",
+    "maxCalls": 1,
+    "input": 1400,
+    "output": 512,
+    "reserveWhenAuthorized": 1912,
+    "ceiling": 3000,
+    "newCalls": 0,
+    "newTokens": 0,
+    "reservation": 0,
+    "automaticRetries": 0,
+    "deterministicReferencePassed": true
+  }
 }

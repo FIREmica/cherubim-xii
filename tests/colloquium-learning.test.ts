@@ -35,6 +35,8 @@ test('0006 exige aprendizaje firmado; conserva plan y fuentes; una llamada indep
   const view=await p6.view();assert.equal(view.status,'completed');assert.equal(view.knownTokens,600);assert.equal(view.heldTokens,0);assert.equal(view.quality?.sections.length,4);assert.equal(view.quality?.semanticTruthVerified,false);assert.equal(view.diagnosis?.mode,'simulated');assert.equal(calls(),2);
   const before=await service.store.read(LEARNING_DOC);await assert.rejects(p6.run(),/not authorized/);assert.equal(calls(),2);assert.deepEqual(await service.store.read(LEARNING_DOC),before);assert.deepEqual(await service.store.read(AUTOCORRECTION_DOC),prior);
   const m=await new Memory(service.store,'console-memory',keys.human.publicKey).snapshot();const r=m.records.find(r=>r.id==='COLLOQUIUM-0005-LEARNING')!;assert.equal(r.status,'quarantine');assert.equal(r.admission,null);assert.equal(r.source.digest,variant.learningExperiment!.sourceHash);
+  const inspected=await service.action({kind:'colloquium-learning-inspect'},keys);assert.ok(inspected);const receipt=await service.store.read<{command:{payload:{kind:string;diagnosisHash:string}};quarantineHash:string}>('colloquium-0006-inspection');assert.equal(receipt!.state.command.payload.kind,'inspect-quarantine');assert.equal(receipt!.state.command.payload.diagnosisHash,view.diagnosis!.digest);assert.equal(receipt!.state.quarantineHash,view.diagnosis!.quarantine!.sha256);assert.deepEqual(await service.store.read(LEARNING_DOC),before);
+
  });
 });
 

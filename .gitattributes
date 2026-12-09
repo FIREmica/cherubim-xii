@@ -35,3 +35,4 @@ docs/evidence/ADVERSARIAL-0001.json -text whitespace=cr-at-eol
 docs/evidence/RESTORE-0001.json -text whitespace=cr-at-eol
 docs/evidence/RESTORE_ROOT.public.pem -text whitespace=cr-at-eol
 docs/evidence/chx009r-*.txt -text -whitespace
+docs/evidence/colloquium-0007-*.txt -text -whitespace

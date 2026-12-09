@@ -1,0 +1,64 @@
+{
+  "schema": "COLLOQUIUM-0007-MANIFEST-1",
+  "base": "32c8e2b5b5cd08c340ba8e1d2cb002333c991476",
+  "files": [
+    {
+      "path": "src/colloquium/pilot.ts",
+      "sha256": "1608f3c6336abd20872e1dfa73728c84e08ac08f71c3e71fc8f27e517c882d55"
+    },
+    {
+      "path": "src/colloquium/hybrid.ts",
+      "sha256": "c7991784401127a3e432e1908a433f30e32a65d14093ee1cd0aee121befdafd7"
+    },
+    {
+      "path": "src/conscience/providers.ts",
+      "sha256": "c157a9a535ec1d580c7224a5918cef37e68b2619fa7855ae007c6488f4c6a42d"
+    },
+    {
+      "path": "src/console/service.ts",
+      "sha256": "b79562f4f4699d13b1a24a85c7ed7a0ed1aec5edb1f30f84b82e5d3e1693b998"
+    },
+    {
+      "path": "src/console/client.ts",
+      "sha256": "105854f576448702feb6e9b0a8d8a07804711acda1761f4a120b9a31000c5dc5"
+    },
+    {
+      "path": "scripts/verify-colloquium-history.mjs",
+      "sha256": "a11d054476ce088fe276b0ae7bf170ac23c7085b81e78520f8a96d9745914cd8"
+    },
+    {
+      "path": "tests/colloquium-hybrid.test.ts",
+      "sha256": "808a0621a77a1c4553f1e122d1413f8d2d654107e61a8043507411e542540e77"
+    },
+    {
+      "path": "tests/ui/hybrid.spec.mjs",
+      "sha256": "b1343f628100273be069fce974a100f41c3b4fb5db0642743558ed1054a40b7c"
+    },
+    {
+      "path": "docs/evidence/COLLOQUIUM-0007-PLAN-PENDING.json",
+      "sha256": "2925523a45a398f8cdff03eea682c908a002641e8b8f00494a2a25fa3b340b58"
+    },
+    {
+      "path": "docs/evidence/COLLOQUIUM-0007-VALIDATION.json",
+      "sha256": "8a6a8fe79b188e5eb8f4d9a8375c7a092883e6e959b2ccab592abfd1deceb0e2"
+    },
+    {
+      "path": "docs/evidence/colloquium-0007-full.txt",
+      "sha256": "96f37e03effb065add52e18da399487135e4345daa580eef28e7cff49b53413c"
+    },
+    {
+      "path": "docs/evidence/colloquium-0007-browser.txt",
+      "sha256": "f8c3874ffcd52c6a42b5908b07580e06206d9f69cb73496636ca4568618a297a"
+    },
+    {
+      "path": "tests/colloquium-learning.test.ts",
+      "sha256": "8dc4e8a6e3669e11c469ae554a9f9a6987aca4f75ed860422bbb09e2f65686b6"
+    },
+    {
+      "path": "docs/evidence/colloquium-0007-inspection-test.txt",
+      "sha256": "f47b4592ddf8ee4c9c1b6712291b6435af96c947fb7cfadd497ce310f8741039"
+    }
+  ],
+  "signed": false,
+  "scope": "Manifiesto reproducible de fuentes y resultados de desarrollo, no firma humana ni certificación externa"
+}

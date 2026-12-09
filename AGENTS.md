@@ -1,6 +1,15 @@
 # Instrucciones permanentes — CHERUBIM XII
 
-## Continuidad vigente — COLLOQUIUM-0006, 8 de diciembre de 2026
+## Continuidad vigente — COLLOQUIUM-0007
+
+- Orden humana: implementar inteligencia híbrida supervisada desde32c8e2b5b5cd08c340ba8e1d2cb002333c991476 en la misma rama/PR #12; sin fusión ni CHX-010.
+- Seis pilotos consumidos:5604 tokens conocidos, reservas0.0006 rechazado; no repetir. Inspección humana firmada de su cuarentena y evaluación semántica pendientes.
+- Referencia determinista sin proveedor; SABIO entrega identidad/capacidades/límites, MENSAJERO genera solo propuesta nextStep. Procedencia por campo; mismos validadores originales para respuesta compuesta.
+-0007 independiente: una llamada máxima Qwen1.5B,1400/512,reserva1912,techo3000,cero retries. Desarrollo sin inferencia; nueva firma criptográfica requerida antes de operar. No sustituir firma ni ampliar permisos.
+- Consultar docs/COLLOQUIUM_0007.md, docs/CONTINUITY_CURRENT.json y evidencia0007. Mantener S1/S2/S3/S4 y archivos históricos literalmente intactos; DEVELOPMENT_CHECKPOINT.json sigue congelado.
+-193/193 motor con PostgreSQL aislado,10/10 navegador. Consola sin modelo solo temporal para facilitar inspección; ninguna admisión automática. Los apartados siguientes son antecedentes y no reabren pilotos.
+
+## Antecedente de continuidad — COLLOQUIUM-0006, 8 de diciembre de 2026
 
 - Orden actual: completar lo técnicamente posible en la misma rama/PR #12 desde
   29edc21b47a598dbd86da693f6c19e58c999716c. No crear otra rama/PR, fusionar o iniciar CHX-010.
