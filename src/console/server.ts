@@ -12,7 +12,7 @@ export async function startConsole(options:{directory:string;port:number;colloqu
   try{
    if(req.headers.host!==new URL(origin).host||(req.headers.origin&&req.headers.origin!==origin)){await service.security('origin-or-host.denied');send(res,403,{error:'Acceso denegado / Access denied'});return;}
    const path=req.url??'';
-   const assets:Record<string,[string,string]>={'/':['src/console/web/index.html','text/html; charset=utf-8'],'/style.css':['src/console/web/style.css','text/css; charset=utf-8'],'/collective.css':['src/console/web/collective.css','text/css; charset=utf-8'],'/client.js':['dist/src/console/client.js','text/javascript; charset=utf-8']};
+   const assets:Record<string,[string,string]>={'/':['src/console/web/index.html','text/html; charset=utf-8'],'/style.css':['src/console/web/style.css','text/css; charset=utf-8'],'/collective.css':['src/console/web/collective.css','text/css; charset=utf-8'],'/client.js':['dist/src/console/client.js','text/javascript; charset=utf-8'],'/eden/catalog.js':['dist/src/eden/catalog.js','text/javascript; charset=utf-8']};
    if(req.method==='GET'&&Object.hasOwn(assets,path)){const asset=assets[path]!;res.writeHead(200,{'Content-Type':asset[1]});res.end(readFileSync(asset[0]));return;}
    if(req.method==='GET'&&path==='/api/status'){send(res,200,{configured:service.configured()});return;}
    if(!['/api/setup','/api/login','/api/logout','/api/state','/api/action','/api/evidence'].includes(path)){send(res,404,{error:'No encontrado / Not found'});return;}
