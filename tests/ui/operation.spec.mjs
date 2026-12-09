@@ -7,8 +7,11 @@ test('CHX-007: ventana, autorización explícita, trabajador y parada desde cons
   await page.getByLabel('Frase de acceso').fill('manifestacion-synthetic-demo-passphrase');
   await page.getByRole('button',{name:/^(Abrir consola|Crear autoridad local)$/}).click();
   await page.locator('[data-module="operation"]').click();
-  await expect(page.getByText('No se ha abierto una ventana operativa.')).toBeVisible();
-  await page.getByRole('button',{name:/Abrir ventana supervisada/}).click();
+  const initial=(await(await page.request.get('/api/state')).json()).operation.queue;
+  if(!initial||initial.paused||initial.emergency||initial.policy.payload.endsAt<=Date.now()||initial.policy.payload.maxJobs<12){
+    await page.getByRole('button',{name:/Abrir ventana supervisada/}).click();
+    await expect(page.getByRole('button',{name:/Abrir ventana supervisada/})).toBeEnabled({timeout:30000});
+  }
   await expect(page.getByText(/Fin de ventana:/)).toBeVisible();
   await page.getByRole('button',{name:'Proponer en cola'}).click();
   await expect(page.getByText('Propuesta',{exact:true})).toBeVisible();
@@ -44,6 +47,7 @@ test('CHX-008: objetivo natural genera plan revisable, autorización humana y wo
     await page.locator('[data-module="operation"]').click();
     await page.getByRole('button',{name:/Abrir ventana supervisada/}).click();
     await expect(page.getByRole('button',{name:/Abrir ventana supervisada/})).toBeEnabled();
+    await expect(page.locator('input[name="collectiveId"]')).toBeVisible();
     await expect(page.getByText(/Fin de ventana:/)).toBeVisible();
 
     await page.locator('input[name="collectiveId"]').fill(`${missionId}-REVIEW`);

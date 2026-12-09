@@ -51,8 +51,9 @@ export class OperationQueue{
  this.nonce(s,c.payload.nonce);s.jobs[c.payload.spec.id]={spec:c.payload.spec,status:'proposed',grant:null,attempts:0,fence:0,lease:null,progress,result:null,completion:null};});}
  async authorize(input:Signed<Grant>){const c=structuredClone(input);await this.change('job.authorized',digest(c),s=>{this.active(s);this.human(s,c);const g=c.payload,j=s.jobs[g.jobId],cert=s.certificates.at(-1)!.payload;if(g.kind!=='authorize-job'||!j||j.status!=='proposed'||!canExecuteSpec(j.spec)||g.specHash!==digest(j.spec)||g.epoch!==cert.epoch||!Number.isSafeInteger(g.expiresAt)||g.expiresAt<=this.clock()||g.expiresAt>Math.min(s.policy.payload.endsAt,cert.notAfter)||!Number.isInteger(g.maxAttempts)||g.maxAttempts<1||g.maxAttempts>3||((isEdenValidation(g.jobId)||g.jobId===EDEN_JOB)&&g.maxAttempts!==1))throw new Error();this.nonce(s,g.nonce);j.grant=c;j.status='queued';});}
  async claim(input:Signed<WorkerCommand>):Promise<Claim|null>{const c=structuredClone(input),requiresEden=!!(await this.snapshot()).jobs[EDEN_JOB];return this.change('lease.claimed',digest(c),s=>{
-  this.active(s);const w=this.worker(s,c);if(c.payload.kind!=='claim')throw new Error();this.nonce(s,c.payload.nonce);const now=this.clock();w.heartbeatAt=now;
-  for(const j of Object.values(s.jobs)){
+  this.active(s);const w=this.worker(s,c);if(c.payload.kind!=='claim'||(c.payload.jobId!==''&&!token(c.payload.jobId)))throw new Error();this.nonce(s,c.payload.nonce);const now=this.clock();w.heartbeatAt=now;
+  for(const [id,j] of Object.entries(s.jobs)){
+   if(c.payload.jobId&&id!==c.payload.jobId)continue;
    if(!j.grant||!['queued','running'].includes(j.status))continue;if(j.spec.kind==='eden-diagnostic'&&!requiresEden)throw Error('EDEN guard routing changed');
    if(j.grant.payload.expiresAt<=now){j.status='expired';j.lease=null;j.fence=++s.nextFence;continue;}
    if(j.status==='running'&&j.lease&&j.lease.until>now)continue;

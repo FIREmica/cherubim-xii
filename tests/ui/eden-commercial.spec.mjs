@@ -1,0 +1,27 @@
+﻿import {test,expect} from '@playwright/test';
+const passphrase='manifestacion-synthetic-demo-passphrase';
+test('native commercial EDEN catalogue and persistent organization draft use only CHERUBIM',async({page})=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('/');await page.getByLabel('Frase de acceso').fill(passphrase);
+ await page.getByRole('button',{name:/^(Abrir consola|Crear autoridad local)$/}).click();
+ await expect(page.locator('[data-module="eden-commercial"]')).toBeVisible();
+ await page.locator('[data-module="eden-commercial"]').click();
+ await expect(page.getByRole('heading',{name:'CHERUBIM XII \u2014 ED\u00c9N',exact:true})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'CHERUBIM Developer',exact:true})).toBeVisible();
+ await expect(page.getByText('No hay precios configurados ni cobros activos.')).toBeVisible();
+ const before=await(await page.request.get('/api/state')).json();
+ await page.getByLabel('Nombre',{exact:true}).fill('Test org');
+ await page.getByLabel('Descripci\u00f3n de la organizaci\u00f3n',{exact:true}).fill('A test organization for native EDEN persistence and approval.');
+ await page.getByRole('combobox',{name:'Plan de referencia'}).selectOption('professional');
+ await page.getByRole('button',{name:'Guardar como borrador'}).click();
+ await expect(page.getByRole('heading',{name:'Test org',exact:true})).toBeVisible();
+ await expect(page.getByText(/Borrador/)).toBeVisible();
+ const after=await(await page.request.get('/api/state')).json();
+ expect(after.edenOrganizations.organizations.length).toBeGreaterThanOrEqual(1);
+ expect(after.missions).toEqual(before.missions);
+ expect(after.budget).toEqual(before.budget);
+ await page.reload();await expect(page.locator('[data-module="eden-commercial"]')).toBeVisible();
+ await page.locator('[data-module="eden-commercial"]').click();
+ await expect(page.getByRole('heading',{name:'Test org',exact:true})).toBeVisible();
+ expect(errors).toEqual([]);
+});
