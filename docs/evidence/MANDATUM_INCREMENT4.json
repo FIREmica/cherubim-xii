@@ -1,0 +1,50 @@
+{
+  "schema": "MANDATUM-INCREMENT-4",
+  "parent": "f335180facf62f3222a6fca5df74802f609d5af2",
+  "status": "controlled-diagnostic-kernel",
+  "engine": {
+    "passed": 222,
+    "failed": 0,
+    "skipped": 0,
+    "newTests": 7,
+    "logSha256": "29b6a9c1a847021911a5bb74eeb6375003b76be393b54bc9741ae63894be3026"
+  },
+  "browser": {
+    "passed": 11,
+    "failed": 0,
+    "logSha256": "51882180953e4cc7207c528dc2f340c1f0e512fcf90768c6bcef85db387cd12b"
+  },
+  "history": {
+    "pilots": 7,
+    "knownTokens": 6162,
+    "heldTokens": 0,
+    "providerCalls": 0,
+    "databaseUnchanged": true,
+    "sourceHashesMatch": true,
+    "s3": "c4a9fd4d59eebadfb151345fb2f320cc1c0d8b504906b2444b4655702d181f0b"
+  },
+  "diagnostic": {
+    "sourceKind": "controlled",
+    "positiveFixture": "diagnostic-proposed",
+    "healthyFixture": "abstained",
+    "mismatchedOracle": "rejected",
+    "commentFalsePositive": "rejected",
+    "candidateTamperingRejected": true,
+    "existingAnalyzerAgreementOnPositiveAndNegativeFixtures": true,
+    "commonSnapshotAndCriteria": true,
+    "semanticTruthProven": false,
+    "operationalExecution": false,
+    "modelCalls": 0,
+    "tokens": 0
+  },
+  "sources": [
+    {
+      "path": "src/mandatum/diagnostic.ts",
+      "sha256": "0156ae85c5c0e9198cf20be8a6deae0187904b0381c560e0a3ed49a607c586f2"
+    },
+    {
+      "path": "tests/mandatum-diagnostic.test.ts",
+      "sha256": "6f5acfba0bf2dec12a3e0824a8ff33e17b8a71913baeb535160e51bda48a02ab"
+    }
+  ]
+}
