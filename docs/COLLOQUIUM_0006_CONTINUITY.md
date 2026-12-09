@@ -136,3 +136,8 @@ Plan exacto: `bf19b6632d1e1e92bd18ff115e0c94c497d651f2b24f42c9a9c1ef8929bdb7e0`.
 Se cerraron exclusivamente la consola y pestaña temporales propias. RAM disponible antes del nuevo lanzamiento:2326 MiB; guard2100 superado sin modificarlo. Lanzador completo foreground activo con consola3187 y modelo11435, ambos loopback; modelo cargado, sin generación. No es servicio permanente. La consola reiniciada requiere nuevo login humano.
 
 Última lectura de estado: grant=null, attempted=false, cero reservas y cero tokens adicionales. El siguiente paso es exclusivamente la firma humana específica COLLOQUIUM-0006, seguida de revalidación de vigencia, plan y fuentes antes del único intento. El chat no sustituye la firma.
+
+
+## Resultado posterior del único intento
+
+El supervisor firmó y ejecutó0006: rechazado por coverage-deficiency,1042 tokens (920/122), reservas0. Auditoría comprobó intento consumido y no repitió. El defecto identity16 caracteres/2 palabras persiste. Detalle, evaluación y límites en `COLLOQUIUM_0006_RESULT.md`; evidencia `evidence/COLLOQUIUM-0006-OBSERVED.json`. Concesión consumida, procesos temporales cerrados, fuentes congeladas intactas. La firma e inferencia pendientes descritas arriba son estados históricos anteriores al resultado. Próximo límite: inspección humana firmada de cuarentena0006 para evaluación semántica; ninguna nueva inferencia.

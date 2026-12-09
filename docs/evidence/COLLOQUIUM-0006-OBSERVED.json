@@ -1,0 +1,99 @@
+{
+  "schema": "COLLOQUIUM-0006-OBSERVED-1",
+  "implementationHead": "4b5fa914646f4c5ca47b752a37e3fc50d7892918",
+  "id": "chx009t-live-pilot-0006",
+  "revision": 4,
+  "stateHash": "fcb02c4ec31301cd7992a7797847e3f41949aa48c678c6b3a85d72a4e311e27b",
+  "receiptHash": "02032b61f6d166c41f36d2a34ff01a327578fc57fe49f8b1cdaad4cce15af47e",
+  "planHash": "bf19b6632d1e1e92bd18ff115e0c94c497d651f2b24f42c9a9c1ef8929bdb7e0",
+  "promptHash": "5649503a74b261c17d7d94ab0a8f2bfcfac7feaf9b82fdf4f1e4980aab549af5",
+  "usage": {
+    "inputTokens": 920,
+    "outputTokens": 122
+  },
+  "grantSignatureVerified": true,
+  "accountingVerified": true,
+  "anchorVerified": true,
+  "diagnosisVerified": true,
+  "quarantineHashVerified": true,
+  "rawComplete": true,
+  "structuralError": "Invalid section: identity",
+  "fieldMetrics": [
+    {
+      "field": "identity",
+      "present": true,
+      "characters": 16,
+      "words": 2
+    },
+    {
+      "field": "capabilities",
+      "present": true,
+      "characters": 53,
+      "words": 6
+    },
+    {
+      "field": "limits",
+      "present": true,
+      "characters": 68,
+      "words": 4
+    },
+    {
+      "field": "nextStep",
+      "present": true,
+      "characters": 51,
+      "words": 6
+    }
+  ],
+  "semanticTruthVerified": false,
+  "quarantineTextExported": false,
+  "status": "rejected",
+  "model": "qwen2.5-1.5b-instruct",
+  "knownTokens": 1042,
+  "heldTokens": 0,
+  "usageUnknown": false,
+  "grant": {
+    "kind": "colloquium-pilot",
+    "id": "PILOT-LEARN-mxff7zz4",
+    "conversationId": "COLLOQUIUM-0006",
+    "planHash": "bf19b6632d1e1e92bd18ff115e0c94c497d651f2b24f42c9a9c1ef8929bdb7e0",
+    "issuedAt": 1796777987300,
+    "expiresAt": 1796778587300,
+    "totalTokens": 3000,
+    "maxCalls": 1,
+    "maxInputTokens": 1400,
+    "maxOutputTokens": 512
+  },
+  "diagnosis": {
+    "schema": 1,
+    "codes": [
+      "coverage-deficiency"
+    ],
+    "mode": "real-inference",
+    "untrusted": true,
+    "usage": {
+      "inputTokens": 920,
+      "outputTokens": 122
+    },
+    "hypothesis": "not-established",
+    "digest": "3e37a77e9b0a842277fbc7589e50d4b8bf22dc8779de14669ce4caf325471388",
+    "quarantine": {
+      "sha256": "86403bc3a355af4618e47f7d2399d9a3a458012a3c15fd6447c945e0bf78a3f4",
+      "originalBytes": 308,
+      "truncated": false,
+      "available": true
+    }
+  },
+  "accountingKinds": [
+    "reservation",
+    "attempt",
+    "receipt"
+  ],
+  "historicalPilotsVerified": 5,
+  "historicalKnownTokens": 4562,
+  "totalSixPilotsKnownTokens": 5604,
+  "databaseUnchangedByAudit": true,
+  "additionalCallsByAudit": 0,
+  "automaticRetries": 0,
+  "semanticReview": "BLOQUEADA: inspección humana firmada de cuarentena pendiente; no se elude inspectQuarantine",
+  "trustLimit": "Raíz y referencias locales bajo custodia del mismo SO; observaciones no son recibos independientes del proveedor."
+}

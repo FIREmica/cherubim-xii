@@ -1,7 +1,7 @@
 {
   "schema": "CHERUBIM-CURRENT-CONTINUITY-1",
   "date": "2026-12-08",
-  "phase": "COLLOQUIUM-0006: EVOLUCIÓN verificada, pendiente nueva firma específica",
+  "phase": "COLLOQUIUM-0006 ejecutado una vez y rechazado; evaluación semántica pendiente de inspección humana",
   "repository": "FIREmica/cherubim-xii",
   "branch": "feat/colloquium-0005-autocorreccion",
   "pullRequest": "https://github.com/FIREmica/cherubim-xii/pull/12",
@@ -18,7 +18,9 @@
     "knownTokens": 4562,
     "heldTokens": 0,
     "pilot0005": "rejected coverage-deficiency",
-    "pilot0004Cause": null
+    "pilot0004Cause": null,
+    "sixPilotsKnownTokens": 5604,
+    "sixPilots": 6
   },
   "learning": {
     "recorded": true,
@@ -38,9 +40,9 @@
     "expiresAt": 1796781010414
   },
   "pilot0006": {
-    "status": "not-authorized",
-    "newCalls": 0,
-    "newTokens": 0,
+    "status": "rejected",
+    "newCalls": 1,
+    "newTokens": 1042,
     "reservation": 0,
     "maxCalls": 1,
     "input": 1400,
@@ -49,9 +51,18 @@
     "ceiling": 3000,
     "automaticRetries": 0,
     "planHash": "bf19b6632d1e1e92bd18ff115e0c94c497d651f2b24f42c9a9c1ef8929bdb7e0",
-    "blockedBy": "Concesión humana específica COLLOQUIUM-0006 pendiente",
-    "readyForHumanGrant": true,
-    "promptHash": "5649503a74b261c17d7d94ab0a8f2bfcfac7feaf9b82fdf4f1e4980aab549af5"
+    "blockedBy": "Concesión consumida; prohibido repetir",
+    "readyForHumanGrant": false,
+    "promptHash": "5649503a74b261c17d7d94ab0a8f2bfcfac7feaf9b82fdf4f1e4980aab549af5",
+    "usage": {
+      "inputTokens": 920,
+      "outputTokens": 122
+    },
+    "stateHash": "fcb02c4ec31301cd7992a7797847e3f41949aa48c678c6b3a85d72a4e311e27b",
+    "receiptHash": "02032b61f6d166c41f36d2a34ff01a327578fc57fe49f8b1cdaad4cce15af47e",
+    "diagnosisHash": "3e37a77e9b0a842277fbc7589e50d4b8bf22dc8779de14669ce4caf325471388",
+    "structuralError": "Invalid section: identity",
+    "semanticTruthVerified": false
   },
   "verification": {
     "previousEngine": 180,
@@ -73,17 +84,19 @@
     "minimumAvailableRamMiB": 2100,
     "observedAvailableRamMiB": 1853,
     "memoryGuardMustNotBeLowered": true,
-    "modelLoaded": true,
+    "modelLoaded": false,
     "consoleOnlyFallback": "temporal para firma EVOLUCIÓN; proveedor sin configurar, ninguna inferencia",
-    "mode": "temporal foreground, Qwen1.5B y consola",
+    "mode": "detenido",
     "startupGuardPassed": true,
     "observedAvailableRamBeforeLaunchMiB": 2326,
-    "ownPreviousConsoleAndTabClosed": true
+    "ownPreviousConsoleAndTabClosed": true,
+    "stopped": true,
+    "temporaryPortsClosed": true
   },
   "next": [
-    "Supervisor vuelve a iniciar sesión y firma solo autorización COLLOQUIUM-0006, plan bf19b663…29bdb7e0",
-    "Verificar firma/vigencia/fuentes y ejecutar una única inferencia supervisada",
-    "Contabilizar resultado, diagnóstico y evaluación semántica; sin retries ni admisión automática"
+    "Revisión humana firmada de cuarentena0006, sin nueva inferencia ni admisión automática",
+    "Evaluar semántica contra fuentes si la inspección se autoriza",
+    "Revisar propuesta separada de instrucción para identity; no modificar el experimento o crear otro piloto automáticamente"
   ],
   "limits": {
     "merge": false,
@@ -99,6 +112,6 @@
   "residuals": [
     "Raíz/OS/ancla bajo confianza local; custodia física externa pendiente",
     "Cuarentena protegida por integridad y SO, sin cifrado adicional",
-    "Sin prueba semántica ni superioridad colectiva; sin resultado0006 todavía"
+    "Resultado0006 rechazado; semántica no revisada y superioridad colectiva no demostrada"
   ]
 }
