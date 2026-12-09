@@ -1,7 +1,7 @@
 {
   "schema": "CHERUBIM-CURRENT-CONTINUITY-1",
   "date": "2026-12-08",
-  "phase": "COLLOQUIUM-0006: preparación operativa, firma humana pendiente",
+  "phase": "COLLOQUIUM-0006: EVOLUCIÓN verificada, pendiente nueva firma específica",
   "repository": "FIREmica/cherubim-xii",
   "branch": "feat/colloquium-0005-autocorreccion",
   "pullRequest": "https://github.com/FIREmica/cherubim-xii/pull/12",
@@ -21,12 +21,21 @@
     "pilot0004Cause": null
   },
   "learning": {
-    "recorded": false,
-    "memoryRecordPresent": false,
+    "recorded": true,
+    "memoryRecordPresent": true,
     "expectedPayloadHash": "4eaf1b106ba94700512be9c172cf996e8d55f6e48d4b80418adbb23b7b3be62e",
     "proposalHash": "144548578bc70dba4c0e7b041a9361744cfaf48c5db84b7e7ab94e89d5fd61a6",
     "decision": "approved-for-future-evaluation",
-    "requiresHumanSignature": true
+    "requiresHumanSignature": true,
+    "signatureVerified": true,
+    "memoryStatus": "quarantine",
+    "memoryVersion": 1,
+    "readers": [
+      "CHX-03",
+      "CHX-06",
+      "CHX-12"
+    ],
+    "expiresAt": 1796781010414
   },
   "pilot0006": {
     "status": "not-authorized",
@@ -39,8 +48,10 @@
     "reserveWhenAuthorized": 1912,
     "ceiling": 3000,
     "automaticRetries": 0,
-    "planHash": null,
-    "blockedBy": "Signed learning required"
+    "planHash": "bf19b6632d1e1e92bd18ff115e0c94c497d651f2b24f42c9a9c1ef8929bdb7e0",
+    "blockedBy": "Concesión humana específica COLLOQUIUM-0006 pendiente",
+    "readyForHumanGrant": true,
+    "promptHash": "5649503a74b261c17d7d94ab0a8f2bfcfac7feaf9b82fdf4f1e4980aab549af5"
   },
   "verification": {
     "previousEngine": 180,
@@ -62,13 +73,17 @@
     "minimumAvailableRamMiB": 2100,
     "observedAvailableRamMiB": 1853,
     "memoryGuardMustNotBeLowered": true,
-    "modelLoaded": false,
-    "consoleOnlyFallback": "temporal para firma EVOLUCIÓN; proveedor sin configurar, ninguna inferencia"
+    "modelLoaded": true,
+    "consoleOnlyFallback": "temporal para firma EVOLUCIÓN; proveedor sin configurar, ninguna inferencia",
+    "mode": "temporal foreground, Qwen1.5B y consola",
+    "startupGuardPassed": true,
+    "observedAvailableRamBeforeLaunchMiB": 2326,
+    "ownPreviousConsoleAndTabClosed": true
   },
   "next": [
-    "Supervisor registra EVOLUCIÓN en cuarentena desde módulo12, sin admitir conocimiento",
-    "Contrastar hashes/ACL/vigencia y presentar plan exacto; nueva firma humana0006",
-    "Una ejecución supervisada después de firma; conservar resultado y evaluar sin retries"
+    "Supervisor vuelve a iniciar sesión y firma solo autorización COLLOQUIUM-0006, plan bf19b663…29bdb7e0",
+    "Verificar firma/vigencia/fuentes y ejecutar una única inferencia supervisada",
+    "Contabilizar resultado, diagnóstico y evaluación semántica; sin retries ni admisión automática"
   ],
   "limits": {
     "merge": false,

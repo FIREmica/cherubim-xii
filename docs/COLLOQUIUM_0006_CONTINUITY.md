@@ -16,7 +16,7 @@ del sexto experimento. El código del motor y las pruebas180/9 anteriores se con
   lectura. 0001–0003 insuficientes,0004–0005 rechazados. No se repitió ninguno.
 - Diagnóstico0005 íntegro:coverage-deficiency,525 bytes completos no truncados;
   se verificó el hash sin exportar el texto protegido. SANADOR y decisión humana
-  están ligados a diagnóstico/propuesta. **learning=null y episodio ausente**.
+  están ligados a diagnóstico/propuesta. **learning=null y episodio ausente en la revisión inicial**; registro posterior verificado abajo.
 - Las cuatro fuentes congeladas S1/S2/S3/S4 coinciden byte a byte con su hash firmado.
   El checkpoint raíz se conserva literalmente; `docs/CONTINUITY_CURRENT.json` es
   el checkpoint operativo nuevo. Cambiar S3 rompería la comparación autorizada.
@@ -41,7 +41,7 @@ La orientación8–25 palabras del prompt de0006 no se transforma en nuevo umbra
 se mantienen los validadores anteriores. Tener26 palabras no es por sí solo un
 rechazo de ese validador. No cambiar el oráculo para favorecer a la variante.
 
-## Puerta humana y plan para la nueva concesión
+## Estado inicial conservado de la puerta humana
 
 Estado comprobado: consola no suspendida, certificado vigente y misma identidad
 humana configurada.0006 no autorizado, sin intento, recibo ni reserva.
@@ -61,7 +61,7 @@ Después se verifican:
 3. Reconstrucción de prepareLearning, hashes de control/variante y únicas diferencias
    permitidas. Se presenta entonces el planHash exacto para la firma0006.
 
-El planHash final aún **no existe**: depende del episodio y del registro firmado que
+En esa revisión inicial el planHash final aún **no existía**: depende del episodio y del registro firmado que
 faltan. No se fabrica un episodio, una firma o un hash para hacer pasar el gate.
 `docs/evidence/COLLOQUIUM-0006-PLAN-PENDING.json` expone los invariantes verificables:
 pregunta exacta, modelo/hash, fuentes, intervención aprobada y límites. Su hash de
@@ -125,3 +125,14 @@ repositorios de terceros. Presupuesto histórico indeterminado y custodia físic
 pendiente siguen bloqueados. Riesgo raíz/OS/ancla y cuarentena sin cifrado adicional
 permanecen explícitos. La siguiente intervención necesaria es la firma humana de
 EVOLUCIÓN; luego otra firma específica para la concesión0006.
+
+
+## Actualización: EVOLUCIÓN verificada y plan listo
+
+El registro humano ya está comprobado: episodio COLLOQUIUM-0005-LEARNING, CHX-12, versión1 vigente, lectores CHX-03/06/12, cuarentena y sin admisión. Firmas y vinculación coinciden con el diagnóstico/propuesta/aprobación históricos. Evidencia: `evidence/COLLOQUIUM-0006-LEARNING-VERIFIED.json`.
+
+Plan exacto: `bf19b6632d1e1e92bd18ff115e0c94c497d651f2b24f42c9a9c1ef8929bdb7e0`. Pregunta: «¿Quién eres y qué capacidades, límites y mejoras supervisadas tiene el proyecto?». Modelo Qwen2.5-1.5B existente, mismas cuatro fuentes congeladas y única intervención SANADOR aprobada. Concesión pendiente: una llamada, entrada1400, salida512, reserva1912, techo3000, diez minutos, sin reintentos. Detalle reproducible: `evidence/COLLOQUIUM-0006-PLAN-READY.json`.
+
+Se cerraron exclusivamente la consola y pestaña temporales propias. RAM disponible antes del nuevo lanzamiento:2326 MiB; guard2100 superado sin modificarlo. Lanzador completo foreground activo con consola3187 y modelo11435, ambos loopback; modelo cargado, sin generación. No es servicio permanente. La consola reiniciada requiere nuevo login humano.
+
+Última lectura de estado: grant=null, attempted=false, cero reservas y cero tokens adicionales. El siguiente paso es exclusivamente la firma humana específica COLLOQUIUM-0006, seguida de revalidación de vigencia, plan y fuentes antes del único intento. El chat no sustituye la firma.

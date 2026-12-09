@@ -1,0 +1,32 @@
+{
+  "schema": "COLLOQUIUM-0006-LEARNING-VERIFIED-1",
+  "date": "2026-12-08",
+  "historyKnownTokens": 4562,
+  "historyHeldTokens": 0,
+  "learningRecorded": true,
+  "learningHashMatches": true,
+  "memory": {
+    "id": "COLLOQUIUM-0005-LEARNING",
+    "owner": "CHX-12",
+    "scope": "episode",
+    "missionId": "COLLOQUIUM-0005",
+    "readers": [
+      "CHX-03",
+      "CHX-06",
+      "CHX-12"
+    ],
+    "version": 1,
+    "currentVersion": 1,
+    "admissionPresent": false
+  },
+  "memoryStatus": "quarantine",
+  "memoryExpiresAt": 1796781010414,
+  "memoryExpired": false,
+  "proposalHash": "144548578bc70dba4c0e7b041a9361744cfaf48c5db84b7e7ab94e89d5fd61a6",
+  "learningPayloadHash": "4eaf1b106ba94700512be9c172cf996e8d55f6e48d4b80418adbb23b7b3be62e",
+  "diagnosisHash": "b8a552cdf23e34835fd46c00c07f4789b55bbc7145041c903b212aa3c0cbc59c",
+  "quarantineTextExported": false,
+  "humanSignaturesVerified": true,
+  "newInferenceCalls": 0,
+  "newGrantSigned": false
+}
