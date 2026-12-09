@@ -1,5 +1,24 @@
 # Instrucciones permanentes — CHERUBIM XII
 
+## Continuidad vigente — COLLOQUIUM-0006, 8 de diciembre de 2026
+
+- Orden actual: completar lo técnicamente posible en la misma rama/PR #12 desde
+  29edc21b47a598dbd86da693f6c19e58c999716c. No crear otra rama/PR, fusionar o iniciar CHX-010.
+- **DEVELOPMENT_CHECKPOINT.json es fuente S3 congelada de pilotos firmados: no editar.**
+  Leerlo como antecedente y recuperar el estado vigente desde docs/CONTINUITY_CURRENT.json
+  y docs/COLLOQUIUM_0006_CONTINUITY.md. No alterar las otras fuentes S1/S2/S4.
+- Cinco pilotos verificados:4562 tokens conocidos, reservas0.0006 requiere registro
+  humano EVOLUCIÓN y nueva concesión criptográfica, una llamada,1400/512,reserva1912,
+  techo3000, cero reintentos. No suplantar firma ni extraer claves.
+- Herramienta de preflight: node scripts/verify-colloquium-history.mjs --current,
+  solo lectura, sin proveedor. No publicar texto de cuarentena; sí metadatos acotados.
+- Modelo existente verificado; lanzamiento solo temporal foreground. No servicios
+  permanentes, APIs pagas, descargas, presupuestos históricos nuevos o USB defectuoso.
+- Madurez de los doce: docs/AGENT_MATURITY_20261208.md. GitHub App: diseño en
+  docs/GITHUB_APP_TECHNICAL_ROADMAP.md, sin instalar ni conectar terceros.
+- La operación real se detiene ante la firma humana pendiente. Obtener primero el
+  episodio en cuarentena, contrastar hashes y presentar el plan exacto antes de0006.
+
 ## Orden vigente — COLLOQUIUM-0005, 8 de diciembre de 2026
 
 - Nueva autorización de desarrollo desde main 0fe769dadbaecd7db53f8c3fca6c79e76e1ccd34,

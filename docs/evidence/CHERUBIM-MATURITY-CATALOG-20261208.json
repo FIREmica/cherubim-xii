@@ -1,0 +1,268 @@
+{
+  "agents": [
+    {
+      "id": "CHX-01",
+      "name": "CUSTODIO",
+      "purpose": "Identidad, permisos y control de acceso",
+      "implementation": "contrato",
+      "permissions": [
+        "registro.leer"
+      ],
+      "tools": []
+    },
+    {
+      "id": "CHX-02",
+      "name": "ESCUDO",
+      "purpose": "Detección y contención de amenazas",
+      "implementation": "contrato",
+      "permissions": [
+        "sistema.diagnosticar"
+      ],
+      "tools": [
+        "diagnose-resources"
+      ]
+    },
+    {
+      "id": "CHX-03",
+      "name": "JUSTICIA",
+      "purpose": "Gobernanza, cumplimiento y auditoría",
+      "implementation": "contrato",
+      "permissions": [
+        "evento.leer"
+      ],
+      "tools": [
+        "analyze-documents",
+        "generate-report",
+        "validate-results"
+      ]
+    },
+    {
+      "id": "CHX-04",
+      "name": "FORJADOR",
+      "purpose": "Ingeniería y construcción",
+      "implementation": "contrato",
+      "permissions": [
+        "mision.planificar"
+      ],
+      "tools": [
+        "read-authorized-file",
+        "analyze-source",
+        "process-data",
+        "propose-improvement"
+      ]
+    },
+    {
+      "id": "CHX-05",
+      "name": "EJECUTOR",
+      "purpose": "Operaciones y ejecución de misiones",
+      "implementation": "contrato",
+      "permissions": [
+        "mision.ejecutar"
+      ],
+      "tools": []
+    },
+    {
+      "id": "CHX-06",
+      "name": "SANADOR",
+      "purpose": "Diagnóstico, recuperación y reparación",
+      "implementation": "contrato",
+      "permissions": [
+        "sistema.diagnosticar"
+      ],
+      "tools": [
+        "diagnose-resources"
+      ]
+    },
+    {
+      "id": "CHX-07",
+      "name": "SABIO",
+      "purpose": "Memoria y conocimiento",
+      "implementation": "contrato",
+      "permissions": [
+        "conocimiento.validar"
+      ],
+      "tools": [
+        "read-authorized-file",
+        "search-local-information",
+        "analyze-documents",
+        "generate-report",
+        "query-memory"
+      ]
+    },
+    {
+      "id": "CHX-08",
+      "name": "ARQUITECTO",
+      "purpose": "Planificación y estrategia",
+      "implementation": "contrato",
+      "permissions": [
+        "mision.planificar"
+      ],
+      "tools": []
+    },
+    {
+      "id": "CHX-09",
+      "name": "MENSAJERO",
+      "purpose": "Comunicación y coordinación",
+      "implementation": "contrato",
+      "permissions": [
+        "mensaje.enviar"
+      ],
+      "tools": []
+    },
+    {
+      "id": "CHX-10",
+      "name": "VIGÍA",
+      "purpose": "Observabilidad y detección de anomalías",
+      "implementation": "contrato",
+      "permissions": [
+        "sistema.diagnosticar",
+        "evento.leer"
+      ],
+      "tools": [
+        "diagnose-resources",
+        "process-data"
+      ]
+    },
+    {
+      "id": "CHX-11",
+      "name": "EXPLORADOR",
+      "purpose": "Investigación y descubrimiento",
+      "implementation": "contrato",
+      "permissions": [
+        "registro.leer"
+      ],
+      "tools": [
+        "read-authorized-file",
+        "search-local-information",
+        "analyze-documents",
+        "analyze-source",
+        "query-memory"
+      ]
+    },
+    {
+      "id": "CHX-12",
+      "name": "EVOLUCIÓN",
+      "purpose": "Evaluación y mejora continua",
+      "implementation": "contrato",
+      "permissions": [
+        "evento.leer",
+        "mision.planificar"
+      ],
+      "tools": [
+        "analyze-source",
+        "process-data",
+        "generate-report",
+        "validate-results",
+        "propose-improvement"
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "id": "read-authorized-file",
+      "permission": "file.read.authorized",
+      "agents": [
+        "CHX-04",
+        "CHX-07",
+        "CHX-11"
+      ],
+      "maxInputBytes": 512,
+      "maxOutputBytes": 16384
+    },
+    {
+      "id": "search-local-information",
+      "permission": "local.search.readonly",
+      "agents": [
+        "CHX-07",
+        "CHX-11"
+      ],
+      "maxInputBytes": 1024,
+      "maxOutputBytes": 12288
+    },
+    {
+      "id": "analyze-documents",
+      "permission": "document.analyze.readonly",
+      "agents": [
+        "CHX-03",
+        "CHX-07",
+        "CHX-11"
+      ],
+      "maxInputBytes": 512,
+      "maxOutputBytes": 8192
+    },
+    {
+      "id": "analyze-source",
+      "permission": "source.analyze.readonly",
+      "agents": [
+        "CHX-04",
+        "CHX-11",
+        "CHX-12"
+      ],
+      "maxInputBytes": 512,
+      "maxOutputBytes": 8192
+    },
+    {
+      "id": "diagnose-resources",
+      "permission": "system.diagnose.readonly",
+      "agents": [
+        "CHX-02",
+        "CHX-06",
+        "CHX-10"
+      ],
+      "maxInputBytes": 128,
+      "maxOutputBytes": 2048
+    },
+    {
+      "id": "process-data",
+      "permission": "data.process.bounded",
+      "agents": [
+        "CHX-04",
+        "CHX-10",
+        "CHX-12"
+      ],
+      "maxInputBytes": 4096,
+      "maxOutputBytes": 512
+    },
+    {
+      "id": "generate-report",
+      "permission": "report.write.authorized",
+      "agents": [
+        "CHX-03",
+        "CHX-07",
+        "CHX-12"
+      ],
+      "maxInputBytes": 12288,
+      "maxOutputBytes": 1024
+    },
+    {
+      "id": "query-memory",
+      "permission": "memory.query.collective",
+      "agents": [
+        "CHX-07",
+        "CHX-11"
+      ],
+      "maxInputBytes": 512,
+      "maxOutputBytes": 4096
+    },
+    {
+      "id": "validate-results",
+      "permission": "result.validate.deterministic",
+      "agents": [
+        "CHX-03",
+        "CHX-12"
+      ],
+      "maxInputBytes": 4096,
+      "maxOutputBytes": 2048
+    },
+    {
+      "id": "propose-improvement",
+      "permission": "software.improvement.propose",
+      "agents": [
+        "CHX-04",
+        "CHX-12"
+      ],
+      "maxInputBytes": 4096,
+      "maxOutputBytes": 2048
+    }
+  ]
+}

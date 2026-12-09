@@ -1,3 +1,15 @@
+# Continuidad actual — COLLOQUIUM-0006
+
+[Checkpoint operativo](docs/CONTINUITY_CURRENT.json) ·
+[Preparación y firma pendiente](docs/COLLOQUIUM_0006_CONTINUITY.md) ·
+[Madurez de los doce agentes](docs/AGENT_MATURITY_20261208.md) ·
+[Hoja de ruta App, solo diseño](docs/GITHUB_APP_TECHNICAL_ROADMAP.md).
+Cinco pilotos íntegros:4562 tokens conocidos, reservas0. Falta el registro humano de
+EVOLUCIÓN;0006 no está autorizado ni ejecutado. Conservar S3 congelada, usar el nuevo
+checkpoint operativo y `node scripts/verify-colloquium-history.mjs --current`.
+PR #12 continúa en borrador. Apartados inferiores son antecedentes, no órdenes de
+repetir pilotos consumidos. Sin CHX-010, permisos nuevos o presupuesto histórico libre.
+
 # Estado vigente — COLLOQUIUM-0005 en desarrollo supervisado
 
 [Informe y procedimiento del piloto](docs/COLLOQUIUM_0005.md) ·
