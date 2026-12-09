@@ -6,6 +6,25 @@ The local Base44 export was used only as a source reference. No Base44 SDK, auth
 
 The only target repository is FIREmica/cherubim-xii. This work is isolated on feat/eden-native-integration. main is unchanged.
 
+## Base44 source inventory and disposition
+
+The complete local export is retained at `C:\CHERUBIM-EDEN` for reference. Its business rules were audited by module and entity; the export's framework and platform runtime were not copied.
+
+| Export source | Native disposition |
+|---|---|
+| `src/lib/areas.js` and commercial plan fallback in `commercial-fns.js` | Ported to `src/eden/catalog.ts`; seven areas, four segments, four fallback plans. |
+| `Organization`, `Mission`, `MemoryEntry`, `AuditEvent` entity schemas | Re-expressed as signed organization records/events and the existing CHERUBIM Memory/IntegrityStore contracts. Base44 RLS is not copied. |
+| `DeveloperScan` and `developer-checks.js` | Ported to the bounded native deterministic scanner and signed report registry. The Base44 file URI/storage flow is replaced by local bounded text upload; source bytes are not retained. |
+| `commercial-fns.js` | Organization, mission, quota, approval and lifecycle rules are re-expressed in the native service. Plan mutation/pricing is not enabled; entitlement views derive from signed local state. |
+| `Plan` entity | Fallback limits are retained as signed snapshots. The export did not provide usable monthly price values, so prices and billing remain disabled. |
+| `Product` entity | Schema only; no product records were present in the export. No products or prices are invented. |
+| `EngineContract`, `engine-contracts.js`, `engine.server.js` | Base44 secret-based HTTP adapter is excluded. Native CHERUBIM diagnostics, local queue, signed grants and worker are authoritative. |
+| `AiUsage`, `ai.server.js`, AI parts of `server-fns.js` | Base44 AI gateway and credit accounting are excluded. Organization proposals use deterministic local templates; no model call is made. |
+| `User`, `auth-middleware.js`, `AuthContext`, MFA and OAuth routes | Base44 accounts, cookies, RLS and MFA are not migrated. The existing local supervisor/observer session, CSRF and suspension controls remain the only console access boundary. |
+| React/TanStack routes, UI components, `base44Client.js`, `base44/`, Wrangler config and platform files | Business workflows are re-expressed in the existing CHERUBIM console. No Base44 client, TanStack app shell, deployment config, `.env.local`, secrets or `node_modules` are copied. |
+
+This is a source-code migration, not a Base44 account or hosted-data migration. The local export folder remains an offline reference and is not started as a service.
+
 ## Integrated catalogue
 
 - Seven commercial areas and their guardian associations.
