@@ -1,4 +1,4 @@
-# COLLOQUIUM-0006 — Protocolo de aprendizaje experimental (propuesto)
+# COLLOQUIUM-0006 — Protocolo de aprendizaje experimental
 
 ## Estado de continuidad comprobado
 
@@ -29,7 +29,7 @@ Evidencia: docs/evidence/COLLOQUIUM-0005-OBSERVED.json.
    experimental derivada de la propuesta aprobada, no al contenido bruto
    de cuarentena ni a una supuesta verdad semántica. Firmar un plan nuevo.
 
-## Diseño experimental pendiente de implementación
+## Diseño experimental implementado
 
 Comparación 0005 versus 0006: mantener Qwen 1.5B, artefacto, pregunta exacta,
 fuentes congeladas, esquema sections-v1, temperatura, límites y criterios
@@ -69,8 +69,56 @@ previas y consola móvil/observador. No publicar contenido de cuarentena.
 
 ## Límites de la entrega
 
-Este archivo es un protocolo, no una implementación ni un piloto iniciado.
-La continuación queda condicionada al registro humano pendiente. No
+El motor implementa el protocolo; el piloto real no está iniciado.
+La autorización real queda condicionada al registro humano pendiente. No
 fusionar PR #12, crear otra PR, iniciar CHX-010, descargar modelos, gastar,
 desplegar ni reintentar. El presupuesto histórico indeterminado sigue
 bloqueado. No automatizar el registro de aprendizaje en nombre del usuario.
+
+## Implementación de la variante y operación
+
+Se añadió el ledger independiente chx009t-live-pilot-0006. Reconstruye el plan
+0005 firmado, exige rechazo por coverage-deficiency con recibo conocido y
+verifica la revisión humana, propuesta vinculada al diagnóstico, firma de
+aprendizaje, hash de learningPayload y registro Memory de CHX-12 (episodio
+vigente, no admitido, en cuarentena). El modo simulado no habilita una llamada
+real. No se transmite texto en cuarentena al modelo.
+
+La única modificación del mensaje de sistema es la instrucción fija de
+SANADOR que pide comprobar cuatro campos, escribir una frase diferente de
+8 a 25 palabras por campo, y citar S1 y S2 o S3. Esa extensión es una
+orientación experimental, no un nuevo criterio de aceptación: se conservan
+el esquema y la evaluación estructural de 0005. No se promete veracidad.
+El plan incluye los hashes de la referencia anterior, propuesta, revisión
+y episodio. Revalidación antes de reserva, intento y aceptación; si la
+fuente, firma o memoria deja de satisfacer la puerta, no aceptar el resultado.
+El registro terminado no se reutiliza; se conserva diagnóstico y evidencia
+acotada del nuevo piloto, sin cambiar las pruebas históricas.
+
+El checkpoint de 0005 es fuente S3 congelada bajo firma. Se conserva
+literalmente para esta comparación; este documento y la evidencia de
+validación son el checkpoint de continuidad de 0006. No confundir el
+estado histórico de preparación allí registrado con el resultado observado
+en COLLOQUIUM-0005-OBSERVED.json.
+
+Para iniciar solo bajo supervisión humana, desde C:/CHERUBIM-XII.C, rama
+feat/colloquium-0005-autocorreccion, lanzar:
+
+    node scripts/colloquium-local-runner.mjs --start-0003
+
+Abrir http://127.0.0.1:3187/ y módulo 12. En 0005 pulsar «EVOLUCIÓN:
+registrar en cuarentena». El panel 0006 verifica la puerta antes de
+habilitar «Firmar autorización COLLOQUIUM-0006». Firmar y ejecutar una
+sola vez manualmente; nunca admitir el episodio como hecho verificado
+para esta prueba. El episodio tiene vigencia de una hora y la concesión
+de diez minutos. No reiniciar ledgers ni simular firma si caducan.
+## Validación de desarrollo
+
+180/180 pruebas del motor con PostgreSQL aislado, cero omisiones; 14/14
+focalizadas; 9/9 navegador. Se preservan las pruebas anteriores, se añade
+control de firma, aprendizaje ausente o vencido, alteración del hash,
+plan congelado, llamada única, cuarentena, separación del modo simulado
+y bloqueo visible en módulo 12/observador. El éxito de los mocks no
+demuestra mejora real. Cinco pilotos verificados en lectura: 4562 tokens,
+sin reservas; 0006 sin firma, sin ledger y sin contacto con el modelo.
+Ver docs/evidence/COLLOQUIUM-0006-VALIDATION.json.

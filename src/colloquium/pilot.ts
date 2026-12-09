@@ -8,6 +8,12 @@ import type {Usage} from '../conscience/types.js';
 import type {DocumentStore} from '../persistence/store.js';
 import {diagnose,classifyResponse,verifyDiagnosis,diagnosisSummary,type Diagnosis,type DiagnosticCode} from './diagnostics.js';
 
+import {CorrectionReview} from './correction.js';
+import {Memory} from '../memory/engine.js';
+
+export const LEARNING_ID='COLLOQUIUM-0006';
+export const LEARNING_DOC='chx009t-live-pilot-0006';
+export interface LearningReference {baselineStateHash:string;baselinePlanHash:string;receiptHash:string;baselinePromptHash:string;knownTokens:number;reviewStateHash:string;proposalHash:string;sourceHash:string;memoryRecordHash:string;mode:'simulated'|'real-inference';semanticTruthVerified:false}
 export const PILOT_ID='COLLOQUIUM-0001';
 export const COORDINATED_ID='COLLOQUIUM-0002';
 export const COMPARISON_ID='COLLOQUIUM-0003';
@@ -16,7 +22,7 @@ export const COMPARISON_MODEL_SHA='6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a
 export const STRUCTURED_ID='COLLOQUIUM-0004';
 export const AUTOCORRECTION_ID='COLLOQUIUM-0005';
 export const AUTOCORRECTION_DOC='chx009t-live-pilot-0005';
-type PilotId=typeof PILOT_ID|typeof COORDINATED_ID|typeof COMPARISON_ID|typeof STRUCTURED_ID|typeof AUTOCORRECTION_ID;
+type PilotId=typeof PILOT_ID|typeof COORDINATED_ID|typeof COMPARISON_ID|typeof STRUCTURED_ID|typeof AUTOCORRECTION_ID|typeof LEARNING_ID;
 export const SECTIONS=[['identity','IDENTIDAD','S1'],['capabilities','CAPACIDADES','S3'],['limits','LIMITES','S2'],['nextStep','SIGUIENTE','S3']] as const;
 export interface StructuredReference {stateHash:string;receiptHash:string;promptHash:string;knownTokens:number;sections:number;architect:{agentId:'CHX-08';tasks:{field:string;label:string;sourceId:string}[]}}
 export interface ComparisonReference {stateHash:string;receiptHash:string;promptHash:string;knownTokens:number;sections:number;citations:boolean}
@@ -33,7 +39,7 @@ export const PILOT_ENDPOINT='http://127.0.0.1:11435/';
 const LIMIT=3000, INPUT=1400, OUTPUT=512, RESERVE=INPUT+OUTPUT;
 const BASE_DOC='chx009t-live-pilot',COORD_DOC='chx009t-live-pilot-0002',COMPARE_DOC='chx009t-live-pilot-0003',STRUCTURED_DOC='chx009t-live-pilot-0004';
 export interface PilotSource {id:string;path:string;sha256:string;excerpt:string}
-export interface PilotPlan {question:string;model:string;modelSha256:string;endpoint:string;agentId:'CHX-09';sources:PilotSource[];input:ConversationInput;coordination?:Coordination;comparison?:ComparisonReference;structured?:StructuredReference;autocorrection?:{version:1;participants:readonly string[];priorEvidenceHash:string;previousRejectionCause:null;automaticRetries:0;automaticApplication:false}}
+export interface PilotPlan {question:string;model:string;modelSha256:string;endpoint:string;agentId:'CHX-09';sources:PilotSource[];input:ConversationInput;coordination?:Coordination;comparison?:ComparisonReference;structured?:StructuredReference;autocorrection?:{version:1;participants:readonly string[];priorEvidenceHash:string;previousRejectionCause:null;automaticRetries:0;automaticApplication:false};learningExperiment?:LearningReference}
 export interface PilotGrant {kind:'colloquium-pilot';id:string;conversationId:PilotId;planHash:string;issuedAt:number;expiresAt:number;totalTokens:3000;maxCalls:1;maxInputTokens:1400;maxOutputTokens:512}
 type CallStatus='reserved'|'completed'|'rejected'|'cancelled'|'indeterminate';
 interface PilotCall {requestHash:string;reservedTokens:number;attempted?:boolean;usage:Usage|null;status:CallStatus;reply:{answer:string;evidenceIds:string[]}|null;assessment?:ReturnType<typeof assessReply>;rawStructured?:string;diagnosis?:Diagnosis}
@@ -95,14 +101,15 @@ export function makeAutocorrectionPlan(question:string):PilotPlan{
 }
 export function pilotGrant(plan:PilotPlan,nonce:string,now=Date.now()):PilotGrant{
  if(!/^[A-Za-z0-9-]{1,80}$/.test(nonce))throw new Error('Invalid nonce');
- return {kind:'colloquium-pilot',id:'PILOT-'+nonce,conversationId:plan.autocorrection?AUTOCORRECTION_ID:plan.structured?STRUCTURED_ID:plan.comparison?COMPARISON_ID:plan.coordination?COORDINATED_ID:PILOT_ID,planHash:digest(plan),issuedAt:now,expiresAt:now+600000,totalTokens:LIMIT,maxCalls:1,maxInputTokens:INPUT,maxOutputTokens:OUTPUT};
+ return {kind:'colloquium-pilot',id:'PILOT-'+nonce,conversationId:plan.learningExperiment?LEARNING_ID:plan.autocorrection?AUTOCORRECTION_ID:plan.structured?STRUCTURED_ID:plan.comparison?COMPARISON_ID:plan.coordination?COORDINATED_ID:PILOT_ID,planHash:digest(plan),issuedAt:now,expiresAt:now+600000,totalTokens:LIMIT,maxCalls:1,maxInputTokens:INPUT,maxOutputTokens:OUTPUT};
 }
 function seal(s:PilotState){const{stateHash:_hash,...body}=s;s.stateHash=digest(body);}
 function initial():PilotState{const s:PilotState={schema:'CHX009T-LIVE-PILOT-1',plan:null,grant:null,cancelled:false,suspended:false,calls:{},accounting:{schema:1,entries:[]},stateHash:''};seal(s);return s;}
-function modelFor(id:PilotId){return (id===COMPARISON_ID||id===STRUCTURED_ID||id===AUTOCORRECTION_ID)?COMPARISON_MODEL:PILOT_MODEL;}
+function diagnosticPilot(id:PilotId){return id===AUTOCORRECTION_ID||id===LEARNING_ID;}
+function modelFor(id:PilotId){return (id===COMPARISON_ID||id===STRUCTURED_ID||diagnosticPilot(id))?COMPARISON_MODEL:PILOT_MODEL;}
 function modelShaFor(id:PilotId){return modelFor(id)===COMPARISON_MODEL?COMPARISON_MODEL_SHA:PILOT_MODEL_SHA;}
 function validGrant(g:PilotGrant,plan:PilotPlan,id:PilotId){
- return g.kind==='colloquium-pilot'&&g.conversationId===id&&!!plan.autocorrection===(id===AUTOCORRECTION_ID)&&!!plan.coordination===(id!==PILOT_ID&&id!==AUTOCORRECTION_ID)&&!!plan.comparison===(id===COMPARISON_ID||id===STRUCTURED_ID)&&!!plan.structured===(id===STRUCTURED_ID)&&(id===STRUCTURED_ID||id===AUTOCORRECTION_ID?plan.input.responseShape==='sections-v1':plan.input.responseShape===undefined)&&g.planHash===digest(plan)&&/^PILOT-[A-Za-z0-9-]{1,80}$/.test(g.id)&&g.totalTokens===LIMIT&&g.maxCalls===1&&g.maxInputTokens===INPUT&&g.maxOutputTokens===OUTPUT&&Number.isSafeInteger(g.issuedAt)&&Number.isSafeInteger(g.expiresAt)&&g.expiresAt>g.issuedAt&&g.expiresAt-g.issuedAt<=600000&&plan.model===modelFor(id)&&plan.modelSha256===modelShaFor(id)&&plan.endpoint===PILOT_ENDPOINT&&plan.agentId==='CHX-09'&&plan.input.model===modelFor(id)&&plan.input.maxOutputTokens===OUTPUT;
+ return g.kind==='colloquium-pilot'&&g.conversationId===id&&!!plan.learningExperiment===(id===LEARNING_ID)&&!!plan.autocorrection===diagnosticPilot(id)&&!!plan.coordination===(id!==PILOT_ID&&!diagnosticPilot(id))&&!!plan.comparison===(id===COMPARISON_ID||id===STRUCTURED_ID)&&!!plan.structured===(id===STRUCTURED_ID)&&(id===STRUCTURED_ID||diagnosticPilot(id)?plan.input.responseShape==='sections-v1':plan.input.responseShape===undefined)&&g.planHash===digest(plan)&&/^PILOT-[A-Za-z0-9-]{1,80}$/.test(g.id)&&g.totalTokens===LIMIT&&g.maxCalls===1&&g.maxInputTokens===INPUT&&g.maxOutputTokens===OUTPUT&&Number.isSafeInteger(g.issuedAt)&&Number.isSafeInteger(g.expiresAt)&&g.expiresAt>g.issuedAt&&g.expiresAt-g.issuedAt<=600000&&plan.model===modelFor(id)&&plan.modelSha256===modelShaFor(id)&&plan.endpoint===PILOT_ENDPOINT&&plan.agentId==='CHX-09'&&plan.input.model===modelFor(id)&&plan.input.maxOutputTokens===OUTPUT;
 }
 function parseReply(text:string,ids:readonly string[]){
  if(Buffer.byteLength(text)>8192)throw new Error('Reply too large');
@@ -145,8 +152,8 @@ export class LivePilot{
  private pending:Promise<void>|undefined;
  private cancelRequested=false;
  constructor(private readonly store:DocumentStore,private readonly human:string,private readonly provider:ConversationProvider=new LocalConversationProvider(PILOT_ENDPOINT),private readonly id=BASE_DOC) {
-  if(provider.endpoint!==PILOT_ENDPOINT||![BASE_DOC,COORD_DOC,COMPARE_DOC,STRUCTURED_DOC,AUTOCORRECTION_DOC].includes(id))throw new Error('Pilot endpoint or ledger not allowed');
-  this.conversationId=id===AUTOCORRECTION_DOC?AUTOCORRECTION_ID:id===STRUCTURED_DOC?STRUCTURED_ID:id===COMPARE_DOC?COMPARISON_ID:id===COORD_DOC?COORDINATED_ID:PILOT_ID;
+  if(provider.endpoint!==PILOT_ENDPOINT||![BASE_DOC,COORD_DOC,COMPARE_DOC,STRUCTURED_DOC,AUTOCORRECTION_DOC,LEARNING_DOC].includes(id))throw new Error('Pilot endpoint or ledger not allowed');
+  this.conversationId=id===LEARNING_DOC?LEARNING_ID:id===AUTOCORRECTION_DOC?AUTOCORRECTION_ID:id===STRUCTURED_DOC?STRUCTURED_ID:id===COMPARE_DOC?COMPARISON_ID:id===COORD_DOC?COORDINATED_ID:PILOT_ID;
   this.callId=this.conversationId+'-CALL-1';
  }
  private verify(s:PilotState){
@@ -154,7 +161,7 @@ export class LivePilot{
    const{stateHash,...body}=s;if(s.schema!=='CHX009T-LIVE-PILOT-1'||stateHash!==digest(body)||!s.accounting||!verifyAccounting(s)||Object.keys(s.calls).some(k=>k!==this.callId))return false;
    if(!!s.plan!==!!s.grant)return false;
    if(s.grant&&s.plan){verifySigned(s.grant,this.human);if(!validGrant(s.grant.payload,s.plan,this.conversationId))return false;}
-   if(s.preflightDiagnosis&&(this.conversationId!==AUTOCORRECTION_ID||!verifyDiagnosis(s.preflightDiagnosis)))return false;
+   if(s.preflightDiagnosis&&(!diagnosticPilot(this.conversationId)||!verifyDiagnosis(s.preflightDiagnosis)))return false;
    const c=s.calls[this.callId];if(!c)return s.accounting.entries.length===0;
    if(!s.plan||c.requestHash!==digest(s.plan)||c.reservedTokens!==RESERVE||!['reserved','completed','rejected','cancelled','indeterminate'].includes(c.status))return false;
    if(c.status==='completed'){if(!c.reply||!c.usage||!c.attempted||c.usage.inputTokens<=0||c.usage.inputTokens>INPUT||c.usage.outputTokens<=0||c.usage.outputTokens>OUTPUT)return false;parseReply(JSON.stringify(c.reply),s.plan.input.evidenceIds);}
@@ -162,10 +169,10 @@ export class LivePilot{
    if(this.conversationId!==PILOT_ID&&c.status==='completed'){
     if(!c.assessment||digest(c.assessment)!==digest(assessReply(c.reply)))return false;
    }else if(c.assessment!==undefined)return false;
-   if((this.conversationId===STRUCTURED_ID||this.conversationId===AUTOCORRECTION_ID)&&c.status==='completed'){
+   if((this.conversationId===STRUCTURED_ID||diagnosticPilot(this.conversationId))&&c.status==='completed'){
     if(!c.rawStructured||digest(parseStructuredReply(c.rawStructured,s.plan.input.evidenceIds))!==digest(c.reply))return false;
    }else if(c.rawStructured!==undefined)return false;
-   if(c.diagnosis&&(this.conversationId!==AUTOCORRECTION_ID||!verifyDiagnosis(c.diagnosis)))return false;
+   if(c.diagnosis&&(!diagnosticPilot(this.conversationId)||!verifyDiagnosis(c.diagnosis)))return false;
    if(c.status==='reserved'&&c.usage!==null)return false;
    if(c.status==='indeterminate'&&c.usage!==null)return false;
    return true;
@@ -213,12 +220,35 @@ export class LivePilot{
   ]};
   return plan;
  }
+ async prepareLearning():Promise<PilotPlan>{
+  if(this.conversationId!==LEARNING_ID)throw new Error('Not learning pilot');
+  const previous=new LivePilot(this.store,this.human,this.provider,AUTOCORRECTION_DOC);
+  const s=await previous.read(),c=s.calls[previous.callId],last=s.accounting.entries.at(-1),d=c?.diagnosis;
+  if(!s.plan?.autocorrection||!c?.attempted||c.status!=='rejected'||!c.usage||last?.kind!=='receipt'||!d||d.codes.join(',')!=='coverage-deficiency')throw new Error('Coverage rejection baseline required');
+  if(d.mode!==(this.provider instanceof LocalConversationProvider?'real-inference':'simulated'))throw new Error('Baseline mode mismatch');
+  await previous.checkPlan(s.plan);
+  const review=new CorrectionReview(this.store,this.human),r=await review.view();
+  if(!r||r.diagnosis.digest!==d.digest||r.decision?.payload.kind!=='review'||r.decision.payload.decision!=='approved-for-future-evaluation'||r.decision.payload.proposalHash!==r.proposalHash||!r.commands.some(x=>digest(x)===digest(r.decision))||!r.learning)throw new Error('Signed learning required');
+  const sourceHash=digest(await review.learningPayload());
+  if(r.learning.sourceHash!==sourceHash||r.learning.recordId!=='COLLOQUIUM-0005-LEARNING'||!r.commands.some(x=>x.payload.kind==='learning'&&x.payload.sourceHash===sourceHash&&x.payload.recordId===r.learning!.recordId))throw new Error('Learning signature mismatch');
+  const memory=await new Memory(this.store,'console-memory',this.human).snapshot(),record=memory.records.find(x=>x.id===r.learning!.recordId);
+  if(!record||record.status!=='quarantine'||record.admission!==null||record.confidence!=='untrusted'||record.owner!=='CHX-12'||record.scope!=='episode'||record.missionId!==AUTOCORRECTION_ID||record.source.id!==AUTOCORRECTION_ID||record.source.digest!==sourceHash||record.expiresAt<=Date.now()||!['CHX-12','CHX-06','CHX-03'].every(x=>record.readers.includes(x)))throw new Error('Quarantined learning missing, altered or expired');
+  const plan=structuredClone(s.plan),knownTokens=c.usage.inputTokens+c.usage.outputTokens;
+  if(knownTokens<=0)throw new Error('Unknown baseline usage');
+  plan.learningExperiment={baselineStateHash:s.stateHash,baselinePlanHash:digest(s.plan),receiptHash:last.hash,baselinePromptHash:digest(s.plan.input.messages),knownTokens,reviewStateHash:r.stateHash,proposalHash:r.proposalHash,sourceHash,memoryRecordHash:digest(record),mode:d.mode,semanticTruthVerified:false};
+  // One intervention only: fixed instruction implementing the approved coverage remedy.
+  // No quarantined model text or untrusted memory content enters the model.
+  plan.input={...plan.input,messages:plan.input.messages.map(m=>m.role==='system'?{...m,content:m.content+' SANADOR: antes de finalizar, comprueba identity, capabilities, limits y nextStep. Cada valor debe contener una frase diferente de 8 a 25 palabras, sin repetir etiquetas; incluye evidenceIds con S1 y S2 o S3. No omitas ningún campo.'}:m)};
+  return plan;
+ }
+ async learningReady(){if(this.conversationId!==LEARNING_ID)return false;try{await this.prepareLearning();return true;}catch{return false;}}
  private async checkPlan(plan:PilotPlan){
-  const expected=this.conversationId===AUTOCORRECTION_ID?makeAutocorrectionPlan(plan.question):this.conversationId===STRUCTURED_ID?await this.prepareStructured():this.conversationId===COMPARISON_ID?await this.prepareComparison():makePilotPlan(plan.question,plan.coordination?.baseline);
+  const expected=this.conversationId===LEARNING_ID?await this.prepareLearning():this.conversationId===AUTOCORRECTION_ID?makeAutocorrectionPlan(plan.question):this.conversationId===STRUCTURED_ID?await this.prepareStructured():this.conversationId===COMPARISON_ID?await this.prepareComparison():makePilotPlan(plan.question,plan.coordination?.baseline);
   if(digest(expected)!==digest(plan))throw new Error('Invalid or stale plan');
  }
  private checkStaticPlan(plan:PilotPlan){
   // Comparison is reconstructed before reserve, attempt and receipt.
+  if(this.conversationId===LEARNING_ID){for(const source of plan.sources)if(hashBytes(readFileSync(source.path))!==source.sha256)throw new Error('Source changed');return;}
   if(this.conversationId===AUTOCORRECTION_ID){if(digest(makeAutocorrectionPlan(plan.question))!==digest(plan))throw new Error('Source changed');return;}
   if(this.conversationId!==COMPARISON_ID&&this.conversationId!==STRUCTURED_ID&&digest(makePilotPlan(plan.question,plan.coordination?.baseline))!==digest(plan))throw new Error('Source changed');
  }
@@ -227,7 +257,7 @@ export class LivePilot{
  }
  async view(){
   const s=await this.read(),c=s.calls[this.callId],interrupted=c?.status==='reserved'&&!this.pending;
-  return{conversationId:this.conversationId,coordination:s.plan?.coordination??null,comparison:s.plan?.comparison??null,structured:s.plan?.structured??null,quality:this.conversationId!==PILOT_ID?c?.assessment??assessReply(null):null,model:modelFor(this.conversationId),modelSha256:modelShaFor(this.conversationId),endpoint:PILOT_ENDPOINT,limit:LIMIT,maxCalls:1,maxInput:INPUT,maxOutput:OUTPUT,grant:s.grant?.payload??null,question:s.plan?.question??null,sources:s.plan?.sources.map(({id,path,sha256})=>({id,path,sha256}))??[],runtimeConfigured:this.provider instanceof LocalConversationProvider&&this.provider.supports(modelFor(this.conversationId)),status:interrupted?'recovery-required':c?.status??(s.cancelled?'cancelled':s.grant?s.grant.payload.expiresAt<=Date.now()?'expired':'authorized':'not-authorized'),suspended:s.suspended,knownTokens:c?.usage?c.usage.inputTokens+c.usage.outputTokens:0,heldTokens:c&&!c.usage?c.reservedTokens:0,usageUnknown:!!c&&!c.usage&&(interrupted||c.status!=='reserved'),attempted:!!c?.attempted,reply:c?.reply??null,accounting:s.accounting.entries,autocorrection:s.plan?.autocorrection??null,diagnosis:(c?.diagnosis??s.preflightDiagnosis)?diagnosisSummary((c?.diagnosis??s.preflightDiagnosis)!):null};
+  return{conversationId:this.conversationId,coordination:s.plan?.coordination??null,comparison:s.plan?.comparison??null,structured:s.plan?.structured??null,quality:this.conversationId!==PILOT_ID?c?.assessment??assessReply(null):null,model:modelFor(this.conversationId),modelSha256:modelShaFor(this.conversationId),endpoint:PILOT_ENDPOINT,limit:LIMIT,maxCalls:1,maxInput:INPUT,maxOutput:OUTPUT,grant:s.grant?.payload??null,question:s.plan?.question??null,sources:s.plan?.sources.map(({id,path,sha256})=>({id,path,sha256}))??[],runtimeConfigured:this.provider instanceof LocalConversationProvider&&this.provider.supports(modelFor(this.conversationId)),status:interrupted?'recovery-required':c?.status??(s.cancelled?'cancelled':s.grant?s.grant.payload.expiresAt<=Date.now()?'expired':'authorized':'not-authorized'),suspended:s.suspended,knownTokens:c?.usage?c.usage.inputTokens+c.usage.outputTokens:0,heldTokens:c&&!c.usage?c.reservedTokens:0,usageUnknown:!!c&&!c.usage&&(interrupted||c.status!=='reserved'),attempted:!!c?.attempted,reply:c?.reply??null,accounting:s.accounting.entries,autocorrection:s.plan?.autocorrection??null,learningExperiment:s.plan?.learningExperiment??null,diagnosis:(c?.diagnosis??s.preflightDiagnosis)?diagnosisSummary((c?.diagnosis??s.preflightDiagnosis)!):null};
  }
  async diagnosis(){const s=await this.read();return s.calls[this.callId]?.diagnosis??s.preflightDiagnosis??null;}
  async inspectQuarantine(command:Signed<{kind:'inspect-quarantine';diagnosisHash:string}>){verifySigned(command,this.human);const d=await this.diagnosis();if(command.payload.kind!=='inspect-quarantine'||!d||d.digest!==command.payload.diagnosisHash)throw new Error('Inspección no autorizada');return d.quarantine;}
@@ -241,7 +271,7 @@ export class LivePilot{
   const task=this.execute();this.pending=task;try{await task;}finally{this.pending=undefined;}
  }
  private async execute(){
-  if(this.conversationId!==PILOT_ID){const state=await this.read();if(!state.plan)throw new Error('Pilot not authorized');try{await this.checkPlan(state.plan);await this.checkBaseline(state.plan);}catch(error){if(this.conversationId===AUTOCORRECTION_ID)await this.change(s=>{s.preflightDiagnosis=diagnose(['source-plan-altered'],null,this.provider instanceof LocalConversationProvider?'real-inference':'simulated',null);});throw error;}}
+  if(this.conversationId!==PILOT_ID){const state=await this.read();if(!state.plan||this.conversationId===LEARNING_ID&&Object.keys(state.calls).length)throw new Error('Pilot not authorized');try{await this.checkPlan(state.plan);await this.checkBaseline(state.plan);}catch(error){if(diagnosticPilot(this.conversationId))await this.change(s=>{s.preflightDiagnosis=diagnose(['source-plan-altered'],null,this.provider instanceof LocalConversationProvider?'real-inference':'simulated',null);});throw error;}}
   const plan=await this.change(s=>{
    if(!s.plan||!s.grant||s.cancelled||s.suspended||s.grant.payload.expiresAt<=Date.now()||Object.keys(s.calls).length)throw new Error('Pilot not authorized or source changed');
    this.checkStaticPlan(s.plan);s.calls[this.callId]={requestHash:digest(s.plan),reservedTokens:RESERVE,usage:null,status:'reserved',reply:null};account(s,'reservation',this.callId,'durable-before-contact');return structuredClone(s.plan);
@@ -262,7 +292,7 @@ export class LivePilot{
   let stillValid=true;try{await this.checkPlan(plan);}catch{stillValid=false;}
   await this.change(s=>{
    const c=s.calls[this.callId]!;if(c.status!=='reserved')return;
-   const capture=(codes:DiagnosticCode[])=>{if(this.conversationId===AUTOCORRECTION_ID)c.diagnosis=diagnose(codes,response?.text??null,this.provider instanceof LocalConversationProvider?'real-inference':'simulated',c.usage);};
+   const capture=(codes:DiagnosticCode[])=>{if(diagnosticPilot(this.conversationId))c.diagnosis=diagnose(codes,response?.text??null,this.provider instanceof LocalConversationProvider?'real-inference':'simulated',c.usage);};
    if(!response||![response.inputTokens,response.outputTokens].every(n=>Number.isSafeInteger(n)&&n>0)){
     if(!c.attempted){c.status='cancelled';c.usage={inputTokens:0,outputTokens:0};account(s,'error',this.callId,'proven-not-started',c.usage);}
     else{c.status='indeterminate';s.suspended=true;account(s,timedOut?'timeout':controller.signal.aborted?'interruption':'error',this.callId,'usage-unknown');}
@@ -271,7 +301,7 @@ export class LivePilot{
    c.usage={inputTokens:response.inputTokens,outputTokens:response.outputTokens};account(s,'receipt',this.callId,'provider-receipt',c.usage);
    if(this.cancelRequested||controller.signal.aborted||s.cancelled||s.suspended||!s.grant||s.grant.payload.expiresAt<=Date.now()){c.status='cancelled';capture(['interruption']);return;}
    if(response.model!==modelFor(this.conversationId)||response.inputTokens!==count||response.inputTokens>INPUT||response.outputTokens>OUTPUT||response.inputTokens+response.outputTokens>LIMIT||response.finishReason!=='stop'){c.status='rejected';s.suspended=true;capture([response.finishReason!=='stop'?'coverage-deficiency':'accounting-inconsistency']);return;}
-   try{if(!stillValid)throw new Error('Source changed');this.checkStaticPlan(plan);const reply=this.conversationId===STRUCTURED_ID||this.conversationId===AUTOCORRECTION_ID?parseStructuredReply(response.text,plan.input.evidenceIds):parseReply(response.text,plan.input.evidenceIds);c.reply=reply;if(this.conversationId===STRUCTURED_ID||this.conversationId===AUTOCORRECTION_ID)c.rawStructured=response.text;if(this.conversationId!==PILOT_ID)c.assessment=assessReply(reply);c.status='completed';capture(classifyResponse(response.text,plan.input.evidenceIds));}catch{c.status='rejected';capture(!stillValid?['source-plan-altered']:classifyResponse(response.text,plan.input.evidenceIds));}
+   try{if(!stillValid)throw new Error('Source changed');this.checkStaticPlan(plan);const reply=this.conversationId===STRUCTURED_ID||diagnosticPilot(this.conversationId)?parseStructuredReply(response.text,plan.input.evidenceIds):parseReply(response.text,plan.input.evidenceIds);c.reply=reply;if(this.conversationId===STRUCTURED_ID||diagnosticPilot(this.conversationId))c.rawStructured=response.text;if(this.conversationId!==PILOT_ID)c.assessment=assessReply(reply);c.status='completed';capture(classifyResponse(response.text,plan.input.evidenceIds));}catch{c.status='rejected';capture(!stillValid?['source-plan-altered']:classifyResponse(response.text,plan.input.evidenceIds));}
   });
  }
  async cancel(suspend=false){
@@ -285,7 +315,7 @@ export class LivePilot{
   if(this.pending||this.controller)this.cancelRequested=true;
   this.controller?.abort();
   const current=await this.read(),existing=current.calls[this.callId];if(existing&&existing.status!=='reserved')return;
-  await this.change(s=>{const c=s.calls[this.callId];if(c?.status==='reserved'){c.status='indeterminate';s.cancelled=true;s.suspended=true;account(s,'interruption',this.callId,'human-recovery-usage-unknown');if(this.conversationId===AUTOCORRECTION_ID)c.diagnosis=diagnose(['interruption'],null,this.provider instanceof LocalConversationProvider?'real-inference':'simulated',null);}else if(!s.grant)s.suspended=false;});
+  await this.change(s=>{const c=s.calls[this.callId];if(c?.status==='reserved'){c.status='indeterminate';s.cancelled=true;s.suspended=true;account(s,'interruption',this.callId,'human-recovery-usage-unknown');if(diagnosticPilot(this.conversationId))c.diagnosis=diagnose(['interruption'],null,this.provider instanceof LocalConversationProvider?'real-inference':'simulated',null);}else if(!s.grant)s.suspended=false;});
   this.controller?.abort();
  }
  async close(){if(this.pending){await this.cancel(true);await this.pending.catch(()=>undefined);}}

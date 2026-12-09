@@ -1,0 +1,57 @@
+{
+  "schema": "COLLOQUIUM-0006-VALIDATION-1",
+  "base": "c06f7219f9d6c1bd5d865610ed4cf47aa3d83c9e",
+  "tests": {
+    "enginePassed": 180,
+    "engineSkipped": 0,
+    "engineFailed": 0,
+    "focusedPassed": 14,
+    "browserPassed": 9,
+    "postgresStopped": true,
+    "browserStopped": true
+  },
+  "history": [
+    {
+      "id": "chx009t-live-pilot",
+      "stateHash": "07394d4c39ae56e07158d829cb13f5d744833f9aa48280754632ac864570df18",
+      "knownTokens": 962
+    },
+    {
+      "id": "chx009t-live-pilot-0002",
+      "stateHash": "2205ad960313f913af82b68e6d3b6852ba8ef9ca45a230a58acad9a38499269f",
+      "knownTokens": 767
+    },
+    {
+      "id": "chx009t-live-pilot-0003",
+      "stateHash": "d79fff97bfe7c3500932e6e28d3b1dd1eed6a424546189ddb8d27213de0225e6",
+      "knownTokens": 779
+    },
+    {
+      "id": "chx009t-live-pilot-0004",
+      "stateHash": "3637a9d4ef72418b8289675f6b1030579a85e6743fe8b7f3331cd81a2f966d99",
+      "knownTokens": 1001
+    },
+    {
+      "id": "chx009t-live-pilot-0005",
+      "stateHash": "d318827b871fe07267a095add72fdf502f2d74416c22efc926e67516d8736945",
+      "knownTokens": 1053
+    }
+  ],
+  "knownTokens": 4562,
+  "heldTokens": 0,
+  "realLearningPending": true,
+  "pilot6Ready": false,
+  "pilot6Status": "not-authorized",
+  "realCallsAdded": 0,
+  "realTokensAdded": 0,
+  "semanticTruthVerified": false,
+  "intervention": "system message coverage instruction only",
+  "budget": {
+    "maxCalls": 1,
+    "input": 1400,
+    "output": 512,
+    "reserve": 1912,
+    "ceiling": 3000
+  },
+  "notes": "Local read-only observation; no provider contact or private quarantine export. Simulated success is not evidence of real improvement."
+}
