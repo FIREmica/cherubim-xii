@@ -1,7 +1,7 @@
 {
   "schema": "CHERUBIM-CURRENT-CONTINUITY-1",
   "date": "2026-12-08",
-  "phase": "COLLOQUIUM-0007 listo para nueva firma; inspección0006 verificada y revisión técnica completada",
+  "phase": "COLLOQUIUM-0007: intento único consumido, rechazado; referencia determinista conservada",
   "repository": "FIREmica/cherubim-xii",
   "branch": "feat/colloquium-0005-autocorreccion",
   "pullRequest": "https://github.com/FIREmica/cherubim-xii/pull/12",
@@ -20,7 +20,9 @@
     "pilot0005": "rejected coverage-deficiency",
     "pilot0004Cause": null,
     "sixPilotsKnownTokens": 5604,
-    "sixPilots": 6
+    "sixPilots": 6,
+    "sevenPilots": 7,
+    "sevenPilotsKnownTokens": 6162
   },
   "learning": {
     "recorded": true,
@@ -84,21 +86,18 @@
   },
   "maturity": "docs/AGENT_MATURITY_20261208.md",
   "commercialRoadmap": "docs/GITHUB_APP_TECHNICAL_ROADMAP.md",
-  "report": "docs/COLLOQUIUM_0007.md",
+  "report": "docs/COLLOQUIUM_0007_RESULT.md",
   "runtime": {
-    "mode": "temporal foreground, Qwen1.5B y consola; pendiente firma0007",
-    "modelLoaded": true,
+    "mode": "detenido tras recibo terminal",
+    "modelLoaded": false,
+    "modelApiListening": false,
     "permanentService": false,
-    "sessionReceipt": ".git/colloquium-0007-session.json",
-    "minimumAvailableRamMiB": 2100,
-    "observedAvailableRamBeforeLaunchMiB": 2627,
-    "modelApiListening": true,
-    "startupGuardPassed": true
+    "sessionReceipt": ".git/colloquium-0007-session.json"
   },
   "next": [
-    "Supervisor inicia sesión nuevamente y firma únicamente concesión0007 del plan850318e1…9a4d227",
-    "Verificar firma, plan exacto, vigencia y ausencia de intento previo antes de facilitar una única ejecución supervisada",
-    "Comparar referencia determinista y candidato real sin reintentos ni declaración de superioridad"
+    "Conservar concesión0007 consumida; no reintentar",
+    "Si el supervisor requiere semántica de salida rechazada, facilitar inspección firmada0007 sin modelo",
+    "Priorizar referencia determinista para esta pregunta; propuesta separada de restricciones de esquema, sin cambiar experimento ni ejecutar nuevo piloto"
   ],
   "limits": {
     "merge": false,
@@ -118,7 +117,7 @@
   ],
   "developmentBase": "32c8e2b5b5cd08c340ba8e1d2cb002333c991476",
   "pilot0007": {
-    "status": "not-authorized",
+    "status": "rejected",
     "grant": null,
     "planHash": "850318e1a78322a42cb5f715081cec85b8c2aa3021638d59655be3b0c9a4d227",
     "promptHash": "df1223b96bf1214089206889f1fdecec1a357692376f2384065e8f1feee5cb54",
@@ -127,10 +126,21 @@
     "output": 512,
     "reserveWhenAuthorized": 1912,
     "ceiling": 3000,
-    "newCalls": 0,
-    "newTokens": 0,
+    "newCalls": 1,
+    "newTokens": 558,
     "reservation": 0,
     "automaticRetries": 0,
-    "deterministicReferencePassed": true
+    "deterministicReferencePassed": true,
+    "grantConsumed": true,
+    "knownTokens": 558,
+    "usage": {
+      "inputTokens": 540,
+      "outputTokens": 18
+    },
+    "stateHash": "ddf354932945423d547ee619ed68a6e94eb18c0c5cf03d8517e7cce7c8c0ead8",
+    "receiptHash": "69f806c13ab15448b8c29faae276a897e9f5322cc95bf86ddba96514af0b917f",
+    "diagnosisHash": "77400dc9a61eab4e48f6d5a833f1897ad20e07d8e84448f91b791944b03bf7fd",
+    "structuralError": "Invalid section: nextStep",
+    "generatedSemanticReviewPending": true
   }
 }

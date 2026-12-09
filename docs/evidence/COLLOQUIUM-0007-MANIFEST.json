@@ -29,7 +29,7 @@
     },
     {
       "path": "scripts/verify-colloquium-history.mjs",
-      "sha256": "a4f71ee49b49739ae6a29e62bab741c2c8de73a154f84bbc70f5c660eac8d1e4",
+      "sha256": "1bf9679488ed813654e315231cb8ca312a40771480b8c6c1909ace0f7761bb74",
       "hashMode": "utf8-lf"
     },
     {
@@ -81,6 +81,16 @@
       "path": "docs/evidence/COLLOQUIUM-0007-READY.json",
       "hashMode": "utf8-lf",
       "sha256": "851222c09d7f87ad1830e5464699fd38872c7030cc433dc72c775c58e57722dd"
+    },
+    {
+      "path": "docs/evidence/COLLOQUIUM-0007-OBSERVED.json",
+      "hashMode": "utf8-lf",
+      "sha256": "ea035ddb22df39b229178d68cbfa4163162e0d33365c3ef7f825b6115a5629f5"
+    },
+    {
+      "path": "docs/COLLOQUIUM_0007_RESULT.md",
+      "hashMode": "utf8-lf",
+      "sha256": "53c2ed1b380eb4c89e5d20fbd26675d1ae264f7ced5a43727e65c041c88588c3"
     }
   ],
   "signed": false,

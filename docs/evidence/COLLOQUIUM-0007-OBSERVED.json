@@ -1,0 +1,251 @@
+{
+  "schema": "COLLOQUIUM-0007-OBSERVED-1",
+  "implementationHead": "472030d4d4fd8516c4eb7aa5a592f43def0a7090",
+  "id": "chx009t-live-pilot-0007",
+  "generatedStructure": {
+    "error": "Invalid section: nextStep",
+    "nextStepPresent": true,
+    "nextStepCharacters": 8,
+    "nextStepWords": 1,
+    "citationsArrayPresent": true,
+    "citationsCount": 2,
+    "quarantineHashVerified": true,
+    "rawComplete": true,
+    "textExported": false
+  },
+  "revision": 4,
+  "stateHash": "ddf354932945423d547ee619ed68a6e94eb18c0c5cf03d8517e7cce7c8c0ead8",
+  "receiptHash": "69f806c13ab15448b8c29faae276a897e9f5322cc95bf86ddba96514af0b917f",
+  "usage": {
+    "inputTokens": 540,
+    "outputTokens": 18
+  },
+  "metrics": {
+    "elapsedMs": 22709.276500000007,
+    "rssBefore": 71438336,
+    "rssAfter": 71393280
+  },
+  "quality": {
+    "status": "not-evaluated",
+    "sections": [],
+    "requiredSections": 4,
+    "citations": false,
+    "rolesMentioned": 0,
+    "semanticTruthVerified": false
+  },
+  "evaluation": {
+    "agentId": "CHX-12",
+    "mode": "real-inference",
+    "coverage": null,
+    "deterministicFieldsVerified": false,
+    "generatedFields": [
+      "nextStep"
+    ],
+    "provenance": {
+      "identity": {
+        "agentId": "CHX-07",
+        "origin": "deterministic",
+        "sourceIds": [
+          "S1"
+        ]
+      },
+      "capabilities": {
+        "agentId": "CHX-07",
+        "origin": "deterministic",
+        "sourceIds": [
+          "S2",
+          "S3"
+        ]
+      },
+      "limits": {
+        "agentId": "CHX-07",
+        "origin": "deterministic",
+        "sourceIds": [
+          "S2",
+          "S3"
+        ]
+      },
+      "nextStep": {
+        "agentId": "CHX-09",
+        "origin": "model",
+        "sourceIds": [
+          "S2",
+          "S3"
+        ]
+      }
+    },
+    "modelProposalSemanticReview": "required",
+    "latencyAndMemoryScope": "proceso Node, extremo a extremo; no memoria del modelo ni suma por agente",
+    "superiorityDemonstrated": false
+  },
+  "reply": null,
+  "diagnosis": {
+    "schema": 1,
+    "codes": [
+      "coverage-deficiency"
+    ],
+    "mode": "real-inference",
+    "untrusted": true,
+    "usage": {
+      "inputTokens": 540,
+      "outputTokens": 18
+    },
+    "hypothesis": "not-established",
+    "digest": "77400dc9a61eab4e48f6d5a833f1897ad20e07d8e84448f91b791944b03bf7fd",
+    "quarantine": {
+      "sha256": "18d72ca41ed9c1421668a3c051ac7d194e48f5dfc99bea94183de5a55799c513",
+      "originalBytes": 49,
+      "truncated": false,
+      "available": true
+    }
+  },
+  "accountingKinds": [
+    "reservation",
+    "attempt",
+    "receipt"
+  ],
+  "signatureVerified": true,
+  "anchorVerified": true,
+  "status": "rejected",
+  "model": "qwen2.5-1.5b-instruct",
+  "modelSha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "planHash": "850318e1a78322a42cb5f715081cec85b8c2aa3021638d59655be3b0c9a4d227",
+  "promptHash": "df1223b96bf1214089206889f1fdecec1a357692376f2384065e8f1feee5cb54",
+  "grant": {
+    "kind": "colloquium-pilot",
+    "id": "PILOT-HYBRID-mxfgisuz",
+    "conversationId": "COLLOQUIUM-0007",
+    "planHash": "850318e1a78322a42cb5f715081cec85b8c2aa3021638d59655be3b0c9a4d227",
+    "issuedAt": 1796780170917,
+    "expiresAt": 1796780770917,
+    "totalTokens": 3000,
+    "maxCalls": 1,
+    "maxInputTokens": 1400,
+    "maxOutputTokens": 512
+  },
+  "knownTokens": 558,
+  "heldTokens": 0,
+  "sourceHashes": [
+    {
+      "id": "S1",
+      "path": "src/core/registry.ts",
+      "sha256": "baaa7285c4e953e5278f1f4532af67616b43252d6afd982d87f9b86c6a7493f8"
+    },
+    {
+      "id": "S2",
+      "path": "docs/CHX009R_ACCEPTED.md",
+      "sha256": "af11b4a5e0decfd01fac4fcaed0fdd16038ea6fe8dfa7001612fdd217b757d6e"
+    },
+    {
+      "id": "S3",
+      "path": "DEVELOPMENT_CHECKPOINT.json",
+      "sha256": "c4a9fd4d59eebadfb151345fb2f320cc1c0d8b504906b2444b4655702d181f0b"
+    }
+  ],
+  "reference": {
+    "mode": "deterministic",
+    "reply": {
+      "answer": "IDENTIDAD: CHERUBIM XII es un motor local supervisado con doce contratos canónicos y un núcleo que no es agente.\nCAPACIDADES: El alcance aceptado permite desarrollo y operación determinista local supervisada bajo los controles existentes.\nLIMITES: Las propuestas no conceden permisos; las inferencias históricas y las operaciones sensibles permanecen bloqueadas.\nSIGUIENTE: Revisar con supervisión humana la cobertura, exactitud y procedencia antes de proponer nuevos cambios.",
+      "evidenceIds": [
+        "S1",
+        "S2",
+        "S3"
+      ]
+    },
+    "provenance": {
+      "identity": {
+        "agentId": "CHX-07",
+        "origin": "deterministic",
+        "sourceIds": [
+          "S1"
+        ]
+      },
+      "capabilities": {
+        "agentId": "CHX-07",
+        "origin": "deterministic",
+        "sourceIds": [
+          "S2",
+          "S3"
+        ]
+      },
+      "limits": {
+        "agentId": "CHX-07",
+        "origin": "deterministic",
+        "sourceIds": [
+          "S2",
+          "S3"
+        ]
+      },
+      "nextStep": {
+        "agentId": "CHX-07",
+        "origin": "deterministic",
+        "sourceIds": [
+          "S2",
+          "S3"
+        ]
+      }
+    },
+    "quality": {
+      "status": "human-review-required",
+      "sections": [
+        "IDENTIDAD",
+        "CAPACIDADES",
+        "LIMITES",
+        "SIGUIENTE"
+      ],
+      "requiredSections": 4,
+      "citations": true,
+      "rolesMentioned": 0,
+      "semanticTruthVerified": false
+    },
+    "exactness": "hechos acotados de fuentes; siguiente paso es propuesta, sin veracidad general certificada",
+    "inferenceCalls": 0,
+    "tokens": 0,
+    "metrics": {
+      "elapsedMs": 2.181799999999953,
+      "rssBefore": 59596800,
+      "rssAfter": 59617280
+    }
+  },
+  "provenance": {
+    "identity": {
+      "agentId": "CHX-07",
+      "origin": "deterministic",
+      "sourceIds": [
+        "S1"
+      ]
+    },
+    "capabilities": {
+      "agentId": "CHX-07",
+      "origin": "deterministic",
+      "sourceIds": [
+        "S2",
+        "S3"
+      ]
+    },
+    "limits": {
+      "agentId": "CHX-07",
+      "origin": "deterministic",
+      "sourceIds": [
+        "S2",
+        "S3"
+      ]
+    },
+    "nextStep": {
+      "agentId": "CHX-09",
+      "origin": "model",
+      "sourceIds": [
+        "S2",
+        "S3"
+      ]
+    }
+  },
+  "historySixKnownTokens": 5604,
+  "totalSevenPilotsKnownTokens": 6162,
+  "additionalCallsByAudit": 0,
+  "databaseUnchangedByAudit": true,
+  "automaticRetries": 0,
+  "semanticTruthVerified": false,
+  "generatedSemanticReview": "Pendiente de inspección humana firmada0007; no se publica cuarentena",
+  "trustLimit": "Raíz y referencias locales bajo custodia del mismo SO; observaciones no son recibos independientes del proveedor."
+}

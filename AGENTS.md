@@ -3,7 +3,8 @@
 ## Continuidad vigente — COLLOQUIUM-0007
 
 - Orden humana: implementar inteligencia híbrida supervisada desde32c8e2b5b5cd08c340ba8e1d2cb002333c991476 en la misma rama/PR #12; sin fusión ni CHX-010.
-- Seis pilotos consumidos:5604 tokens conocidos, reservas0.0006 rechazado; no repetir. Inspección humana firmada de su cuarentena verificada; revisión técnica completada, sin aceptación semántica humana.
+- Seis pilotos previos consumidos:5604 tokens conocidos, reservas0.0006 rechazado; no repetir. Inspección humana firmada de su cuarentena verificada; revisión técnica completada, sin aceptación semántica humana.
+- Resultado posterior0007: RECHAZADO,558 tokens (540/18), reservas0; siete pilotos6162 tokens conocidos. Concesión consumida, sin reintentos. nextStep8 caracteres/1 palabra incumple mínimos originales. Ver docs/COLLOQUIUM_0007_RESULT.md. Modelo/consola temporales detenidos; nueva cuarentena requiere inspección humana propia.
 - Referencia determinista sin proveedor; SABIO entrega identidad/capacidades/límites, MENSAJERO genera solo propuesta nextStep. Procedencia por campo; mismos validadores originales para respuesta compuesta.
 -0007 independiente: una llamada máxima Qwen1.5B,1400/512,reserva1912,techo3000,cero retries. Desarrollo sin inferencia; nueva firma criptográfica requerida antes de operar. No sustituir firma ni ampliar permisos.
 - Consultar docs/COLLOQUIUM_0007.md, docs/CONTINUITY_CURRENT.json y evidencia0007. Mantener S1/S2/S3/S4 y archivos históricos literalmente intactos; DEVELOPMENT_CHECKPOINT.json sigue congelado.
