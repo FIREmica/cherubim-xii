@@ -1,0 +1,81 @@
+{
+  "schema": "MANDATUM-STAGE0-1",
+  "date": "2026-12-08",
+  "repository": "FIREmica/cherubim-xii",
+  "private": true,
+  "branch": "main",
+  "localHead": "1892670d00f0578bd7d753d5634167b80c658725",
+  "remoteHead": "1892670d00f0578bd7d753d5634167b80c658725",
+  "pullRequest": {
+    "number": 12,
+    "state": "closed",
+    "merged": true,
+    "mergedBy": "FIREmica",
+    "mergeCommit": "1892670d00f0578bd7d753d5634167b80c658725",
+    "reviewedHead": "14ab45cc3ac022349e330b75f292c5a2964c1b66",
+    "mergedAtUtc": "2026-12-09T01:45:48Z",
+    "mergedAtMontevideo": "2026-12-08T22:45:48-03:00",
+    "performedInThisTask": false
+  },
+  "mergeTree": "fc1a6a11768b33ed4d3e6b72ddae7553b7982133",
+  "reviewedHeadTree": "fc1a6a11768b33ed4d3e6b72ddae7553b7982133",
+  "treesIdentical": true,
+  "history": {
+    "pilots": 7,
+    "knownTokens": 6162,
+    "heldTokens": 0,
+    "historicalOtherUsage": "indeterminado, separado y bloqueado",
+    "sevenStatus": "rejected",
+    "sevenStateHash": "ddf354932945423d547ee619ed68a6e94eb18c0c5cf03d8517e7cce7c8c0ead8",
+    "sevenReceiptHash": "69f806c13ab15448b8c29faae276a897e9f5322cc95bf86ddba96514af0b917f",
+    "quarantine0007": {
+      "sha256": "18d72ca41ed9c1421668a3c051ac7d194e48f5dfc99bea94183de5a55799c513",
+      "originalBytes": 49,
+      "truncated": false,
+      "available": true
+    },
+    "quarantine0007TextExported": false,
+    "semantic0007Review": "pendiente de inspección humana firmada"
+  },
+  "verification": {
+    "archiveManifestEntries": 18,
+    "archiveManifestVerified": true,
+    "engineArchivedPassed": 193,
+    "browserArchivedPassed": 10,
+    "fullSuitesRepeated": false,
+    "reason": "Árbol del merge idéntico al HEAD probado, etapa documental sin cambios de código",
+    "currentReadOnlyHistory": "APROBADO",
+    "databaseUnchanged": true,
+    "providerCalls": 0
+  },
+  "mainProtection": {
+    "branchEndpointProtected": false,
+    "branchEndpointProtectionEnabled": false,
+    "detailedProtectionHttp": 403,
+    "detailedProtectionReason": "Resource not accessible by integration",
+    "rulesetsHttp": 403,
+    "rulesetsReason": "Upgrade to GitHub Pro or make this repository public to enable this feature",
+    "permissionsChanged": false,
+    "visibilityChanged": false,
+    "purchases": false,
+    "classification": "Protección no activa según respuesta de rama; detalle administrativo no accesible"
+  },
+  "custody": {
+    "physicalExternal": "pendiente; procedimiento documental no aprovisionado",
+    "defectiveUsbUsed": false,
+    "keysModified": false,
+    "secretsExported": false,
+    "physicalInspectionPerformed": false
+  },
+  "stage1": {
+    "authorized": false,
+    "codeImplemented": false,
+    "branchCreated": false,
+    "pullRequestCreated": false,
+    "edenExecuted": false,
+    "mandatesSigned": false
+  },
+  "runtimeInferenceCalls": 0,
+  "runtimeTokens": 0,
+  "trustLimit": "Integridad local bajo mismo OS/raíz/anclas; sin certificación externa ni custodia física independiente demostrada"
+}

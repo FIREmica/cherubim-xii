@@ -4,7 +4,9 @@ import { dirname, resolve } from 'node:path';
 import { Pool } from 'pg';
 
 export interface Versioned<T> { revision: number; state: T }
+export type GuardedChange<T,G,R>=(current:Versioned<T>|undefined,guard:Versioned<G>|undefined,additional:Readonly<Record<string,Versioned<unknown>|undefined>>)=>{state:T;result:R}|Promise<{state:T;result:R}>;
 export interface DocumentStore {
+  transactGuarded?<T,G,R>(id:string,guardId:string,change:GuardedChange<T,G,R>,additionalIds?:readonly string[]):Promise<R>;
   read<T>(id: string): Promise<Versioned<T> | undefined>;
   transact<T, R>(id: string, change: (current: Versioned<T> | undefined) => { state: T; result: R } | Promise<{ state: T; result: R }>): Promise<R>;
   close(): Promise<void>;
@@ -68,6 +70,16 @@ export class SQLiteStore extends Serial implements DocumentStore {
       } catch (error) { this.db.exec('ROLLBACK'); throw error; }
     });
   }
+  // One write and one guarded read share the same SQL transaction. Never
+  // nest a store call in the callback: the callback owns the transaction.
+  async transactGuarded<T,G,R>(id:string,guardId:string,change:GuardedChange<T,G,R>,additionalIds:readonly string[]=[]):Promise<R>{
+    if(id===guardId||!id||!guardId||additionalIds.length>8||new Set([id,guardId,...additionalIds]).size!==additionalIds.length+2)throw new Error('Distinct bounded documents required');
+    return this.serial(async()=>{this.db.exec('BEGIN IMMEDIATE');try{
+      const current=this.get<T>(id),guard=this.get<G>(guardId),additional=Object.fromEntries(additionalIds.map(key=>[key,this.get<unknown>(key)])),next=await change(current,guard,additional),result=structuredClone(next.result);
+      this.db.prepare('INSERT INTO documents VALUES (?,?,?) ON CONFLICT(id) DO UPDATE SET revision=excluded.revision,body=excluded.body').run(id,(current?.revision??0)+1,encode(next.state));
+      this.db.exec('COMMIT');return result;
+    }catch(error){this.db.exec('ROLLBACK');throw error;}});
+  }
   async close(): Promise<void> { return this.serial(async () => { this.db.close(); }); }
 }
 export class PostgresStore implements DocumentStore {
@@ -114,6 +126,19 @@ export class PostgresStore implements DocumentStore {
       await client.query('COMMIT'); return result;
     } catch (error) { await client.query('ROLLBACK'); throw error; }
     finally { client.release(); }
+  }
+  async transactGuarded<T,G,R>(id:string,guardId:string,change:GuardedChange<T,G,R>,additionalIds:readonly string[]=[]):Promise<R>{
+    if(id===guardId||!id||!guardId||additionalIds.length>8||new Set([id,guardId,...additionalIds]).size!==additionalIds.length+2)throw new Error('Distinct bounded documents required');
+    const client=await this.pool.connect();
+    try{
+      await client.query('BEGIN');
+      // Stable ordering also covers concurrent guarded writers with reversed IDs.
+      for(const key of [id,guardId,...additionalIds].sort())await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',[key]);
+      const read=async<V>(key:string):Promise<Versioned<V>|undefined>=>{const row=(await client.query<{revision:number;body:string}>('SELECT revision,body FROM chx_documents WHERE id=$1 FOR UPDATE',[key])).rows[0];return row?{revision:row.revision,state:JSON.parse(row.body) as V}:undefined;};
+      const current=await read<T>(id),guard=await read<G>(guardId),additional:Record<string,Versioned<unknown>|undefined>={};for(const key of additionalIds)additional[key]=await read<unknown>(key);const next=await change(current,guard,additional),result=structuredClone(next.result);
+      await client.query('INSERT INTO chx_documents VALUES ($1,$2,$3) ON CONFLICT(id) DO UPDATE SET revision=excluded.revision,body=excluded.body',[id,(current?.revision??0)+1,encode(next.state)]);
+      await client.query('COMMIT');return result;
+    }catch(error){await client.query('ROLLBACK');throw error;}finally{client.release();}
   }
   async close(): Promise<void> { await this.pool.end(); }
 }

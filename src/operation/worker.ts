@@ -1,3 +1,4 @@
+import {OperationalEden} from '../mandatum/operational.js';
 import {IntegrityStore} from '../persistence/integrity.js';
 import {fingerprint} from '../genesis/model.js';
 import{readFileSync,realpathSync}from'node:fs';
@@ -9,7 +10,8 @@ import{SQLiteStore}from'../persistence/store.js';
 import{KeyVault}from'../custody/vault.js';
 import{OperationQueue,type WorkerCommand}from'./queue.js';
 import{FileStop}from'./stop.js';
-import{executeCollectiveSpec,executeSpec}from'./tasks.js';
+import{executeCollectiveSpec,executeSpec,EDEN_VALIDATION_JOB}from'./tasks.js';
+import {Mandatum} from '../mandatum/engine.js';
 import{Memory}from'../memory/engine.js';
 import type{CollectiveMemoryFact}from'../collective/tools.js';
 import {Council} from '../council/engine.js';
@@ -33,6 +35,24 @@ async function main(){
    try{
     const holdStart=performance.now();do{await queue.heartbeat(key.signed(command('heartbeat',claim.spec.id,claim.fence)));console.log(JSON.stringify({heartbeat:claim.spec.id,fence:claim.fence}));if(performance.now()-holdStart>=(b.holdMs??0))break;await pause(Math.max(50,Math.floor(policy.leaseMs/3)));}while(performance.now()-start<deadline);
    heartbeatTimer=setInterval(()=>{void queue.heartbeat(key.signed(command('heartbeat',claim.spec.id,claim.fence))).catch(()=>{});},Math.max(250,Math.floor(policy.leaseMs/3)));
+    if(claim.spec.kind==='eden-diagnostic'){
+     if(policy.testMode||!(store instanceof IntegrityStore)||b.database!=='console.sqlite')throw Error('EDEN operational scope');
+     const config=JSON.parse(readFileSync(join(directory,'public.json'),'utf8'));if(typeof config.humanPublic!=='string')throw Error('Human anchor absent');
+     try{await new OperationalEden(store,root,config.humanPublic).run(b.queueId,b.workerId,claim.fence,key.signed.bind(key));}catch(error){await queue.reconcileEden().catch(()=>{});throw error;}
+     if(heartbeatTimer)clearInterval(heartbeatTimer);console.log(JSON.stringify({edenSubmitted:claim.spec.id,fence:claim.fence}));break;
+    }
+    if(claim.spec.id===EDEN_VALIDATION_JOB){
+     if(!policy.testMode||!(store instanceof IntegrityStore)||b.database!=='console.sqlite')throw Error('EDEN validation only');
+     const config=JSON.parse(readFileSync(join(directory,'public.json'),'utf8')) as {humanPublic?:unknown};
+     if(typeof config.humanPublic!=='string')throw Error('Human anchor absent');
+     const m=new Mandatum(store,root,config.humanPublic);
+     await m.runValidationWorker(b.queueId,b.workerId,claim.fence,key.publicKey,key.signed.bind(key));
+     if(heartbeatTimer)clearInterval(heartbeatTimer);
+     console.log(JSON.stringify({validationSubmitted:claim.spec.id,fence:claim.fence}));
+     // No complete(), report, memory admission or subsequent claim. Human
+     // publication of the signed candidate is a separate guarded transition.
+     break;
+    }
     let result;
     if(claim.spec.kind==='collective-mission'){
      if(claim.spec.council)await new Council(store,claim.spec.council.ledgerId,root).assertExecution(claim.spec.council,claim.spec.collectivePlan,policy.repository,policy.storeId);

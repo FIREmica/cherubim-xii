@@ -1,0 +1,126 @@
+{
+  "schema": "MANDATUM-CLOSURE-1",
+  "date": "2026-12-09",
+  "base": "1892670d00f0578bd7d753d5634167b80c658725",
+  "parent": "1e9115e201ed3102bc504b074fa6072331bb7e41",
+  "status": "technical-delivery-supervised-only",
+  "engine": {
+    "passed": 248,
+    "failed": 0,
+    "skipped": 0,
+    "logSha256": "d459bf59deb599ed77272dff4b615892c473863136d52d182c9fa52345c3ab31"
+  },
+  "browser": {
+    "passed": 12,
+    "failed": 0,
+    "logSha256": "43f96f89c8753d1ec16e169fe71c80304711a392186ab9b095acf1efdada817e"
+  },
+  "history": {
+    "pilots": 7,
+    "knownTokens": 6162,
+    "heldTokens": 0,
+    "providerCalls": 0,
+    "databaseUnchanged": true,
+    "sourceHashesMatch": true,
+    "s3": "c4a9fd4d59eebadfb151345fb2f320cc1c0d8b504906b2444b4655702d181f0b"
+  },
+  "operational": {
+    "isolatedEndToEnd": true,
+    "realRepositorySourceReadInTest": true,
+    "productionGrantCreated": false,
+    "productionMissionExecuted": false,
+    "modelCalls": 0,
+    "tokens": 0,
+    "globalSqlGuardsTested": true,
+    "exactPrivateCandidateInspectionRequired": true,
+    "oneMissionDedicatedQueue": true,
+    "publicationRecoveryTested": true,
+    "supervisedLocalOnly": true
+  },
+  "limitations": [
+    "FileStop is checked before commitment, not atomically with SQL; the SQL commitment orders SQL revocations",
+    "Local literal oracle is not semantic defect validation or proof of collective superiority",
+    "Manifest freezes source, constitution, package and diagnostic policy hashes; it does not bind a full Git tree inside runtime",
+    "Physical custody and GitHub branch enforcement remain pending",
+    "No remote CI status checks; local Windows/PostgreSQL/browser suite only",
+    "No EDEN mission or signature in the actual operational installation; SAPIENTIA blocked until actual evaluated results"
+  ],
+  "sources": [
+    {
+      "path": "docs/EDEN_0001_PROTOCOL.md",
+      "sha256": "743dfbdc7ab16e163053ae1ab2a482d6056848c382cd33ac521496e809ba0bf5"
+    },
+    {
+      "path": "docs/MANDATUM_ARCHITECTURE.md",
+      "sha256": "1558c048bd920a27f94e04e3e76f1a0296a03026f03654cdca333d59e54afce8"
+    },
+    {
+      "path": "docs/MANDATUM_MANDATES.md",
+      "sha256": "942f591f2b2c73984b38b15bb0dae16b800c886997b565a7c83bd7e788ec84c0"
+    },
+    {
+      "path": "src/console/client.ts",
+      "sha256": "49a9055aa0543aa7cfeffd3e8701ada5e7d872c7b9e9f89b4d85b18d013e4ec8"
+    },
+    {
+      "path": "src/console/operation.ts",
+      "sha256": "2cd76d31f3220f71c5b7642860b828bd0d487c097eb295e4e4c93e9aa8f1cdb7"
+    },
+    {
+      "path": "src/console/service.ts",
+      "sha256": "af8a0c2514dc729b0865855c2668c2d4b7fc48ff467e15ea206d031837238ed5"
+    },
+    {
+      "path": "src/mandatum/diagnostic.ts",
+      "sha256": "460ba777f1a7801d03a11c1cf649b66e19030f1d7d098d9ddb10df8ba066ab0a"
+    },
+    {
+      "path": "src/mandatum/engine.ts",
+      "sha256": "760446f6aaf46acbdd0c52cc3fd9205a9122a602aaa3ae9046b503605aad3659"
+    },
+    {
+      "path": "src/operation/queue.ts",
+      "sha256": "2e83c1c566398e89d2bdc1d08aa9ab13c39e65560146060ef9d8c31efcb9cd7f"
+    },
+    {
+      "path": "src/operation/tasks.ts",
+      "sha256": "2ca39d33941d862ae66f3ade38da926530296852afec2bced8963fd1bd2aef20"
+    },
+    {
+      "path": "src/operation/worker.ts",
+      "sha256": "62ccfee492afb4caff10c119d81b97b39c9da3bb3602ce25a0556bbad96d6d61"
+    },
+    {
+      "path": "src/persistence/integrity.ts",
+      "sha256": "a099cdce294e200a8b0cba8949b51f42efed004e68642721d6fb54cf332166c5"
+    },
+    {
+      "path": "src/persistence/store.ts",
+      "sha256": "f80929490f3cdeb02eba5426a857b1988da8ecdc241d10fd17a24229ff529b16"
+    },
+    {
+      "path": "tests/mandatum-authority.test.ts",
+      "sha256": "1ed337e95ba1defb4e8f89a23cd6c266e568a63dbae3471fbbe1325e6bd7c3f1"
+    },
+    {
+      "path": "tests/mandatum.test.ts",
+      "sha256": "839c63290bb7655f807fab86197465a55e16812f1ee6494ae9b6de3a87e62d72"
+    },
+    {
+      "path": "src/mandatum/operational.ts",
+      "sha256": "bfd41e75f3c17420c2ceee2946af8113fbe25f4692d70d9dc81a143422867764"
+    },
+    {
+      "path": "tests/mandatum-guards.test.ts",
+      "sha256": "b54c9a7e894e825190e1f918b40f29a169cf4495e586a753cf540c25e22c1240"
+    },
+    {
+      "path": "tests/mandatum-operational.test.ts",
+      "sha256": "bdf5582750592618ad9677c0d3f01729dceca2fad6e38c3f49bc5bd08008194a"
+    },
+    {
+      "path": "tests/ui/mandatum-operational.spec.mjs",
+      "sha256": "e568d343e990326a1f55aeaf66cbe612dd9997a00bc4aa1ab79095e111af9e18"
+    }
+  ]
+}
