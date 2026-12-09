@@ -23,3 +23,17 @@ Es un incremento parcial de CHX-010, no su aceptacion final. El catalogo expresa
 - node scripts/verify-colloquium-history.mjs --current
 
 Evidencia compacta: docs/evidence/MANDATUM_INCREMENT1.json.
+
+## Incremento 2 — barrera de autoridad en validacion aislada
+
+Sobre el incremento 1 se agrego una concesion de validacion vinculada al hash de vista previa, mandatos vigentes, plan, certificado, politica, trabajador registrado, spec/grant de cola y vigencia. Se verifican un lease y fence reales de una cola aislada, con maximo un intento y cero tokens. El candidato es exclusivamente sintetico y el hash esperado se contrasta antes del compromiso humano. La revocacion y el compromiso se serializan en el mismo agregado IntegrityStore. La ruta antigua de la cola no publica el fixture y rechaza el namespace EDEN del Consejo. Pruebas de revocacion/publicacion en SQLite y PostgreSQL, expiracion, cancelacion, firmas, fence, replay, cola pausada y denegacion de cola operativa.
+
+Regresion completa: 210/210 motor (9 nuevas), 11/11 navegador, cero fallos u omitidas. Siete pilotos y 6162 tokens conocidos, cero reservas, cero llamadas nuevas; verificacion historica intacta.
+
+**Limite:** solo modo validation-only. No hay despacho operativo, resultado EDEN real, proyeccion de publicacion en cola, ni barrera atomica entre documentos de cola y mandato. No se considera resuelta esa carrera; faltan pruebas de revocacion/pausa/certificado a traves de fronteras operativas y recuperacion, antes de habilitar EDEN. No solicitar firma operativa ni fusionar por el mero resultado de pruebas de fixture.
+
+### Proteccion de main
+
+GitHub confirma protected:false y HTTP 403 para rulesets/proteccion privada por plan. Se mantiene repositorio privado sin compra, migracion ni cambios de permisos. Instalado pre-push local en .git/hooks/pre-push, sin configuracion global ni sustitucion de hook previo: bloquea push directo y borrado de main, permite push de rama de trabajo. Prueba por entradas simuladas, sin intentar modificar main remoto. Puede ser omitido por --no-verify, otro checkout o API; no equivale a enforcement de GitHub.
+
+El propietario autoriza fusionar PR del proyecto cuando corresponda, despues de controles de aceptacion y revision del SHA exacto; no otorga autorizacion de mision o inferencia. PR13 sigue en borrador hasta resolver bloqueos criticos de operacion. Evidencia: docs/evidence/MANDATUM_INCREMENT2.json.

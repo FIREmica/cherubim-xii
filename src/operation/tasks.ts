@@ -7,6 +7,8 @@ import{executeCollectiveMission,verifyCollectiveExecution,type CollectiveExecuti
 import{validatePlan,type CollectivePlan}from'../collective/planner.js';
 import type{CollectiveMemoryFact}from'../collective/tools.js';
 import type {CouncilLink} from '../council/engine.js';
+export const EDEN_VALIDATION_JOB='OPERACION-EDEN-VALIDATION-0001';
+export const isEdenValidation=(id:string)=>id.startsWith('OPERACION-EDEN-VALIDATION-');
 export type StaticTaskKind='synthetic-priority'|'local-doc-inventory';
 export type TaskKind=StaticTaskKind|'collective-mission';
 export type Spec=
@@ -27,6 +29,7 @@ export function validateSpec(spec:Spec):boolean{
  if(!spec||typeof spec!=='object'||typeof spec.id!=='string'||typeof spec.expectedResultHash!=='string'||!/^[a-f0-9]{64}$/.test(spec.expectedResultHash))return false;
  if(spec.kind==='collective-mission'){
   const keys=Object.keys(spec).sort().join(',');
+  if(spec.council?.cycleId.startsWith('ALBEDRIO-EDEN-'))return false;
   if(spec.council&&(Object.keys(spec.council).sort().join(',')!=='authorizationHash,cycleId,ledgerId,proposalId'||spec.council.ledgerId!=='console-council'||!/^ALBEDRIO-[A-Z0-9-]{1,48}$/.test(spec.council.cycleId)||!/^INI-[A-F0-9]{20}$/.test(spec.council.proposalId)||!/^[a-f0-9]{64}$/.test(spec.council.authorizationHash)))return false;
   if(spec.id.startsWith('CHX008-ALBEDRIO-')&&!spec.council)return false;
   return keys===(spec.council?'collectivePlan,council,expectedResultHash,id,kind':'collectivePlan,expectedResultHash,id,kind')&&!!spec.collectivePlan&&spec.collectivePlan.missionId===spec.id&&validatePlan(spec.collectivePlan)&&spec.expectedResultHash===digest(spec.collectivePlan);

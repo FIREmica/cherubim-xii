@@ -1,0 +1,69 @@
+{
+  "schema": "MANDATUM-INCREMENT-2",
+  "parent": "53f3c31be2fc65d8eb3e3c1edee404cb2bf1bba8",
+  "status": "validation-only",
+  "engine": {
+    "passed": 210,
+    "failed": 0,
+    "skipped": 0,
+    "newTests": 9,
+    "logSha256": "9f30ff820c50071c6f3010534edb06c8bbc2e7edc4e52f747998028e7362dd2f"
+  },
+  "browser": {
+    "passed": 11,
+    "failed": 0,
+    "logSha256": "050fcd10ccbf22fb36b571962ddc7e126ab02f143ce1949a805ac42ef8f65675"
+  },
+  "history": {
+    "pilots": 7,
+    "knownTokens": 6162,
+    "heldTokens": 0,
+    "providerCalls": 0,
+    "databaseUnchanged": true,
+    "sourceHashesMatch": true,
+    "s3": "c4a9fd4d59eebadfb151345fb2f320cc1c0d8b504906b2444b4655702d181f0b"
+  },
+  "authority": {
+    "isolatedQueue": true,
+    "realLeaseInTest": true,
+    "atomicMandateRevocationAndCommitment": true,
+    "sqliteAndPostgresTested": true,
+    "syntheticCandidateOnly": true,
+    "operationalDispatchEnabled": false,
+    "operationalMissionExecuted": false,
+    "crossDocumentQueueGateAtomic": false
+  },
+  "branchGuard": {
+    "serverProtected": false,
+    "httpStatus": 403,
+    "repositoryPrivate": true,
+    "localHookInstalled": true,
+    "localHookHash": "9d207b752c2cd0527ef1b3c6ef3e78e9fc5ef0fcc1e9987d0083bdc9a83c13c8",
+    "featurePushAllowedInTest": true,
+    "mainPushDeniedInTest": true,
+    "mainDeletionDeniedInTest": true,
+    "remotePushNotAttemptedInTest": true
+  },
+  "sources": [
+    {
+      "path": "src/mandatum/engine.ts",
+      "sha256": "6f46ec29955fe7c84f278e8abb597acb501a311502634778ac4c6d4bdb11a05f"
+    },
+    {
+      "path": "src/mandatum/authority.ts",
+      "sha256": "df8a00a1d57a632eb8d00625517bc9aaeaa40f1efe10303d3237e062da1d6ba4"
+    },
+    {
+      "path": "src/operation/queue.ts",
+      "sha256": "566c588ef5bb19478b2a644ffe6e8aa6bf5b00f23a6f24fa8794d143dac5ecf5"
+    },
+    {
+      "path": "src/operation/tasks.ts",
+      "sha256": "f5066ef0f428d114df26d466e8d8a2d3ba648f0042a4d43ec87be18ccc2ade5d"
+    },
+    {
+      "path": "tests/mandatum-authority.test.ts",
+      "sha256": "7ce5ac8c68bb338e3bf6972d101ab0f2b8e80b36b477bdb0fbd2d382aaa1f326"
+    }
+  ]
+}
