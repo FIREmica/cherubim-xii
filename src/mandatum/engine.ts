@@ -3,7 +3,11 @@ import {PURPOSES,evaluateCycle,CRITERIA,type Observation,type Cycle} from '../co
 import {observeAuthorized,sourceHash} from '../council/engine.js';
 import {digest,verifySigned,fingerprint,type Signed} from '../genesis/model.js';
 import {IntegrityStore} from '../persistence/integrity.js';
-import {bindingFromQueue,grantFor,replayAuthority,validateAuthority,type AuthorityLedger,type EdenGrant,type EdenStage,type AuthorityView} from './authority.js';
+import {existsSync,lstatSync,readdirSync,realpathSync} from 'node:fs';
+import {dirname,join,resolve} from 'node:path';
+import {randomUUID} from 'node:crypto';
+import type {DiagnosticCandidate} from './diagnostic.js';
+import {bindingFromQueue,grantFor,replayAuthority,validateAuthority,stageFor,diagnosticCandidate,type StageKind,type AuthorityLedger,type EdenGrant,type EdenStage,type AuthorityView} from './authority.js';
 import type {QueueState} from '../operation/queue.js';
 import {EDEN_VALIDATION_JOB} from '../operation/tasks.js';
 
@@ -94,11 +98,17 @@ export class Mandatum{
    const binding=bindingFromQueue(queue.state,g.payload.workerId,this.root,this.human,now);
    const fixture=queue.state.jobs[EDEN_VALIDATION_JOB];if(!fixture||fixture.status!=='queued'||fixture.attempts!==0||fixture.lease!==null)throw Error('Validation lease must be unclaimed');
    if(!row)throw Error('Mandates absent');const a=this.load(row.state),s=a.proof.payload,e=s.eden;
-   if(a.authority||!e||s.records.some(r=>r.status!=='active')||digest(s.records)!==e.mandatesHash||this.clock()>=g.payload.expiresAt||digest(g.payload)!==digest(grantFor(e,binding,g.payload.issuedAt,g.payload.expiresAt,g.payload.nonce)))throw Error('Grant unavailable');
-   this.checkFrozen(e);const authority:AuthorityLedger={binding,grant:g,events:[]};
+   if(a.authority||!e||s.records.some(r=>r.status!=='active')||digest(s.records)!==e.mandatesHash||this.clock()>=g.payload.expiresAt||digest(g.payload)!==digest(grantFor(e,binding,g.payload.issuedAt,g.payload.expiresAt,g.payload.nonce,g.payload.diagnostic)))throw Error('Grant unavailable');
+   this.checkFrozen(e);this.checkStop(g.payload.queueId);const authority:AuthorityLedger={binding,grant:g,events:[]};
    const result=replayAuthority(authority,s,this.root,this.human,this.clock());
    return{state:{proof:a.proof,authority},result};
   });
+ }
+ private checkStop(queueId:string){
+  if(!/^console-operation-[A-Za-z0-9-]{1,60}$/.test(queueId))throw Error('Queue scope');
+  const dir=join(dirname(this.store.directory),'operation-stop',queueId);
+  for(const p of [dirname(dir),dir])if(existsSync(p)&&(lstatSync(p).isSymbolicLink()||!lstatSync(p).isDirectory()||realpathSync(p).toLowerCase()!==resolve(p).toLowerCase()))throw Error('Unsafe stop latch');
+  if(existsSync(dir)&&readdirSync(dir).length)throw Error('External stop latched');
  }
  private checkFrozen(e:EdenPreview){if(sourceHash('.','CONSTITUTION.md')!==e.constitutionHash||e.observations.some(o=>sourceHash('.',o.source.path)!==o.source.sha256))throw Error('EDEN frozen sources changed');}
  // No root private key is required by the worker. Signed events and the existing
@@ -120,12 +130,28 @@ export class Mandatum{
    }
    const current=replayAuthority(l,s,this.root,this.human,now);
    if(['published','cancelled','revoked','expired'].includes(current.status)||!Number.isSafeInteger(event.payload.at)||event.payload.at>now||now-event.payload.at>60000)throw Error('Authority inactive');
-   if(event.payload.kind!=='cancel')this.checkFrozen(s.eden);
+   if(event.payload.kind!=='cancel'){this.checkFrozen(s.eden);this.checkStop(l.grant.payload.queueId);}
    const authority={...l,events:[...l.events,event]};
    const result=replayAuthority(authority,s,this.root,this.human,now);
    if(result.status==='revoked'||result.status==='expired')throw Error('Authority inactive');
    return{state:{proof:a.proof,authority},result};
   });
+ }
+ // Existing worker may only exercise a signed, controlled diagnostic fixture.
+ // A real source is never accepted by this path and publication remains human.
+ async runValidationWorker(queueId:string,workerId:string,fence:number,publicKey:string,signer:Signer):Promise<void>{
+  const load=async()=>{const row=await this.store.read<Stored>('console-mandatum');if(!row)throw Error('Mandates absent');const a=this.load(row.state),l=a.authority;if(!l||!l.grant.payload.diagnostic||l.grant.payload.queueId!==queueId||l.grant.payload.workerId!==workerId||l.binding.registration.payload.publicKey!==publicKey)throw Error('No signed diagnostic fixture');return l;};
+  const step=async(kind:StageKind,candidateHash:string|null=null)=>{const l=await load();await this.advanceEden(signer(stageFor(l,kind,fence,this.clock(),randomUUID(),candidateHash)));};
+  await step('claim');await step('begin');
+  const l=await load(),candidate=diagnosticCandidate(l.grant.payload.diagnostic!);
+  await step('submit',candidate.resultHash);
+ }
+ async publishedValidationCandidate():Promise<DiagnosticCandidate|null>{
+  const row=await this.store.read<Stored>('console-mandatum');if(!row)return null;const a=this.load(row.state),l=a.authority;
+  if(!l?.grant.payload.diagnostic)return null;
+  const status=replayAuthority(l,a.proof.payload,this.root,this.human,this.clock());
+  if(status.status!=='published')return null;
+  const c=diagnosticCandidate(l.grant.payload.diagnostic);if(c.resultHash!==status.publishedHash)throw Error('Published candidate mismatch');return c;
  }
  private async update<T>(event:Event,signer:Signer,apply:(s:MandatumState)=>T){const c=structuredClone(event);verifySigned(c,this.human);if(!nonce(c.payload.nonce)||!Number.isSafeInteger(c.payload.at)||c.payload.at>this.clock()||this.clock()-c.payload.at>60000)throw Error('Orden vencida');
  return this.store.transact<Stored,T>('console-mandatum',row=>{const a=row?this.load(row.state):null;const s:MandatumState=a?structuredClone(a.proof.payload):{schema:1,catalogHash,records:[],commands:[],eden:null};if(c.payload.at>this.clock()||this.clock()-c.payload.at>60000||s.commands.length>=128||s.commands.some(x=>x.payload.nonce===c.payload.nonce))throw Error('Replay o límite');const result=apply(s);s.commands.push(c);const state=signer(s);if(!verifyMandatum(state,this.root,this.human))throw Error('Invariante MANDATUM');validateAuthority(a?.authority??null,state.payload,this.root,this.human);return{state:{proof:state,authority:a?.authority??null},result};});}

@@ -1,0 +1,68 @@
+{
+  "schema": "MANDATUM-INCREMENT-5",
+  "parent": "9f46bf56571da58bb925327949b0a19fe5819a92",
+  "status": "existing-worker-validation-only",
+  "engine": {
+    "passed": 226,
+    "failed": 0,
+    "skipped": 0,
+    "newTests": 4,
+    "logSha256": "bab5fb797a905ff002296d9afb77470975358b74f5c9ecf9674d50bc1c0a9d4a"
+  },
+  "browser": {
+    "passed": 11,
+    "failed": 0,
+    "logSha256": "98f12d5b0495ec9423d01784d90a5025474145b501bbc303a6399fa5d6c33d1d"
+  },
+  "history": {
+    "pilots": 7,
+    "knownTokens": 6162,
+    "heldTokens": 0,
+    "providerCalls": 0,
+    "databaseUnchanged": true,
+    "sourceHashesMatch": true,
+    "s3": "c4a9fd4d59eebadfb151345fb2f320cc1c0d8b504906b2444b4655702d181f0b"
+  },
+  "worker": {
+    "existingSubprocess": true,
+    "syntheticKeysAndIsolatedSQLite": true,
+    "signedControlledSnapshot": true,
+    "fixtureRecomputed": true,
+    "leaseAttempts": 1,
+    "workerCannotPublish": true,
+    "humanSignedCommitment": true,
+    "candidateAPIWithheldBeforeCommit": true,
+    "legacyQueueResultNull": true,
+    "revokeBeforeSubmitDenied": true,
+    "externalStopBeforeCommitDenied": true,
+    "operationalDispatchEnabled": false,
+    "operationalMissionExecuted": false,
+    "modelCalls": 0,
+    "tokens": 0
+  },
+  "limitations": [
+    "No encryption added to controlled fixture in signed grant",
+    "FileStop check is not an atomic filesystem/SQL commit",
+    "No live custody/meta guard or real manifest approval yet",
+    "No terminal queue projection or real diagnostic mission",
+    "No semantic or collective superiority demonstrated"
+  ],
+  "sources": [
+    {
+      "path": "src/mandatum/authority.ts",
+      "sha256": "bea915b7c1d67b1eef2283de658c1c4e0738508b6cc8af009b5e84d03138f361"
+    },
+    {
+      "path": "src/mandatum/engine.ts",
+      "sha256": "e8324ad04a66e6f2319132ebc94e8f4d336e153ef93480073b0591a3229e44b5"
+    },
+    {
+      "path": "src/operation/worker.ts",
+      "sha256": "a767f46523ccdf9d8f7f5a8358e01f437830bb6c966ae6dfb192a0bbd509ccf8"
+    },
+    {
+      "path": "tests/mandatum-worker.test.ts",
+      "sha256": "553a63e75fe3b2e50ddcfffab9aaa065fc10f88a258faf11c005cb55997945ec"
+    }
+  ]
+}

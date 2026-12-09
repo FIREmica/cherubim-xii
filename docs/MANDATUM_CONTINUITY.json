@@ -1,7 +1,7 @@
 {
   "schema": "MANDATUM-CONTINUITY-1",
   "date": "2026-12-08",
-  "scope": "incremento 4: nucleo diagnostico controlado, EDEN operativo bloqueado",
+  "scope": "incremento 5: worker existente integrado con fixture firmado; EDEN operativo bloqueado",
   "base": "1892670d00f0578bd7d753d5634167b80c658725",
   "branch": "feat/chx-010-mandatum",
   "pullRequest12": "fusionada previamente por FIREmica",
@@ -36,11 +36,10 @@
     "docs/EDEN_0001_PROTOCOL.md",
     "docs/evidence/MANDATUM_STAGE0.json"
   ],
-  "delivery": "incremento 4 sobre PR13",
+  "delivery": "incremento 5 sobre PR13",
   "next": [
-    "Vincular manifiesto real y oraculo a concesion firmada y jurisdiccion exacta",
-    "Integrar parada y custodia global, worker existente, candidato privado y proyeccion idempotente",
-    "Completar matriz adversarial antes del cierre y fusion autorizada"
+    "Completar en un bloque integrado: manifiesto real, oraculo revisado, guardia de custodia/meta/cola/mandatos, candidato privado, proyeccion terminal y concesion especifica UI",
+    "Pruebas extremo a extremo y matriz adversarial; cierre y fusion solo al superar gates; EDEN operativo exige firma propia"
   ],
   "limits": {
     "inferenceTokens": 0,
@@ -63,7 +62,7 @@
     "instruction": "conservar y no intervenir"
   },
   "validation": {
-    "engine": 222,
+    "engine": 226,
     "browser": 11,
     "history": 7,
     "newInferenceCalls": 0

@@ -5,11 +5,18 @@ import {executionPlan} from '../council/model.js';
 import {verifyQueue,type Policy,type Registration,type QueueState,type Grant} from '../operation/queue.js';
 import {EDEN_VALIDATION_JOB,validateSpec,type Spec} from '../operation/tasks.js';
 import type {MandatumState,EdenPreview} from './engine.js';
+import {analyzeFixture,verifyDiagnosticCandidate,type DiagnosticManifest,type DiagnosticCandidate} from './diagnostic.js';
 
 export interface QueueBinding {certificate:Signed<Certificate>;policy:Signed<Policy>;registration:Signed<Registration>;fixtureSpec:Spec;fixtureGrant:Signed<Grant>}
+export interface ValidationDiagnostic {manifest:DiagnosticManifest;bytesBase64:string;candidateHash:string}
+export function diagnosticCandidate(input:ValidationDiagnostic):DiagnosticCandidate{
+ if(!input||Object.keys(input).sort().join(',')!=='bytesBase64,candidateHash,manifest'||typeof input.bytesBase64!=='string'||input.bytesBase64.length>87384)throw Error('Diagnostic fixture outside scope');
+ const bytes=Buffer.from(input.bytesBase64,'base64');if(bytes.toString('base64')!==input.bytesBase64)throw Error('Noncanonical fixture bytes');
+ const candidate=analyzeFixture(input.manifest,bytes);if(candidate.resultHash!==input.candidateHash||!verifyDiagnosticCandidate(input.manifest,bytes,candidate)||candidate.verdict==='rejected')throw Error('Diagnostic fixture rejected');return candidate;
+}
 export interface EdenGrant {
  kind:'eden-authorize';mode:'validation-only';missionId:string;previewHash:string;mandatesHash:string;planHash:string;
- queueId:string;workerId:string;bindingHash:string;issuedAt:number;expiresAt:number;nonce:string;maxAttempts:1;maxTokens:0;
+ queueId:string;workerId:string;bindingHash:string;issuedAt:number;expiresAt:number;nonce:string;maxAttempts:1;maxTokens:0;diagnostic?:ValidationDiagnostic;
 }
 export type StageKind='claim'|'begin'|'submit'|'publish'|'cancel';
 export interface EdenStage {
@@ -46,10 +53,11 @@ function selected(e:EdenPreview){
  if(!plan.executable||plan.kind!=='diagnosis')throw Error('EDEN plan not diagnostic');
  return plan;
 }
-export function grantFor(e:EdenPreview,b:QueueBinding,at:number,expiresAt:number,n:string):EdenGrant{
+export function grantFor(e:EdenPreview,b:QueueBinding,at:number,expiresAt:number,n:string,diagnostic?:ValidationDiagnostic):EdenGrant{
  const plan=selected(e);
+ if(diagnostic){diagnosticCandidate(diagnostic);if(diagnostic.manifest.observedAt!==e.council.createdAt)throw Error('Fixture timestamp differs from frozen preview');}
  if(!time(at)||!time(expiresAt)||!token(n)||at<e.council.createdAt||expiresAt<=at||expiresAt>Math.min(e.expiresAt,b.policy.payload.endsAt,b.certificate.payload.notAfter,b.fixtureGrant.payload.expiresAt,at+300000))throw Error('Grant outside window');
- return{kind:'eden-authorize',mode:'validation-only',missionId:plan.missionId,previewHash:digest(e),mandatesHash:e.mandatesHash,planHash:digest(plan),queueId:b.policy.payload.storeId,workerId:b.registration.payload.workerId,bindingHash:digest(b),issuedAt:at,expiresAt,nonce:n,maxAttempts:1,maxTokens:0};
+ return{kind:'eden-authorize',mode:'validation-only',missionId:plan.missionId,previewHash:digest(e),mandatesHash:e.mandatesHash,planHash:digest(plan),queueId:b.policy.payload.storeId,workerId:b.registration.payload.workerId,bindingHash:digest(b),issuedAt:at,expiresAt,nonce:n,maxAttempts:1,maxTokens:0,...(diagnostic?{diagnostic:structuredClone(diagnostic)}:{})};
 }
 export function stageFor(l:AuthorityLedger,kind:StageKind,fence:number,at:number,n:string,candidateHash:string|null=null):EdenStage{
  const g=l.grant.payload;return{kind,grantHash:digest(l.grant),queueId:g.queueId,workerId:g.workerId,planHash:g.planHash,mandatesHash:g.mandatesHash,fence,at,nonce:n,previous:l.events.length?digest(l.events.at(-1)!):digest(l.grant),candidateHash};
@@ -59,7 +67,7 @@ export function stageFor(l:AuthorityLedger,kind:StageKind,fence:number,at:number
 export function replayAuthority(l:AuthorityLedger,s:MandatumState,root:string,human:string,now:number):AuthorityView {
  if(!keys(l,'binding,events,grant')||!s.eden||l.events.length>5)throw Error('Authority schema');
  const g=l.grant.payload;verifySigned(l.grant,human);validateBinding(l.binding,root,human,g.issuedAt);
- if(digest(g)!==digest(grantFor(s.eden,l.binding,g.issuedAt,g.expiresAt,g.nonce)))throw Error('Grant mismatch');
+ if(digest(g)!==digest(grantFor(s.eden,l.binding,g.issuedAt,g.expiresAt,g.nonce,g.diagnostic)))throw Error('Grant mismatch');
  let status:AuthorityView['status']='authorized',fence=0,attempts=0,candidate:string|null=null,publishedHash:string|null=null,last=g.issuedAt;
  const used=new Set([g.nonce]);
  let prior=digest(l.grant);
@@ -68,7 +76,7 @@ export function replayAuthority(l:AuthorityLedger,s:MandatumState,root:string,hu
   verifySigned(ev,c.kind==='publish'||c.kind==='cancel'?human:l.binding.registration.payload.publicKey);
   if(c.kind==='claim'){if(status!=='authorized'||c.fence<1||c.candidateHash!==null)throw Error('Invalid claim');fence=c.fence;attempts=1;status='claimed';}
   else if(c.kind==='begin'){if(status!=='claimed'||c.fence!==fence||c.candidateHash!==null)throw Error('Invalid begin');status='running';}
-  else if(c.kind==='submit'){if(status!=='running'||c.fence!==fence||(!hash(c.candidateHash)||c.candidateHash!==l.binding.fixtureSpec.expectedResultHash))throw Error('Invalid candidate');candidate=c.candidateHash;status='submitted';}
+  else if(c.kind==='submit'){if(status!=='running'||c.fence!==fence||(!hash(c.candidateHash)||c.candidateHash!==(g.diagnostic?.candidateHash??l.binding.fixtureSpec.expectedResultHash)))throw Error('Invalid candidate');candidate=c.candidateHash;status='submitted';}
   else if(c.kind==='publish'){if(status!=='submitted'||c.fence!==fence||c.candidateHash!==candidate)throw Error('Invalid publication');publishedHash=candidate;status='published';}
   else {if(['published','cancelled'].includes(status)||c.fence!==fence||c.candidateHash!==null)throw Error('Invalid cancellation');status='cancelled';}
   used.add(c.nonce);last=c.at;prior=digest(ev);
