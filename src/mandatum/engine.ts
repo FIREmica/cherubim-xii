@@ -40,10 +40,10 @@ type MandateStatus='active'|'suspended'|'revoked';
 interface RecordState {agentId:string;version:number;status:MandateStatus;definitionHash:string}
 type Action='assign'|'review'|'suspend'|'resume'|'revoke';
 interface Command {kind:'mandatum';action:Action;agentId:string;expectedVersion:number|null;at:number;nonce:string;catalogHash:string}
-interface EdenCommand {kind:'eden-prepare';id:'EDEN-0001';mandatesHash:string;at:number;nonce:string;snapshotHash:string}
+interface EdenCommand {kind:'eden-prepare'|'eden-refresh';id:'EDEN-0001';mandatesHash:string;at:number;nonce:string;snapshotHash:string}
 export interface EdenPreview {id:'EDEN-0001';mandatesHash:string;observations:Observation[];constitutionHash:string;decisions:{agentId:string;stance:'observe'|'abstain';reason:string}[];council:Cycle;conventional:Cycle;selectedProposalId:string|null;executionAuthorized:false;modelCalls:0;status:'review-required'|'abstained';expiresAt:number;metrics:{observationCount:number;CouncilEvaluations:number;conventionalEvaluations:number;CouncilProposals:number;conventionalProposals:number}}
 type Event=Signed<Command|EdenCommand>;
-export interface MandatumState {schema:1;catalogHash:string;records:RecordState[];commands:Event[];eden:EdenPreview|null}
+export interface MandatumState {schema:1;catalogHash:string;records:RecordState[];commands:Event[];eden:EdenPreview|null;previewHistory?:EdenPreview[]}
 type Signer=<T>(payload:T)=>Signed<T>;
 interface Aggregate {proof:Signed<MandatumState>;authority:AuthorityLedger|null}
 type Stored=Signed<MandatumState>|Aggregate;
@@ -74,14 +74,14 @@ function preview(records:RecordState[],c:Omit<EdenCommand,'snapshotHash'>,observ
  return{id:c.id,mandatesHash:c.mandatesHash,observations:structuredClone(observations),constitutionHash,decisions,council,conventional,selectedProposalId:selected?.id??null,executionAuthorized:false,modelCalls:0,status:selected?'review-required':'abstained',expiresAt:c.at+CRITERIA.ttlMs,metrics:{observationCount:eligible.length,CouncilEvaluations:council.resources.individualEvaluations,conventionalEvaluations:conventional.resources.individualEvaluations,CouncilProposals:council.proposals.length,conventionalProposals:conventional.proposals.length}};
 }
 export function verifyMandatum(proof:Signed<MandatumState>,root:string,human:string):boolean{try{
- verifySigned(proof,root);const s=proof.payload;if(fingerprint(root)===fingerprint(human)||!sameKeys(s,'catalogHash,commands,eden,records,schema')||s.schema!==1||s.catalogHash!==catalogHash||s.commands.length<1||s.commands.length>128)return false;
+ verifySigned(proof,root);const s=proof.payload;if(fingerprint(root)===fingerprint(human)||!sameKeys(s,s.previewHistory?'catalogHash,commands,eden,previewHistory,records,schema':'catalogHash,commands,eden,records,schema')||(s.previewHistory?.length??0)>8||s.schema!==1||s.catalogHash!==catalogHash||s.commands.length<1||s.commands.length>128)return false;
  let records:RecordState[]=[],eden:EdenPreview|null=null,last=0;const used=new Set<string>();
  for(const event of s.commands){verifySigned(event,human);const c=event.payload;if(!Number.isSafeInteger(c.at)||c.at<last||!nonce(c.nonce)||used.has(c.nonce))return false;last=c.at;used.add(c.nonce);
   if(c.kind==='mandatum')records=applyRecords(records,c);
-  else if(c.kind==='eden-prepare'){if(eden||!s.eden||!sameKeys(c,'at,id,kind,mandatesHash,nonce,snapshotHash'))return false;const {snapshotHash,...base}=c;eden=preview(records,base,s.eden.observations,s.eden.constitutionHash);if(snapshotHash!==digest(eden))return false;}
+  else if(c.kind==='eden-prepare'||c.kind==='eden-refresh'){if((c.kind==='eden-prepare'&&eden)||(c.kind==='eden-refresh'&&!eden)||!s.eden||!sameKeys(c,'at,id,kind,mandatesHash,nonce,snapshotHash'))return false;const frozen=[...(s.previewHistory??[]),s.eden].find(p=>digest(p)===c.snapshotHash);if(!frozen)return false;const {snapshotHash,...base}=c;eden=preview(records,base,frozen.observations,frozen.constitutionHash);if(snapshotHash!==digest(eden))return false;}
   else return false;
  }
- return digest(records)===digest(s.records)&&digest(eden)===digest(s.eden);
+ return (s.previewHistory?.length??0)===Math.max(0,s.commands.filter(c=>c.payload.kind==='eden-prepare'||c.payload.kind==='eden-refresh').length-1)&&digest(records)===digest(s.records)&&digest(eden)===digest(s.eden);
 }catch{return false;}}
 export class Mandatum{
  constructor(private readonly store:IntegrityStore,private readonly root:string,private readonly human:string,private readonly clock=Date.now){if(!(store instanceof IntegrityStore)||store.context!==fingerprint(root)||fingerprint(root)===fingerprint(human))throw Error('Ancla o autoridad inválida')}
@@ -153,11 +153,12 @@ export class Mandatum{
   if(status.status!=='published')return null;
   const c=diagnosticCandidate(l.grant.payload.diagnostic);if(c.resultHash!==status.publishedHash)throw Error('Published candidate mismatch');return c;
  }
- private async update<T>(event:Event,signer:Signer,apply:(s:MandatumState)=>T){const c=structuredClone(event);verifySigned(c,this.human);if(!nonce(c.payload.nonce)||!Number.isSafeInteger(c.payload.at)||c.payload.at>this.clock()||this.clock()-c.payload.at>60000)throw Error('Orden vencida');
- return this.store.transact<Stored,T>('console-mandatum',row=>{const a=row?this.load(row.state):null;const s:MandatumState=a?structuredClone(a.proof.payload):{schema:1,catalogHash,records:[],commands:[],eden:null};if(c.payload.at>this.clock()||this.clock()-c.payload.at>60000||s.commands.length>=128||s.commands.some(x=>x.payload.nonce===c.payload.nonce))throw Error('Replay o límite');const result=apply(s);s.commands.push(c);const state=signer(s);if(!verifyMandatum(state,this.root,this.human))throw Error('Invariante MANDATUM');validateAuthority(a?.authority??null,state.payload,this.root,this.human);return{state:{proof:state,authority:a?.authority??null},result};});}
+ private async update<T>(event:Event,signer:Signer,apply:(s:MandatumState)=>T,refresh=false){const c=structuredClone(event);verifySigned(c,this.human);if(!nonce(c.payload.nonce)||!Number.isSafeInteger(c.payload.at)||c.payload.at>this.clock()||this.clock()-c.payload.at>60000)throw Error('Orden vencida');
+ const change=(row:import('../persistence/store.js').Versioned<Stored>|undefined,operational?:import('../persistence/store.js').Versioned<unknown>)=>{const a=row?this.load(row.state):null;if(refresh&&(operational||a?.authority))throw Error('EDEN authorization already exists; no refresh');const s:MandatumState=a?structuredClone(a.proof.payload):{schema:1,catalogHash,records:[],commands:[],eden:null};if(c.payload.at>this.clock()||this.clock()-c.payload.at>60000||s.commands.length>=128||s.commands.some(x=>x.payload.nonce===c.payload.nonce))throw Error('Replay o límite');const result=apply(s);s.commands.push(c);const state=signer(s);if(!verifyMandatum(state,this.root,this.human))throw Error('Invariante MANDATUM');validateAuthority(a?.authority??null,state.payload,this.root,this.human);return{state:{proof:state,authority:a?.authority??null},result};};
+ return refresh?this.store.transactGuarded<Stored,unknown,T>('console-mandatum','console-eden-0001',(row,operational)=>change(row,operational)):this.store.transact<Stored,T>('console-mandatum',row=>change(row));}
  async apply(event:Signed<Command>,signer:Signer){const c=structuredClone(event);return this.update(c,signer,s=>{s.records=applyRecords(s.records,c.payload);return s.records;});}
- async planEden(at=this.clock()):Promise<EdenPreview>{
-  const before=await this.view();if(!before||before.payload.eden||!Number.isSafeInteger(at)||at>this.clock()||this.clock()-at>60000)throw Error('EDEN no disponible');
+ async planEden(at=this.clock(),refresh=false):Promise<EdenPreview>{
+  const before=await this.view();if(!before||(!refresh&&before.payload.eden)||!Number.isSafeInteger(at)||at>this.clock()||this.clock()-at>60000)throw Error('EDEN no disponible');
   const records=before.payload.records,constitutionHash=sourceHash('.','CONSTITUTION.md');
   const active=records.every(r=>r.status==='active');
   const source=active?sourceHash('.','src/operation/runtime.ts'):null;
@@ -165,8 +166,9 @@ export class Mandatum{
   if(sourceHash('.','CONSTITUTION.md')!==constitutionHash)throw Error('Constitucion modificada');
   return preview(records,{kind:'eden-prepare',id:'EDEN-0001',mandatesHash:digest(records),at,nonce:'preview'},observations,constitutionHash);
  }
+ async refreshEden(event:Signed<EdenCommand>,proposed:EdenPreview,signer:Signer){const c=structuredClone(event),p=structuredClone(proposed);verifySigned(c,this.human);if(c.payload.kind!=='eden-refresh'||!sameKeys(c.payload,'at,id,kind,mandatesHash,nonce,snapshotHash')||c.payload.snapshotHash!==digest(p)||digest(await this.planEden(c.payload.at,true))!==digest(p))throw Error('EDEN refresh snapshot invalid');return this.update(c,signer,s=>{if(!s.eden||(s.previewHistory?.length??0)>=8)throw Error('EDEN refresh unavailable');let stale=s.eden.expiresAt<=this.clock()||s.eden.mandatesHash!==digest(s.records);try{this.checkFrozen(s.eden);}catch{stale=true;}if(!stale)throw Error('EDEN preview still current');this.checkFrozen(p);s.previewHistory=[...(s.previewHistory??[]),s.eden];s.eden=p;return p;},true);}
  async prepareEden(event:Signed<EdenCommand>,proposed:EdenPreview,signer:Signer){
-  const c=structuredClone(event),p=structuredClone(proposed);verifySigned(c,this.human);if(!sameKeys(c.payload,'at,id,kind,mandatesHash,nonce,snapshotHash')||c.payload.snapshotHash!==digest(p)||!Number.isSafeInteger(c.payload.at)||c.payload.at>this.clock()||this.clock()-c.payload.at>60000)throw Error('Orden EDEN invalida o vencida');
+  const c=structuredClone(event),p=structuredClone(proposed);verifySigned(c,this.human);if(c.payload.kind!=='eden-prepare'||!sameKeys(c.payload,'at,id,kind,mandatesHash,nonce,snapshotHash')||c.payload.snapshotHash!==digest(p)||!Number.isSafeInteger(c.payload.at)||c.payload.at>this.clock()||this.clock()-c.payload.at>60000)throw Error('Orden EDEN invalida o vencida');
   const observed=await this.planEden(c.payload.at);if(digest(observed)!==c.payload.snapshotHash)throw Error('Snapshot distinto');
   return this.update(c,signer,s=>{if(s.eden)throw Error('EDEN ya preparado');const {snapshotHash,...base}=c.payload;const next=preview(s.records,base,p.observations,p.constitutionHash);if(digest(next)!==snapshotHash||sourceHash('.','CONSTITUTION.md')!==p.constitutionHash||p.observations.some(o=>sourceHash('.',o.source.path)!==o.source.sha256))throw Error('Snapshot alterado');s.eden=next;return next;});
  }

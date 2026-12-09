@@ -1,7 +1,7 @@
 {
   "schema": "MANDATUM-CONTINUITY-1",
   "date": "2026-12-08",
-  "scope": "incremento 5: worker existente integrado con fixture firmado; EDEN operativo bloqueado",
+  "scope": "cierre tecnico supervisado CHX-010; EDEN pendiente de autorizacion y evaluacion",
   "base": "1892670d00f0578bd7d753d5634167b80c658725",
   "branch": "feat/chx-010-mandatum",
   "pullRequest12": "fusionada previamente por FIREmica",
@@ -34,12 +34,14 @@
     "docs/MANDATUM_MANDATES.md",
     "docs/MANDATUM_RISK_MATRIX.md",
     "docs/EDEN_0001_PROTOCOL.md",
-    "docs/evidence/MANDATUM_STAGE0.json"
+    "docs/evidence/MANDATUM_STAGE0.json",
+    "docs/evidence/MANDATUM_CLOSURE.json"
   ],
-  "delivery": "incremento 5 sobre PR13",
+  "delivery": "PR13, candidato de cierre tecnico; fusión autorizada si revisiones pasan",
   "next": [
-    "Completar en un bloque integrado: manifiesto real, oraculo revisado, guardia de custodia/meta/cola/mandatos, candidato privado, proyeccion terminal y concesion especifica UI",
-    "Pruebas extremo a extremo y matriz adversarial; cierre y fusion solo al superar gates; EDEN operativo exige firma propia"
+    "Verificar fusion tecnica y main local/remota",
+    "Revisar riesgos residuales y autorizar EDEN-0001 personalmente desde consola, solo diagnostico",
+    "Evaluar informe real; no iniciar CHX-011 hasta entonces"
   ],
   "limits": {
     "inferenceTokens": 0,
@@ -48,7 +50,7 @@
     "servicesOrScheduler": false,
     "constitutionalChanges": false,
     "keysOrPermissionsChanges": false,
-    "merge": false,
+    "merge": "permitida por titular tras verificacion del SHA y alcance tecnico",
     "chx011": false
   },
   "runtime": {
@@ -62,8 +64,8 @@
     "instruction": "conservar y no intervenir"
   },
   "validation": {
-    "engine": 226,
-    "browser": 11,
+    "engine": 248,
+    "browser": 12,
     "history": 7,
     "newInferenceCalls": 0
   },

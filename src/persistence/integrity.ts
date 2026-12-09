@@ -57,14 +57,14 @@ export class IntegrityStore implements DocumentStore {
  // Verify both anchors while their database locks are held; only the
  // target is written, so the existing prepared/committed recovery protocol
  // remains a single-document protocol.
- async transactGuarded<T,G,R>(id:string,guardId:string,change:GuardedChange<T,G,R>):Promise<R>{
-  if(this.quarantined||existsSync(join(this.directory,'RESTORE_QUARANTINE'))||!this.base.transactGuarded||id===guardId||[id,guardId].includes('console-security'))throw Error('Guarded transaction unavailable');
+ async transactGuarded<T,G,R>(id:string,guardId:string,change:GuardedChange<T,G,R>,additionalIds:readonly string[]=[]):Promise<R>{
+  if(this.quarantined||existsSync(join(this.directory,'RESTORE_QUARANTINE'))||!this.base.transactGuarded||id===guardId||[id,guardId,...additionalIds].includes('console-security'))throw Error('Guarded transaction unavailable');
   try{
-   const result=await this.base.transactGuarded<T,G,R>(id,guardId,async(row,guard)=>{
-    const before=this.recover(id,row);this.recover(guardId,guard);
-    const next=await change(row,guard),after=point(this.context,id,{revision:(row?.revision??0)+1,state:next.state})!;
+   const result=await this.base.transactGuarded<T,G,R>(id,guardId,async(row,guard,additional)=>{
+    const before=this.recover(id,row);this.recover(guardId,guard);for(const key of additionalIds)this.recover(key,additional[key]);
+    const next=await change(row,guard,additional),after=point(this.context,id,{revision:(row?.revision??0)+1,state:next.state})!;
     this.writeReference({schema:1,context:this.context,documentId:id,committed:before,prepared:{before,after}});this.fault?.('prepared');return next;
-   });
+   },additionalIds);
    this.fault?.('database-committed');await this.base.inspect!<T,void>(id,row=>{this.recover(id,row);});this.fault?.('reference-committed');return result;
   }catch(error){try{await this.base.inspect!<T,void>(id,row=>{this.recover(id,row);});}catch{/* Fail closed. */}throw error;}
  }

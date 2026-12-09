@@ -1,3 +1,4 @@
+import {OperationalEden} from '../mandatum/operational.js';
 import {IntegrityStore} from '../persistence/integrity.js';
 import {fingerprint} from '../genesis/model.js';
 import{readFileSync,realpathSync}from'node:fs';
@@ -34,6 +35,12 @@ async function main(){
    try{
     const holdStart=performance.now();do{await queue.heartbeat(key.signed(command('heartbeat',claim.spec.id,claim.fence)));console.log(JSON.stringify({heartbeat:claim.spec.id,fence:claim.fence}));if(performance.now()-holdStart>=(b.holdMs??0))break;await pause(Math.max(50,Math.floor(policy.leaseMs/3)));}while(performance.now()-start<deadline);
    heartbeatTimer=setInterval(()=>{void queue.heartbeat(key.signed(command('heartbeat',claim.spec.id,claim.fence))).catch(()=>{});},Math.max(250,Math.floor(policy.leaseMs/3)));
+    if(claim.spec.kind==='eden-diagnostic'){
+     if(policy.testMode||!(store instanceof IntegrityStore)||b.database!=='console.sqlite')throw Error('EDEN operational scope');
+     const config=JSON.parse(readFileSync(join(directory,'public.json'),'utf8'));if(typeof config.humanPublic!=='string')throw Error('Human anchor absent');
+     try{await new OperationalEden(store,root,config.humanPublic).run(b.queueId,b.workerId,claim.fence,key.signed.bind(key));}catch(error){await queue.reconcileEden().catch(()=>{});throw error;}
+     if(heartbeatTimer)clearInterval(heartbeatTimer);console.log(JSON.stringify({edenSubmitted:claim.spec.id,fence:claim.fence}));break;
+    }
     if(claim.spec.id===EDEN_VALIDATION_JOB){
      if(!policy.testMode||!(store instanceof IntegrityStore)||b.database!=='console.sqlite')throw Error('EDEN validation only');
      const config=JSON.parse(readFileSync(join(directory,'public.json'),'utf8')) as {humanPublic?:unknown};

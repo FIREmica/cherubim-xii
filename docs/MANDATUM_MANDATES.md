@@ -1,6 +1,6 @@
-# Matriz propuesta de doce mandatos
+# Matriz de doce mandatos — catálogo implementado
 
-DISEÑO NO FIRMADO. Ninguna fila concede herramientas o ejecución. Identidades/propósitos copiados literalmente del registro canónico; todos mantienen versión canónica1 y su contractHash. FIDELITAS obliga a aprobación y firma humanas de cada versión del mandato separado.
+Catálogo implementado; firmas operativas pendientes de acción personal del supervisor. Las pruebas usan claves sintéticas. Ninguna fila concede herramientas o ejecución. Identidades/propósitos copiados literalmente del registro canónico; todos mantienen versión canónica1 y su contractHash. FIDELITAS obliga a aprobación y firma humanas de cada versión del mandato separado.
 
 |ID / grupo|Nombre y propósito canónicos|Resultado útil previsto|Permisos canónicos existentes|Abstención válida|
 |---|---|---|---|---|
@@ -23,4 +23,4 @@ Jurisdicción propuesta EDEN: únicamente allowlist congelada del protocolo, int
 
 Memoria: propietario individual y missionId, lectores explícitos, TTL y fuente firmada; compartir únicamente bajo ACL concedida. Rechazos, motivos y huellas de evidencia se conservan para deduplicación. Ningún agente modifica su propio mandato, autoriza su propuesta o admite cuarentena automáticamente.
 
-Las doce funciones son contratos/capacidades deterministas existentes y mandatos propuestos; no doce inteligencias operativas. La implementación y firma de mandatos quedan bloqueadas por la puerta de inicio.
+Las doce funciones son contratos/capacidades deterministas existentes y mandatos propuestos; no doce inteligencias operativas. La implementación está autorizada. La asignación operativa y cada misión requieren sus propias firmas; ningún catálogo concede ejecución.

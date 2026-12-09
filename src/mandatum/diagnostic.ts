@@ -34,15 +34,21 @@ export function freezeFixture(bytes:Uint8Array,expected:boolean,observedAt:numbe
  return{schema:'EDEN-DIAGNOSTIC-MANIFEST-1',policyHash:digest(DIAGNOSTIC_POLICY),source:{path:DIAGNOSTIC_POLICY.source,sha256:sha(bytes),bytes:bytes.byteLength},observedAt,sourceKind:'controlled',expected,oracle:'predeclared-fixture'};
 }
 export function analyzeFixture(manifest:DiagnosticManifest,bytes:Uint8Array):DiagnosticCandidate{
- checkedText(bytes);const m=structuredClone(manifest),copy=Buffer.from(bytes),text=checkedText(copy);
+ checkedText(bytes);const m=structuredClone(manifest),copy=Buffer.from(bytes);
  if(!keys(m,'expected,observedAt,oracle,policyHash,schema,source,sourceKind')||!keys(m.source,'bytes,path,sha256')||digest(m)!==digest(freezeFixture(copy,m.expected,m.observedAt)))throw Error('Manifest or snapshot mismatch');
+ return analyzeKernel(m,copy,'controlled',digest(m));
+}
+export interface MethodResources{method:'council'|'conventional';elapsedMs:number;cpuUserUs:number;cpuSystemUs:number;rssBefore:number;rssAfter:number}
+export function analyzeReviewedLocal(bytes:Uint8Array,expected:boolean,at:number,manifestHash:string,onMethod?:(m:MethodResources)=>void):DiagnosticCandidate{if(!/^[a-f0-9]{64}$/.test(manifestHash))throw Error('Reviewed manifest hash required');return analyzeKernel(freezeFixture(bytes,expected,at),Buffer.from(bytes),'real',manifestHash,onMethod);}
+function analyzeKernel(m:DiagnosticManifest,copy:Buffer,kind:'controlled'|'real',manifestHash:string,onMethod?:(m:MethodResources)=>void):DiagnosticCandidate{
+ const text=checkedText(copy);
  // Same literal predicate as the existing authorized analyze-source tool.
  const present=/child\.stderr\.on\('data',\(\)=>\{failed=true;\}\)/.test(text);
- const observation:Observation={id:'EDEN-FIXTURE-DIAGNOSTIC',domain:'CHX-10',source:{kind:'controlled',path:DIAGNOSTIC_POLICY.source,sha256:m.source.sha256,toolId:'analyze-source',observedAt:m.observedAt},need:present,effect:'read-local',target:'runtime',evidenceQuality:5,utility:4,impact:3,urgency:2,risk:1,cost:1,confidence:5};
- const council=evaluateCycle('ALBEDRIO-EDEN-FIXTURE', [observation],m.observedAt,'council',[]);
- const conventional=evaluateCycle('ALBEDRIO-EDEN-FIXTURE',[observation],m.observedAt,'conventional',[]);
+ const observation:Observation={id:kind==='real'?'EDEN-LOCAL-DIAGNOSTIC':'EDEN-FIXTURE-DIAGNOSTIC',domain:'CHX-10',source:{kind,path:DIAGNOSTIC_POLICY.source,sha256:m.source.sha256,toolId:'analyze-source',observedAt:m.observedAt},need:present,effect:'read-local',target:'runtime',evidenceQuality:5,utility:4,impact:3,urgency:2,risk:1,cost:1,confidence:5};
+ const evaluate=(method:'council'|'conventional')=>{const start=performance.now(),cpu=process.cpuUsage(),rssBefore=process.memoryUsage().rss,result=evaluateCycle(kind==='real'?'ALBEDRIO-EDEN-LOCAL':'ALBEDRIO-EDEN-FIXTURE',[observation],m.observedAt,method,[]);if(onMethod){const used=process.cpuUsage(cpu);onMethod({method,elapsedMs:performance.now()-start,cpuUserUs:used.user,cpuSystemUs:used.system,rssBefore,rssAfter:process.memoryUsage().rss});}return result;};
+ const council=evaluate('council'),conventional=evaluate('conventional');
  const matches=present===m.expected;
- const body:Omit<DiagnosticCandidate,'resultHash'>={schema:'EDEN-DIAGNOSTIC-CANDIDATE-1',manifestHash:digest(m),sourceHash:m.source.sha256,criterion:DIAGNOSTIC_POLICY.criterion,patternPresent:present,council,conventional,metrics:{councilEvaluations:council.resources.individualEvaluations,conventionalEvaluations:conventional.resources.individualEvaluations,councilProposals:council.proposals.length,conventionalProposals:conventional.proposals.length,correctness:matches?'matched-oracle':'oracle-mismatch',modelCalls:0,tokens:0},verdict:!matches?'rejected':present?'diagnostic-proposed':'abstained',effect:'none',operationalExecution:false};
+ const body:Omit<DiagnosticCandidate,'resultHash'>={schema:'EDEN-DIAGNOSTIC-CANDIDATE-1',manifestHash,sourceHash:m.source.sha256,criterion:DIAGNOSTIC_POLICY.criterion,patternPresent:present,council,conventional,metrics:{councilEvaluations:council.resources.individualEvaluations,conventionalEvaluations:conventional.resources.individualEvaluations,councilProposals:council.proposals.length,conventionalProposals:conventional.proposals.length,correctness:matches?'matched-oracle':'oracle-mismatch',modelCalls:0,tokens:0},verdict:!matches?'rejected':present?'diagnostic-proposed':'abstained',effect:'none',operationalExecution:false};
  return{...body,resultHash:digest(body)};
 }
 export function verifyDiagnosticCandidate(manifest:DiagnosticManifest,bytes:Uint8Array,candidate:DiagnosticCandidate):boolean{

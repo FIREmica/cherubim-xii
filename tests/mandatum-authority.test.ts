@@ -88,7 +88,7 @@ async function guardedRace(pg:boolean){
   const base=f.store.base,original=base.transactGuarded!.bind(base);
   let entered!:()=>void,release!:()=>void;
   const ready=new Promise<void>(r=>{entered=r}),hold=new Promise<void>(r=>{release=r});
-  base.transactGuarded=<T,G,R>(id:string,guardId:string,fn:GuardedChange<T,G,R>)=>original<T,G,R>(id,guardId,async(row,guard)=>{entered();await hold;return fn(row,guard)});
+  base.transactGuarded=<T,G,R>(id:string,guardId:string,fn:GuardedChange<T,G,R>)=>original<T,G,R>(id,guardId,async(row,guard)=>{entered();await hold;return fn(row,guard,{})});
   let committed=false;
   const publication=f.send('publish','publish',1,f.candidate);
   try{

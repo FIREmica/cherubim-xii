@@ -1,6 +1,22 @@
-# CHX-010 — MANDATUM: diseño previo a autorización
+# CHX-010 — MANDATUM: arquitectura implementada y límites
 
-Estado: **DISEÑO DOCUMENTAL; IMPLEMENTACIÓN NO AUTORIZADA**. Base comprobada: main `1892670d00f0578bd7d753d5634167b80c658725`. La PR #12 ya fue fusionada por FIREmica; esta observación no autoriza iniciar la etapa1.
+Estado vigente: implementación autorizada y consolidada sobre PR #13, base main `1892670d00f0578bd7d753d5634167b80c658725`. Fusión autorizada expresamente tras aceptación. EDEN operativo NO ejecutado: requiere concesión humana propia. Los apartados de contrato/diseño siguientes conservan objetivos y límites; el mapeo efectivo de esta entrega se especifica a continuación.
+
+## Mapeo efectivo de esta entrega
+
+- engine.ts: catálogo canónico, doce registros versionados, comandos humanos firmados y prueba raíz, vista previa Consejo/referencia. Las versiones y definitionHash de los doce quedan ligadas por mandatesHash en cada concesión EDEN; cambiar cualquiera invalida la concesión. Las responsabilidades no añaden herramientas a los contratos.
+- operational.ts: servicio de autoridad de la única misión diagnóstica EDEN, sobre DocumentStore e IntegrityStore existentes. Agregado console-eden-0001 con concesión humana, eventos del ejecutor, candidato privado firmado, inspección humana y decisión humana de publicación. No es otro orquestador o scheduler.
+- transactGuarded: una escritura y lecturas guardadas de cola, mandatos, consola-meta, custodia, puntero operativo, rechazos e inspección. SQLite BEGIN IMMEDIATE; PostgreSQL locks advisory ordenados y filas FOR UPDATE. Todas las referencias se comprueban bajo esos locks; no se reescriben guardias. Recuperación preparada/SQL confirmado/referencia confirmada conserva el protocolo existente.
+- Queue.claim usa guardias únicamente en la ruta EDEN; una comprobación interna deniega si aparece un trabajo EDEN después del hint. Concesión exacta, identidad CHX-05, worker/fence y un intento máximo. Ninguna ruta antigua complete/executeSpec/Consejo publica EDEN.
+- Worker existente: revalida antes de comenzar y entregar; lee solo el archivo permitido, calcula ambos métodos sobre los mismos bytes y oráculo, firma candidato sin texto fuente. No publicación automática. Cierra heartbeat al salir. Error de oráculo termina en fail, sin resultado público ni retry.
+- Queue.reconcileEden proyecta una decisión ya comprometida en published/completed o failed/cancelled mediante recibo firmado, sin duplicar informes ni ejecutar. Admite recuperación posterior a ventana/cambio de puntero; no crea autorización nueva. El informe visible sigue siendo el del agregado autorizado, no un result arbitrario de la cola antigua.
+- La publicación humana exige inspección firmada del hash exacto del candidato y revalida guardias y vigencia. Puede ocurrir tras expirar el lease corto del trabajador si el grant sigue vigente, el fence no cambió y no hubo revocación. Ese caso no permite comenzar otra ejecución.
+- Rechazos firmados: clave de necesidad por ruta/criterio y hash de evidencia. Otro nonce/ciclo/redacción/timestamp no desbloquea la misma evidencia rechazada. Aprendizaje: propuesta humana explícita con lease Memory, propietario CHX-12, lectores CHX-03/07/12, cuarentena y sin admisión automática.
+- Una preparación caducada puede renovarse solo por nueva firma humana y antes de cualquier concesión EDEN. Conserva las vistas y comandos firmados previos y preparaciones archivadas. Una concesión existente, incluso expirada/cancelada, impide renovación que reinicie la misión.
+
+La consola conserva ES/EN, autenticación/CSRF y observador sin escritura. Preparar no ejecuta; conceder no publica; inspeccionar no admite aprendizaje. La nueva clave cifrada del worker usa una frase derivada con firma raíz de dominio separado, nunca persistida ni expuesta; se puede recuperar al reiniciar la consola, sin cambiar/exportar claves raíz o humanas. El hijo recibe únicamente su bootstrap por stdin y su clave propia, no claves de supervisor/raíz.
+
+Garantía transaccional: revocación/suspensión SQL confirmada antes de publicación deniega el compromiso. FileStop es señal externa comprobada, **no** una transacción filesystem/SQL; una señal posterior al último chequeo no retrotrae un compromiso ya ordenado. Del mismo modo, las fuentes describen bytes/hash comprobados, no exclusión de escrituras de un dueño hostil del SO. La confidencialidad del candidato es control de API/ACL local: no cifrado adicional contra el operador del almacenamiento. Estos límites y custodia pendiente siguen explícitos; no habilitan operación sensible o inferencia.
 
 ## Principios y separación de conceptos
 
@@ -55,6 +71,6 @@ Memory recibe hechos/propuestas de aprendizaje con propietario, misión, ACL, TT
 
 Un módulo MANDATUM ES/EN reutiliza sesión, CSRF y roles existentes: doce guardianes, versión/hash/firma de mandato, cumplimiento justificado, necesidades, rechazos, propuestas, abstenciones, misiones/concesiones, evidencias y recursos. Acciones humanas explícitas de revisión, firma, suspensión y revocación; observador solo lectura. No activar ventana ni ejecutar desde un badge o un objetivo temporal.
 
-Pruebas RED/GREEN previstas en `MANDATUM_RISK_MATRIX.md`. Antes de operación real: preservar193 motor/10 navegador, añadir regresiones de autoridad/atomicidad y validar suite completa con PostgreSQL aislado. No hay pruebas de MANDATUM ejecutadas ni resultados EDEN en esta etapa documental.
+Pruebas RED/GREEN previstas en `MANDATUM_RISK_MATRIX.md`. Antes de operación real: preservar193 motor/10 navegador, añadir regresiones de autoridad/atomicidad y validar suite completa con PostgreSQL aislado. Las pruebas de MANDATUM se registran en MANDATUM_REPORT.md y evidencia final. No existen resultados EDEN operativos; las ejecuciones de pruebas usan claves/colas/directorios aislados.
 
 Numeración propuesta, solo documental: CHX-010 MANDATUM; CHX-011 SAPIENTIA; CHX-012 OPUS; CHX-013 VITA; CHX-014 EDÉN; CHX-015 SABBATUM. No cambiar archivos históricos que denominaron SAPIENTIA a CHX-010, ni implementar fases futuras.

@@ -1,6 +1,6 @@
 # Continuidad vigente — CHX-010 MANDATUM
 
-Inicio expresamente autorizado desde main 1892670d00f0578bd7d753d5634167b80c658725. Un unico escritor, rama feat/chx-010-mandatum, una PR draft; sin fusion ni CHX-011. Consultar docs/MANDATUM_REPORT.md y docs/MANDATUM_CONTINUITY.json. Incremento1: catalogo firmado y vista previa EDEN, sin ejecucion; faltan fronteras de autoridad y publicacion. Conservar fuentes firmadas y siete pilotos (6162 tokens, reservas0), bloqueo historico y custodia. Cero inferencias, nuevos modelos, schedulers y servicios permanentes. Las ordenes historicas de COLLOQUIUM no reabren pilotos.
+Cierre tecnico supervisado: docs/MANDATUM_REPORT.md, docs/MANDATUM_CONTINUITY.json y docs/evidence/MANDATUM_CLOSURE.json. 248/248 motor,12/12 navegador, siete pilotos6162 tokens, reservas0. PR13: titular autoriza fusion tecnica tras verificacion exacta. EDEN-0001 exige firma especifica del titular; no ejecutado en instalacion operativa. Revisar residuales (FileStop/SQL, custodia fisica, main sin enforcement, oraculo literal) antes de operar. CHX-011 bloqueada hasta evaluacion real de EDEN. Cero inferencias, nuevos servicios, ampliacion de permisos o reparacion automatica. Mantener fuentes historicas congeladas y un solo escritor. Lo siguiente es antecedente historico.
 
 # Instrucciones permanentes — CHERUBIM XII
 

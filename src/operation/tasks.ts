@@ -12,6 +12,7 @@ export const isEdenValidation=(id:string)=>id.startsWith('OPERACION-EDEN-VALIDAT
 export type StaticTaskKind='synthetic-priority'|'local-doc-inventory';
 export type TaskKind=StaticTaskKind|'collective-mission';
 export type Spec=
+ |{id:'OPERACION-EDEN-0001';kind:'eden-diagnostic';expectedResultHash:string}
  |{id:string;kind:StaticTaskKind;expectedResultHash:string}
  |{id:string;kind:'collective-mission';expectedResultHash:string;collectivePlan:CollectivePlan;council?:CouncilLink};
 export interface Result{synthetic:boolean;label?:'urgent'|'routine';files?:{path:string;bytes:number;sha256:string}[];collective?:CollectiveExecution}
@@ -27,6 +28,7 @@ export function makeSpec(id:string,kind:StaticTaskKind,repository:string):Extrac
 export function makeCollectiveSpec(plan:CollectivePlan,council?:CouncilLink):Spec{if(!validatePlan(plan)||!/^CHX008-[A-Z0-9-]{1,60}$/.test(plan.missionId))throw new Error('Plan inválido');return{id:plan.missionId,kind:'collective-mission',expectedResultHash:digest(plan),collectivePlan:structuredClone(plan),...(council?{council:structuredClone(council)}:{})};}
 export function validateSpec(spec:Spec):boolean{
  if(!spec||typeof spec!=='object'||typeof spec.id!=='string'||typeof spec.expectedResultHash!=='string'||!/^[a-f0-9]{64}$/.test(spec.expectedResultHash))return false;
+ if(spec.kind==='eden-diagnostic')return spec.id==='OPERACION-EDEN-0001'&&Object.keys(spec).sort().join(',')==='expectedResultHash,id,kind';
  if(spec.kind==='collective-mission'){
   const keys=Object.keys(spec).sort().join(',');
   if(spec.council?.cycleId.startsWith('ALBEDRIO-EDEN-'))return false;
@@ -38,12 +40,12 @@ export function validateSpec(spec:Spec):boolean{
 }
 export function canExecuteSpec(spec:Spec):boolean{return validateSpec(spec)&&(spec.kind!=='collective-mission'||!!spec.collectivePlan?.executable);}
 export function verifySpecResult(spec:Spec,result:Result):boolean{
- if(!canExecuteSpec(spec))return false;
+ if(!canExecuteSpec(spec)||spec.kind==='eden-diagnostic')return false;
  if(spec.kind==='collective-mission')return !!spec.collectivePlan&&!!result.collective&&verifyCollectiveExecution(spec.collectivePlan,result.collective);
  return digest(result)===spec.expectedResultHash;
 }
-export function executeSpec(spec:Extract<Spec,{kind:StaticTaskKind}>,repository:string):Result{
- if(!validateSpec(spec))throw new Error('Spec inválida');
+export function executeSpec(spec:Exclude<Spec,{kind:'collective-mission'}>,repository:string):Result{
+ if(!validateSpec(spec)||spec.kind==='eden-diagnostic')throw new Error('Spec inválida o requiere autoridad EDEN');
  const result=calculate(spec.kind,repository);if(digest(result)!==spec.expectedResultHash)throw new Error('Entrada modificada desde aprobación');return result;
 }
 export async function executeCollectiveSpec(spec:Extract<Spec,{kind:'collective-mission'}>,repository:string,memory:readonly CollectiveMemoryFact[]=[],liveEvidence:{evidence:string;tokens:number}|null=null,onTask?:((task:{id:string;agentId:string},status:'running'|'completed'|'blocked',resultHash:string|null)=>void|Promise<void>)|null):Promise<Result>{
