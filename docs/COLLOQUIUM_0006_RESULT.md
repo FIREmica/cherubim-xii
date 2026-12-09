@@ -51,3 +51,8 @@ Sesión foreground49894 cerrada con Ctrl+C. Consola3187 y llama-server11435 prop
 PR #12 permanece en borrador sobre feat/colloquium-0005-autocorreccion. Main0fe769dadbaecd7db53f8c3fca6c79e76e1ccd34 intacta. No fusión ni CHX-010. Doce identidades canónicas conservadas; seis funciones coordinadas sobre una generación, sin superioridad colectiva demostrada. Matriz de madurez y hoja de ruta App siguen en AGENT_MATURITY_20261208.md y GITHUB_APP_TECHNICAL_ROADMAP.md.
 
 Siguiente límite: inspección humana firmada del texto retenido para completar evaluación semántica, **sin nueva inferencia**. Después, revisar propuesta separada; no reutilizar la concesión consumida.
+
+
+## Revisión técnica posterior a inspección humana firmada
+
+La inspección antes pendiente ya fue firmada personalmente y verificada. La evaluación técnica semántica posterior está en `evidence/COLLOQUIUM-0006-SEMANTIC-REVIEW.json`: respuesta insuficiente, con identidad confundida con el rol del comunicador, capacidades parciales y límites no contestados. El rechazo se conserva. No es aprobación humana ni certificación de verdad; no se publica cuarentena. El bloqueo de inspección descrito antes corresponde al estado histórico previo a esta revisión.

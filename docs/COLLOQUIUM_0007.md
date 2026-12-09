@@ -68,3 +68,10 @@ El siguiente límite es la inspección firmada0006, no otra inferencia. Posterio
 Suites: procesos temporales detenidos, PostgreSQL aislado cerrado. Se prepara exclusivamente consola foreground sin modelo para la acción humana de inspección, cerrable con Ctrl+C; no es servicio permanente. Estado de la sesión en `.git/colloquium-0007-session.json`. No sustituir login o firma del propietario. No firmar/ejecutar0007 mientras se facilita inspección0006.
 
 Persisten confianza raíz/OS/ancla compartida, custodia física externa pendiente, cuarentena sin cifrado adicional y saldo histórico indeterminado bloqueado. No se usa USB defectuoso, modifica claves reales, amplía permisos, instala GitHub App, conecta terceros o admite contenido no confiable. El checkpoint operativo es `CONTINUITY_CURRENT.json`; el raíz sigue literalmente congelado.
+
+
+## Actualización tras inspección firmada0006
+
+Firma personal de inspección verificada y texto revisado exclusivamente en la interfaz autorizada. La revisión técnica está completada; no equivale a aceptación humana ni cambia semanticTruthVerified del runtime. Evaluación por campo y razones, sin texto protegido, en `evidence/COLLOQUIUM-0006-SEMANTIC-REVIEW.json`. Identidad del proyecto incorrectamente limitada al rol comunicador; capacidades parciales; límites sustituidos por un antecedente de autorización; siguiente paso limitado a comprobar formato. No se atribuye al modelo una causa interna no demostrada. No se repite0006.
+
+Se cerró la consola propia de inspección para preparar el lanzador completo temporal. Verifica el mismo Qwen1.5B y conserva guard de RAM2100 MiB; se observaron2627 MiB antes de preparar el lanzamiento. Nueva sesión requiere login propio. Próximo acto humano: firmar únicamente autorización0007, plan850318e1a78322a42cb5f715081cec85b8c2aa3021638d59655be3b0c9a4d227. Mismos límites de una llamada,1400/512,reserva1912,techo3000,diez minutos y cero retries. No generación automática ni firma sustitutiva. Ver recibo local de sesión para estado efectivo del lanzador.

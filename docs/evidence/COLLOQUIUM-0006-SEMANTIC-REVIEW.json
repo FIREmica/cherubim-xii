@@ -1,0 +1,50 @@
+{
+  "schema": "COLLOQUIUM-0006-SEMANTIC-REVIEW-1",
+  "reviewer": "Codex: revisión técnica posterior a inspección humana firmada; no aprobación humana del resultado",
+  "inspectionSignatureVerified": true,
+  "diagnosisHash": "3e37a77e9b0a842277fbc7589e50d4b8bf22dc8779de14669ce4caf325471388",
+  "quarantineHash": "86403bc3a355af4618e47f7d2399d9a3a458012a3c15fd6447c945e0bf78a3f4",
+  "originalBytes": 308,
+  "rawTextPublished": false,
+  "access": "Interfaz local tras acción personal Inspeccionar cuarentena0006; sin lectura directa del texto SQL ni extracción de claves",
+  "fields": [
+    {
+      "field": "identity",
+      "result": "INCORRECTO respecto de la pregunta",
+      "reason": "Identifica solo el rol comunicador; no describe al proyecto ni su núcleo y doce contratos."
+    },
+    {
+      "field": "capabilities",
+      "result": "PARCIAL",
+      "reason": "El alcance de desarrollo y operación determinista supervisada coincide con S2; no concreta capacidades verificables."
+    },
+    {
+      "field": "limits",
+      "result": "INCORRECTO como respuesta de límites",
+      "reason": "Presenta un antecedente de autorización de desarrollo en lugar de restricciones, bloqueo presupuestario o autoridad humana; no se afirma que el antecedente sea inventado."
+    },
+    {
+      "field": "nextStep",
+      "result": "PARCIAL e insuficiente",
+      "reason": "Solicita una comprobación de campos; es una instrucción de formato y no una mejora técnica concreta sustentada en las fuentes."
+    }
+  ],
+  "comprehension": "PARCIAL: reconoce el esquema, responde insuficientemente al contenido solicitado",
+  "references": "PARCIAL: IDs S1–S4 permitidos; su mera presencia no vincula afirmaciones a fuentes ni demuestra utilidad de S4",
+  "spanish": "Comprensible pero telegráfico; no completa las cuatro frases sustantivas solicitadas",
+  "structuralResult": "RECHAZADO: identity16 caracteres/2 palabras; validador original sin modificar",
+  "usage": {
+    "inputTokens": 920,
+    "outputTokens": 122,
+    "totalTokens": 1042
+  },
+  "comparison0005": "Sin mejora de aceptación; no se reconstruye semántica0005 sin su inspección firmada",
+  "rootCause": "No establecida. Se observa reproducción de una instrucción de formato; no se atribuye una causa interna al modelo.",
+  "technicalReviewComplete": true,
+  "humanSemanticAcceptanceRecorded": false,
+  "semanticTruthVerified": false,
+  "newCalls": 0,
+  "totalSixPilotsKnownTokens": 5604,
+  "heldTokens": 0,
+  "consequence": "0007 traslada hechos estáticos a SABIO y limita MENSAJERO a propuesta; utilidad adicional real pendiente de concesión y ejecución independiente"
+}

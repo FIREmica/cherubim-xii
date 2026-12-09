@@ -1,7 +1,7 @@
 {
   "schema": "CHERUBIM-CURRENT-CONTINUITY-1",
   "date": "2026-12-08",
-  "phase": "COLLOQUIUM-0007 implementado y validado; inspección humana0006 pendiente",
+  "phase": "COLLOQUIUM-0007 listo para nueva firma; inspección0006 verificada y revisión técnica completada",
   "repository": "FIREmica/cherubim-xii",
   "branch": "feat/colloquium-0005-autocorreccion",
   "pullRequest": "https://github.com/FIREmica/cherubim-xii/pull/12",
@@ -62,7 +62,11 @@
     "receiptHash": "02032b61f6d166c41f36d2a34ff01a327578fc57fe49f8b1cdaad4cce15af47e",
     "diagnosisHash": "3e37a77e9b0a842277fbc7589e50d4b8bf22dc8779de14669ce4caf325471388",
     "structuralError": "Invalid section: identity",
-    "semanticTruthVerified": false
+    "semanticTruthVerified": false,
+    "technicalSemanticReviewComplete": true,
+    "humanSemanticAcceptanceRecorded": false,
+    "inspectionSignatureVerified": true,
+    "semanticReview": "docs/evidence/COLLOQUIUM-0006-SEMANTIC-REVIEW.json"
   },
   "verification": {
     "previousEngine": 180,
@@ -82,17 +86,19 @@
   "commercialRoadmap": "docs/GITHUB_APP_TECHNICAL_ROADMAP.md",
   "report": "docs/COLLOQUIUM_0007.md",
   "runtime": {
-    "mode": "consola temporal sin modelo para inspección firmada",
-    "modelLoaded": false,
-    "modelApiListening": false,
+    "mode": "temporal foreground, Qwen1.5B y consola; pendiente firma0007",
+    "modelLoaded": true,
     "permanentService": false,
-    "port": 3187,
-    "sessionReceipt": ".git/colloquium-0007-session.json"
+    "sessionReceipt": ".git/colloquium-0007-session.json",
+    "minimumAvailableRamMiB": 2100,
+    "observedAvailableRamBeforeLaunchMiB": 2627,
+    "modelApiListening": true,
+    "startupGuardPassed": true
   },
   "next": [
-    "Supervisor inicia sesión propia y pulsa Inspeccionar cuarentena0006; sin firmar/ejecutar0007 todavía",
-    "Verificar recibo de inspección y completar evaluación semántica sin publicar texto protegido",
-    "Presentar plan0007 exacto y facilitar nueva concesión específica solo tras revisión humana; no inferir automáticamente"
+    "Supervisor inicia sesión nuevamente y firma únicamente concesión0007 del plan850318e1…9a4d227",
+    "Verificar firma, plan exacto, vigencia y ausencia de intento previo antes de facilitar una única ejecución supervisada",
+    "Comparar referencia determinista y candidato real sin reintentos ni declaración de superioridad"
   ],
   "limits": {
     "merge": false,
@@ -108,7 +114,7 @@
   "residuals": [
     "Raíz/OS/ancla bajo confianza local; custodia física externa pendiente",
     "Cuarentena protegida por integridad y SO, sin cifrado adicional",
-    "Resultado0006 rechazado; semántica no revisada y superioridad colectiva no demostrada"
+    "Resultado0006 rechazado; revisión técnica semántica completada, sin aceptación humana ni superioridad colectiva demostrada"
   ],
   "developmentBase": "32c8e2b5b5cd08c340ba8e1d2cb002333c991476",
   "pilot0007": {
