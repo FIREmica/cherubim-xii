@@ -1,7 +1,7 @@
 {
   "schema": "MANDATUM-CONTINUITY-1",
   "date": "2026-12-08",
-  "scope": "incremento 2 validacion aislada; despacho EDEN bloqueado",
+  "scope": "incremento 3 validacion de lectura guardada; despacho EDEN bloqueado",
   "base": "1892670d00f0578bd7d753d5634167b80c658725",
   "branch": "feat/chx-010-mandatum",
   "pullRequest12": "fusionada previamente por FIREmica",
@@ -36,11 +36,11 @@
     "docs/EDEN_0001_PROTOCOL.md",
     "docs/evidence/MANDATUM_STAGE0.json"
   ],
-  "delivery": "incremento 2 sobre PR 13 existente; no operacion",
+  "delivery": "incremento 3 sobre PR13",
   "next": [
-    "Resolver atomicidad entre autoridad y cola y recuperacion de proyeccion sin publicacion anticipada",
-    "Completar diagnostico determinista y comparacion con oraculo, jurisdiccion y limites congelados",
-    "Completar matriz adversarial; fusionar solo tras cierre tecnico seguro; firma EDEN especifica antes de operacion"
+    "Integrar diagnostico EDEN con candidato privado, oraculo y limites congelados",
+    "Integrar parada y custodia global, concesion real, trabajador y proyeccion idempotente",
+    "Completar matriz adversarial antes del cierre y fusion autorizada"
   ],
   "limits": {
     "inferenceTokens": 0,
@@ -63,7 +63,7 @@
     "instruction": "conservar y no intervenir"
   },
   "validation": {
-    "engine": 210,
+    "engine": 215,
     "browser": 11,
     "history": 7,
     "newInferenceCalls": 0

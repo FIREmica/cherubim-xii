@@ -2,7 +2,7 @@ import {existsSync,mkdirSync,openSync,writeFileSync,fsyncSync,closeSync,renameSy
 import {join,resolve} from 'node:path';
 import {randomUUID} from 'node:crypto';
 import {digest} from '../genesis/model.js';
-import type {DocumentStore,Versioned} from './store.js';
+import type {DocumentStore,Versioned,GuardedChange} from './store.js';
 export interface IntegrityPoint {context:string;documentId:string;revision:number;stateHash:string}
 interface Reference {schema:1;context:string;documentId:string;committed:IntegrityPoint|null;prepared:{before:IntegrityPoint|null;after:IntegrityPoint}|null;checksum:string}
 export type Boundary='prepared'|'database-committed'|'reference-committed';
@@ -53,6 +53,20 @@ export class IntegrityStore implements DocumentStore {
    try{await this.base.inspect!<T,void>(id,row=>{this.recover(id,row);});}catch{/* Conservar bloqueo y referencia para investigación. */}
    throw error;
   }
+ }
+ // Verify both anchors while their database locks are held; only the
+ // target is written, so the existing prepared/committed recovery protocol
+ // remains a single-document protocol.
+ async transactGuarded<T,G,R>(id:string,guardId:string,change:GuardedChange<T,G,R>):Promise<R>{
+  if(this.quarantined||existsSync(join(this.directory,'RESTORE_QUARANTINE'))||!this.base.transactGuarded||id===guardId||[id,guardId].includes('console-security'))throw Error('Guarded transaction unavailable');
+  try{
+   const result=await this.base.transactGuarded<T,G,R>(id,guardId,async(row,guard)=>{
+    const before=this.recover(id,row);this.recover(guardId,guard);
+    const next=await change(row,guard),after=point(this.context,id,{revision:(row?.revision??0)+1,state:next.state})!;
+    this.writeReference({schema:1,context:this.context,documentId:id,committed:before,prepared:{before,after}});this.fault?.('prepared');return next;
+   });
+   this.fault?.('database-committed');await this.base.inspect!<T,void>(id,row=>{this.recover(id,row);});this.fault?.('reference-committed');return result;
+  }catch(error){try{await this.base.inspect!<T,void>(id,row=>{this.recover(id,row);});}catch{/* Fail closed. */}throw error;}
  }
  checkSnapshotRows(rows:{id:string;revision:number;state:unknown}[]){
   for(const row of rows)if(row.id!=='console-security')this.recover(row.id,{revision:row.revision,state:row.state});

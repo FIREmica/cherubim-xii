@@ -1,15 +1,16 @@
 import {test} from 'node:test';
+import {setTimeout as delay} from 'node:timers/promises';
 import assert from 'node:assert/strict';
 import {generateKeyPairSync,sign,randomUUID} from 'node:crypto';
 import {mkdtempSync,rmSync} from 'node:fs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {canonical,digest,fingerprint,type Signed} from '../src/genesis/model.js';
-import {SQLiteStore,PostgresStore,type DocumentStore} from '../src/persistence/store.js';
+import {SQLiteStore,PostgresStore,type DocumentStore,type GuardedChange} from '../src/persistence/store.js';
 import {IntegrityStore} from '../src/persistence/integrity.js';
 import {Mandatum,command} from '../src/mandatum/engine.js';
 import {bindingFromQueue,grantFor,stageFor,type AuthorityLedger,type StageKind} from '../src/mandatum/authority.js';
-import {OperationQueue,type Policy} from '../src/operation/queue.js';
+import {OperationQueue,type Policy,type QueueState} from '../src/operation/queue.js';
 import {MemoryStop} from '../src/operation/stop.js';
 import {makeCollectiveSpec,canExecuteSpec,validateSpec,makeSpec,executeSpec,EDEN_VALIDATION_JOB} from '../src/operation/tasks.js';
 import {executionPlan} from '../src/council/model.js';
@@ -17,7 +18,7 @@ import type {Certificate} from '../src/custody/types.js';
 
 function key(){const p=generateKeyPairSync('ed25519');return{publicKey:p.publicKey.export({type:'spki',format:'pem'}).toString(),signed<T>(payload:T):Signed<T>{return{payload,signature:sign(null,Buffer.from(canonical(payload)),p.privateKey).toString('base64')}}};}
 function namespace(base:DocumentStore,prefix:string):DocumentStore{
- return{read:<T>(id:string)=>base.read<T>(prefix+id),transact:<R>(id:string,fn:Parameters<DocumentStore['transact']>[1])=>base.transact(prefix+id,fn) as Promise<R>,inspect:<R>(id:string,fn:Parameters<NonNullable<DocumentStore['inspect']>>[1])=>base.inspect!(prefix+id,fn) as Promise<R>,close:()=>base.close()} as DocumentStore;
+ return{read:<T>(id:string)=>base.read<T>(prefix+id),transact:<R>(id:string,fn:Parameters<DocumentStore['transact']>[1])=>base.transact(prefix+id,fn) as Promise<R>,inspect:<R>(id:string,fn:Parameters<NonNullable<DocumentStore['inspect']>>[1])=>base.inspect!(prefix+id,fn) as Promise<R>,transactGuarded:<T,G,R>(id:string,guardId:string,fn:GuardedChange<T,G,R>)=>base.transactGuarded!(prefix+id,prefix+guardId,fn),close:()=>base.close()} as DocumentStore;
 }
 async function fixture(pg=false){
  const dir=mkdtempSync(join(tmpdir(),'chx-authority-')),root=key(),human=key(),worker=key(),foreign=key(),now=Date.now();let clock=now;
@@ -74,3 +75,58 @@ test('queue binding rejects absent or wrong worker, paused queue, altered grant'
 test('PostgreSQL isolated: revocation and publication serialize in one anchored aggregate',{skip:!process.env['CHX_TEST_PG_URL']},async()=>{const f=await fixture(true);try{await f.submitted();const publish=f.human.signed(await f.stage('publish','publish',1,f.candidate));const out=await Promise.allSettled([f.engine.apply(f.human.signed(command('revoke','CHX-05',1,f.now,'revoke')),f.root.signed.bind(f.root)),f.engine.advanceEden(publish)]);assert.equal(out[0]!.status,'fulfilled');const v=(await f.engine.authorityView())!;assert.equal(v.status,out[1]!.status==='fulfilled'?'published':'revoked');assert.equal(v.publishedHash,v.status==='published'?f.candidate:null);}finally{await f.close()}});
 test('validation-only authority never binds a real operational queue',async()=>{const f=await fixture();try{const id='console-operation-'+randomUUID(),q=new OperationQueue(f.store,id,f.root.publicKey,new MemoryStop(),()=>f.now),p:Policy={...f.binding.policy.payload,storeId:id,testMode:false};await q.initialize(f.binding.certificate,f.human.signed(p));await q.register(f.binding.registration);await assert.rejects(q.propose(f.human.signed({kind:'propose-job',spec:f.spec,nonce:'forbidden-fixture'})));const state=await q.snapshot();assert.throws(()=>bindingFromQueue(state,'worker-test',f.root.publicKey,f.human.publicKey,f.now),/Validation-only queue required/);const binding={...f.binding,policy:f.human.signed(p)};await assert.rejects(f.engine.authorizeEden(f.human.signed(grantFor(f.draft,binding,f.now,f.now+60000,'real'))),/Validation-only queue required/);assert.equal(await f.engine.authorityView(),null);}finally{await f.close()}});
 test('queue pause after binding prevents new stage; explicit human cancellation remains possible',async()=>{const f=await fixture();try{await f.engine.authorizeEden(f.grant);await f.queue.control(f.human.signed({kind:'pause',nonce:'pause'}));await assert.rejects(f.send('claim','claim'));await f.send('cancel','cancel',0);const v=(await f.engine.authorityView())!;assert.equal(v.status,'cancelled');assert.equal(v.attempts,0);assert.equal(v.mode,'validation-only');}finally{await f.close()}});
+
+async function guardedRace(pg:boolean){
+ const f=await fixture(pg);let other:IntegrityStore|undefined;
+ try{
+  await f.submitted();
+  const qid=f.binding.policy.payload.storeId;
+  // On SQLite use an independent connection; on PG a distinct pool client
+  // takes the queue row/advisory lock while the guarded transaction is held.
+  other=pg?undefined:new IntegrityStore(new SQLiteStore(join(f.dir,'db.sqlite')),join(f.dir,'anchors'),fingerprint(f.root.publicKey));
+  const q=other?new OperationQueue(other,qid,f.root.publicKey,new MemoryStop(),()=>f.now):f.queue;
+  const base=f.store.base,original=base.transactGuarded!.bind(base);
+  let entered!:()=>void,release!:()=>void;
+  const ready=new Promise<void>(r=>{entered=r}),hold=new Promise<void>(r=>{release=r});
+  base.transactGuarded=<T,G,R>(id:string,guardId:string,fn:GuardedChange<T,G,R>)=>original<T,G,R>(id,guardId,async(row,guard)=>{entered();await hold;return fn(row,guard)});
+  let committed=false;
+  const publication=f.send('publish','publish',1,f.candidate);
+  try{
+   await Promise.race([ready,delay(3000).then(()=>{throw Error('Guard not entered')})]);
+   const pause=q.control(f.human.signed({kind:'pause',nonce:'parallel-pause'})).then(()=>{committed=true});
+   try{await delay(40);assert.equal(committed,false,'Queue mutation must wait for guard lock');}finally{release()}
+   await Promise.all([publication,pause]);
+  }finally{release();base.transactGuarded=original;await publication.catch(()=>{});}
+  assert.equal((await q.snapshot()).paused,true);
+  assert.equal((await f.engine.authorityView())!.publishedHash,f.candidate);
+ }finally{await other?.close();await f.close()}
+}
+test('SQLite guarded transaction orders queue pause after in-flight commitment',async()=>guardedRace(false));
+test('PostgreSQL guarded transaction orders queue pause after in-flight commitment',{skip:!process.env['CHX_TEST_PG_URL']},async()=>guardedRace(true));
+test('queue pause committed before publication prevents commitment; guard revision is preserved',async()=>{
+ const f=await fixture();try{await f.submitted();const publish=f.human.signed(await f.stage('publish','publish',1,f.candidate));
+ await f.queue.control(f.human.signed({kind:'pause',nonce:'pause-first'}));const qid=f.binding.policy.payload.storeId,before=await f.store.reference(qid);
+ await assert.rejects(f.engine.advanceEden(publish));assert.deepEqual(await f.store.reference(qid),before);assert.equal((await f.engine.authorityView())!.publishedHash,null);
+ }finally{await f.close()}
+});
+test('guarded commitment rejects unanchored queue alteration',async()=>{
+ const f=await fixture();try{await f.submitted();const qid=f.binding.policy.payload.storeId,publish=f.human.signed(await f.stage('publish','publish',1,f.candidate));
+ await f.store.base.transact<QueueState,void>(qid,row=>({state:row!.state,result:undefined})); // revision only; no forged credentials or output
+ await assert.rejects(f.engine.advanceEden(publish),/Rollback|referencia|anclada/i);assert.equal((await f.engine.authorityView())!.publishedHash,null);
+ }finally{await f.close()}
+});
+test('guarded anchor recovery before and after SQL commit never duplicates publication',async()=>{
+ for(const boundary of ['prepared','database-committed'] as const){
+  const f=await fixture();let other:IntegrityStore|undefined;try{await f.submitted();let fired=false;
+   const publish=f.human.signed(await f.stage('publish','publish',1,f.candidate)),qid=f.binding.policy.payload.storeId,guard=await f.store.reference(qid);
+   other=new IntegrityStore(new SQLiteStore(join(f.dir,'db.sqlite')),join(f.dir,'anchors'),fingerprint(f.root.publicKey),where=>{if(where===boundary&&!fired){fired=true;throw Error('Injected interruption')}});
+   const e2=new Mandatum(other,f.root.publicKey,f.human.publicKey,()=>f.now);
+   await assert.rejects(e2.advanceEden(publish),/Injected interruption/);assert.equal(fired,true);assert.deepEqual(await f.store.reference(qid),guard);
+   const view=(await f.engine.authorityView())!;
+   if(boundary==='prepared'){assert.equal(view.status,'submitted');await f.engine.advanceEden(publish);}
+   else assert.equal(view.status,'published');
+   await assert.rejects(f.engine.advanceEden(publish));assert.equal((await f.engine.authorityView())!.publishedHash,f.candidate);
+   assert.equal((await f.ledger()).events.filter(x=>x.payload.kind==='publish').length,1);
+  }finally{await other?.close();await f.close()}
+ }
+});

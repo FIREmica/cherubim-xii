@@ -89,10 +89,10 @@ export class Mandatum{
   const g=structuredClone(input);verifySigned(g,this.human);const now=this.clock();
   if(!Number.isSafeInteger(g.payload.issuedAt)||g.payload.issuedAt>now||now-g.payload.issuedAt>60000||g.payload.expiresAt<=now)throw Error('Grant expired');
   if(!/^console-operation-[A-Za-z0-9-]{1,60}$/.test(g.payload.queueId))throw Error('Queue id outside scope');
-  const queue=await this.store.read<QueueState>(g.payload.queueId);if(!queue)throw Error('Queue unavailable');
-  const binding=bindingFromQueue(queue.state,g.payload.workerId,this.root,this.human,now);
-  const fixture=queue.state.jobs[EDEN_VALIDATION_JOB];if(!fixture||fixture.status!=='queued'||fixture.attempts!==0||fixture.lease!==null)throw Error('Validation lease must be unclaimed');
-  return this.store.transact<Stored,AuthorityView>('console-mandatum',row=>{
+  return this.store.transactGuarded<Stored,QueueState,AuthorityView>('console-mandatum',g.payload.queueId,(row,queue)=>{
+   const now=this.clock();if(!queue||g.payload.issuedAt>now||now-g.payload.issuedAt>60000)throw Error('Queue unavailable or grant expired');
+   const binding=bindingFromQueue(queue.state,g.payload.workerId,this.root,this.human,now);
+   const fixture=queue.state.jobs[EDEN_VALIDATION_JOB];if(!fixture||fixture.status!=='queued'||fixture.attempts!==0||fixture.lease!==null)throw Error('Validation lease must be unclaimed');
    if(!row)throw Error('Mandates absent');const a=this.load(row.state),s=a.proof.payload,e=s.eden;
    if(a.authority||!e||s.records.some(r=>r.status!=='active')||digest(s.records)!==e.mandatesHash||this.clock()>=g.payload.expiresAt||digest(g.payload)!==digest(grantFor(e,binding,g.payload.issuedAt,g.payload.expiresAt,g.payload.nonce)))throw Error('Grant unavailable');
    this.checkFrozen(e);const authority:AuthorityLedger={binding,grant:g,events:[]};
@@ -105,19 +105,19 @@ export class Mandatum{
  // integrity anchor protect the envelope. This method never invokes a tool.
  async advanceEden(input:Signed<EdenStage>){
   const event=structuredClone(input);
-  // The queue check is not an atomic cross-document authorization. Dispatch
-  // remains disabled and the binding is explicitly validation-only.
+  // Routing hint only. The authoritative grant and the guarded queue
+  // are re-read under the same SQL transaction before any commitment.
   const before=await this.store.read<Stored>('console-mandatum');if(!before)throw Error('Mandates absent');
   const previous=this.load(before.state).authority;if(!previous)throw Error('Grant absent');
-  if(event.payload.kind!=='cancel'){
-   const q=await this.store.read<QueueState>(previous.grant.payload.queueId);if(!q)throw Error('Queue unavailable');
-   const b=bindingFromQueue(q.state,previous.grant.payload.workerId,this.root,this.human,this.clock());
-   if(digest(b)!==previous.grant.payload.bindingHash)throw Error('Queue binding changed');
-   const j=q.state.jobs[EDEN_VALIDATION_JOB];if(!j?.lease||j.status!=='running'||j.attempts!==1||j.lease.workerId!==previous.grant.payload.workerId||j.fence!==event.payload.fence||j.lease.fence!==event.payload.fence||j.lease.until<=this.clock())throw Error('Validation lease inactive');
-  }
-  return this.store.transact<Stored,AuthorityView>('console-mandatum',row=>{
+  return this.store.transactGuarded<Stored,QueueState,AuthorityView>('console-mandatum',previous.grant.payload.queueId,(row,q)=>{
    if(!row)throw Error('Mandates absent');const a=this.load(row.state),l=a.authority,s=a.proof.payload,now=this.clock();
    if(!l||!s.eden||digest(l.grant)!==digest(previous.grant))throw Error('Grant absent or changed');
+   if(event.payload.kind!=='cancel'){
+    if(!q)throw Error('Queue unavailable');
+    const b=bindingFromQueue(q.state,l.grant.payload.workerId,this.root,this.human,now);
+    if(digest(b)!==l.grant.payload.bindingHash)throw Error('Queue binding changed');
+    const j=q.state.jobs[EDEN_VALIDATION_JOB];if(!j?.lease||j.status!=='running'||j.attempts!==1||j.lease.workerId!==l.grant.payload.workerId||j.fence!==event.payload.fence||j.lease.fence!==event.payload.fence||j.lease.until<=now)throw Error('Validation lease inactive');
+   }
    const current=replayAuthority(l,s,this.root,this.human,now);
    if(['published','cancelled','revoked','expired'].includes(current.status)||!Number.isSafeInteger(event.payload.at)||event.payload.at>now||now-event.payload.at>60000)throw Error('Authority inactive');
    if(event.payload.kind!=='cancel')this.checkFrozen(s.eden);
@@ -128,7 +128,7 @@ export class Mandatum{
   });
  }
  private async update<T>(event:Event,signer:Signer,apply:(s:MandatumState)=>T){const c=structuredClone(event);verifySigned(c,this.human);if(!nonce(c.payload.nonce)||!Number.isSafeInteger(c.payload.at)||c.payload.at>this.clock()||this.clock()-c.payload.at>60000)throw Error('Orden vencida');
- return this.store.transact<Stored,T>('console-mandatum',row=>{const a=row?this.load(row.state):null;const s:MandatumState=a?structuredClone(a.proof.payload):{schema:1,catalogHash,records:[],commands:[],eden:null};if(s.commands.length>=128||s.commands.some(x=>x.payload.nonce===c.payload.nonce))throw Error('Replay o límite');const result=apply(s);s.commands.push(c);const state=signer(s);if(!verifyMandatum(state,this.root,this.human))throw Error('Invariante MANDATUM');validateAuthority(a?.authority??null,state.payload,this.root,this.human);return{state:{proof:state,authority:a?.authority??null},result};});}
+ return this.store.transact<Stored,T>('console-mandatum',row=>{const a=row?this.load(row.state):null;const s:MandatumState=a?structuredClone(a.proof.payload):{schema:1,catalogHash,records:[],commands:[],eden:null};if(c.payload.at>this.clock()||this.clock()-c.payload.at>60000||s.commands.length>=128||s.commands.some(x=>x.payload.nonce===c.payload.nonce))throw Error('Replay o límite');const result=apply(s);s.commands.push(c);const state=signer(s);if(!verifyMandatum(state,this.root,this.human))throw Error('Invariante MANDATUM');validateAuthority(a?.authority??null,state.payload,this.root,this.human);return{state:{proof:state,authority:a?.authority??null},result};});}
  async apply(event:Signed<Command>,signer:Signer){const c=structuredClone(event);return this.update(c,signer,s=>{s.records=applyRecords(s.records,c.payload);return s.records;});}
  async planEden(at=this.clock()):Promise<EdenPreview>{
   const before=await this.view();if(!before||before.payload.eden||!Number.isSafeInteger(at)||at>this.clock()||this.clock()-at>60000)throw Error('EDEN no disponible');

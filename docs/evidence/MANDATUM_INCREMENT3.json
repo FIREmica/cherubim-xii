@@ -1,0 +1,53 @@
+{
+  "schema": "MANDATUM-INCREMENT-3",
+  "parent": "f97e52c64201de089b2266d98ec7c6d17cbb0031",
+  "status": "guarded-authority-validation-only",
+  "engine": {
+    "passed": 215,
+    "failed": 0,
+    "skipped": 0,
+    "newTests": 5,
+    "logSha256": "2348698abddbc9c6fad5b3602aa459c44c453121802177eeb3102304e30c37b2"
+  },
+  "browser": {
+    "passed": 11,
+    "failed": 0,
+    "logSha256": "e62b6cf8c85b9095e45f870b86209bd4c5db244b0a72bda37b97344b67a6fb84"
+  },
+  "history": {
+    "pilots": 7,
+    "knownTokens": 6162,
+    "heldTokens": 0,
+    "providerCalls": 0,
+    "databaseUnchanged": true,
+    "sourceHashesMatch": true,
+    "s3": "c4a9fd4d59eebadfb151345fb2f320cc1c0d8b504906b2444b4655702d181f0b"
+  },
+  "authority": {
+    "atomicGuardedQueueRead": true,
+    "atomicMandateRevocationAndCommitment": true,
+    "sqliteAndPostgresTested": true,
+    "preparedAndCommittedRecoveryTested": true,
+    "syntheticCandidateOnly": true,
+    "operationalDispatchEnabled": false,
+    "operationalMissionExecuted": false
+  },
+  "sources": [
+    {
+      "path": "src/mandatum/engine.ts",
+      "sha256": "3f8e6350abffc7553b566d5ded6f1fff4f45c062559261d5eb190ac9c69429ab"
+    },
+    {
+      "path": "src/persistence/integrity.ts",
+      "sha256": "ea6e1831c80325295881424d3d119d3efd1e28afb9c289f4822386643679c7cf"
+    },
+    {
+      "path": "src/persistence/store.ts",
+      "sha256": "fea3c733b48742c84c7c90c022f9c8db3d8a956650e32d895b594ba3bb3b803f"
+    },
+    {
+      "path": "tests/mandatum-authority.test.ts",
+      "sha256": "37fc2d1ac17e5f6e76b21e2fddf71396c4bb3256e084af7e9642bc701b0f4388"
+    }
+  ]
+}
