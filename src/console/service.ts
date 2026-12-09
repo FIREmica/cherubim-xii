@@ -1,6 +1,7 @@
 import {IntegrityStore} from '../persistence/integrity.js';
 import type {DocumentStore} from '../persistence/store.js';
 import {ConsoleCouncil} from './council.js';
+import {Mandatum,MANDATES,command as mandateCommand} from '../mandatum/engine.js';
 import type {Scenario,Cycle} from '../council/model.js';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -48,6 +49,8 @@ export class ConsoleService {
  private coordinated(){if(!this.config)throw new Error('Configurar primero');return this.coordinatedController??=new LivePilot(this.store,this.config.humanPublic,new LocalConversationProvider(PILOT_ENDPOINT,this.colloquiumApiKey,this.colloquiumModel),'chx009t-live-pilot-0002');}
  private pilot(){if(!this.config)throw new Error('Configurar primero');return this.pilotController??=new LivePilot(this.store,this.config.humanPublic,new LocalConversationProvider(PILOT_ENDPOINT,this.colloquiumApiKey,this.colloquiumModel));}
  private colloquium(){if(!this.config)throw new Error('Configurar primero');return this.colloquiumController??=new Colloquium(this.store);}
+ private mandatum(){if(!this.config||!(this.store instanceof IntegrityStore))throw new Error('Integrity required');return new Mandatum(this.store,this.config.rootPublic,this.config.humanPublic);}
+ private async mandatumView(){const proof=await this.mandatum().view();return{catalog:MANDATES,proof,mandatesHash:proof?digest(proof.payload.records):null,previewCurrent:!!proof?.payload.eden&&proof.payload.eden.mandatesHash===digest(proof.payload.records)&&proof.payload.eden.expiresAt>Date.now()};}
  private council(){if(!this.config)throw new Error('Configurar primero');return this.councilController??=new ConsoleCouncil(this.store,this.config.rootPublic,this.config.humanPublic,this.operation());}
  private operation(){if(!this.config)throw new Error('Configurar primero');return this.operationController??=new ConsoleOperation(this.store,this.directory,this.config.rootPublic);}
  constructor(readonly directory:string,private readonly colloquiumApiKey?:string,private readonly colloquiumModel='qwen2.5-0.5b-instruct'){mkdirSync(directory,{recursive:true});this.data=new SQLiteStore(join(directory,'console.sqlite'));if(existsSync(join(directory,'public.json'))){this.config=JSON.parse(readFileSync(join(directory,'public.json'),'utf8')) as Config;this.data=new IntegrityStore(this.data,join(directory,'integrity-reference'),fingerprint(this.config.rootPublic));}}
@@ -111,6 +114,7 @@ export class ConsoleService {
   return{
    colloquium,
    council:await this.council().view(),
+   mandatum:await this.mandatumView(),
    operation,
    role:readOnly?'observer':'supervisor',
    suspended:this.stopped||meta.payload.suspended,
@@ -141,7 +145,7 @@ export class ConsoleService {
  }
  async action(input:Record<string,unknown>,keys:Keys){
   const kind=input['kind'];if(typeof kind!=='string')throw new TypeError('Acción inválida');
-  const allowed:Record<string,string[]>={'council-conflict':['kind','id'],'council-open':['kind'],'council-observe':['kind','id','scenario','strategy'],'council-authorize':['kind','id','proposalId'],'council-cancel':['kind','id'],'council-learn':['kind','id'],'council-admit':['kind','id'],create:['kind','id','route'],authorize:['kind','id'],execute:['kind','id'],cancel:['kind','id'],suspend:['kind'],recover:['kind'],'memory-propose':['kind','id','agentId','scope','shared','subject','state','impact'],'memory-admit':['kind','id'],review:['kind','id'],'operation-open':['kind'],'operation-propose':['kind','id','taskKind'],'operation-collective-propose':['kind','id','objective'],'operation-authorize':['kind','id'],'operation-start':['kind'],'operation-cancel':['kind','id'],'operation-stop':['kind'],'operation-resume':['kind'],'certificate-renew':['kind'],'colloquium-ask':['kind','question'],'colloquium-cancel':['kind'],'colloquium-propose':['kind','question'],'colloquium-authorize-real':['kind','nonce'],'colloquium-pilot-authorize':['kind','question','nonce'],'colloquium-pilot-run':['kind'],'colloquium-pilot-cancel':['kind'],'colloquium-coordinated-authorize':['kind','nonce'],'colloquium-coordinated-run':['kind'],'colloquium-coordinated-cancel':['kind'],'colloquium-comparison-authorize':['kind','nonce'],'colloquium-comparison-run':['kind'],'colloquium-comparison-cancel':['kind'],'colloquium-autocorrection-authorize':['kind','question','nonce'],'colloquium-autocorrection-run':['kind'],'colloquium-autocorrection-cancel':['kind'],'colloquium-quarantine-inspect':['kind'],'colloquium-correction-propose':['kind'],'colloquium-correction-review':['kind','decision'],'colloquium-correction-learn':['kind'],'colloquium-learning-authorize':['kind','nonce'],'colloquium-learning-run':['kind'],'colloquium-learning-cancel':['kind'],'colloquium-learning-inspect':['kind'],'colloquium-hybrid-authorize':['kind','nonce'],'colloquium-hybrid-run':['kind'],'colloquium-hybrid-cancel':['kind'],'colloquium-hybrid-inspect':['kind'],'colloquium-structured-authorize':['kind','nonce'],'colloquium-structured-run':['kind'],'colloquium-structured-cancel':['kind']};
+  const allowed:Record<string,string[]>={'mandatum-assign':['kind'],'mandatum-control':['kind','id','version','decision'],'mandatum-eden-preview':['kind','mandatesHash'],'council-conflict':['kind','id'],'council-open':['kind'],'council-observe':['kind','id','scenario','strategy'],'council-authorize':['kind','id','proposalId'],'council-cancel':['kind','id'],'council-learn':['kind','id'],'council-admit':['kind','id'],create:['kind','id','route'],authorize:['kind','id'],execute:['kind','id'],cancel:['kind','id'],suspend:['kind'],recover:['kind'],'memory-propose':['kind','id','agentId','scope','shared','subject','state','impact'],'memory-admit':['kind','id'],review:['kind','id'],'operation-open':['kind'],'operation-propose':['kind','id','taskKind'],'operation-collective-propose':['kind','id','objective'],'operation-authorize':['kind','id'],'operation-start':['kind'],'operation-cancel':['kind','id'],'operation-stop':['kind'],'operation-resume':['kind'],'certificate-renew':['kind'],'colloquium-ask':['kind','question'],'colloquium-cancel':['kind'],'colloquium-propose':['kind','question'],'colloquium-authorize-real':['kind','nonce'],'colloquium-pilot-authorize':['kind','question','nonce'],'colloquium-pilot-run':['kind'],'colloquium-pilot-cancel':['kind'],'colloquium-coordinated-authorize':['kind','nonce'],'colloquium-coordinated-run':['kind'],'colloquium-coordinated-cancel':['kind'],'colloquium-comparison-authorize':['kind','nonce'],'colloquium-comparison-run':['kind'],'colloquium-comparison-cancel':['kind'],'colloquium-autocorrection-authorize':['kind','question','nonce'],'colloquium-autocorrection-run':['kind'],'colloquium-autocorrection-cancel':['kind'],'colloquium-quarantine-inspect':['kind'],'colloquium-correction-propose':['kind'],'colloquium-correction-review':['kind','decision'],'colloquium-correction-learn':['kind'],'colloquium-learning-authorize':['kind','nonce'],'colloquium-learning-run':['kind'],'colloquium-learning-cancel':['kind'],'colloquium-learning-inspect':['kind'],'colloquium-hybrid-authorize':['kind','nonce'],'colloquium-hybrid-run':['kind'],'colloquium-hybrid-cancel':['kind'],'colloquium-hybrid-inspect':['kind'],'colloquium-structured-authorize':['kind','nonce'],'colloquium-structured-run':['kind'],'colloquium-structured-cancel':['kind']};
   if(!Object.hasOwn(allowed,kind)||Object.keys(input).some(k=>!allowed[kind]!.includes(k)))throw new TypeError('Acción fuera de alcance');
   const id=typeof input['id']==='string'?input['id']:'';
   if(kind==='suspend'){this.stopped=true;await this.hybridPilot().cancel(true);await this.learningPilot().cancel(true);await this.autocorrection().cancel(true);await this.pilot().cancel(true);await this.coordinated().cancel(true);await this.comparison().cancel(true);await this.structured().cancel(true);await this.operation().stop(keys);await this.colloquium().suspend();await this.change(keys,'console.suspended','human',m=>{m.suspended=true;});return;}
@@ -239,6 +243,22 @@ export class ConsoleService {
    });
    await this.colloquium().authorizeRealAuthorization(grant,this.config!.humanPublic);
    await this.change(keys,kind,nonce);
+   return;
+  }
+  if(kind.startsWith('mandatum-')){
+   const cert=(await this.ledger()).certificates.at(-1)!.payload,now=Date.now();
+   if(cert.publicKey!==keys.human.publicKey||cert.notBefore>now||cert.notAfter<=now)throw new Error('Human certificate not current');
+   const m=this.mandatum(),signer=<T>(p:T)=>keys.root.signed(p);
+   if(kind==='mandatum-assign')await m.apply(keys.human.signed(mandateCommand('assign','ALL',null,now,randomUUID())),signer);
+   else if(kind==='mandatum-control'){
+    const decision=input['decision'],version=input['version'];
+    if((decision!=='review'&&decision!=='suspend'&&decision!=='resume'&&decision!=='revoke')||typeof version!=='number'||!Number.isSafeInteger(version)||version<1)throw new TypeError('Invalid mandate control');
+    await m.apply(keys.human.signed(mandateCommand(decision,id,version,now,randomUUID())),signer);
+   }else if(kind==='mandatum-eden-preview'){
+    const view=await m.view();if(!view||digest(view.payload.records)!==input['mandatesHash'])throw new Error('Stale mandates');
+    const draft=await m.planEden(now);if(draft.mandatesHash!==input['mandatesHash'])throw new Error('Stale mandates');
+    await m.prepareEden(keys.human.signed({kind:'eden-prepare',id:'EDEN-0001',mandatesHash:draft.mandatesHash,at:now,nonce:randomUUID(),snapshotHash:digest(draft)}),draft,signer);
+   }else throw new Error('Unknown mandate action');
    return;
   }
   if(kind.startsWith('council-')){

@@ -1,0 +1,68 @@
+{
+  "schema": "MANDATUM-INCREMENT-1",
+  "base": "1892670d00f0578bd7d753d5634167b80c658725",
+  "status": "partial-development-no-operational-grants",
+  "engine": {
+    "passed": 201,
+    "failed": 0,
+    "skipped": 0,
+    "newTests": 8,
+    "logSha256": "45767eda758bb634cf323ba3e15f0edd56b379eb9ebe596a6d9fe85d4817d7eb"
+  },
+  "browser": {
+    "passed": 11,
+    "failed": 0,
+    "newTests": 1,
+    "logSha256": "e0dfeec56bc1b241399339c1681fafd315946b5c58d6008c2b2c1b8fb9c407d8"
+  },
+  "historical": {
+    "pilots": 7,
+    "knownTokens": 6162,
+    "heldTokens": 0,
+    "providerCalls": 0,
+    "databaseUnchanged": true,
+    "sourceHashesMatch": true,
+    "s3": "c4a9fd4d59eebadfb151345fb2f320cc1c0d8b504906b2444b4655702d181f0b"
+  },
+  "eden": {
+    "runtimeExecuted": false,
+    "operationalMandatesAssigned": false,
+    "executionAuthorized": false,
+    "previewTestedInIsolation": true
+  },
+  "limitations": [
+    "No queue/fence/mandate binding or atomic publication barrier yet",
+    "Only existing VIGIA observation available",
+    "No semantic or collective superiority demonstrated"
+  ],
+  "sources": [
+    {
+      "path": "src/mandatum/engine.ts",
+      "sha256": "5504255c2b9b2d6b4f028420ff29a922b8fd8a16fd34ca5a3a374c55bf002d4c"
+    },
+    {
+      "path": "src/council/engine.ts",
+      "sha256": "943a0b49c5326958c5ceb1226d21a6b121ff42d1d8603fdb8519d2b7ce550fe3"
+    },
+    {
+      "path": "src/console/service.ts",
+      "sha256": "a032dffc91e36d8a1c85f51a1eb313f382ab75eef934724c4d2467c91b75f1cc"
+    },
+    {
+      "path": "src/console/client.ts",
+      "sha256": "0f6efdbfe7807b1de1013b7570f1b7267d3098a75d81ee871a1dea44b78d634b"
+    },
+    {
+      "path": "tests/mandatum.test.ts",
+      "sha256": "b6822ac259fc7e9a8cb03302d411fcb7edf2061a2281e645baf9b0176256a250"
+    },
+    {
+      "path": "tests/ui/mandatum.spec.mjs",
+      "sha256": "3ab6849ba35a3de5ed840a57ba171f5d312357e45339524befbbc2b4ae251f44"
+    },
+    {
+      "path": ".gitattributes",
+      "sha256": "18dccc3cdee53139297d46d8ecf4e90c4125fa20b0b9ed01880b1f8677c072e6"
+    }
+  ]
+}

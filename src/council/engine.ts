@@ -56,7 +56,7 @@ export class Council {
   });
  }
  async observe(input:Signed<Observe>,signer:Signer){const c=structuredClone(input);return this.change(c,signer,s=>{
-  if(c.payload.kind!=='observe'||s.cycles[c.payload.id]||Object.keys(s.cycles).length>=8||Math.abs(c.payload.at-this.clock())>1000||c.payload.learnedKeys.length>8)throw new Error('Ciclo repetido o fuera de límites');
+  if(c.payload.kind!=='observe'||c.payload.id.startsWith('ALBEDRIO-EDEN-')||s.cycles[c.payload.id]||Object.keys(s.cycles).length>=8||Math.abs(c.payload.at-this.clock())>1000||c.payload.learnedKeys.length>8)throw new Error('Ciclo repetido o fuera de límites');
   const prior=Object.values(s.cycles).filter(x=>x.expiresAt>this.clock()&&x.strategy===c.payload.strategy).flatMap(x=>x.proposals.map(p=>p.effectKey));
   const cycle=evaluateCycle(c.payload.id,c.payload.observations,c.payload.at,c.payload.strategy,[...new Set([...prior,...c.payload.learnedKeys])]);s.cycles[cycle.id]=cycle;return cycle;
  });}
@@ -68,7 +68,7 @@ export class Council {
  private checkSources(cycle:Cycle,repository:string){for(const o of cycle.observations)if(o.source.kind==='real'&&sourceHash(repository,o.source.path)!==o.source.sha256)throw new Error('Evidencia modificada desde observación');}
  async assertExecution(link:CouncilLink,plan:CollectivePlan,repository:string,queueId:string){
   const s=(await this.snapshot()).payload,p=s.policy.payload,c=s.cycles[link.cycleId],proposal=c?.proposals.find(p=>p.id===link.proposalId),grant=s.grants[link.cycleId];
-  if(link.ledgerId!==this.id||grant?.payload.queueId!==queueId||!proposal||proposal.status!=='recommended'||constitutionalVeto(proposal)||!grant||digest(grant)!==link.authorizationHash||grant.payload.proposalId!==proposal.id||s.supervisorConflicts?.[c!.id]||this.clock()<c!.createdAt||s.cancelled.includes(c!.id)||this.clock()>=Math.min(c!.expiresAt,grant.payload.expiresAt,p.expiresAt)||digest(plan)!==grant.payload.planHash||p.constitutionHash!==sourceHash(repository,'CONSTITUTION.md'))throw new Error('Veto o autorización del Consejo no vigente');
+  if(link.cycleId.startsWith('ALBEDRIO-EDEN-')||link.ledgerId!==this.id||grant?.payload.queueId!==queueId||!proposal||proposal.status!=='recommended'||constitutionalVeto(proposal)||!grant||digest(grant)!==link.authorizationHash||grant.payload.proposalId!==proposal.id||s.supervisorConflicts?.[c!.id]||this.clock()<c!.createdAt||s.cancelled.includes(c!.id)||this.clock()>=Math.min(c!.expiresAt,grant.payload.expiresAt,p.expiresAt)||digest(plan)!==grant.payload.planHash||p.constitutionHash!==sourceHash(repository,'CONSTITUTION.md'))throw new Error('Veto o autorización del Consejo no vigente');
   this.checkSources(c!,repository);
  }
  async declareConflict(input:Signed<SupervisorConflict>,signer:Signer){const c=structuredClone(input);await this.change(c,signer,s=>{if(c.payload.kind!=='supervisor-conflict'||!s.cycles[c.payload.cycleId]||!['personal-interest','proponent-benefit','other'].includes(c.payload.reason)||s.supervisorConflicts?.[c.payload.cycleId])throw new Error('Declaración de conflicto inválida o repetida');s.supervisorConflicts??={};s.supervisorConflicts[c.payload.cycleId]=c;});}

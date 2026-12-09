@@ -1,0 +1,71 @@
+{
+  "schema": "MANDATUM-CONTINUITY-1",
+  "date": "2026-12-08",
+  "scope": "incremento 1 implementado; sin autorizacion operativa",
+  "base": "1892670d00f0578bd7d753d5634167b80c658725",
+  "branch": "feat/chx-010-mandatum",
+  "pullRequest12": "fusionada previamente por FIREmica",
+  "frozenCheckpoint": "DEVELOPMENT_CHECKPOINT.json no modificado",
+  "history": {
+    "pilots": 7,
+    "knownTokens": 6162,
+    "heldTokens": 0,
+    "historicalOtherUsage": "indeterminado, separado y bloqueado",
+    "sevenStatus": "rejected",
+    "sevenStateHash": "ddf354932945423d547ee619ed68a6e94eb18c0c5cf03d8517e7cce7c8c0ead8",
+    "sevenReceiptHash": "69f806c13ab15448b8c29faae276a897e9f5322cc95bf86ddba96514af0b917f",
+    "quarantine0007": {
+      "sha256": "18d72ca41ed9c1421668a3c051ac7d194e48f5dfc99bea94183de5a55799c513",
+      "originalBytes": 49,
+      "truncated": false,
+      "available": true
+    },
+    "quarantine0007TextExported": false,
+    "semantic0007Review": "pendiente de inspección humana firmada"
+  },
+  "authorization": {
+    "mandatumStart": true,
+    "stage1Blocked": false,
+    "realMissionAuthorized": false
+  },
+  "artifacts": [
+    "docs/MANDATUM_STAGE0_REVIEW.md",
+    "docs/MANDATUM_ARCHITECTURE.md",
+    "docs/MANDATUM_MANDATES.md",
+    "docs/MANDATUM_RISK_MATRIX.md",
+    "docs/EDEN_0001_PROTOCOL.md",
+    "docs/evidence/MANDATUM_STAGE0.json"
+  ],
+  "delivery": "incremento parcial en rama exclusiva; borradores etapa0 historicos",
+  "next": [
+    "Integrar mandato con plan, grant, cola, lease/fence y barrera atomica de publicacion/revocacion",
+    "Completar pruebas adversariales y matriz de riesgos",
+    "Preparar concesion humana EDEN solo tras superar gates"
+  ],
+  "limits": {
+    "inferenceTokens": 0,
+    "paidApis": false,
+    "modelsOrDownloads": false,
+    "servicesOrScheduler": false,
+    "constitutionalChanges": false,
+    "keysOrPermissionsChanges": false,
+    "merge": false,
+    "chx011": false
+  },
+  "runtime": {
+    "processesStarted": "solo pruebas temporales aisladas, detenidas",
+    "permanentServicesCreated": 0
+  },
+  "observedCheckoutAfterPreparation": {
+    "branch": "feat/chx-010-mandatum",
+    "head": "1892670d00f0578bd7d753d5634167b80c658725",
+    "owner": "otro chat, confirmado por usuario",
+    "instruction": "conservar y no intervenir"
+  },
+  "validation": {
+    "engine": 201,
+    "browser": 11,
+    "history": 7,
+    "newInferenceCalls": 0
+  }
+}

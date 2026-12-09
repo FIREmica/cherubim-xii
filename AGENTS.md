@@ -1,3 +1,7 @@
+# Continuidad vigente — CHX-010 MANDATUM
+
+Inicio expresamente autorizado desde main 1892670d00f0578bd7d753d5634167b80c658725. Un unico escritor, rama feat/chx-010-mandatum, una PR draft; sin fusion ni CHX-011. Consultar docs/MANDATUM_REPORT.md y docs/MANDATUM_CONTINUITY.json. Incremento1: catalogo firmado y vista previa EDEN, sin ejecucion; faltan fronteras de autoridad y publicacion. Conservar fuentes firmadas y siete pilotos (6162 tokens, reservas0), bloqueo historico y custodia. Cero inferencias, nuevos modelos, schedulers y servicios permanentes. Las ordenes historicas de COLLOQUIUM no reabren pilotos.
+
 # Instrucciones permanentes — CHERUBIM XII
 
 ## Continuidad vigente — COLLOQUIUM-0007
