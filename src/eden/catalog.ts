@@ -1,12 +1,14 @@
-// Port of EDEN commercial catalogue; labels are not execution authority.
+// EDEN catalogue ported from the local export; status values describe native implementation only.
 export const EDEN_AREAS = [
   {
     "slug": "developer",
     "index": "01",
     "name": "CHERUBIM Developer",
     "short": "Developer",
-    "tagline": "Auditoría, desarrollo y mantenimiento de software.",
-    "description": "Gobierno técnico de repositorios: auditoría de código, mantenimiento planificado y construcción de cambios autorizados, siempre bajo concesión humana.",
+    "tagline": "Auditor\u00eda, desarrollo y mantenimiento de software.",
+    "description": "Gobierno t\u00e9cnico de repositorios: auditor\u00eda de c\u00f3digo, mantenimiento planificado y construcci\u00f3n de cambios autorizados, siempre bajo concesi\u00f3n humana.",
+    "priority": 1,
+    "status": "pendiente",
     "guardians": [
       "CHX-04",
       "CHX-05",
@@ -16,20 +18,24 @@ export const EDEN_AREAS = [
     ],
     "capabilities": [
       {
-        "label": "Auditoría de código",
-        "status": "requires-verification"
+        "label": "Auditor\u00eda de c\u00f3digo",
+        "status": "operativo-local",
+        "note": "Requiere el adaptador analyze-source del motor."
       },
       {
         "label": "Mantenimiento de software",
-        "status": "requires-verification"
+        "status": "pendiente-motor",
+        "note": "Requiere el adaptador propose-improvement del motor."
       },
       {
-        "label": "Gobierno de misiones técnicas",
-        "status": "requires-verification"
+        "label": "Gobierno de misiones t\u00e9cnicas",
+        "status": "parcial-local",
+        "note": "Propuesta, autorizaci\u00f3n humana y auditor\u00eda en esta plataforma."
       },
       {
         "label": "Registro de hallazgos y evidencias",
-        "status": "requires-verification"
+        "status": "operativo-local",
+        "note": "Memoria por organizaci\u00f3n con admisi\u00f3n humana."
       }
     ]
   },
@@ -38,8 +44,10 @@ export const EDEN_AREAS = [
     "index": "02",
     "name": "CHERUBIM Security",
     "short": "Security",
-    "tagline": "Seguridad defensiva, riesgos y auditoría.",
-    "description": "Control de identidades, permisos y trazabilidad. Toda acción relevante queda registrada y ninguna identidad puede ampliar sus propios privilegios.",
+    "tagline": "Seguridad defensiva, riesgos y auditor\u00eda.",
+    "description": "Control de identidades, permisos y trazabilidad. Toda acci\u00f3n relevante queda registrada y ninguna identidad puede ampliar sus propios privilegios.",
+    "priority": 2,
+    "status": "operativo",
     "guardians": [
       "CHX-01",
       "CHX-02",
@@ -48,20 +56,24 @@ export const EDEN_AREAS = [
     ],
     "capabilities": [
       {
-        "label": "Registro de auditoría por organización",
-        "status": "requires-verification"
+        "label": "Registro de auditor\u00eda por organizaci\u00f3n",
+        "status": "operativo-local",
+        "note": "Eventos de acci\u00f3n, actor y severidad."
       },
       {
         "label": "Aislamiento entre organizaciones",
-        "status": "requires-verification"
+        "status": "parcial-local",
+        "note": "Reglas de acceso por propietario en el servidor."
       },
       {
-        "label": "Detección de amenazas",
-        "status": "requires-verification"
+        "label": "Detecci\u00f3n de amenazas",
+        "status": "pendiente-motor",
+        "note": "Requiere el adaptador diagnose-resources del motor."
       },
       {
-        "label": "Veto y validación estructural",
-        "status": "requires-verification"
+        "label": "Veto y validaci\u00f3n estructural",
+        "status": "parcial-local",
+        "note": "Depende del Consejo XII del motor."
       }
     ]
   },
@@ -70,8 +82,10 @@ export const EDEN_AREAS = [
     "index": "03",
     "name": "CHERUBIM Commerce",
     "short": "Commerce",
-    "tagline": "Comercio electrónico, marketing y ventas.",
-    "description": "Oferta comercial de la plataforma: productos por área, planes por segmento y objetivos de venta por organización. Sin cobros activos.",
+    "tagline": "Comercio electr\u00f3nico, marketing y ventas.",
+    "description": "Oferta comercial de la plataforma: productos por \u00e1rea, planes por segmento y objetivos de venta por organizaci\u00f3n. Sin cobros activos.",
+    "priority": 4,
+    "status": "operativo",
     "guardians": [
       "CHX-09",
       "CHX-05",
@@ -80,20 +94,24 @@ export const EDEN_AREAS = [
     ],
     "capabilities": [
       {
-        "label": "Catálogo de productos y planes",
-        "status": "requires-verification"
+        "label": "Cat\u00e1logo de productos y planes",
+        "status": "parcial-local",
+        "note": "Precios, l\u00edmites y funcionalidades configurables."
       },
       {
-        "label": "Objetivos comerciales por organización",
-        "status": "requires-verification"
+        "label": "Objetivos comerciales por organizaci\u00f3n",
+        "status": "parcial-local",
+        "note": "Definidos en el mandato de cada guardi\u00e1n."
       },
       {
-        "label": "Campañas y mensajería",
-        "status": "requires-verification"
+        "label": "Campa\u00f1as y mensajer\u00eda",
+        "status": "pendiente-motor",
+        "note": "Requiere el adaptador de mensajes del motor."
       },
       {
         "label": "Cobros y suscripciones",
-        "status": "requires-verification"
+        "status": "pendiente-motor",
+        "note": "No hay cobros activos en esta fase."
       }
     ]
   },
@@ -102,8 +120,10 @@ export const EDEN_AREAS = [
     "index": "04",
     "name": "CHERUBIM Research",
     "short": "Research",
-    "tagline": "Investigación, conocimiento y análisis.",
-    "description": "Memoria organizacional con cuarentena y admisión humana, procedencia de cada fuente y separación estricta entre propuesta y conocimiento validado.",
+    "tagline": "Investigaci\u00f3n, conocimiento y an\u00e1lisis.",
+    "description": "Memoria organizacional con cuarentena y admisi\u00f3n humana, procedencia de cada fuente y separaci\u00f3n estricta entre propuesta y conocimiento validado.",
+    "priority": 3,
+    "status": "operativo",
     "guardians": [
       "CHX-11",
       "CHX-07",
@@ -113,15 +133,18 @@ export const EDEN_AREAS = [
     "capabilities": [
       {
         "label": "Registro de conocimiento en cuarentena",
-        "status": "requires-verification"
+        "status": "operativo-local",
+        "note": "Memory engine por organización con admisión humana explícita."
       },
       {
         "label": "Trazabilidad de fuentes",
-        "status": "requires-verification"
+        "status": "operativo-local",
+        "note": "Cada hecho conserva origen, digest y estado en el almacén firmado."
       },
       {
-        "label": "Investigación documental automatizada",
-        "status": "requires-verification"
+        "label": "Investigaci\u00f3n documental automatizada",
+        "status": "pendiente-motor",
+        "note": "Requiere search-local-information y analyze-documents del motor."
       }
     ]
   },
@@ -130,8 +153,10 @@ export const EDEN_AREAS = [
     "index": "05",
     "name": "CHERUBIM Enterprise",
     "short": "Enterprise",
-    "tagline": "Administración de empresas y organizaciones.",
-    "description": "Estructura, departamentos, presupuestos y responsabilidades de una organización real, con datos y permisos independientes por organización.",
+    "tagline": "Administraci\u00f3n de empresas y organizaciones.",
+    "description": "Estructura, departamentos, presupuestos y responsabilidades de una organizaci\u00f3n real, con datos y permisos independientes por organizaci\u00f3n.",
+    "priority": 5,
+    "status": "operativo",
     "guardians": [
       "CHX-08",
       "CHX-05",
@@ -141,15 +166,18 @@ export const EDEN_AREAS = [
     "capabilities": [
       {
         "label": "Estructura y departamentos",
-        "status": "requires-verification"
+        "status": "operativo-local",
+        "note": "Generados como propuesta y aprobados por una persona."
       },
       {
         "label": "Presupuesto y recursos",
-        "status": "requires-verification"
+        "status": "parcial-local",
+        "note": "Presupuesto mensual declarado por organizaci\u00f3n."
       },
       {
-        "label": "Administración operativa automatizada",
-        "status": "requires-verification"
+        "label": "Administraci\u00f3n operativa automatizada",
+        "status": "parcial-local",
+        "note": "Cola determinista, concesión humana separada y trabajador por misión; sin autonomía permanente."
       }
     ]
   },
@@ -159,7 +187,9 @@ export const EDEN_AREAS = [
     "name": "CHERUBIM Core",
     "short": "Core",
     "tagline": "Integraciones, API y herramientas para desarrolladores.",
-    "description": "Contratos verificados contra el motor real, estado de cada adaptador y herramientas del catálogo cerrado por identidad, ruta y tamaño.",
+    "description": "Contratos verificados contra el motor real, estado de cada adaptador y herramientas del cat\u00e1logo cerrado por identidad, ruta y tama\u00f1o.",
+    "priority": 6,
+    "status": "operativo",
     "guardians": [
       "CHX-04",
       "CHX-05",
@@ -168,26 +198,31 @@ export const EDEN_AREAS = [
     ],
     "capabilities": [
       {
-        "label": "Contratos de integración documentados",
-        "status": "requires-verification"
+        "label": "Contratos de integraci\u00f3n documentados",
+        "status": "parcial-local",
+        "note": "Rutas reales del motor con su estado de verificaci\u00f3n."
       },
       {
-        "label": "Sondeo de conexión del motor",
-        "status": "requires-verification"
+        "label": "Sondeo de conexi\u00f3n del motor",
+        "status": "operativo-local",
+        "note": "Consulta real a /api/status; informa sin inventar actividad."
       },
       {
         "label": "Claves de API para terceros",
-        "status": "requires-verification"
+        "status": "pendiente-motor",
+        "note": "No habilitadas en esta fase."
       }
     ]
   },
   {
     "slug": "eden",
     "index": "07",
-    "name": "EDÉN",
-    "short": "EDÉN",
-    "tagline": "Creación y administración de organizaciones digitales personalizadas.",
-    "description": "El usuario describe su organización en lenguaje natural y recibe una propuesta completa: estructura, departamentos, mandatos de los doce guardianes, herramientas, recursos, objetivos y criterios de éxito.",
+    "name": "ED\u00c9N",
+    "short": "ED\u00c9N",
+    "tagline": "Creaci\u00f3n y administraci\u00f3n de organizaciones digitales personalizadas.",
+    "description": "El usuario describe su organizaci\u00f3n en lenguaje natural y recibe una propuesta completa: estructura, departamentos, mandatos de los doce guardianes, herramientas, recursos, objetivos y criterios de \u00e9xito.",
+    "priority": 6,
+    "status": "operativo",
     "guardians": [
       "CHX-01",
       "CHX-02",
@@ -204,20 +239,24 @@ export const EDEN_AREAS = [
     ],
     "capabilities": [
       {
-        "label": "Creación por lenguaje natural",
-        "status": "requires-verification"
+        "label": "Creaci\u00f3n por lenguaje natural",
+        "status": "parcial-local",
+        "note": "Propuesta asistida, aprobada siempre por una persona."
       },
       {
-        "label": "Mandatos por guardián",
-        "status": "requires-verification"
+        "label": "Mandatos por guardi\u00e1n",
+        "status": "parcial-local",
+        "note": "Responsabilidades, herramientas y objetivos por organizaci\u00f3n."
       },
       {
         "label": "Memorias y permisos independientes",
-        "status": "requires-verification"
+        "status": "parcial-local",
+        "note": "Almacén estructurado y ACL por organización con admisión humana; sin notas libres ni recuperación semántica."
       },
       {
-        "label": "Operación autónoma de la organización",
-        "status": "requires-verification"
+        "label": "Operaci\u00f3n aut\u00f3noma de la organizaci\u00f3n",
+        "status": "pendiente-motor",
+        "note": "Requiere el motor CHERUBIM XII conectado."
       }
     ]
   }
@@ -230,7 +269,7 @@ export const EDEN_SEGMENTS = [
   },
   {
     "id": "pymes",
-    "label": "Pequeñas y medianas empresas",
+    "label": "Peque\u00f1as y medianas empresas",
     "plan": "Professional"
   },
   {
@@ -244,10 +283,62 @@ export const EDEN_SEGMENTS = [
     "plan": "Enterprise"
   }
 ] as const;
-export type EdenAreaSlug=typeof EDEN_AREAS[number]["slug"];
-export function draftOrganization(name:string,objective:string,area:EdenAreaSlug){
- const title=name.trim(),goal=objective.trim();
- if(!title||title.length>100||!goal||goal.length>1000)throw new TypeError("Invalid organization draft");
- const selected=EDEN_AREAS.find(item=>item.slug===area);if(!selected)throw new TypeError("Unknown area");
- return {name:title,objective:goal,area:selected.slug,guardianCandidates:[...selected.guardians],status:"draft" as const,executionAuthorized:false as const,persistent:false as const};
-}
+export const EDEN_PLANS = [
+  {
+    "code": "free",
+    "name": "Free",
+    "plan": "Free",
+    "limits": {
+      "organizations": 1,
+      "missionsPerMonth": 5,
+      "mandateSlots": 3,
+      "declaredBudgetUsd": 0
+    },
+    "billingEnabled": false,
+    "audience": "Profesionales independientes"
+  },
+  {
+    "code": "professional",
+    "name": "Professional",
+    "plan": "Professional",
+    "limits": {
+      "organizations": 3,
+      "missionsPerMonth": 30,
+      "mandateSlots": 12,
+      "declaredBudgetUsd": 2000
+    },
+    "billingEnabled": false,
+    "audience": "Peque\u00f1as y medianas empresas"
+  },
+  {
+    "code": "business",
+    "name": "Business",
+    "plan": "Business",
+    "limits": {
+      "organizations": 5,
+      "missionsPerMonth": 100,
+      "mandateSlots": 12,
+      "declaredBudgetUsd": 8000
+    },
+    "billingEnabled": false,
+    "audience": "Equipos de desarrollo"
+  },
+  {
+    "code": "enterprise",
+    "name": "Enterprise",
+    "plan": "Enterprise",
+    "limits": {
+      "organizations": 999,
+      "missionsPerMonth": 9999,
+      "mandateSlots": 12,
+      "declaredBudgetUsd": 100000
+    },
+    "billingEnabled": false,
+    "audience": "Grandes organizaciones"
+  }
+] as const;
+export type EdenAreaSlug = typeof EDEN_AREAS[number]["slug"];
+export type EdenPlanCode = typeof EDEN_PLANS[number]["code"];
+export function edenPlan(code:string){return EDEN_PLANS.find(plan=>plan.code===code)??null;}
+export const DEVELOPER_LANGUAGES = ["javascript","typescript","jsx","tsx","python","php","java","go","ruby","sql","shell","otro"] as const;
+export type DeveloperLanguage = typeof DEVELOPER_LANGUAGES[number];

@@ -15,11 +15,11 @@ export async function startConsole(options:{directory:string;port:number;colloqu
    const assets:Record<string,[string,string]>={'/':['src/console/web/index.html','text/html; charset=utf-8'],'/style.css':['src/console/web/style.css','text/css; charset=utf-8'],'/collective.css':['src/console/web/collective.css','text/css; charset=utf-8'],'/client.js':['dist/src/console/client.js','text/javascript; charset=utf-8'],'/eden/catalog.js':['dist/src/eden/catalog.js','text/javascript; charset=utf-8']};
    if(req.method==='GET'&&Object.hasOwn(assets,path)){const asset=assets[path]!;res.writeHead(200,{'Content-Type':asset[1]});res.end(readFileSync(asset[0]));return;}
    if(req.method==='GET'&&path==='/api/status'){send(res,200,{configured:service.configured()});return;}
-   if(!['/api/setup','/api/login','/api/logout','/api/state','/api/action','/api/evidence'].includes(path)){send(res,404,{error:'No encontrado / Not found'});return;}
+   if(!['/api/setup','/api/login','/api/logout','/api/state','/api/action','/api/evidence','/api/developer/scan'].includes(path)){send(res,404,{error:'No encontrado / Not found'});return;}
    let body:Record<string,unknown>={};
    if(req.method==='POST'){
     if(req.headers.origin!==origin||req.headers['content-type']!=='application/json'){send(res,403,{error:'Origen o formato denegado / Origin or format denied'});return;}
-    const chunks:Buffer[]=[];let size=0;for await(const chunk of req){size+=Buffer.byteLength(chunk);if(size>8192){send(res,413,{error:'Entrada demasiado grande / Input too large'});return;}chunks.push(Buffer.from(chunk));}
+    const chunks:Buffer[]=[];let size=0;for await(const chunk of req){size+=Buffer.byteLength(chunk);if(size>(path==='/api/developer/scan'?850000:8192)){send(res,413,{error:'Entrada demasiado grande / Input too large'});return;}chunks.push(Buffer.from(chunk));}
     try{const parsed:unknown=JSON.parse(Buffer.concat(chunks).toString('utf8'));if(!parsed||typeof parsed!=='object'||Array.isArray(parsed))throw new Error();body=parsed as Record<string,unknown>;}catch{send(res,400,{error:'Entrada inválida / Invalid input'});return;}
    }
    if(req.method==='POST'&&(path==='/api/setup'||path==='/api/login')){
@@ -39,7 +39,11 @@ export async function startConsole(options:{directory:string;port:number;colloqu
    if(req.method==='GET'&&path==='/api/evidence'){if(session.readOnly||!session.keys){send(res,403,{error:'Permiso humano requerido / Human permission required'});return;}send(res,200,await service.evidence(session.keys));return;}
    if(req.method!=='POST'){send(res,405,{error:'Método denegado / Method denied'});return;}
    if(!equal(String(req.headers['x-csrf-token']??''),session.csrf)){await service.security('csrf.denied');send(res,403,{error:'CSRF denegado / CSRF denied'});return;}
-   if(path==='/api/logout'){sessions.delete(token);res.setHeader('Set-Cookie','chx_session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0');send(res,200,{ok:true});return;}
+   if(path==='/api/developer/scan'){
+     if(session.readOnly||!session.keys){await service.security('developer.scan.permission-denied');send(res,403,{error:'Permiso humano requerido / Human permission required'});return;}
+     try{const scan=await service.developerScan(body,session.keys);send(res,201,{ok:true,scan});}catch(e){await service.security('developer.scan.denied');send(res,e instanceof TypeError?400:409,{error:e instanceof TypeError?e.message:'Verificaci?n rechazada / Scan rejected'});}return;
+    }
+    if(path==='/api/logout'){sessions.delete(token);res.setHeader('Set-Cookie','chx_session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0');send(res,200,{ok:true});return;}
    if(path!=='/api/action'||session.readOnly||!session.keys){await service.security('permission.denied');send(res,403,{error:'Permiso humano requerido / Human permission required'});return;}
    try{const result=await service.action(body,session.keys);send(res,200,{ok:true,...result});}catch(e){await service.security('action.denied');send(res,e instanceof TypeError?400:409,{error:'Operación rechazada por el motor / Operation rejected by engine'});}
   }catch{if(!res.headersSent)send(res,503,{error:'Estado no disponible / State unavailable'});else res.end();}

@@ -15,7 +15,8 @@ import {Mandatum} from '../mandatum/engine.js';
 import{Memory}from'../memory/engine.js';
 import type{CollectiveMemoryFact}from'../collective/tools.js';
 import {Council} from '../council/engine.js';
-export interface Bootstrap{directory:string;database:'operation.sqlite'|'console.sqlite';queueId:string;workerId:string;passphrase:string;holdMs?:number;maxRunMs?:number}
+import {edenMemoryStoreId} from '../eden/memory.js';
+export interface Bootstrap{directory:string;database:'operation.sqlite'|'console.sqlite';queueId:string;workerId:string;passphrase:string;holdMs?:number;maxRunMs?:number;jobId?:string}
 async function main(){
  let input='';for await(const chunk of process.stdin){input+=String(chunk);if(input.length>16384)throw new Error('Bootstrap excede límite');}const b=JSON.parse(input) as Bootstrap;
  const directory=realpathSync(b.directory);if(!directory.startsWith(realpathSync('var')+sep)||!['operation.sqlite','console.sqlite'].includes(b.database)||!/^[a-z0-9-]{1,64}$/.test(b.workerId)||!/^[a-zA-Z0-9-]{1,80}$/.test(b.queueId))throw new Error('Bootstrap fuera del proyecto');
@@ -23,13 +24,13 @@ async function main(){
  const raw=new SQLiteStore(join(directory,b.database)),store=b.database==='console.sqlite'?new IntegrityStore(raw,join(directory,'integrity-reference'),fingerprint(root)):raw,queue=new OperationQueue(store,b.queueId,root,new FileStop(join(directory,'operation-stop',b.queueId)));
  try{
  const initial=await queue.snapshot(),policy=initial.policy.payload;
- if(!initial.workers[b.workerId]||initial.workers[b.workerId]!.registration.payload.publicKey!==key.publicKey||!Number.isSafeInteger(b.holdMs??0)||(b.holdMs??0)<0||(b.holdMs??0)>2000||((b.holdMs??0)>0&&!policy.testMode))throw new Error('Trabajador no registrado o fallo no autorizado');
+ if((b.jobId!==undefined&&!/^[A-Za-z0-9-]{1,80}$/.test(b.jobId))||!initial.workers[b.workerId]||initial.workers[b.workerId]!.registration.payload.publicKey!==key.publicKey||!Number.isSafeInteger(b.holdMs??0)||(b.holdMs??0)<0||(b.holdMs??0)>2000||((b.holdMs??0)>0&&!policy.testMode))throw new Error('Trabajador no registrado o fallo no autorizado');
  if(!Number.isSafeInteger(b.maxRunMs??1800000)||(b.maxRunMs??1800000)<1||(b.maxRunMs??1800000)>1800000)throw new Error('Tiempo de trabajador fuera de alcance');
  const start=performance.now(),deadline=Math.min(b.maxRunMs??1800000,policy.endsAt-Date.now());let idleStart=performance.now();
  const command=(kind:WorkerCommand['kind'],jobId='',fence=0):WorkerCommand=>({kind,workerId:b.workerId,jobId,fence,nonce:randomUUID()});
   while(performance.now()-start<deadline){
-   let claim;try{claim=await queue.claim(key.signed(command('claim')));}catch{console.log(JSON.stringify({stopped:true}));break;}
-   if(!claim){const s=await queue.snapshot();if(!Object.values(s.jobs).some(j=>['queued','running'].includes(j.status))||performance.now()-idleStart>3000)break;await pause(100);continue;}
+   let claim;try{claim=await queue.claim(key.signed(command('claim',b.jobId??'')));}catch{console.log(JSON.stringify({stopped:true}));break;}
+   if(!claim){const s=await queue.snapshot(),pending=b.jobId?s.jobs[b.jobId]&&['queued','running'].includes(s.jobs[b.jobId]!.status):Object.values(s.jobs).some(j=>['queued','running'].includes(j.status));if(!pending||performance.now()-idleStart>3000)break;await pause(100);continue;}
    idleStart=performance.now();console.log(JSON.stringify({claimed:claim.spec.id,fence:claim.fence,pid:process.pid}));
    let heartbeatTimer:NodeJS.Timeout|undefined;
    try{
@@ -58,7 +59,8 @@ async function main(){
      if(claim.spec.council)await new Council(store,claim.spec.council.ledgerId,root).assertExecution(claim.spec.council,claim.spec.collectivePlan,policy.repository,policy.storeId);
      const config=JSON.parse(readFileSync(join(directory,'public.json'),'utf8')) as {humanPublic?:unknown};
      if(typeof config.humanPublic!=='string')throw new Error('Ancla de memoria ausente');
-     const memoryState=await new Memory(store,'console-memory',config.humanPublic).snapshot();
+     const memoryStoreId=claim.spec.kind==='collective-mission'&&claim.spec.eden?edenMemoryStoreId(claim.spec.eden.organizationId):'console-memory';
+     const memoryState=await new Memory(store,memoryStoreId,config.humanPublic).snapshot();
      const facts:CollectiveMemoryFact[]=memoryState.records.filter((r):r is typeof r&{confidence:'verified'|'reviewed'}=>r.scope==='collective'&&r.status==='valid'&&(r.confidence==='verified'||r.confidence==='reviewed')).map(r=>({id:r.id,scope:'collective',confidence:r.confidence,fact:r.fact,sourceHash:r.source.digest}));
      // Presupuesto bloqueado: nunca arrancar proveedor ni reutilizar grants históricos.
      result=await executeCollectiveSpec(claim.spec,policy.repository,facts,null,async(task,status,resultHash)=>{await queue.progress(key.signed({...command('progress',claim.spec.id,claim.fence),progress:{taskId:task.id,agentId:task.agentId,status,startedAt:null,completedAt:null,resultHash}}));});

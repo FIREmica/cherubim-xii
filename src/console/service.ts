@@ -12,7 +12,7 @@ import { KeyVault } from '../custody/vault.js';
 import { Custody, custodyPlan, type Certificate, type MissionGrant } from '../custody/engine.js';
 import { verifyLedger } from '../custody/verify.js';
 import type { Ledger } from '../custody/types.js';
-import { Memory, contentHash, type Lease, type Proposal } from '../memory/engine.js';
+import { Memory, contentHash, type Lease, type Proposal, type MemoryState, type Scope, type Fact } from '../memory/engine.js';
 import { AGENTS, identify } from '../core/registry.js';
 import { digest, verifySigned, fingerprint, type Signed } from '../genesis/model.js';
 import { verifyEvolutionEvidence, type EvolutionProof } from '../evolution/evidence.js';
@@ -25,6 +25,9 @@ import type {ColloquiumRealGrantPayload}from'../colloquium/engine.js';
 import {ConsoleOperation} from './operation.js';
 import {planObjective}from'../collective/planner.js';
 import {verifyAIProof}from'../conscience/rules.js';
+import {EdenOrganizations} from '../eden/organizations.js';
+import {EdenDeveloper,type DeveloperLanguage} from '../eden/developer.js';
+import {edenMemoryStoreId} from '../eden/memory.js';
 interface Config {rootPublic:string;humanPublic:string;certificate:Signed<Certificate>}
 export interface Keys {root:KeyVault;human:KeyVault;agents:Map<string,KeyVault>}
 interface Event {at:number;kind:string;reference:string}
@@ -51,6 +54,8 @@ export class ConsoleService {
  private pilot(){if(!this.config)throw new Error('Configurar primero');return this.pilotController??=new LivePilot(this.store,this.config.humanPublic,new LocalConversationProvider(PILOT_ENDPOINT,this.colloquiumApiKey,this.colloquiumModel));}
  private colloquium(){if(!this.config)throw new Error('Configurar primero');return this.colloquiumController??=new Colloquium(this.store);}
  private mandatum(){if(!this.config||!(this.store instanceof IntegrityStore))throw new Error('Integrity required');return new Mandatum(this.store,this.config.rootPublic,this.config.humanPublic);}
+ private organizations(){if(!this.config||!(this.store instanceof IntegrityStore))throw new Error('Integrity required');return new EdenOrganizations(this.store,this.config.rootPublic,this.config.humanPublic);}
+ private developer(){if(!this.config||!(this.store instanceof IntegrityStore))throw new Error('Integrity required');return new EdenDeveloper(this.store,this.config.rootPublic,this.config.humanPublic);}
  private eden(){if(!this.config||!(this.store instanceof IntegrityStore))throw Error('Integrity required');return new OperationalEden(this.store,this.config.rootPublic,this.config.humanPublic);}
  private async mandatumView(){const proof=await this.mandatum().view();const preparation=await this.store.read<Signed<{manifest:EdenManifest;queueId:string;workerId:string;workerPublic:string;specHash:string;certificateHash:string}>>('console-eden-preparation');if(preparation)verifySigned(preparation.state,this.config!.humanPublic);return{preparationHash:preparation?digest(preparation.state.payload.manifest):null,operational:await this.eden().view(),preparation:preparation?.state.payload??null,catalog:MANDATES,proof,mandatesHash:proof?digest(proof.payload.records):null,previewCurrent:!!proof?.payload.eden&&proof.payload.eden.mandatesHash===digest(proof.payload.records)&&proof.payload.eden.expiresAt>Date.now()};}
  private council(){if(!this.config)throw new Error('Configurar primero');return this.councilController??=new ConsoleCouncil(this.store,this.config.rootPublic,this.config.humanPublic,this.operation());}
@@ -59,6 +64,8 @@ export class ConsoleService {
  configured(){return !!this.config&&!this.settingUp;}
  private custody(){if(!this.config)throw new Error('Sin configurar');return new Custody(this.store,'console-custody',this.config.rootPublic);}
  private memory(){if(!this.config)throw new Error('Sin configurar');return new Memory(this.store,'console-memory',this.config.humanPublic);}
+ private organizationMemory(organizationId:string){if(!this.config)throw new Error('Sin configurar');return new Memory(this.store,edenMemoryStoreId(organizationId),this.config.humanPublic);}
+ private async ensureOrganizationMemory(organizationId:string){const memory=this.organizationMemory(organizationId),id=edenMemoryStoreId(organizationId),row=await this.store.read<MemoryState>(id);if(!row){try{await memory.initialize();}catch(error){if(!(await this.store.read<MemoryState>(id)))throw error;}}await memory.snapshot();return memory;}
  async setup(passphrase:string){
   if(this.config||this.settingUp||passphrase.length<24||passphrase.length>128)throw new Error('Configuración denegada');this.settingUp=true;
   try{
@@ -87,7 +94,10 @@ export class ConsoleService {
  private proposals(){const proof=JSON.parse(readFileSync('docs/evidence/EVOLUCION-0001.json','utf8')) as EvolutionProof;const key=readFileSync('docs/evidence/EVOLUCION_ROOT.public.pem','utf8');if(!verifyEvolutionEvidence(proof,key))throw new Error('Evidencia de evolución inválida');return Object.entries(proof.payload.state.candidates).map(([id,c])=>({id,status:c.status,patchHash:c.proposal.payload.patchHash,score:c.score,before:c.evaluation?.payload.before.correct,after:c.evaluation?.payload.after.correct,total:c.evaluation?.payload.after.total,source:'EVOLUCION-0001',historical:true}));}
  async state(readOnly:boolean){
   const ledger=await this.ledger(),meta=await this.meta(),memory=await this.memory().snapshot();
-  const operation=await this.operation().view();
+  const operationController=this.operation(),operation=await operationController.view();
+  const registry=await this.organizations().view();
+  const memories=await Promise.all(registry.organizations.map(async organization=>{const memory=await this.ensureOrganizationMemory(organization.id),snapshot=await memory.snapshot();return{organizationId:organization.id,records:snapshot.records.filter(record=>!readOnly||record.scope==='collective').map(record=>({id:record.id,version:record.version,scope:record.scope,owner:record.owner,fact:record.fact,status:record.status,confidence:record.confidence,expiresAt:record.expiresAt,source:record.source.id}))};}));
+  const edenOrganizations={...registry,memories,organizations:await Promise.all(registry.organizations.map(async organization=>({...organization,missions:await Promise.all(organization.missions.map(async mission=>{const boundQueue=mission.engineQueueId?await operationController.viewQueue(mission.engineQueueId):undefined,job=mission.engineExecutionId?boundQueue?.jobs[mission.engineExecutionId]:undefined;if(mission.engineStatus==='prepared'&&job&&(job.spec.kind!=='collective-mission'||!job.spec.eden||job.spec.eden.organizationId!==organization.id||job.spec.eden.missionId!==mission.id||digest(job.spec)!==mission.engineSpecHash))throw new Error('Vínculo de ejecución EDEN alterado');return{...mission,queueStatus:job?.status??(mission.engineStatus==='prepared'?'missing':null),grantStatus:job?.grant?'issued':'not-issued',grantId:job?.grant?digest(job.grant):null,grantHash:job?.grant?digest(job.grant):null,result:job?.result??null};}))}))) };
   const colloquium={...await this.colloquium().view(),pilot:await this.pilot().view(),coordinated:await this.coordinated().view(),comparison:await this.comparison().view(),structured:await this.structured().view(),autocorrection:await this.autocorrection().view(),corrections:await this.corrections().view(),learningPilot:await this.learningPilot().view(),learningReady:await this.learningPilot().learningReady(),hybridPilot:await this.hybridPilot().view(),hybridPlan:makeHybridPlan(),hybridPlanHash:digest(makeHybridPlan()),hybridReference:deterministicHybridReference()};
   let liveTokens=0,liveEvidence=false;
   for(const [evidence,keyFile] of [
@@ -115,6 +125,8 @@ export class ConsoleService {
   }
   return{
    colloquium,
+   edenOrganizations,
+   developerScans:await this.developer().view(),
    council:await this.council().view(),
    mandatum:await this.mandatumView(),
    operation,
@@ -145,9 +157,17 @@ export class ConsoleService {
    diagnostics:{integrity:true,sqlite:true,externalConnections:false,certificateExpiresAt:ledger.certificates.at(-1)!.payload.notAfter},
   };
  }
- async action(input:Record<string,unknown>,keys:Keys){
+   async developerScan(input:Record<string,unknown>,keys:Keys){
+   await this.active();
+   if(Object.keys(input).some(k=>!['code','fileName','language','organizationId'].includes(k))||typeof input['code']!=='string'||typeof input['fileName']!=='string'||typeof input['language']!=='string')throw new TypeError('Solicitud de verificaci?n inv?lida');
+   if(input['organizationId']!==undefined&&typeof input['organizationId']!=='string')throw new TypeError('Organizaci?n inv?lida');
+   const organizationId=typeof input['organizationId']==='string'?input['organizationId']:'';let organizationName='';
+   if(organizationId){const org=(await this.organizations().view()).organizations.find(item=>item.id===organizationId);if(!org||org.status!=='active')throw new Error('La organizaci?n no existe, est? pausada o no est? activa');organizationName=org.name;}
+   return this.developer().scan({code:input['code'],fileName:input['fileName'],language:input['language'] as DeveloperLanguage,organizationId,organizationName},keys.human.signed.bind(keys.human),keys.root.signed.bind(keys.root));
+  }
+async action(input:Record<string,unknown>,keys:Keys){
   const kind=input['kind'];if(typeof kind!=='string')throw new TypeError('Acción inválida');
-  const allowed:Record<string,string[]>={'mandatum-assign':['kind'],'mandatum-control':['kind','id','version','decision'],'mandatum-eden-preview':['kind','mandatesHash'],'mandatum-eden-refresh':['kind','mandatesHash'],'mandatum-eden-freeze':['kind','expectedPattern'],'mandatum-eden-authorize':['kind','manifestHash'],'mandatum-eden-run':['kind'],'mandatum-eden-publish':['kind'],'mandatum-eden-reconcile':['kind'],'mandatum-eden-cancel':['kind'],'mandatum-eden-reject':['kind','reason'],'mandatum-eden-learn':['kind'],'mandatum-eden-inspect':['kind','candidateHash'],'council-conflict':['kind','id'],'council-open':['kind'],'council-observe':['kind','id','scenario','strategy'],'council-authorize':['kind','id','proposalId'],'council-cancel':['kind','id'],'council-learn':['kind','id'],'council-admit':['kind','id'],create:['kind','id','route'],authorize:['kind','id'],execute:['kind','id'],cancel:['kind','id'],suspend:['kind'],recover:['kind'],'memory-propose':['kind','id','agentId','scope','shared','subject','state','impact'],'memory-admit':['kind','id'],review:['kind','id'],'operation-open':['kind'],'operation-propose':['kind','id','taskKind'],'operation-collective-propose':['kind','id','objective'],'operation-authorize':['kind','id'],'operation-start':['kind'],'operation-cancel':['kind','id'],'operation-stop':['kind'],'operation-resume':['kind'],'certificate-renew':['kind'],'colloquium-ask':['kind','question'],'colloquium-cancel':['kind'],'colloquium-propose':['kind','question'],'colloquium-authorize-real':['kind','nonce'],'colloquium-pilot-authorize':['kind','question','nonce'],'colloquium-pilot-run':['kind'],'colloquium-pilot-cancel':['kind'],'colloquium-coordinated-authorize':['kind','nonce'],'colloquium-coordinated-run':['kind'],'colloquium-coordinated-cancel':['kind'],'colloquium-comparison-authorize':['kind','nonce'],'colloquium-comparison-run':['kind'],'colloquium-comparison-cancel':['kind'],'colloquium-autocorrection-authorize':['kind','question','nonce'],'colloquium-autocorrection-run':['kind'],'colloquium-autocorrection-cancel':['kind'],'colloquium-quarantine-inspect':['kind'],'colloquium-correction-propose':['kind'],'colloquium-correction-review':['kind','decision'],'colloquium-correction-learn':['kind'],'colloquium-learning-authorize':['kind','nonce'],'colloquium-learning-run':['kind'],'colloquium-learning-cancel':['kind'],'colloquium-learning-inspect':['kind'],'colloquium-hybrid-authorize':['kind','nonce'],'colloquium-hybrid-run':['kind'],'colloquium-hybrid-cancel':['kind'],'colloquium-hybrid-inspect':['kind'],'colloquium-structured-authorize':['kind','nonce'],'colloquium-structured-run':['kind'],'colloquium-structured-cancel':['kind']};
+  const allowed:Record<string,string[]>={'mandatum-assign':['kind'],'eden-org-create':['kind','name','sector','brief','summary','plan','monthlyBudget','tools','resources','commercialGoals','successMetrics','risks'],'eden-org-approve':['kind','id','revision'],'eden-org-pause':['kind','id','revision'],'eden-org-resume':['kind','id','revision'],'eden-mission-propose':['kind','orgId','revision','title','objective','area','guardianId','priority','successCriteria','budgetTokens'],'eden-mission-approve':['kind','orgId','revision','missionId'],'eden-mission-prepare':['kind','orgId','revision','missionId'],'eden-mission-authorize':['kind','orgId','missionId'],'eden-mission-execute':['kind','orgId','missionId'],'eden-mission-cancel':['kind','orgId','missionId'],'eden-memory-propose':['kind','orgId','memoryId','agentId','scope','subject','state','impact'],'eden-memory-admit':['kind','orgId','memoryId'],'mandatum-control':['kind','id','version','decision'],'mandatum-eden-preview':['kind','mandatesHash'],'mandatum-eden-refresh':['kind','mandatesHash'],'mandatum-eden-freeze':['kind','expectedPattern'],'mandatum-eden-authorize':['kind','manifestHash'],'mandatum-eden-run':['kind'],'mandatum-eden-publish':['kind'],'mandatum-eden-reconcile':['kind'],'mandatum-eden-cancel':['kind'],'mandatum-eden-reject':['kind','reason'],'mandatum-eden-learn':['kind'],'mandatum-eden-inspect':['kind','candidateHash'],'council-conflict':['kind','id'],'council-open':['kind'],'council-observe':['kind','id','scenario','strategy'],'council-authorize':['kind','id','proposalId'],'council-cancel':['kind','id'],'council-learn':['kind','id'],'council-admit':['kind','id'],create:['kind','id','route'],authorize:['kind','id'],execute:['kind','id'],cancel:['kind','id'],suspend:['kind'],recover:['kind'],'memory-propose':['kind','id','agentId','scope','shared','subject','state','impact'],'memory-admit':['kind','id'],review:['kind','id'],'operation-open':['kind'],'operation-propose':['kind','id','taskKind'],'operation-collective-propose':['kind','id','objective'],'operation-authorize':['kind','id'],'operation-start':['kind'],'operation-cancel':['kind','id'],'operation-stop':['kind'],'operation-resume':['kind'],'certificate-renew':['kind'],'colloquium-ask':['kind','question'],'colloquium-cancel':['kind'],'colloquium-propose':['kind','question'],'colloquium-authorize-real':['kind','nonce'],'colloquium-pilot-authorize':['kind','question','nonce'],'colloquium-pilot-run':['kind'],'colloquium-pilot-cancel':['kind'],'colloquium-coordinated-authorize':['kind','nonce'],'colloquium-coordinated-run':['kind'],'colloquium-coordinated-cancel':['kind'],'colloquium-comparison-authorize':['kind','nonce'],'colloquium-comparison-run':['kind'],'colloquium-comparison-cancel':['kind'],'colloquium-autocorrection-authorize':['kind','question','nonce'],'colloquium-autocorrection-run':['kind'],'colloquium-autocorrection-cancel':['kind'],'colloquium-quarantine-inspect':['kind'],'colloquium-correction-propose':['kind'],'colloquium-correction-review':['kind','decision'],'colloquium-correction-learn':['kind'],'colloquium-learning-authorize':['kind','nonce'],'colloquium-learning-run':['kind'],'colloquium-learning-cancel':['kind'],'colloquium-learning-inspect':['kind'],'colloquium-hybrid-authorize':['kind','nonce'],'colloquium-hybrid-run':['kind'],'colloquium-hybrid-cancel':['kind'],'colloquium-hybrid-inspect':['kind'],'colloquium-structured-authorize':['kind','nonce'],'colloquium-structured-run':['kind'],'colloquium-structured-cancel':['kind']};
   if(!Object.hasOwn(allowed,kind)||Object.keys(input).some(k=>!allowed[kind]!.includes(k)))throw new TypeError('Acción fuera de alcance');
   const id=typeof input['id']==='string'?input['id']:'';
   if(kind==='suspend'){this.stopped=true;await this.hybridPilot().cancel(true);await this.learningPilot().cancel(true);await this.autocorrection().cancel(true);await this.pilot().cancel(true);await this.coordinated().cancel(true);await this.comparison().cancel(true);await this.structured().cancel(true);await this.operation().stop(keys);await this.colloquium().suspend();await this.change(keys,'console.suspended','human',m=>{m.suspended=true;});return;}
@@ -164,7 +184,70 @@ export class ConsoleService {
   if(kind==='colloquium-pilot-cancel'){await this.pilot().cancel();await this.change(keys,kind,'human');return;}
   if(kind==='colloquium-hybrid-cancel'){await this.hybridPilot().cancel();await this.change(keys,kind,'human');return;}
   if(kind==='mandatum-eden-cancel'){const view=await this.eden().view();if(view){await this.operation().cancelEden(keys,view.grant.queueId);if(!['failed','cancelled','published'].includes(view.status))await this.eden().humanStage('cancel',keys.human.signed.bind(keys.human));await this.operation().reconcileEden(view.grant.queueId);}return;}
-  await this.active();const engine=this.custody();
+  await this.active();
+   const organizations=this.organizations(),humanSign=keys.human.signed.bind(keys.human),rootSign=keys.root.signed.bind(keys.root);
+   if(kind==='eden-org-create'){const record=await organizations.create(input,humanSign,rootSign);await this.ensureOrganizationMemory(record.id);return{organizationId:record.id,revision:record.revision};}
+   if(kind==='eden-org-approve'){const record=await organizations.approve(id,Number(input['revision']),humanSign,rootSign);return{organizationId:record.id,revision:record.revision};}
+   if(kind==='eden-org-pause'){
+    const current=(await organizations.view()).organizations.find(item=>item.id===id);
+    if(!current||current.revision!==Number(input['revision'])||current.status!=='active')throw new Error('La organización cambió o no está activa; actualice antes de pausar');
+    let cancelledMissions=0;
+    for(const mission of current.missions){
+     if(!mission.engineExecutionId||!mission.engineQueueId)continue;
+     const queue=await this.operation().viewQueue(mission.engineQueueId),job=queue?.jobs[mission.engineExecutionId];
+     if(job&&['proposed','queued','running'].includes(job.status)){
+      try{await this.operation().cancel(keys,mission.engineExecutionId,mission.engineQueueId);cancelledMissions++;}
+      catch(error){const latest=await this.operation().viewQueue(mission.engineQueueId),status=latest?.jobs[mission.engineExecutionId]?.status;if(!status||!['completed','cancelled','expired'].includes(status))throw error;}
+     }
+    }
+    const record=await organizations.pause(id,Number(input['revision']),humanSign,rootSign);return{organizationId:record.id,revision:record.revision,cancelledMissions};
+   }
+   if(kind==='eden-org-resume'){const record=await organizations.resume(id,Number(input['revision']),humanSign,rootSign);return{organizationId:record.id,revision:record.revision};}
+   if(kind==='eden-mission-propose'){const orgId=String(input['orgId']??'');const record=await organizations.proposeMission(orgId,Number(input['revision']),input,humanSign,rootSign);return{organizationId:record.id,revision:record.revision,mission:record.missions.at(-1)};}
+   if(kind==='eden-mission-approve'){const orgId=String(input['orgId']??'');const record=await organizations.approveMission(orgId,Number(input['revision']),String(input['missionId']??''),humanSign,rootSign);return{organizationId:record.id,revision:record.revision,mission:record.missions.find(item=>item.id===input['missionId'])};}
+   if(kind==='eden-mission-prepare'){
+    const orgId=String(input['orgId']??''),missionId=String(input['missionId']??''),org=(await organizations.view()).organizations.find(item=>item.id===orgId),mission=org?.missions.find(item=>item.id===missionId);
+    if(!org||org.status!=='active'||!mission||mission.status!=='approved-for-engine-review')throw new Error('La organización o misión no está aprobada');
+    if(mission.engineStatus==='prepared'&&mission.engineExecutionId&&mission.engineQueueId){const queue=await this.operation().viewQueue(mission.engineQueueId),job=queue?.jobs[mission.engineExecutionId];if(job&&digest(job.spec)===mission.engineSpecHash)return{organizationId:org.id,missionId,executionId:mission.engineExecutionId,specHash:mission.engineSpecHash,existing:true};throw new Error('La preparación previa no coincide con la cola; se requiere conciliación humana');}
+    const executionId='CHX008-EDEN-'+digest([org.id,mission.id]).slice(0,32).toUpperCase(),plan=planObjective(mission.objective,executionId);
+    if(!plan.executable||!plan.kind)throw new Error('El objetivo no coincide con un flujo determinista permitido; requiere revisión humana. Use términos como documentos, diagnóstico de recursos o análisis de código.');
+    const missing=plan.tasks.filter(task=>!org.mandates.some(mandate=>mandate.guardianId===task.agentId));if(missing.length)throw new Error('El plan requiere guardianes no incluidos en este nivel: '+missing.map(task=>task.agentId).join(', '));
+    const binding={organizationId:org.id,missionId:mission.id,guardianId:mission.guardianId},prepared=await this.operation().proposeEdenMission(keys,plan,binding);
+    try{const record=await organizations.bindEngineExecution(org.id,Number(input['revision']),mission.id,prepared.id,prepared.specHash,prepared.queueId,humanSign,rootSign);return{organizationId:record.id,revision:record.revision,mission:record.missions.find(item=>item.id===mission.id),executionId:prepared.id,specHash:prepared.specHash};}
+    catch(error){const latest=(await organizations.view()).organizations.find(item=>item.id===org.id)?.missions.find(item=>item.id===mission.id);if(latest?.engineExecutionId===prepared.id&&latest.engineSpecHash===prepared.specHash)return{organizationId:org.id,missionId,executionId:prepared.id,specHash:prepared.specHash,existing:true};if(prepared.created)await this.operation().cancel(keys,prepared.id,prepared.queueId).catch(()=>{});throw error;}
+   }
+   if(kind==='eden-mission-authorize'){
+    const orgId=String(input['orgId']??''),missionId=String(input['missionId']??''),org=(await organizations.view()).organizations.find(item=>item.id===orgId),mission=org?.missions.find(item=>item.id===missionId);
+    if(!org||org.status!=='active'||!mission||mission.engineStatus!=='prepared'||!mission.engineExecutionId||!mission.engineSpecHash)throw new Error('La misión no está preparada para concesión técnica');
+    if(!mission.engineQueueId)throw new Error('La misión no tiene cola vinculada');const queue=await this.operation().viewQueue(mission.engineQueueId);if(!queue)throw new Error('La cola histórica de la misión no existe');const job=queue.jobs[mission.engineExecutionId];
+    if(!job||job.spec.kind!=='collective-mission'||!job.spec.eden||job.spec.eden.organizationId!==org.id||job.spec.eden.missionId!==mission.id||digest(job.spec)!==mission.engineSpecHash)throw new Error('La especificación de la cola no coincide con la misión EDEN');
+    if(job.status==='queued'&&job.grant)return{organizationId:org.id,missionId,grantHash:digest(job.grant),existing:true};
+    if(job.status!=='proposed'||job.grant)throw new Error('La misión ya no está en estado autorizable');await this.operation().authorize(keys,mission.engineExecutionId,mission.engineQueueId);return{organizationId:org.id,missionId,grantHash:digest((await this.operation().viewQueue(mission.engineQueueId))!.jobs[mission.engineExecutionId]!.grant)};
+   }
+   if(kind==='eden-mission-execute'){
+    const orgId=String(input['orgId']??''),missionId=String(input['missionId']??''),org=(await organizations.view()).organizations.find(item=>item.id===orgId),mission=org?.missions.find(item=>item.id===missionId);
+    if(!org||org.status!=='active'||!mission||!mission.engineExecutionId)throw new Error('Misión EDEN sin preparación técnica');
+    if(!mission.engineQueueId)throw new Error('La misión no tiene cola vinculada');const pid=await this.operation().startJob(keys,mission.engineExecutionId,org.id,mission.engineQueueId);await this.change(keys,kind,mission.engineExecutionId);return{organizationId:org.id,missionId,pid};
+   }
+   if(kind==='eden-mission-cancel'){
+    const orgId=String(input['orgId']??''),missionId=String(input['missionId']??''),org=(await organizations.view()).organizations.find(item=>item.id===orgId),mission=org?.missions.find(item=>item.id===missionId);
+    if(!org||!mission?.engineExecutionId)throw new Error('Misión EDEN sin ejecución vinculada');if(!mission.engineQueueId)throw new Error('La misión no tiene cola vinculada');await this.operation().cancel(keys,mission.engineExecutionId,mission.engineQueueId);await this.change(keys,kind,mission.engineExecutionId);return{organizationId:org.id,missionId};
+   }
+   if(kind==='eden-memory-propose'){
+    const orgId=String(input['orgId']??''),org=(await organizations.view()).organizations.find(item=>item.id===orgId),memoryId=input['memoryId'];if(!org||org.status!=='active')throw new Error('Organización EDEN inactiva');
+    if(typeof memoryId!=='string'||!/^[A-Za-z0-9-]{1,80}$/.test(memoryId))throw new TypeError('Identificador de memoria inválido');const agent=identify(input['agentId']),scope=input['scope'];if(!org.mandates.some(mandate=>mandate.guardianId===agent.id)||!['individual','collective'].includes(String(scope)))throw new Error('Guardián o ámbito fuera del mandato');
+    const fact:Fact={subject:String(input['subject']??''),state:String(input['state']??''),impact:String(input['impact']??'') as Fact['impact']},memory=await this.ensureOrganizationMemory(org.id),expiresAt=Date.now()+3600000,agentKey=keys.agents.get(agent.id)!;
+    const lease:Lease={kind:'memory-lease',storeId:edenMemoryStoreId(org.id),agentId:agent.id,publicKey:agentKey.publicKey,missionId:'EDEN-'+org.id,scopes:[scope as Scope],expiresAt,nonce:randomUUID()},signedLease=humanSign(lease);
+    await memory.grant(signedLease);const readers=scope==='collective'?org.mandates.map(mandate=>mandate.guardianId):[agent.id];
+    const result=await memory.propose(agentKey.signed<Proposal>({kind:'propose',leaseHash:digest(signedLease),nonce:randomUUID(),id:memoryId,expectedVersion:0,scope:scope as Scope,readers,fact,source:{id:'EDEN-'+org.id,digest:digest([org.id,memoryId,fact])},expiresAt}));
+    await this.change(keys,kind,org.id+':'+memoryId);return{organizationId:org.id,...result};
+   }
+   if(kind==='eden-memory-admit'){
+    const orgId=String(input['orgId']??''),memoryId=String(input['memoryId']??''),org=(await organizations.view()).organizations.find(item=>item.id===orgId);if(!org)throw new Error('Organización EDEN desconocida');
+    const memory=await this.ensureOrganizationMemory(org.id),record=(await memory.snapshot()).records.find(item=>item.id===memoryId);if(!record)throw new Error('Registro de memoria desconocido');
+    await memory.admin(humanSign({kind:'admit',id:record.id,version:record.version,contentHash:contentHash(record),confidence:'verified',nonce:randomUUID()}));await this.change(keys,kind,org.id+':'+memoryId);return{organizationId:org.id,memoryId};
+   }
+   const engine=this.custody();
   if(kind==='colloquium-hybrid-authorize'){if(typeof input['nonce']!=='string')throw new TypeError('Pilot nonce invalid');const p=makeHybridPlan();await this.hybridPilot().authorize(p,keys.human.signed(pilotGrant(p,input['nonce'])));await this.change(keys,kind,digest(p));return;}
   if(kind==='colloquium-hybrid-run'){await this.hybridPilot().run();await this.change(keys,kind,'COLLOQUIUM-0007');return;}
   if(kind==='colloquium-hybrid-inspect'){const d=await this.hybridPilot().diagnosis();if(!d)throw new Error('Sin diagnóstico');return{quarantine:await this.hybridPilot().inspectQuarantine(keys.human.signed({kind:'inspect-quarantine',diagnosisHash:d.digest}))};}
