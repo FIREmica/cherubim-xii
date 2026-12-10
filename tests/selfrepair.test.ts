@@ -51,7 +51,7 @@ test('diagnóstico agrupa reglas, prioriza riesgos y no filtra extractos ni apli
     'eval(userInput);',
     'eval(otherInput);',
     'console.log("debug");',
-  ].join('\\n'), language: 'typescript' });
+  ].join('\n'), language: 'typescript' });
   const diagnosis = diagnoseRepair(scan);
   assert.equal(diagnosis.status, 'requiere_atencion');
   assert.equal(diagnosis.actions[0]?.severity, 'critico');
