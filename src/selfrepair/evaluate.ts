@@ -15,6 +15,7 @@ export interface RepairPlan {
   originalScan: DeveloperScan;
   candidateScan: DeveloperScan;
   improved: boolean;
+  regressions: string[];
   requiresHumanApproval: true;
   executable: false;
 }
@@ -45,9 +46,18 @@ export function evaluateRepair(input: {
   }
   const originalScan = scanSource({ code: original, language });
   const candidateScan = scanSource({ code: candidate.replacement, language });
+  const originalRules = new Map<string, number>();
+  const candidateRules = new Map<string, number>();
+  for (const finding of originalScan.findings) originalRules.set(finding.rule, (originalRules.get(finding.rule) ?? 0) + 1);
+  for (const finding of candidateScan.findings) candidateRules.set(finding.rule, (candidateRules.get(finding.rule) ?? 0) + 1);
+  const regressions = [...candidateRules.entries()]
+    .filter(([rule, count]) => count > (originalRules.get(rule) ?? 0))
+    .map(([rule]) => rule).sort();
   const improved = candidateScan.score < originalScan.score &&
     candidateScan.counts.critico <= originalScan.counts.critico &&
-    candidateScan.counts.alto <= originalScan.counts.alto;
+    candidateScan.counts.alto <= originalScan.counts.alto &&
+    candidateScan.counts.medio <= originalScan.counts.medio &&
+    regressions.length === 0;
   return {
     status: original === candidate.replacement ? 'sin_cambios' : 'propuesta',
     path: candidate.path,
@@ -56,6 +66,7 @@ export function evaluateRepair(input: {
     originalScan,
     candidateScan,
     improved,
+    regressions,
     requiresHumanApproval: true,
     executable: false,
   };
