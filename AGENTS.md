@@ -1,3 +1,11 @@
+# Orden humana vigente — CHX-011 autorreparación supervisada (10 de diciembre de 2026)
+
+- El titular autoriza actualizar esta continuidad y desarrollar CHX-011 en la rama `feat/chx-011-autorreparacion-supervisada`.
+- La restricción anterior de no comenzar desarrollo CHX-011 queda sustituida **solo para trabajo de código aislado**. No implica que EDEN-0001 se haya ejecutado ni evaluado realmente.
+- Autoriza diagnóstico y evaluación de candidatos en memoria, pruebas deterministas y documentación. No autoriza ejecutar parches propuestos, firmar concesiones, gastar inferencia, desplegar, fusionar ni modificar `main`.
+- Conservar Constitución, identidades, claves, evidencias y límites de EDEN. Las autorizaciones operativas criptográficas siguen siendo independientes.
+- Validar `npm run verify` en entorno de ejecución antes de declarar pruebas aprobadas; si no hay runner, registrar expresamente que quedan sin ejecutar.
+
 # Continuidad vigente — CHX-010 MANDATUM
 
 Cierre tecnico supervisado: docs/MANDATUM_REPORT.md, docs/MANDATUM_CONTINUITY.json y docs/evidence/MANDATUM_CLOSURE.json. 248/248 motor,12/12 navegador, siete pilotos6162 tokens, reservas0. PR13: titular autoriza fusion tecnica tras verificacion exacta. EDEN-0001 exige firma especifica del titular; no ejecutado en instalacion operativa. Revisar residuales (FileStop/SQL, custodia fisica, main sin enforcement, oraculo literal) antes de operar. CHX-011 bloqueada hasta evaluacion real de EDEN
