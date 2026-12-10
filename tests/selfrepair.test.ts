@@ -33,7 +33,7 @@ test('no confunde cambio con mejora', () => {
   } });
   assert.equal(result.status, 'propuesta');
   assert.equal(result.improved, false);
-  assert.deepEqual(result.regressions, ['debugger']);
+  assert.deepEqual(result.regressions, ['ejecucion_dinamica']);
 });
 test('sin cambios conserva resultado no ejecutable', () => {
   const original = 'const x = 1;';
