@@ -45,6 +45,28 @@ test('rechaza candidato sin mejora sin crear ni ejecutar un workspace', () => {
   } finally { f.cleanup(); }
 });
 
+test('rechaza rutas no normalizadas, traversal y separadores alternativos', () => {
+  const f = fixture();
+  try {
+    for (const path of [
+      'src/../package.json',
+      'src/./sample.ts',
+      'src//sample.ts',
+      'src\\sample.ts',
+      'C:/outside.ts',
+      '//server/share/outside.ts',
+      'tests/../../outside.ts',
+    ]) {
+      assert.throws(() => runRepairTrial({
+        repositoryRoot: f.root,
+        candidate: { path, expectedSha256: hash(f.original), replacement: 'const value = 1;' },
+        language: 'typescript',
+        humanApproval: { approved: true, candidateSha256: hash('const value = 1;') },
+      }), /Ruta/);
+    }
+  } finally { f.cleanup(); }
+});
+
 test('rechaza rutas fuera de src y tests', () => {
   const f = fixture();
   try {

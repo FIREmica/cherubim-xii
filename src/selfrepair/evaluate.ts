@@ -21,8 +21,10 @@ export interface RepairPlan {
 }
 const hash = (value: string): string => createHash('sha256').update(value, 'utf8').digest('hex');
 function validatePath(path: string): void {
-  if (!/^(src|tests)\/[a-zA-Z0-9_./-]+\.([cm]?ts|[cm]?js)$/.test(path) ||
-      path.split('/').includes('..') || path.includes('//') || path.includes('\\')) {
+  const segments = typeof path === 'string' ? path.split('/') : [];
+  if (typeof path !== 'string' ||
+      !/^(src|tests)\/[a-zA-Z0-9_./-]+\.([cm]?ts|[cm]?js)$/.test(path) ||
+      segments.some(segment => segment === '' || segment === '.' || segment === '..') || path.includes('//') || path.includes('\\')) {
     throw new Error('Ruta fuera del alcance de autorreparación');
   }
 }

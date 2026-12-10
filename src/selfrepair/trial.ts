@@ -1,7 +1,7 @@
 ﻿import { createHash } from 'node:crypto';
 import { cpSync, existsSync, lstatSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { basename, dirname, join, resolve, sep } from 'node:path';
+import { basename, dirname, isAbsolute, join, relative as relativePath, resolve, sep } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { evaluateRepair, type RepairCandidate, type RepairPlan } from './evaluate.js';
 import type { DeveloperLanguage } from '../eden/catalog.js';
@@ -33,11 +33,19 @@ const MAX_TIMEOUT = 180_000;
 const MAX_OUTPUT = 24_000;
 const EXCLUDED = new Set(['.git', 'node_modules', 'dist', '.next', 'coverage', 'var', 'data', '.cache']);
 function safeRelativePath(path: string): string {
-  if (!/^(src|tests)\/[a-zA-Z0-9_./-]+\.([cm]?ts|[cm]?js)$/.test(path) ||
-      path.split('/').includes('..') || path.includes('\\') || path.includes('//')) {
+  const segments = typeof path === 'string' ? path.split('/') : [];
+  if (typeof path !== 'string' ||
+      !/^(src|tests)\/[a-zA-Z0-9_./-]+\.([cm]?ts|[cm]?js)$/.test(path) ||
+      segments.some(segment => segment === '' || segment === '.' || segment === '..') ||
+      path.includes('\\') || path.includes('//')) {
     throw new Error('Ruta fuera del alcance de autorreparación');
   }
   return path;
+}
+function isWithinRoot(root: string, target: string): boolean {
+  const relativeTarget = relativePath(root, target);
+  return relativeTarget !== '' && relativeTarget !== '..' &&
+    !relativeTarget.startsWith('..' + sep) && !isAbsolute(relativeTarget);
 }
 function runNpm(args: string[], cwd: string, timeout: number) {
   const windows = process.platform === 'win32';
@@ -80,9 +88,9 @@ export function runRepairTrial(input: RepairTrialInput): RepairTrialResult {
   }
   const originalPath = resolve(root, ...relative.split('/'));
   const parent = resolve(dirname(originalPath));
-  if (!parent.startsWith(root + sep) || !existsSync(originalPath)) throw new Error('El archivo original no existe o está fuera del repositorio');
+  if (!isWithinRoot(root, parent) || !existsSync(originalPath)) throw new Error('El archivo original no existe o está fuera del repositorio');
   const originalReal = realpathSync(originalPath);
-  if (!originalReal.startsWith(root + sep)) throw new Error('No se admiten enlaces fuera del repositorio');
+  if (!isWithinRoot(root, originalReal)) throw new Error('No se admiten enlaces fuera del repositorio');
   const originalBytes = readFileSync(originalReal);
   const original = originalBytes.toString('utf8');
   const baselineSha256 = sha(originalBytes);

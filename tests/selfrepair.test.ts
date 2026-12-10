@@ -26,6 +26,23 @@ test('rechaza origen obsoleto y rutas fuera de alcance', () => {
     path: '../CONSTITUTION.md', expectedSha256: sha(original), replacement: 'cambio',
   } }), /Ruta/);
 });
+test('el evaluador rechaza segmentos de ruta ambiguos o no normalizados', () => {
+  const original = 'const x = 1;';
+  for (const path of [
+    'src/./example.ts',
+    'src//example.ts',
+    'src/../CONSTITUTION.ts',
+    'src\\example.ts',
+    'C:/outside.ts',
+  ]) {
+    assert.throws(() => evaluateRepair({
+      original,
+      language: 'typescript',
+      candidate: { path, expectedSha256: sha(original), replacement: 'const x = 2;' },
+    }), /Ruta/);
+  }
+});
+
 test('no confunde cambio con mejora', () => {
   const original = 'const x = 1;';
   const result = evaluateRepair({ original, language: 'typescript', candidate: {
