@@ -2,6 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { evaluateRepair } from '../src/selfrepair/evaluate.js';
+import { diagnoseRepair } from '../src/selfrepair/diagnose.js';
+import { scanSource } from '../src/eden/developer.js';
 const sha = (s: string) => createHash('sha256').update(s).digest('hex');
 test('propuesta reduce hallazgos sin ejecutar ni aprobar cambios', () => {
   const original = 'eval(userInput);';
@@ -13,6 +15,7 @@ test('propuesta reduce hallazgos sin ejecutar ni aprobar cambios', () => {
   assert.equal(result.requiresHumanApproval, true);
   assert.equal(result.executable, false);
   assert.equal(result.candidateScan.counts.alto, 0);
+  assert.deepEqual(result.regressions, []);
 });
 test('rechaza origen obsoleto y rutas fuera de alcance', () => {
   const original = 'const x = 1;';
@@ -30,6 +33,7 @@ test('no confunde cambio con mejora', () => {
   } });
   assert.equal(result.status, 'propuesta');
   assert.equal(result.improved, false);
+  assert.deepEqual(result.regressions, ['debugger']);
 });
 test('sin cambios conserva resultado no ejecutable', () => {
   const original = 'const x = 1;';
@@ -38,4 +42,29 @@ test('sin cambios conserva resultado no ejecutable', () => {
   } });
   assert.equal(result.status, 'sin_cambios');
   assert.equal(result.improved, false);
+  assert.deepEqual(result.regressions, []);
+});
+
+test('diagnóstico agrupa reglas, prioriza riesgos y no filtra extractos ni aplica parches', () => {
+  const scan = scanSource({ code: [
+    'const password = "sensitive-value";',
+    'eval(userInput);',
+    'eval(otherInput);',
+    'console.log("debug");',
+  ].join('\\n'), language: 'typescript' });
+  const diagnosis = diagnoseRepair(scan);
+  assert.equal(diagnosis.status, 'requiere_atencion');
+  assert.equal(diagnosis.actions[0]?.severity, 'critico');
+  assert.equal(diagnosis.actions.find(action => action.rule === 'ejecucion_dinamica')?.occurrences, 2);
+  assert.equal(diagnosis.actions.find(action => action.rule === 'ejecucion_dinamica')?.lines.length, 2);
+  assert.equal(diagnosis.requiresHumanApproval, true);
+  assert.equal(diagnosis.executable, false);
+  assert.ok(diagnosis.actions.every(action => action.automaticChange === false && action.requiresHumanApproval));
+  assert.doesNotMatch(JSON.stringify(diagnosis), /sensitive-value/);
+});
+test('diagnóstico sin hallazgos no certifica seguridad', () => {
+  const diagnosis = diagnoseRepair(scanSource({ code: 'const value = 1;', language: 'typescript' }));
+  assert.equal(diagnosis.status, 'sin_hallazgos');
+  assert.match(diagnosis.summary, /no certifica seguridad/);
+  assert.equal(diagnosis.actions.length, 0);
 });
