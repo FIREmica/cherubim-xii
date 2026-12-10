@@ -1,6 +1,6 @@
 # Continuidad vigente — CHX-010 MANDATUM
 
-Cierre tecnico supervisado: docs/MANDATUM_REPORT.md, docs/MANDATUM_CONTINUITY.json y docs/evidence/MANDATUM_CLOSURE.json. 248/248 motor,12/12 navegador, siete pilotos6162 tokens, reservas0. PR13: titular autoriza fusion tecnica tras verificacion exacta. EDEN-0001 exige firma especifica del titular; no ejecutado en instalacion operativa. Revisar residuales (FileStop/SQL, custodia fisica, main sin enforcement, oraculo literal) antes de operar. CHX-011 bloqueada hasta evaluacion real de EDEN. Cero inferencias, nuevos servicios, ampliacion de permisos o reparacion automatica. Mantener fuentes historicas congeladas y un solo escritor. Lo siguiente es antecedente historico.
+Cierre tecnico supervisado: docs/MANDATUM_REPORT.md, docs/MANDATUM_CONTINUITY.json y docs/evidence/MANDATUM_CLOSURE.json. 248/248 motor,12/12 navegador, siete pilotos6162 tokens, reservas0. PR13: titular autoriza fusion tecnica tras verificacion exacta. EDEN-0001 exige firma especifica del titular; no ejecutado en instalacion operativa. Revisar residuales (FileStop/SQL, custodia fisica, main sin enforcement, oraculo literal) antes de operar. CHX-011 bloqueada hasta evaluacion real de EDEN
 
 # Instrucciones permanentes — CHERUBIM XII
 
