@@ -19,7 +19,7 @@ La evaluación de candidatos ahora rechaza como mejora cualquier candidato que i
 ## Pruebas y validación local
 `tests/selfrepair.test.ts` cubre reducción de hallazgos, rechazo de SHA obsoleto, bloqueo de ruta fuera de alcance, regresión nueva, caso sin cambios, diagnóstico priorizado, agrupación y ausencia de filtración de secretos.
 
-Validación en el equipo conectado, rama `feat/chx-011-autorreparacion-supervisada`, Node v24.15.0: `npm ci --ignore-scripts` completó con 0 vulnerabilidades; `npm run verify` compiló TypeScript y ejecutó 268 pruebas: 258 aprobadas, 0 fallidas y 10 omitidas (integraciones PostgreSQL aisladas no configuradas). Código de salida 0.
+Validación en el equipo conectado, rama `feat/chx-011-autorreparacion-supervisada`, Node v24.15.0: `npm ci --ignore-scripts` completó con 0 vulnerabilidades; `npm run verify` compiló TypeScript y ejecutó 270 pruebas: 260 aprobadas, 0 fallidas y 10 omitidas (integraciones PostgreSQL aisladas no configuradas). Código de salida 0.
 
 ## Siguientes etapas
 Implementar una propuesta estructurada de diagnóstico, una ejecución de pruebas en aislamiento con límites verificables, evidencia firmada, restauración de estado y revisión humana antes de cualquier aplicación. La decisión de fusión es separada.
