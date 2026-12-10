@@ -1,0 +1,78 @@
+﻿import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { createHash } from 'node:crypto';
+import { runRepairTrial } from '../src/selfrepair/trial.js';
+const hash = (value: string) => createHash('sha256').update(value).digest('hex');
+function fixture() {
+  const root = mkdtempSync(join(tmpdir(), 'chx011-test-'));
+  writeFileSync(join(root, 'package.json'), '{"scripts":{"verify":"exit 0"}}');
+  writeFileSync(join(root, 'package-lock.json'), '{"name":"fixture","version":"1.0.0","lockfileVersion":3,"packages":{}}');
+  mkdirSync(join(root, 'src'));
+  const original = 'eval(value);';
+  writeFileSync(join(root, 'src', 'sample.ts'), original);
+  return { root, original, cleanup: () => rmSync(root, { recursive: true, force: true }) };
+}
+
+test('exige aprobación humana ligada al hash exacto del candidato', () => {
+  const f = fixture();
+  try {
+    assert.throws(() => runRepairTrial({
+      repositoryRoot: f.root,
+      candidate: { path: 'src/sample.ts', expectedSha256: hash(f.original), replacement: 'eval(value);' },
+      language: 'typescript',
+      humanApproval: { approved: true, candidateSha256: hash('different') },
+    }), /aprobación/);
+  } finally { f.cleanup(); }
+});
+
+test('rechaza candidato sin mejora sin crear ni ejecutar un workspace', () => {
+  const f = fixture();
+  try {
+    const result = runRepairTrial({
+      repositoryRoot: f.root,
+      candidate: { path: 'src/sample.ts', expectedSha256: hash(f.original), replacement: f.original },
+      language: 'typescript',
+      humanApproval: { approved: true, candidateSha256: hash(f.original) },
+      timeoutMs: 1_000,
+    });
+    assert.equal(result.status, 'sin_mejora');
+    assert.equal(result.appliedToOriginal, false);
+    assert.equal(result.originalPreserved, true);
+    assert.equal(readFileSync(join(f.root, 'src', 'sample.ts'), 'utf8'), f.original);
+  } finally { f.cleanup(); }
+});
+
+test('rechaza rutas fuera de src y tests', () => {
+  const f = fixture();
+  try {
+    assert.throws(() => runRepairTrial({
+      repositoryRoot: f.root,
+      candidate: { path: 'docs/README.md', expectedSha256: hash('x'), replacement: 'y' },
+      language: 'typescript',
+      humanApproval: { approved: true, candidateSha256: hash('y') },
+    }), /Ruta/);
+  } finally { f.cleanup(); }
+});
+test('ejecuta pruebas fijas en copia temporal y conserva intacto el original', () => {
+  const f = fixture();
+  try {
+    const candidate = 'const value = 1;';
+    const result = runRepairTrial({
+      repositoryRoot: f.root,
+      candidate: { path: 'src/sample.ts', expectedSha256: hash(f.original), replacement: candidate },
+      language: 'typescript',
+      humanApproval: { approved: true, candidateSha256: hash(candidate) },
+      timeoutMs: 30_000,
+    });
+    assert.equal(result.status, 'aprobado_en_pruebas');
+    assert.equal(result.installExitCode, 0);
+    assert.equal(result.verifyExitCode, 0);
+    assert.equal(result.originalPreserved, true);
+    assert.equal(result.temporaryWorkspaceRemoved, true);
+    assert.equal(result.appliedToOriginal, false);
+    assert.equal(readFileSync(join(f.root, 'src', 'sample.ts'), 'utf8'), f.original);
+  } finally { f.cleanup(); }
+});

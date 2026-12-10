@@ -1,42 +1,43 @@
 {
-  "name": "cherubim-xii",
-  "version": "0.1.0-alpha",
-  "private": true,
-  "license": "UNLICENSED",
-  "type": "module",
-  "engines": {
-    "node": ">=24.15.0 <25"
-  },
-  "scripts": {
-    "build": "tsc -p tsconfig.json",
-    "test": "node --test dist/tests/*.test.js",
-    "verify": "npm run build && npm test",
-    "diagnostico": "node dist/src/cli.js diagnostico",
-    "agentes": "node dist/src/cli.js agentes",
-    "genesis": "node dist/src/genesis/cli.js",
-    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=dist/src/genesis/*.js --test-coverage-lines=80 --test-coverage-branches=80 --test-coverage-functions=80 dist/tests/*.test.js",
-    "custodia:demo": "node dist/src/custody/demo.js",
-    "verify:postgres": "pwsh -NoProfile -File scripts/verify-local.ps1",
-    "consciencia:live": "node dist/src/conscience/demo.js",
-    "consciencia:verify": "node dist/src/conscience/verify-cli.js",
-    "memoria:verify": "node dist/src/memory/verify-cli.js",
-    "evolucion:verify": "node dist/src/evolution/verify-cli.js",
-    "console": "node dist/src/console/cli.js",
-    "test:ui": "playwright test",
-    "chx008:live": "node dist/src/collective/live-demo.js",
-    "chx008:knowledge": "node dist/src/collective/knowledge-admission.js",
-    "manifestacion:verify": "node dist/src/console/verify-cli.js",
-    "council:demo": "node scripts/albedrio-experiment.mjs",
-    "council:verify": "node dist/src/council/verify-cli.js",
-    "colloquium:verify": "node --test dist/tests/colloquium.test.js"
-  },
-  "devDependencies": {
-    "@playwright/test": "1.65.2",
-    "@types/node": "24.19.4",
-    "@types/pg": "8.23.1",
-    "typescript": "7.0.2"
-  },
-  "dependencies": {
-    "pg": "8.23.1"
-  }
+    "name":  "cherubim-xii",
+    "version":  "0.1.0-alpha",
+    "private":  true,
+    "license":  "UNLICENSED",
+    "type":  "module",
+    "engines":  {
+                    "node":  "\u003e=24.15.0 \u003c25"
+                },
+    "scripts":  {
+                    "build":  "tsc -p tsconfig.json",
+                    "test":  "node --test dist/tests/*.test.js",
+                    "verify":  "npm run build \u0026\u0026 npm test",
+                    "diagnostico":  "node dist/src/cli.js diagnostico",
+                    "agentes":  "node dist/src/cli.js agentes",
+                    "genesis":  "node dist/src/genesis/cli.js",
+                    "test:coverage":  "node --test --experimental-test-coverage --test-coverage-include=dist/src/genesis/*.js --test-coverage-lines=80 --test-coverage-branches=80 --test-coverage-functions=80 dist/tests/*.test.js",
+                    "custodia:demo":  "node dist/src/custody/demo.js",
+                    "verify:postgres":  "pwsh -NoProfile -File scripts/verify-local.ps1",
+                    "consciencia:live":  "node dist/src/conscience/demo.js",
+                    "consciencia:verify":  "node dist/src/conscience/verify-cli.js",
+                    "memoria:verify":  "node dist/src/memory/verify-cli.js",
+                    "evolucion:verify":  "node dist/src/evolution/verify-cli.js",
+                    "console":  "node dist/src/console/cli.js",
+                    "test:ui":  "playwright test",
+                    "chx008:live":  "node dist/src/collective/live-demo.js",
+                    "chx008:knowledge":  "node dist/src/collective/knowledge-admission.js",
+                    "manifestacion:verify":  "node dist/src/console/verify-cli.js",
+                    "council:demo":  "node scripts/albedrio-experiment.mjs",
+                    "council:verify":  "node dist/src/council/verify-cli.js",
+                    "colloquium:verify":  "node --test dist/tests/colloquium.test.js",
+                    "chx011":  "node dist/src/selfrepair/cli.js"
+                },
+    "devDependencies":  {
+                            "@playwright/test":  "1.65.2",
+                            "@types/node":  "24.19.4",
+                            "@types/pg":  "8.23.1",
+                            "typescript":  "7.0.2"
+                        },
+    "dependencies":  {
+                         "pg":  "8.23.1"
+                     }
 }

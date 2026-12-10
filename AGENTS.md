@@ -258,3 +258,12 @@ Cierre tecnico supervisado: docs/MANDATUM_REPORT.md, docs/MANDATUM_CONTINUITY.js
   e70aad3ed4c30d683ef53af112d893cefce8a40bd56ef5cecb12ef47cd3534ef. Ver
   docs/MANIFESTATION_REPORT.md. No otros candidatos, LAN, servicios permanentes o IA
   por inferencia. No fusionar PR CHX-006 ni iniciar CHX-007 sin nueva orden.
+
+
+## Continuidad CHX-011 — ampliación de desarrollo supervisado (10 de diciembre de 2026)
+
+- Orden humana posterior: continuar CHX-011 y hacer funcional el flujo de prueba supervisada.
+- Se autoriza implementar diagnóstico, CLI y prueba de candidatos en copia temporal desechable. La prueba requiere aprobación explícita vinculada al SHA-256 exacto del candidato.
+- La aprobación del CLI no es firma criptográfica ni concesión EDEN. El aislamiento actual es de proceso/copia, no de sistema operativo; no ejecutar candidatos no confiables.
+- No aplicar el candidato al checkout original, no alterar identidades, claves, Constitución o evidencias, no activar EDEN-0001, inferencia, despliegue, fusión ni cambios en main.
+- La incorporación de un candidato probado exige revisión y autorización humana independiente.

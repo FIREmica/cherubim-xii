@@ -1,25 +1,34 @@
-# CHX-011 — autorreparación supervisada: primera entrega
+# CHX-011 — autorreparación supervisada
 
-## Alcance implementado
-`evaluateRepair` compara el texto original con un candidato sin escribir en disco. Comprueba ruta acotada a `src/` o `tests/`, tamaño máximo 400000 bytes, ausencia de NUL y SHA-256 esperado del original (protección frente a origen obsoleto). Reutiliza `scanSource` de EDEN y devuelve ambos diagnósticos, hashes, señal de mejora y estado de propuesta. El resultado siempre exige aprobación humana y siempre es no ejecutable.
+## Capacidad implementada
+- Diagnóstico estático agrupado por regla, ordenado por severidad y sin reproducir secretos.
+- Evaluación SHA-256 de candidatos: rechaza origen obsoleto, rutas fuera de src/tests y cualquier regresión nueva o aumento de severidad.
+- Ejecutor runRepairTrial: exige aprobación humana explícita ligada al hash exacto del candidato; crea una copia temporal desechable; instala dependencias offline con scripts de instalación deshabilitados; ejecuta únicamente npm run verify; elimina el workspace y comprueba que el archivo original conserva su hash.
+- CLI disponible mediante npm run chx011.
+- No aplica cambios al checkout original, no firma concesiones y no modifica main.
 
-## Límites de seguridad y calidad
-- No genera automáticamente parches; evalúa un candidato aportado externamente.
-- No ejecuta código, comandos, tests, git, modelos ni despliegues.
-- El escáner es heurístico y estático: una menor puntuación no demuestra corrección funcional ni seguridad. La aprobación humana y las pruebas aisladas son etapas futuras independientes.
-- La evaluación no persiste evidencias firmadas ni aplica rollback: no se afirma autorreparación operativa.
-- No habilita EDEN-0001 ni cambia sus firmas.
-- El control de ruta es sobre la cadena lógica, no una garantía contra enlaces simbólicos; por eso no se accede al filesystem.
+## Uso
+Diagnóstico de un archivo:
+npm run chx011 -- diagnose src/archivo.ts typescript
 
-## Diagnóstico y control de regresiones
-`diagnoseRepair` agrupa hallazgos por regla, prioriza por severidad, ordena líneas y entrega recomendaciones sin extractos del código. Nunca produce ni aplica un parche.
+Calcular el hash del candidato para revisión:
+npm run chx011 -- hash C:\ruta\candidato.ts
 
-La evaluación de candidatos ahora rechaza como mejora cualquier candidato que introduzca una regla nueva, aumente ocurrencias de una regla o aumente el conteo de severidad crítica/alta/media, aunque su puntuación total baje.
+Ejecutar una prueba temporal después de revisar y aprobar ese hash:
+npm run chx011 -- trial C:\CHX011-autorreparacion src/archivo.ts C:\ruta\candidato.ts typescript HASH_SHA256_APROBADO
 
-## Pruebas y validación local
-`tests/selfrepair.test.ts` cubre reducción de hallazgos, rechazo de SHA obsoleto, bloqueo de ruta fuera de alcance, regresión nueva, caso sin cambios, diagnóstico priorizado, agrupación y ausencia de filtración de secretos.
+Lenguajes aceptados: los definidos en src/eden/catalog.ts. La ruta objetivo debe estar bajo src/ o tests/ y usar barras /.
 
-Validación en el equipo conectado, rama `feat/chx-011-autorreparacion-supervisada`, Node v24.15.0: `npm ci --ignore-scripts` completó con 0 vulnerabilidades; `npm run verify` compiló TypeScript y ejecutó 270 pruebas: 260 aprobadas, 0 fallidas y 10 omitidas (integraciones PostgreSQL aisladas no configuradas). Código de salida 0.
+## Límites de seguridad
+- El aislamiento actual es por copia y proceso, **no es un sandbox de seguridad del sistema operativo**. El proceso de pruebas corre con los permisos de la cuenta local. No ejecutar candidatos no confiables o de procedencia desconocida.
+- No se ejecutan comandos proporcionados por el candidato; el único comando de validación es el script fijo npm run verify del proyecto copiado.
+- Se excluyen del workspace .git, node_modules, dist, datos locales, archivos .env, .npmrc, bases SQLite y claves/certificados comunes. También se omiten enlaces simbólicos.
+- No se generan firmas ni concesiones operativas; la aprobación del CLI es una barrera explícita de flujo, no una firma criptográfica.
+- Un resultado verde acredita únicamente que la suite configurada terminó correctamente en la copia; no demuestra ausencia de defectos ni autoriza despliegue, fusión o aplicación.
+- El escáner es heurístico/estático: una puntuación menor no prueba corrección funcional ni seguridad.
 
-## Siguientes etapas
-Implementar una propuesta estructurada de diagnóstico, una ejecución de pruebas en aislamiento con límites verificables, evidencia firmada, restauración de estado y revisión humana antes de cualquier aplicación. La decisión de fusión es separada.
+## Validación
+Node v24.15.0. npm run verify: 274 pruebas, 264 aprobadas, 0 fallidas, 10 omitidas (integraciones PostgreSQL aisladas no configuradas). npm audit --omit=dev: 0 vulnerabilidades. CLI hash y diagnose verificados. Prueba automatizada del runner confirmó copia temporal, instalación offline, suite fija, limpieza y conservación del original.
+
+## Próximo endurecimiento requerido
+Implementar ejecución bajo aislamiento real de SO (Windows Sandbox/AppContainer o contenedor con límites), evidencia firmada mediante autoridad CHERUBIM existente y revisión humana separada antes de incorporar cualquier cambio.
