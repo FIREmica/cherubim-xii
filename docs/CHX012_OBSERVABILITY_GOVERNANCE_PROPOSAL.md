@@ -1,10 +1,10 @@
 # CHX-012 — OBSERVABILIDAD Y GOBIERNO OPERATIVO
 ## Propuesta de investigación y diseño (v0.1)
 
-**Estado:** PROPUESTA DOCUMENTAL — no implementada, no autorizada para operación.  
-**Fecha de investigación:** 2026-12-11.  
-**Rama:** `research/chx-012-observability-governance`.  
-**Base verificada:** `main` en `0b38acea5cfabcf5d0bd3aafe222260a7e1a4122` (fusión de PR #15 / CHX-011).  
+**Estado:** PROPUESTA DOCUMENTAL — no implementada, no autorizada para operación.
+**Fecha de investigación:** 2026-12-11.
+**Rama:** `research/chx-012-observability-governance`.
+**Base verificada:** `main` en `0b38acea5cfabcf5d0bd3aafe222260a7e1a4122` (fusión de PR #15 / CHX-011).
 **Referencia externa:** [microsoft/AIAgentsforITOps](https://github.com/microsoft/AIAgentsforITOps), MIT.
 
 ---

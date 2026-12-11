@@ -1,8 +1,8 @@
 # CHX-012 — Informe de Fase 1: prototipo offline de solo lectura
 
-**Estado:** IMPLEMENTACIÓN DE PROTOTIPO AISLADO — no integrado en runtime.  
-**Rama:** `feat/chx-012-observability-prototype`.  
-**Base:** `research/chx-012-observability-governance` (que parte de main `0b38acea`).  
+**Estado:** IMPLEMENTACIÓN DE PROTOTIPO AISLADO — no integrado en runtime.
+**Rama:** `feat/chx-012-observability-prototype`.
+**Base:** `research/chx-012-observability-governance` (que parte de main `0b38acea`).
 **Alcance:** tipos, validación estructural, proyección determinista y pruebas con fixtures.
 
 ## Implementado
