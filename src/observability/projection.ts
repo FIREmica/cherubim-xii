@@ -147,8 +147,18 @@ const MAX_MISSIONS = 5_000;
 const MAX_EVENTS = 20_000;
 const MAX_ACCOUNTING = 5_000;
 const MAX_RESOURCES = 5_000;
+function compareText(a: string, b: string): number { return a < b ? -1 : a > b ? 1 : 0; }
 
 function fail(message: string): never { throw new Error('CHX-012 snapshot: ' + message); }
+function sumSafe(values: readonly number[], label: string): number {
+  let total = 0;
+  for (const value of values) {
+    const next = total + value;
+    if (!Number.isSafeInteger(next)) fail(label + ' exceeds safe integer range');
+    total = next;
+  }
+  return total;
+}
 function isObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
@@ -269,6 +279,7 @@ function validateSnapshot(input: Readonly<ObservabilitySnapshot>): void {
     }
     if (raw.usage.state === 'absent' && raw.usage.evidenceHash !== null) fail('absent evidence hash');
     if (raw.status === 'reserved' && (raw.attempted || raw.usage.state !== 'absent')) fail('reserved call contradiction');
+    if (raw.status === 'attempted' && !raw.attempted) fail('attempted call contradiction');
     if (raw.status === 'indeterminate' && (!raw.attempted || raw.usage.state === 'verified')) fail('indeterminate call contradiction');
     if (['receipted', 'reconciled'].includes(raw.status) && !raw.attempted) fail('receipt without attempt');
     if (callIds.has(raw.callId)) fail('duplicate call');
@@ -307,13 +318,13 @@ function counts<T extends string>(values: readonly T[], all: readonly T[]): Reco
 export function projectSnapshot(snapshot: Readonly<ObservabilitySnapshot>): ObservabilityReport {
   validateSnapshot(snapshot);
 
-  const sources = snapshot.sources.map(source => ({ ...source })).sort((a, b) => a.id.localeCompare(b.id));
-  const missions = snapshot.missions.map(mission => ({ ...mission })).sort((a, b) => a.id.localeCompare(b.id));
+  const sources = snapshot.sources.map(source => ({ ...source })).sort((a, b) => compareText(a.id, b.id));
+  const missions = snapshot.missions.map(mission => ({ ...mission })).sort((a, b) => compareText(a.id, b.id));
   const events = snapshot.events.map(event => ({ ...event })).sort((a, b) =>
-    a.sourceId.localeCompare(b.sourceId) || a.sequence - b.sequence || a.id.localeCompare(b.id));
+    compareText(a.sourceId, b.sourceId) || a.sequence - b.sequence || compareText(a.id, b.id));
   const accounting = snapshot.accounting.map(call => ({ ...call, usage: { ...call.usage } })).sort((a, b) => a.callId.localeCompare(b.callId));
   const resources = snapshot.resources.map(sample => ({ ...sample })).sort((a, b) =>
-    a.observedAt - b.observedAt || a.id.localeCompare(b.id));
+    a.observedAt - b.observedAt || compareText(a.id, b.id));
 
   const failedSources = sources.filter(source => source.integrity === 'failed');
   const uncertainSources = sources.filter(source => source.integrity === 'unverified' || source.integrity === 'unknown');
@@ -351,7 +362,7 @@ export function projectSnapshot(snapshot: Readonly<ObservabilitySnapshot>): Obse
   });
 
   const blocked = failedSources.length > 0 || rejectedIntegrityEvents.length > 0;
-  const incomplete = uncertainSources.length > 0 || unknownUsageCalls > 0 || missingEventTimes.length > 0;
+  const incomplete = sources.length === 0 || uncertainSources.length > 0 || unknownUsageCalls > 0 || missingEventTimes.length > 0;
   const body = {
     schema: 'CHX012-PROJECTION-1' as const,
     snapshotId: snapshot.snapshotId,
@@ -370,9 +381,9 @@ export function projectSnapshot(snapshot: Readonly<ObservabilitySnapshot>): Obse
     },
     accounting: {
       calls: accounting.length,
-      reservedTokens: accounting.length ? accounting.reduce((sum, call) => sum + call.reservedTokens, 0) : null,
+      reservedTokens: accounting.length ? sumSafe(accounting.map(call => call.reservedTokens), 'reserved tokens total') : null,
       verifiedUsageTokens: verifiedCalls.length
-        ? verifiedCalls.reduce((sum, call) => sum + call.usage.inputTokens! + call.usage.outputTokens!, 0)
+        ? sumSafe(verifiedCalls.map(call => sumSafe([call.usage.inputTokens!, call.usage.outputTokens!], 'usage token total')), 'verified tokens total')
         : null,
       verifiedUsageCalls: verifiedCalls.length,
       unknownUsageCalls,
@@ -386,7 +397,7 @@ export function projectSnapshot(snapshot: Readonly<ObservabilitySnapshot>): Obse
       peakRssBytes: resources.reduce<number | null>((peak, sample) =>
         sample.rssBytes === null ? peak : peak === null ? sample.rssBytes : Math.max(peak, sample.rssBytes), null)
     },
-    alerts: alerts.sort((a, b) => a.severity.localeCompare(b.severity) || a.id.localeCompare(b.id))
+    alerts: alerts.sort((a, b) => compareText(a.severity, b.severity) || compareText(a.id, b.id))
   };
   return { ...body, reportHash: digest(body) };
 }

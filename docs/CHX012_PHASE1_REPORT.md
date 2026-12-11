@@ -29,9 +29,9 @@
 
 ## Pruebas agregadas
 
-Los tests cubren determinismo, no mutación del snapshot, procedencia, rechazo de campos no allowlisted, tokens desconocidos, contabilidad indeterminada, métricas de recursos parciales y fallos de integridad.
+Los tests cubren determinismo, no mutación del snapshot, procedencia, rechazo de campos no allowlisted, tokens desconocidos, contabilidad indeterminada, métricas de recursos parciales, fallos de integridad, conjuntos vacíos, estados contradictorios y desbordamiento aritmético.
 
-La suite no se ejecutó en este cambio porque el entorno Windows/WSL reportado anteriormente tenía Node Linux ausente y el worktree de Windows no era accesible a Git de Ubuntu. La prueba queda incorporada para ejecución reproducible en el entorno del repositorio. No declarar este prototipo validado por build hasta que Codex o el runner local ejecute `npm run verify`.
+**Validación local realizada el 2026-12-11 en Windows:** Node v24.15.0; `npm run build` correcto; suite focalizada 7/7 antes del endurecimiento; después del endurecimiento `npm run verify`: 286 tests, 276 aprobados, 0 fallidos, 10 omitidos (integraciones PostgreSQL aisladas no configuradas), código de salida 0. No se instalaron dependencias. Se utilizó un worktree detached y un junction temporal hacia los `node_modules` existentes; el checkout principal no se modificó.
 
 ## Próxima autorización necesaria
 

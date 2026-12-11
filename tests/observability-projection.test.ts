@@ -86,6 +86,25 @@ test('indeterminate accounting is visible and never counted as measured usage', 
   assert.ok(report.alerts.some(alert => alert.code === 'accounting-indeterminate'));
 });
 
+test('empty source set is incomplete rather than a healthy empty system', () => {
+  const snapshot = fixture();
+  const report = projectSnapshot({ ...snapshot, sources: [], missions: [], events: [], accounting: [], resources: [] });
+  assert.equal(report.dataQuality, 'incomplete');
+  assert.equal(report.provenance.length, 0);
+});
+
+test('attempted accounting state cannot contradict its attempt flag', () => {
+  const snapshot = fixture();
+  const accounting = snapshot.accounting.map((call, index) => index === 1 ? { ...call, status: 'attempted' as const } : call);
+  assert.throws(() => projectSnapshot({ ...snapshot, accounting }), /attempted call contradiction/);
+});
+
+test('token totals reject arithmetic beyond the safe integer range', () => {
+  const snapshot = fixture();
+  const accounting = snapshot.accounting.map(call => ({ ...call, reservedTokens: Number.MAX_SAFE_INTEGER }));
+  assert.throws(() => projectSnapshot({ ...snapshot, accounting }), /reserved tokens total exceeds safe integer range/);
+});
+
 test('unknown free-text and unapproved fields are rejected before projection', () => {
   const snapshot = fixture() as ObservabilitySnapshot & { privatePrompt?: string };
   snapshot.privatePrompt = 'must not enter operational telemetry';
