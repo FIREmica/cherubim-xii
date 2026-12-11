@@ -98,7 +98,7 @@ test('untrusted source references and duplicate event sequences are rejected', (
   assert.throws(() => projectSnapshot({ ...snapshot, missions }), /mission source reference/);
 
   const events = snapshot.events.map((event, index) => index === 1 ? { ...event, sequence: 1 } : event);
-  assert.throws(() => projectSnapshot({ ...snapshot, events }), /duplicate event identity\\/sequence/);
+  assert.throws(() => projectSnapshot({ ...snapshot, events }), /duplicate event identity\/sequence/);
 });
 
 test('an integrity rejection event blocks the projection even when source status is verified', () => {
