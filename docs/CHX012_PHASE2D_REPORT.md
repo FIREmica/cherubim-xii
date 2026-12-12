@@ -56,6 +56,9 @@ instancia cerrada, proxy y objeto falso.
 - Sin auditoría de dependencias: no cambiaron dependencias y no se instalaron paquetes.
 - No se conectó Vercel ni hubo deployment; `vercel.json` excluye exactamente esta
   rama de deployments automáticos.
+- CI remoto: workflow `CHX-012 SQLite and observability validation`, run 4,
+  éxito para el commit de código `379f550cebafc71912c3d181d88477d8fbf0145d`.
+  La consulta de Vercel para esta rama devolvió cero deployments.
 
 Las aserciones antes/después de la prueba principal pasan para SHA-256 de SQLite y
 del archivo de referencia, revisión, hash/estado leído y contadores de funciones de
