@@ -97,10 +97,10 @@ para `feat/chx-012-phase2b-integrity-readonly` en `vercel.json`; no cambia la re
 configuración global del proyecto.
 
 La documentación de Vercel se consultó mediante el complemento. Tras publicar la
-rama y abrir la PR draft, se revisará Vercel para confirmar que no se creó un preview.
-Si el complemento reporta un deployment para esta rama, la entrega queda en estado
-fallido y se reportará expresamente; no se promoverá ni se desplegará manualmente.
-PR #20 está fusionada. Esta fase no modifica `main` directamente.
+rama y abrir la PR draft #21, `list_deployments` se consultó para el proyecto
+`cherubim-xii` y la rama exacta; devolvió cero deployments. La PR está abierta en
+borrador contra `main`. PR #20 está fusionada. Esta fase no modifica `main`
+directamente ni ejecutó un deployment manual.
 
 ## Archivos previstos
 
@@ -116,3 +116,4 @@ PR #20 está fusionada. Esta fase no modifica `main` directamente.
 - Rama: `feat/chx-012-phase2b-integrity-readonly`
 - Commit de implementación: `de56234f95c0a06561facdf9affce74ca021df25`
 - Base: `ca207ff50b21c742b279bbe5c2b2ed7587aeaca1`
+- PR draft: https://github.com/FIREmica/cherubim-xii/pull/21
