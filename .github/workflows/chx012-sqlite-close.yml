@@ -1,4 +1,4 @@
-name: CHX-012 SQLite integrity and observability validation
+name: CHX-012 SQLite and observability validation
 
 on:
   pull_request:
@@ -6,8 +6,10 @@ on:
     paths:
       - 'src/persistence/store.ts'
       - 'src/persistence/integrity.ts'
+      - 'src/genesis/engine.ts'
       - 'src/observability/**'
       - 'tests/sqlite-lifecycle-concurrency.test.ts'
+      - 'tests/genesis.test.ts'
       - 'tests/integrity-store*.test.ts'
       - 'tests/observability-*.test.ts'
       - 'package.json'
@@ -36,5 +38,7 @@ jobs:
         run: node --test dist/tests/sqlite-lifecycle-concurrency.test.js
       - name: Read-only integrity and observability tests
         run: node --test dist/tests/integrity-store-readonly.test.js dist/tests/observability-operation-adapter.test.js dist/tests/observability-projection.test.js
+      - name: Genesis audit read-only adapter tests
+        run: node --test dist/tests/observability-genesis-audit-adapter.test.js
       - name: Full verification suite
         run: npm run verify

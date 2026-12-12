@@ -5,6 +5,34 @@ import { canonical, digest, fingerprint, validatePlan, verifySigned, type Grant,
 import { executeSynthetic } from './synthetic.js';
 export { canonical, digest, fingerprint, genesisPlan, type Grant, type Control } from './model.js';
 
+export type GenesisAuditReadonlyRead =
+  | { status: 'available'; events: readonly Event[]; auditHead: string; chainValid: boolean }
+  | { status: 'unknown'; reason: 'unsupported-instance' | 'read-failed' };
+const readonlyAuditReaders = new WeakMap<object, () => { events: Event[]; auditHead: string; chainValid: boolean }>();
+export function readGenesisAuditReadonly(source: unknown): GenesisAuditReadonlyRead {
+  if (typeof source !== 'object' || source === null) return { status: 'unknown', reason: 'unsupported-instance' };
+  const read = readonlyAuditReaders.get(source);
+  if (!read) return { status: 'unknown', reason: 'unsupported-instance' };
+  try {
+    const snapshot = read();
+    return { status: 'available', events: snapshot.events, auditHead: snapshot.auditHead, chainValid: snapshot.chainValid };
+  } catch {
+    return { status: 'unknown', reason: 'read-failed' };
+  }
+}
+
+function verifyGenesisEventChain(events: readonly Event[], auditHead: string | undefined): boolean {
+  let previous = 'ROOT';
+  let sequence = 0;
+  for (const event of events) {
+    if (event.seq !== ++sequence || event.previous !== previous) return false;
+    const { hash, ...body } = event;
+    if (digest(body) !== hash) return false;
+    previous = hash;
+  }
+  return previous === (auditHead ?? 'ROOT');
+}
+
 interface MissionRow { id: string; plan: string; plan_hash: string; status: MissionState; grant_id: string | null }
 interface TaskRow { id: string; agent: string; status: string; result: string | null; digest: string | null }
 interface GrantRow { body: string; signature: string; revoked: number }
@@ -32,6 +60,30 @@ export class Engine {
         this.db.prepare('INSERT OR IGNORE INTO metadata(key,value) VALUES (?,?)').run('authority', this.authority);
       });
       if (!this.verifyAudit()) throw new Error('Integridad de auditoría inválida');
+      const db = this.db;
+      readonlyAuditReaders.set(this, () => {
+        if (!db.isOpen) throw new Error('Engine is closed');
+        let transactionStarted = false;
+        try {
+          // Deferred transaction pins one committed SQLite read snapshot. Keep this
+          // route to SELECTs only; do not dispatch through operational Engine methods.
+          db.exec('BEGIN DEFERRED');
+          transactionStarted = true;
+          const events = db.prepare('SELECT seq,missionId,kind,actor,detail,previous,hash FROM events ORDER BY seq').all() as unknown as Event[];
+          const headRow = db.prepare('SELECT value FROM metadata WHERE key=?').get('auditHead') as { value: string } | undefined;
+          db.exec('COMMIT');
+          transactionStarted = false;
+          const auditHead = headRow?.value ?? 'ROOT';
+          return { events: structuredClone(events), auditHead, chainValid: verifyGenesisEventChain(events, headRow?.value) };
+        } catch (error) {
+          // If BEGIN itself failed (for example, another transaction is pending),
+          // leave the caller's transaction untouched.
+          if (transactionStarted && db.isOpen) {
+            try { db.exec('ROLLBACK'); } catch { /* preserve the original read error */ }
+          }
+          throw error;
+        }
+      });
     } catch (error) { this.db.close(); throw error; }
   }
   close(): void { if (this.db.isOpen) this.db.close(); }
@@ -66,14 +118,8 @@ export class Engine {
     this.db.prepare('INSERT OR REPLACE INTO metadata(key,value) VALUES (?,?)').run('auditHead', hash);
   }
   verifyAudit(): boolean {
-    let previous = 'ROOT'; let seq = 0;
-    for (const event of this.events()) {
-      const { hash, ...body } = event;
-      if (body.seq !== ++seq || body.previous !== previous || digest(body) !== hash) return false;
-      previous = hash;
-    }
     const head = this.db.prepare('SELECT value FROM metadata WHERE key=?').get('auditHead') as { value: string } | undefined;
-    return previous === (head?.value ?? 'ROOT');
+    return verifyGenesisEventChain(this.events(), head?.value);
   }
   private guarded<T>(missionId: string, action: () => T): T {
     try {
