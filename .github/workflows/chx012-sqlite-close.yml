@@ -1,0 +1,34 @@
+name: CHX-012 SQLite close validation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/persistence/store.ts'
+      - 'tests/sqlite-lifecycle-concurrency.test.ts'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/chx012-sqlite-close.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24.15.0
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Build
+        run: npm run build
+      - name: SQLite lifecycle and concurrency tests
+        run: node --test dist/tests/sqlite-lifecycle-concurrency.test.js
+      - name: Full verification suite
+        run: npm run verify
