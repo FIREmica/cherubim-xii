@@ -87,16 +87,20 @@ ejecución; las aserciones reproducibles verifican igualdad exacta.
   una garantía frente a un atacante del sistema operativo que reemplace rutas con
   carreras de filesystem.
 
-## Entrega remota bloqueada por no despliegue
+## Protección de previews y entrega
 
-No se creó una PR ni se publicó esta rama. En este repositorio, una vista previa de
-Vercel fue observada para la PR #19; la configuración existente no contiene una
-exclusión por rama y la integración puede iniciar builds/deployments ante pushes/PR.
-La orden de Fase 2B prohíbe desplegar en Vercel y no se comprobó un mecanismo para
-excluir solo esta rama sin cambiar la configuración del proyecto. El código,
-pruebas e informe quedan en la rama local. PR #20 está fusionada; `main` no fue
-modificada por esta tarea. La publicación de una PR queda bloqueada hasta resolver
-una exclusión segura de Vercel o cambiar expresamente ese límite.
+El complemento de Vercel documenta `git.deploymentEnabled` como mapa de ramas a
+booleanos: una rama con `false` no dispara despliegues automáticos y las ramas no
+enumeradas conservan el valor predeterminado habilitado. Se agregó una regla exacta
+para `feat/chx-012-phase2b-integrity-readonly` en `vercel.json`; no cambia la regla de
+`main` ni otras ramas. Esto evita tener que desconectar el repositorio o cambiar la
+configuración global del proyecto.
+
+La documentación de Vercel se consultó mediante el complemento. Tras publicar la
+rama y abrir la PR draft, se revisará Vercel para confirmar que no se creó un preview.
+Si el complemento reporta un deployment para esta rama, la entrega queda en estado
+fallido y se reportará expresamente; no se promoverá ni se desplegará manualmente.
+PR #20 está fusionada. Esta fase no modifica `main` directamente.
 
 ## Archivos previstos
 
@@ -105,9 +109,10 @@ una exclusión segura de Vercel o cambiar expresamente ese límite.
 - `tests/integrity-store-readonly.test.ts`
 - `tests/observability-operation-adapter.test.ts`
 - `docs/CHX012_PHASE2B_REPORT.md`
+- `vercel.json` (exclusión automática de despliegue para esta rama solamente)
 
 ## Identificación final tras rebase
 
 - Rama: `feat/chx-012-phase2b-integrity-readonly`
-- Commit local: `de56234f95c0a06561facdf9affce74ca021df25`
+- Commit de implementación: `de56234f95c0a06561facdf9affce74ca021df25`
 - Base: `ca207ff50b21c742b279bbe5c2b2ed7587aeaca1`
