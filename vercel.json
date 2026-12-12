@@ -5,7 +5,8 @@
     "deploymentEnabled": {
       "feat/chx-012-phase2b-integrity-readonly": false,
       "docs/chx012-main-continuity": false,
-      "feat/chx-012-phase2c-genesis-events-readonly": false
+      "feat/chx-012-phase2c-genesis-events-readonly": false,
+      "feat/chx-012-phase2d-mandatum-readonly": false
     }
   }
 }

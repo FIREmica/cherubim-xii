@@ -76,5 +76,7 @@ instancia cuyo constructor no fue ejecutado en este proceso o un objeto de otra
 implementación se clasifica `unknown`. No hay firma ni ancla externa para la cadena
 local, por lo que la integridad criptográfica permanece sin verificar.
 
-No hay aún resultado de CI remoto; debe comprobarse antes de proponer la PR para
-revisión. No fusionar ni activar integración operativa con este informe.
+CI remota de GitHub Actions: workflow `CHX-012 SQLite and observability validation`,
+run 3 para el SHA `7dc8e13e20a1401dbc65a18a40db86317eb987bc`, conclusión `success`.
+La PR #23 se fusionó mediante `aa4e152ebfc24701c538470bf7131c1886c59988`.
+La fusión no cambia la limitación de anclaje ni habilita integración operativa.

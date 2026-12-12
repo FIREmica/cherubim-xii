@@ -7,9 +7,11 @@ on:
       - 'src/persistence/store.ts'
       - 'src/persistence/integrity.ts'
       - 'src/genesis/engine.ts'
+      - 'src/mandatum/engine.ts'
       - 'src/observability/**'
       - 'tests/sqlite-lifecycle-concurrency.test.ts'
       - 'tests/genesis.test.ts'
+      - 'tests/mandatum.test.ts'
       - 'tests/integrity-store*.test.ts'
       - 'tests/observability-*.test.ts'
       - 'package.json'
@@ -40,5 +42,7 @@ jobs:
         run: node --test dist/tests/integrity-store-readonly.test.js dist/tests/observability-operation-adapter.test.js dist/tests/observability-projection.test.js
       - name: Genesis audit read-only adapter tests
         run: node --test dist/tests/observability-genesis-audit-adapter.test.js
+      - name: MANDATUM audit read-only adapter tests
+        run: node --test dist/tests/observability-mandatum-audit-adapter.test.js dist/tests/mandatum.test.js
       - name: Full verification suite
         run: npm run verify
