@@ -14,6 +14,8 @@ export interface DocumentStore {
 }
 const readonlySQLiteReaders = new WeakMap<object, (id: string) => Promise<Versioned<unknown> | undefined>>();
 const closedSQLiteStores = new WeakSet<object>();
+// A failed native close keeps the store unavailable, but permits an explicit close retry.
+const failedSQLiteCloses = new WeakSet<object>();
 export function isSQLiteStoreInstance(value: unknown): value is SQLiteStore {
   return typeof value === 'object' && value !== null && readonlySQLiteReaders.has(value);
 }
@@ -99,7 +101,21 @@ export class SQLiteStore extends Serial implements DocumentStore {
       this.db.exec('COMMIT');return result;
     }catch(error){this.db.exec('ROLLBACK');throw error;}});
   }
-  async close(): Promise<void> { return this.serial(async () => { if (closedSQLiteStores.has(this)) return; this.db.close(); closedSQLiteStores.add(this); }); }
+  private closeDatabase(): void { this.db.close(); }
+  async close(): Promise<void> {
+    return this.serial(async () => {
+      if (closedSQLiteStores.has(this) && !failedSQLiteCloses.has(this)) return;
+      // Fail closed before invoking native code: a thrown close must never reopen reads/writes.
+      closedSQLiteStores.add(this);
+      try {
+        this.closeDatabase();
+        failedSQLiteCloses.delete(this);
+      } catch (error) {
+        failedSQLiteCloses.add(this);
+        throw error;
+      }
+    });
+  }
 }
 export class PostgresStore implements DocumentStore {
   private constructor(private readonly pool: Pool) {}

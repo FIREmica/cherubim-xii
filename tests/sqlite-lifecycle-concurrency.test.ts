@@ -98,3 +98,29 @@ test('close queued behind an active transaction waits for its commit; later read
     await assert.rejects(store.read('doc'), /SQLiteStore is closed/);
   } finally { await store.close(); rmSync(directory, { recursive: true, force: true }); }
 });
+
+test('failed native close leaves the store fail-closed and allows an explicit close retry', async () => {
+  const directory = temporary(), store = new SQLiteStore(join(directory, 'db.sqlite'));
+  try {
+    await store.transact('doc', () => ({ state: { version: 1 }, result: undefined }));
+    const internal = store as unknown as { closeDatabase: () => void };
+    const nativeClose = internal.closeDatabase.bind(store);
+    let attempts = 0;
+    internal.closeDatabase = () => {
+      attempts++;
+      if (attempts === 1) throw new Error('simulated native close failure');
+      nativeClose();
+    };
+
+    await assert.rejects(store.close(), /simulated native close failure/);
+    assert.equal(store.isClosed, true);
+    await assert.rejects(store.read('doc'), /SQLiteStore is closed/);
+    await store.close();
+    assert.equal(attempts, 2);
+    assert.equal(store.isClosed, true);
+    await assert.rejects(store.read('doc'), /SQLiteStore is closed/);
+  } finally {
+    await store.close();
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
