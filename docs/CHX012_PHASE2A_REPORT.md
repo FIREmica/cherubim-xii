@@ -53,6 +53,10 @@
 - `close()` no cancela una operación que ya está ejecutándose: espera su turno en la
   cola serial. Esto se verificó para lectura y transacción. No se prueba terminación
   abrupta del proceso ni corrupción del archivo.
+- Seguimiento de robustez: el cierre marca la instancia como no disponible antes de
+  llamar al cierre nativo. Si este falla, las lecturas y escrituras siguen bloqueadas;
+  una llamada explícita posterior a `close()` puede reintentar liberar el recurso.
+  La prueba de fallo simulado se incorpora en la PR correctiva y queda pendiente de CI.
 
 ## Auditoría de efectos del adaptador
 
@@ -111,3 +115,8 @@ disponibilidad frente a escritores externos, ni corrección de todos los modos d
 fallo del sistema operativo. La fuente observada sigue sin certificación semántica y
 criptográfica; no elevar a `verified` ni ampliar la integración sin mecanismos
 independientes demostrables.
+
+
+## Corrección posterior — cierre nativo fallido
+
+La PR correctiva separada añade un estado terminal fail-closed ante excepciones de `DatabaseSync.close()`, conserva el rechazo de operaciones y permite reintentar explícitamente el cierre nativo. Añade una prueba de fallo simulado y reintento. Sus resultados de compilación y suite deben tomarse del CI de esa PR; no se atribuyen aquí resultados todavía no ejecutados.
