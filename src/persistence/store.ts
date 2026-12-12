@@ -12,6 +12,16 @@ export interface DocumentStore {
   close(): Promise<void>;
   inspect?<T,R>(id:string,read:(current:Versioned<T>|undefined)=>R|Promise<R>):Promise<R>;
 }
+const readonlySQLiteReaders = new WeakMap<object, (id: string) => Promise<Versioned<unknown> | undefined>>();
+const closedSQLiteStores = new WeakSet<object>();
+export function isSQLiteStoreInstance(value: unknown): value is SQLiteStore {
+  return typeof value === 'object' && value !== null && readonlySQLiteReaders.has(value);
+}
+export function readSQLiteDocument(store: SQLiteStore, id: string): Promise<Versioned<unknown> | undefined> {
+  const reader = readonlySQLiteReaders.get(store);
+  if (!reader) throw new Error('SQLiteStore instance is not registered');
+  return reader(id);
+}
 function encode(state: unknown): string {
   const body = JSON.stringify(state);
   if (!body || Buffer.byteLength(body) > 2_000_000) throw new Error('Documento excede límite de persistencia');
@@ -41,25 +51,34 @@ export class SQLiteStore extends Serial implements DocumentStore {
       if (version > 1) throw new Error('Migración futura desconocida');
       this.db.exec('CREATE TABLE IF NOT EXISTS documents(id TEXT PRIMARY KEY, revision INTEGER NOT NULL CHECK(revision>0), body TEXT NOT NULL); PRAGMA user_version=1; COMMIT');
     } catch (error) { this.db.exec('ROLLBACK'); this.db.close(); throw error; }
+    const db = this.db, serial = this.serial.bind(this), instance = this;
+    readonlySQLiteReaders.set(this, id => serial(async () => {
+      if (closedSQLiteStores.has(instance)) throw new Error('SQLiteStore is closed');
+      const row = db.prepare('SELECT revision,body FROM documents WHERE id=?').get(id) as { revision: number; body: string } | undefined;
+      return row ? { revision: row.revision, state: JSON.parse(row.body) as unknown } : undefined;
+    }));
   }
   async read<T>(id: string): Promise<Versioned<T> | undefined> {
-    return this.serial(async () => this.get<T>(id));
+    return this.serial(async () => { this.assertOpen(); return this.get<T>(id); });
   }
+  get isClosed(): boolean { return closedSQLiteStores.has(this); }
+  private assertOpen(): void { if (closedSQLiteStores.has(this)) throw new Error('SQLiteStore is closed'); }
   private get<T>(id: string): Versioned<T> | undefined {
     const row = this.db.prepare('SELECT revision,body FROM documents WHERE id=?').get(id) as { revision: number; body: string } | undefined;
     return row ? { revision: row.revision, state: JSON.parse(row.body) as T } : undefined;
   }
   async inspect<T,R>(id:string,read:(current:Versioned<T>|undefined)=>R|Promise<R>):Promise<R>{
-    return this.serial(async()=>{this.db.exec('BEGIN IMMEDIATE');try{const result=await read(this.get<T>(id));this.db.exec('COMMIT');return result;}catch(error){this.db.exec('ROLLBACK');throw error;}});
+    return this.serial(async()=>{this.assertOpen();this.db.exec('BEGIN IMMEDIATE');try{const result=await read(this.get<T>(id));this.db.exec('COMMIT');return result;}catch(error){this.db.exec('ROLLBACK');throw error;}});
   }
   async snapshotDocuments(check?:(rows:{id:string;revision:number;state:unknown}[])=>void):Promise<{id:string;revision:number;state:unknown}[]>{
-    return this.serial(async()=>{this.db.exec('BEGIN IMMEDIATE');try{const rows=this.db.prepare('SELECT id,revision,body FROM documents ORDER BY id').all() as {id:string;revision:number;body:string}[];const result=rows.map(r=>({id:r.id,revision:r.revision,state:JSON.parse(r.body) as unknown}));check?.(result);this.db.exec('COMMIT');return result;}catch(error){this.db.exec('ROLLBACK');throw error;}});
+    return this.serial(async()=>{this.assertOpen();this.db.exec('BEGIN IMMEDIATE');try{const rows=this.db.prepare('SELECT id,revision,body FROM documents ORDER BY id').all() as {id:string;revision:number;body:string}[];const result=rows.map(r=>({id:r.id,revision:r.revision,state:JSON.parse(r.body) as unknown}));check?.(result);this.db.exec('COMMIT');return result;}catch(error){this.db.exec('ROLLBACK');throw error;}});
   }
   async restoreDocuments(rows:readonly {id:string;revision:number;state:unknown}[]):Promise<void>{
-    await this.serial(async()=>{this.db.exec('BEGIN IMMEDIATE');try{if((this.db.prepare('SELECT count(*) n FROM documents').get() as {n:number}).n!==0)throw new Error('Restaurar solo a almacenamiento vacío');for(const row of rows){if(!Number.isSafeInteger(row.revision)||row.revision<1)throw new Error('Revisión de respaldo inválida');this.db.prepare('INSERT INTO documents VALUES (?,?,?)').run(row.id,row.revision,encode(row.state));}this.db.exec('COMMIT');}catch(error){this.db.exec('ROLLBACK');throw error;}});
+    await this.serial(async()=>{this.assertOpen();this.db.exec('BEGIN IMMEDIATE');try{if((this.db.prepare('SELECT count(*) n FROM documents').get() as {n:number}).n!==0)throw new Error('Restaurar solo a almacenamiento vacío');for(const row of rows){if(!Number.isSafeInteger(row.revision)||row.revision<1)throw new Error('Revisión de respaldo inválida');this.db.prepare('INSERT INTO documents VALUES (?,?,?)').run(row.id,row.revision,encode(row.state));}this.db.exec('COMMIT');}catch(error){this.db.exec('ROLLBACK');throw error;}});
   }
   async transact<T, R>(id: string, change: (current: Versioned<T> | undefined) => { state: T; result: R } | Promise<{ state: T; result: R }>): Promise<R> {
     return this.serial(async () => {
+      this.assertOpen();
       this.db.exec('BEGIN IMMEDIATE');
       try {
         const current = this.get<T>(id);
@@ -74,13 +93,13 @@ export class SQLiteStore extends Serial implements DocumentStore {
   // nest a store call in the callback: the callback owns the transaction.
   async transactGuarded<T,G,R>(id:string,guardId:string,change:GuardedChange<T,G,R>,additionalIds:readonly string[]=[]):Promise<R>{
     if(id===guardId||!id||!guardId||additionalIds.length>8||new Set([id,guardId,...additionalIds]).size!==additionalIds.length+2)throw new Error('Distinct bounded documents required');
-    return this.serial(async()=>{this.db.exec('BEGIN IMMEDIATE');try{
+    return this.serial(async()=>{this.assertOpen();this.db.exec('BEGIN IMMEDIATE');try{
       const current=this.get<T>(id),guard=this.get<G>(guardId),additional=Object.fromEntries(additionalIds.map(key=>[key,this.get<unknown>(key)])),next=await change(current,guard,additional),result=structuredClone(next.result);
       this.db.prepare('INSERT INTO documents VALUES (?,?,?) ON CONFLICT(id) DO UPDATE SET revision=excluded.revision,body=excluded.body').run(id,(current?.revision??0)+1,encode(next.state));
       this.db.exec('COMMIT');return result;
     }catch(error){this.db.exec('ROLLBACK');throw error;}});
   }
-  async close(): Promise<void> { return this.serial(async () => { this.db.close(); }); }
+  async close(): Promise<void> { return this.serial(async () => { if (closedSQLiteStores.has(this)) return; this.db.close(); closedSQLiteStores.add(this); }); }
 }
 export class PostgresStore implements DocumentStore {
   private constructor(private readonly pool: Pool) {}
