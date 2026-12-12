@@ -19,7 +19,7 @@ async function fixture(){
  return{directory,database,anchorDir,root,human,base,store,engine,close:async()=>{await store.close();rmSync(directory,{recursive:true,force:true})}};
 }
 const hashFile=(path:string)=>createHash('sha256').update(readFileSync(path)).digest('hex');
-const names=['read','transact','transactGuarded','reconcile','view','authorityView','apply','update','planEden','prepareEden','refreshEden','authorizeEden','advanceEden'];
+const names=['read','transact','transactGuarded','reconcile','view','authorityView','apply','update','load','planEden','prepareEden','refreshEden','authorizeEden','advanceEden'];
 
 test('MANDATUM audit inspection uses the non-mutating integrity capability and preserves signed provenance',async()=>{
  const f=await fixture();try{
