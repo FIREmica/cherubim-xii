@@ -1,4 +1,26 @@
-# Continuidad actual — COLLOQUIUM-0006
+# Estado actual verificado — CHX-012, 12 de diciembre de 2026
+
+`main` está en `ed7ce7e0bcc1ea11ab971f5f5e4d2f602fde8756`; PR #21 integró Fase 2B.
+`IntegrityStore.inspectReadonly()` permite inspección estructural sobre SQLite, sin
+recuperación ni escrituras. `trustBoundary` permanece `structural-only`; no hay
+verificación criptográfica, snapshot multifuente ni integración de la cola/mandatos.
+
+Validación local del árbol exacto de `main`: build correcto; `npm run verify` con
+302 pruebas, 292 aprobadas, 10 omitidas por requerir PostgreSQL aislado y 0 fallidas.
+El workflow de GitHub no cubría los archivos de Integridad/Observabilidad; la rama
+`docs/chx012-main-continuity` amplía ahora esos filtros. No se activó PostgreSQL,
+workers, EDEN-0001 ni inferencia.
+
+Vercel registró automáticamente un deployment `production` en estado READY para
+`main`/`ed7ce7e` tras la fusión de #21; no se hizo un despliegue manual. La entrega de
+Fase 2B y sus límites están en [el informe](docs/CHX012_PHASE2B_REPORT.md). El
+checkpoint raíz `DEVELOPMENT_CHECKPOINT.json` permanece congelado.
+
+**Siguiente línea recomendada, no autorizada:** cerrar la continuidad y CI; luego
+evaluar CHX-012 Fase 2C con fuentes que tengan rutas de lectura demostrablemente no
+mutantes. Si no se demuestra, conservar `unknown` y dejar la fuente fuera.
+
+# Antecedente histórico — COLLOQUIUM-0006
 
 [Checkpoint operativo](docs/CONTINUITY_CURRENT.json) ·
 [Preparación y firma pendiente](docs/COLLOQUIUM_0006_CONTINUITY.md) ·
@@ -10,7 +32,7 @@ checkpoint operativo y `node scripts/verify-colloquium-history.mjs --current`.
 PR #12 continúa en borrador. Apartados inferiores son antecedentes, no órdenes de
 repetir pilotos consumidos. Sin CHX-010, permisos nuevos o presupuesto histórico libre.
 
-# Estado vigente — COLLOQUIUM-0005 en desarrollo supervisado
+# Antecedente histórico — COLLOQUIUM-0005 en desarrollo supervisado
 
 [Informe y procedimiento del piloto](docs/COLLOQUIUM_0005.md) ·
 [PR #12 en borrador](https://github.com/FIREmica/cherubim-xii/pull/12).
@@ -24,7 +46,7 @@ Cuatro pilotos históricos intactos:3509 tokens conocidos, reservas0; causa0004
 desconocida. Cero inferencias nuevas de desarrollo. Sin CHX-010, fusión o servicios.
 Los apartados siguientes conservan antecedentes y sus autorizaciones históricas.
 
-# Estado vigente — CHX-009-R aceptada condicionalmente
+# Antecedente histórico — CHX-009-R aceptada condicionalmente
 
 ## CHX-009-T — PRIMUM COLLOQUIUM
 

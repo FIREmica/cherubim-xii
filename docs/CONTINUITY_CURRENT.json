@@ -1,13 +1,13 @@
 {
   "schema": "CHERUBIM-CURRENT-CONTINUITY-1",
-  "date": "2026-12-08",
-  "phase": "COLLOQUIUM-0007: intento único consumido, rechazado; referencia determinista conservada",
+  "date": "2026-12-12",
+  "phase": "CHX-012 Fase 2B integrada; inspección SQLite structural-only sin recuperación",
   "repository": "FIREmica/cherubim-xii",
-  "branch": "feat/colloquium-0005-autocorreccion",
-  "pullRequest": "https://github.com/FIREmica/cherubim-xii/pull/12",
-  "draft": true,
-  "main": "0fe769dadbaecd7db53f8c3fca6c79e76e1ccd34",
-  "recoveredHead": "29edc21b47a598dbd86da693f6c19e58c999716c",
+  "branch": "main",
+  "pullRequest": "https://github.com/FIREmica/cherubim-xii/pull/21",
+  "draft": false,
+  "main": "ed7ce7e0bcc1ea11ab971f5f5e4d2f602fde8756",
+  "colloquiumRecoveredHead": "29edc21b47a598dbd86da693f6c19e58c999716c",
   "frozenRootCheckpoint": {
     "path": "DEVELOPMENT_CHECKPOINT.json",
     "sha256": "c4a9fd4d59eebadfb151345fb2f320cc1c0d8b504906b2444b4655702d181f0b",
@@ -70,7 +70,7 @@
     "inspectionSignatureVerified": true,
     "semanticReview": "docs/evidence/COLLOQUIUM-0006-SEMANTIC-REVIEW.json"
   },
-  "verification": {
+  "colloquium0007Verification": {
     "previousEngine": 180,
     "previousBrowser": 9,
     "fullSuitesRepeated": true,
@@ -86,7 +86,29 @@
   },
   "maturity": "docs/AGENT_MATURITY_20261208.md",
   "commercialRoadmap": "docs/GITHUB_APP_TECHNICAL_ROADMAP.md",
-  "report": "docs/COLLOQUIUM_0007_RESULT.md",
+  "report": "docs/CHX012_PHASE2B_REPORT.md",
+  "verification": {
+    "baseSha": "ca207ff50b21c742b279bbe5c2b2ed7587aeaca1",
+    "mainSha": "ed7ce7e0bcc1ea11ab971f5f5e4d2f602fde8756",
+    "build": "passed",
+    "totalTests": 302,
+    "passed": 292,
+    "skipped": 10,
+    "failed": 0,
+    "skippedReason": "PostgreSQL aislado no iniciado",
+    "githubWorkflowRuns": 0,
+    "githubStatus": "Vercel success; no GitHub Actions workflow matched CHX-012 Fase 2B paths",
+    "vercelProduction": "READY, created automatically after PR #21 merge; no manual deployment"
+  },
+  "chx012": {
+    "operationRead": "SQLite captured SELECT; IntegrityStore.inspectReadonly",
+    "trustBoundary": "structural-only",
+    "cryptographicIntegrityVerified": false,
+    "multiSourceSnapshot": false,
+    "operationalIntegration": false,
+    "eden0001Activated": false,
+    "workersOrInferenceStarted": false
+  },
   "runtime": {
     "mode": "detenido tras recibo terminal",
     "modelLoaded": false,
@@ -95,11 +117,11 @@
     "sessionReceipt": ".git/colloquium-0007-session.json"
   },
   "next": [
-    "Conservar concesión0007 consumida; no reintentar",
-    "Si el supervisor requiere semántica de salida rechazada, facilitar inspección firmada0007 sin modelo",
-    "Priorizar referencia determinista para esta pregunta; propuesta separada de restricciones de esquema, sin cambiar experimento ni ejecutar nuevo piloto"
+    "Conservar íntegra la evidencia histórica de COLLOQUIUM; no reintentar pilotos consumidos",
+    "Completar continuidad documental y CI de CHX-012",
+    "Propuesta no autorizada: evaluar lecturas no mutantes para otras fuentes CHX-012; dejar en unknown cualquier fuente sin prueba de no mutación"
   ],
-  "limits": {
+  "colloquiumLimits": {
     "merge": false,
     "chx010": false,
     "paidApi": false,
@@ -109,6 +131,13 @@
     "thirdPartyRepos": false,
     "historicalBudgetUnlock": false,
     "defectiveUsbUse": false
+  },
+  "currentLimits": {
+    "EDEN0001Activated": false,
+    "workersStarted": false,
+    "inferenceStarted": false,
+    "manualProductionDeploymentPerformed": false,
+    "trustBoundary": "structural-only"
   },
   "residuals": [
     "Raíz/OS/ancla bajo confianza local; custodia física externa pendiente",

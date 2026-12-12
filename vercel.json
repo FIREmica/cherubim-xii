@@ -3,7 +3,8 @@
   "outputDirectory": "public",
   "git": {
     "deploymentEnabled": {
-      "feat/chx-012-phase2b-integrity-readonly": false
+      "feat/chx-012-phase2b-integrity-readonly": false,
+      "docs/chx012-main-continuity": false
     }
   }
 }
