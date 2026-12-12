@@ -42,7 +42,7 @@ test('raw SQLite observation preserves file, revision and document hash and neve
   } finally { await store.close(); rmSync(directory, { recursive: true, force: true }); }
 });
 
-test('integrity wrapper is rejected before read, preventing automatic recovery', async () => {
+test('IntegrityStore adapter uses its non-mutating inspection path, never its recovery-capable read method', async () => {
   const directory = mkdtempSync(join(tmpdir(), 'chx012-recovery-'));
   const base = new SQLiteStore(join(directory, 'source.sqlite'));
   try {
@@ -50,7 +50,7 @@ test('integrity wrapper is rejected before read, preventing automatic recovery',
     let reads = 0;
     wrapped.read = (async () => { reads++; throw new Error('must not be called'); }) as typeof wrapped.read;
     const result = await observeOperationDocument(wrapped, 'queue-test', 'snapshot-test', 1);
-    assert.deepEqual(result, { status: 'unknown', reason: 'unsupported-store', report: null });
+    assert.deepEqual(result, { status: 'unknown', reason: 'missing-reference', report: null });
     assert.equal(reads, 0);
   } finally { await base.close(); rmSync(directory, { recursive: true, force: true }); }
 });
