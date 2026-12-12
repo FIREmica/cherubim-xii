@@ -18,7 +18,7 @@ operativos, aislamiento del sistema operativo y garantías externas.
 
 ## Estado comprobable
 
-- `main`: `abf60e6baf8831b91726b43bbee2d0604ba19d43`; PR #23, #24 y #25 integradas.
+- `main`: `dbc071e32fc3fbec0820ed6c4dbf3c5af5d47638`; PR #23–#26 integradas.
 - CHX-012 observa un conjunto acotado de eventos GÉNESIS y auditoría MANDATUM; el
   inspector SQLite y el lector MANDATUM evitan las rutas de lectura con recuperación
   o despacho dinámico peligroso cubiertas por las pruebas.
@@ -31,6 +31,8 @@ operativos, aislamiento del sistema operativo y garantías externas.
 - Vercel produjo automáticamente un deployment de producción `READY` después de la
   fusión de PR #25. No fue un despliegue manual de esta tarea ni demuestra por sí solo
   el comportamiento de extremo a extremo en producción.
+- Vercel informó un Preview `READY` generado automáticamente al abrir PR #26; la PR
+  luego se integró mediante `dbc071e32fc3fbec0820ed6c4dbf3c5af5d47638`.
 - CHX-011 sigue sin sandbox de sistema operativo. La prueba en copia temporal ejecuta
   procesos con los permisos del usuario local; no debe tratarse como confinamiento
   para código hostil. EDEN-0001, workers persistentes e inferencia no se activaron.

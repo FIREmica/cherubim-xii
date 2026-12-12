@@ -1,7 +1,8 @@
 # Estado actual verificado — CHX-012, 12 de diciembre de 2026
 
-`main` está en `abf60e6baf8831b91726b43bbee2d0604ba19d43`. PR #23 integró eventos
-GÉNESIS de solo lectura; #24 incorporó auditoría MANDATUM y #25 endureció su lector
+`main` está en `dbc071e32fc3fbec0820ed6c4dbf3c5af5d47638`; PR #26 sincronizó
+continuidad y evaluación. PR #23 integró eventos GÉNESIS de solo lectura; #24
+incorporó auditoría MANDATUM y #25 endureció su lector
 para evitar despacho dinámico a `this.load()`. Los lectores usan `projectSnapshot()`
 y mantienen `trustBoundary: structural-only`; no hay snapshot multifuente ni
 verificación criptográfica con ancla independiente.
@@ -17,9 +18,13 @@ Vercel creó automáticamente un deployment `production` `READY` tras la fusión
 EDEN-0001 ni inferencia. La [evaluación técnica del proyecto](docs/PROJECT_ASSESSMENT_2026-12-12.md)
 resume estado, riesgos y dirección recomendada.
 
-**Siguiente línea recomendada:** estabilizar continuidad y CI; luego proponer Fase 2E
-solo para fuentes con rutas de lectura no mutantes demostradas. Mantener `unknown`
-en las demás. Es una recomendación técnica, no autorización operativa.
+Vercel también generó automáticamente un Preview `READY` al abrir la PR #26; no se
+inició manualmente ni se promovió a producción.
+
+**Siguiente línea recomendada:** evaluar otra fuente CHX-012 solo después de demostrar
+una ruta no mutante. `OperationQueue.snapshot()` permanece fuera porque su ruta puede
+recuperar o escribir; pasar una cola al adaptador debe permanecer `unknown`. Esta
+recomendación no autoriza integración operativa.
 
 # Antecedente histórico — COLLOQUIUM-0006
 

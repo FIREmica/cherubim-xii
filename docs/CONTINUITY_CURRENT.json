@@ -1,17 +1,18 @@
 {
   "schema": "CHERUBIM-CURRENT-CONTINUITY-1",
   "date": "2026-12-12",
-  "phase": "CHX-012 Fases 2B, 2C y 2D integradas; lectores acotados structural-only",
+  "phase": "CHX-012 Fases 2B, 2C y 2D integradas; continuidad sincronizada",
   "repository": "FIREmica/cherubim-xii",
   "branch": "main",
   "pullRequests": [
     "https://github.com/FIREmica/cherubim-xii/pull/21",
     "https://github.com/FIREmica/cherubim-xii/pull/23",
     "https://github.com/FIREmica/cherubim-xii/pull/24",
-    "https://github.com/FIREmica/cherubim-xii/pull/25"
+    "https://github.com/FIREmica/cherubim-xii/pull/25",
+    "https://github.com/FIREmica/cherubim-xii/pull/26"
   ],
   "draft": false,
-  "main": "abf60e6baf8831b91726b43bbee2d0604ba19d43",
+  "main": "dbc071e32fc3fbec0820ed6c4dbf3c5af5d47638",
   "colloquiumRecoveredHead": "29edc21b47a598dbd86da693f6c19e58c999716c",
   "frozenRootCheckpoint": {
     "path": "DEVELOPMENT_CHECKPOINT.json",
@@ -94,7 +95,7 @@
   "report": "docs/CHX012_PHASE2D_REPORT.md",
   "verification": {
     "baseSha": "ca207ff50b21c742b279bbe5c2b2ed7587aeaca1",
-    "mainSha": "abf60e6baf8831b91726b43bbee2d0604ba19d43",
+    "mainSha": "dbc071e32fc3fbec0820ed6c4dbf3c5af5d47638",
     "build": "passed",
     "totalTests": 313,
     "passed": 303,
@@ -103,7 +104,8 @@
     "skippedReason": "PostgreSQL aislado no iniciado",
     "githubWorkflowRun": 5,
     "githubStatus": "CHX-012 SQLite and observability validation run 5 succeeded for main SHA abf60e6baf8831b91726b43bbee2d0604ba19d43",
-    "vercelProduction": "READY, created automatically after PR #25 merge; no manual deployment initiated by this work"
+    "vercelProduction": "READY, created automatically after PR #25 merge; no manual deployment initiated by this work",
+    "vercelPreviewPR26": "READY, created automatically after PR #26 opened; no manual deployment initiated by this work"
   },
   "chx012": {
     "operationRead": "SQLite captured SELECT; IntegrityStore.inspectReadonly; Genesis audit snapshot; captured MANDATUM readonly validation",
@@ -124,8 +126,8 @@
   },
   "next": [
     "Conservar íntegra la evidencia histórica de COLLOQUIUM; no reintentar pilotos consumidos",
-    "Completar continuidad documental y CI de CHX-012",
-    "Propuesta no autorizada: evaluar lecturas no mutantes para otras fuentes CHX-012; dejar en unknown cualquier fuente sin prueba de no mutación"
+    "PR #26 integrada mediante dbc071e32fc3fbec0820ed6c4dbf3c5af5d47638; continuidad documental sincronizada",
+    "Evaluar otra fuente CHX-012 solo con contrato y pruebas de no mutación; OperationQueue.snapshot() permanece excluido y unknown"
   ],
   "colloquiumLimits": {
     "merge": false,
@@ -144,6 +146,7 @@
     "inferenceStarted": false,
     "manualProductionDeploymentPerformed": false,
     "automaticProductionDeploymentAfterPR25": "READY",
+    "automaticPreviewDeploymentAfterPR26": "READY",
     "trustBoundary": "structural-only"
   },
   "residuals": [
