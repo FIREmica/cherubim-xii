@@ -1,24 +1,25 @@
 # Estado actual verificado — CHX-012, 12 de diciembre de 2026
 
-`main` está en `ed7ce7e0bcc1ea11ab971f5f5e4d2f602fde8756`; PR #21 integró Fase 2B.
-`IntegrityStore.inspectReadonly()` permite inspección estructural sobre SQLite, sin
-recuperación ni escrituras. `trustBoundary` permanece `structural-only`; no hay
-verificación criptográfica, snapshot multifuente ni integración de la cola/mandatos.
+`main` está en `abf60e6baf8831b91726b43bbee2d0604ba19d43`. PR #23 integró eventos
+GÉNESIS de solo lectura; #24 incorporó auditoría MANDATUM y #25 endureció su lector
+para evitar despacho dinámico a `this.load()`. Los lectores usan `projectSnapshot()`
+y mantienen `trustBoundary: structural-only`; no hay snapshot multifuente ni
+verificación criptográfica con ancla independiente.
 
-Validación local del árbol exacto de `main`: build correcto; `npm run verify` con
-302 pruebas, 292 aprobadas, 10 omitidas por requerir PostgreSQL aislado y 0 fallidas.
-El workflow de GitHub no cubría los archivos de Integridad/Observabilidad; la rama
-`docs/chx012-main-continuity` amplía ahora esos filtros. No se activó PostgreSQL,
-workers, EDEN-0001 ni inferencia.
-
-Vercel registró automáticamente un deployment `production` en estado READY para
-`main`/`ed7ce7e` tras la fusión de #21; no se hizo un despliegue manual. La entrega de
-Fase 2B y sus límites están en [el informe](docs/CHX012_PHASE2B_REPORT.md). El
+`npm run build` pasó. `npm run verify`: 313 pruebas, 303 aprobadas, 10 omitidas por
+requerir PostgreSQL aislado y 0 fallidas. Las pruebas focalizadas MANDATUM/auditoría
+pasaron 13/13. `npm audit`: cero vulnerabilidades conocidas; `git diff --check` pasó.
+La evidencia está en [el informe Fase 2D](docs/CHX012_PHASE2D_REPORT.md). El
 checkpoint raíz `DEVELOPMENT_CHECKPOINT.json` permanece congelado.
 
-**Siguiente línea recomendada, no autorizada:** cerrar la continuidad y CI; luego
-evaluar CHX-012 Fase 2C con fuentes que tengan rutas de lectura demostrablemente no
-mutantes. Si no se demuestra, conservar `unknown` y dejar la fuente fuera.
+Vercel creó automáticamente un deployment `production` `READY` tras la fusión de
+#25; no se inició un despliegue manual. No se iniciaron workers, PostgreSQL,
+EDEN-0001 ni inferencia. La [evaluación técnica del proyecto](docs/PROJECT_ASSESSMENT_2026-12-12.md)
+resume estado, riesgos y dirección recomendada.
+
+**Siguiente línea recomendada:** estabilizar continuidad y CI; luego proponer Fase 2E
+solo para fuentes con rutas de lectura no mutantes demostradas. Mantener `unknown`
+en las demás. Es una recomendación técnica, no autorización operativa.
 
 # Antecedente histórico — COLLOQUIUM-0006
 

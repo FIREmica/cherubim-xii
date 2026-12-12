@@ -1,12 +1,17 @@
 {
   "schema": "CHERUBIM-CURRENT-CONTINUITY-1",
   "date": "2026-12-12",
-  "phase": "CHX-012 Fase 2B integrada; inspección SQLite structural-only sin recuperación",
+  "phase": "CHX-012 Fases 2B, 2C y 2D integradas; lectores acotados structural-only",
   "repository": "FIREmica/cherubim-xii",
   "branch": "main",
-  "pullRequest": "https://github.com/FIREmica/cherubim-xii/pull/21",
+  "pullRequests": [
+    "https://github.com/FIREmica/cherubim-xii/pull/21",
+    "https://github.com/FIREmica/cherubim-xii/pull/23",
+    "https://github.com/FIREmica/cherubim-xii/pull/24",
+    "https://github.com/FIREmica/cherubim-xii/pull/25"
+  ],
   "draft": false,
-  "main": "ed7ce7e0bcc1ea11ab971f5f5e4d2f602fde8756",
+  "main": "abf60e6baf8831b91726b43bbee2d0604ba19d43",
   "colloquiumRecoveredHead": "29edc21b47a598dbd86da693f6c19e58c999716c",
   "frozenRootCheckpoint": {
     "path": "DEVELOPMENT_CHECKPOINT.json",
@@ -86,26 +91,27 @@
   },
   "maturity": "docs/AGENT_MATURITY_20261208.md",
   "commercialRoadmap": "docs/GITHUB_APP_TECHNICAL_ROADMAP.md",
-  "report": "docs/CHX012_PHASE2B_REPORT.md",
+  "report": "docs/CHX012_PHASE2D_REPORT.md",
   "verification": {
     "baseSha": "ca207ff50b21c742b279bbe5c2b2ed7587aeaca1",
-    "mainSha": "ed7ce7e0bcc1ea11ab971f5f5e4d2f602fde8756",
+    "mainSha": "abf60e6baf8831b91726b43bbee2d0604ba19d43",
     "build": "passed",
-    "totalTests": 302,
-    "passed": 292,
+    "totalTests": 313,
+    "passed": 303,
     "skipped": 10,
     "failed": 0,
     "skippedReason": "PostgreSQL aislado no iniciado",
-    "githubWorkflowRuns": 0,
-    "githubStatus": "Vercel success; no GitHub Actions workflow matched CHX-012 Fase 2B paths",
-    "vercelProduction": "READY, created automatically after PR #21 merge; no manual deployment"
+    "githubWorkflowRun": 5,
+    "githubStatus": "CHX-012 SQLite and observability validation run 5 succeeded for main SHA abf60e6baf8831b91726b43bbee2d0604ba19d43",
+    "vercelProduction": "READY, created automatically after PR #25 merge; no manual deployment initiated by this work"
   },
   "chx012": {
-    "operationRead": "SQLite captured SELECT; IntegrityStore.inspectReadonly",
+    "operationRead": "SQLite captured SELECT; IntegrityStore.inspectReadonly; Genesis audit snapshot; captured MANDATUM readonly validation",
     "trustBoundary": "structural-only",
     "cryptographicIntegrityVerified": false,
     "multiSourceSnapshot": false,
     "operationalIntegration": false,
+    "integratedSources": ["IntegrityStore structural inspection", "Genesis audit events", "MANDATUM audit events"],
     "eden0001Activated": false,
     "workersOrInferenceStarted": false
   },
@@ -137,6 +143,7 @@
     "workersStarted": false,
     "inferenceStarted": false,
     "manualProductionDeploymentPerformed": false,
+    "automaticProductionDeploymentAfterPR25": "READY",
     "trustBoundary": "structural-only"
   },
   "residuals": [
