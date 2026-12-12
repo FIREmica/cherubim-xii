@@ -22,6 +22,9 @@
   `validateAuthority()`. Estas funciones comprueban firmas/cadenas con las claves
   públicas suministradas al objeto; no escriben. El resultado dice
   `valid-under-supplied-keys`, sin afirmar anclaje independiente.
+- Corrección de endurecimiento: la capacidad capturada ya no despacha a `this.load()`;
+  usa un validador puro con las claves capturadas al construir la instancia. Un spy
+  sobre el método de instancia `load` confirma que no se invoca durante la inspección.
 - No se llaman `apply`, `update`, `authorizeEden`, `advanceEden`, `prepareEden`,
   `refreshEden`, ni vistas operativas. No se inicia EDEN, worker, servicio ni inferencia.
 
@@ -56,6 +59,10 @@ instancia cerrada, proxy y objeto falso.
 - Sin auditoría de dependencias: no cambiaron dependencias y no se instalaron paquetes.
 - No se conectó Vercel ni hubo deployment; `vercel.json` excluye exactamente esta
   rama de deployments automáticos.
+- CI remoto: workflow `CHX-012 SQLite and observability validation`, run 4,
+  éxito para el commit de código `379f550cebafc71912c3d181d88477d8fbf0145d`.
+- La PR #24 quedó integrada en `main` mediante
+  `ca72e03db8932bfb7c08c03f214312353919b541`.
 
 Las aserciones antes/después de la prueba principal pasan para SHA-256 de SQLite y
 del archivo de referencia, revisión, hash/estado leído y contadores de funciones de
