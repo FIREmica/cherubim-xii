@@ -6,7 +6,10 @@
 - Base PR #19 / `origin/main`: `b6c3888544e1fba718d9380a3c240f6ce368de29`;
   contiene los merges de PR #17 y #18.
 - Rama de trabajo: `feat/chx-012-phase2a-readonly-adapters`.
-- El adaptador solo admite `SQLiteStore` ya abierto. Cada resultado conserva
+- El adaptador solo admite por identidad de instancia un `SQLiteStore` creado por
+  este módulo (capacidad en `WeakMap`; proxies, objetos falsos y wrappers se rechazan).
+  La lectura usa una función capturada que ejecuta únicamente el `SELECT` previsto,
+  sin despachar a un método `read` reemplazable. Cada resultado conserva
   `status: unknown`; si existe una fila, la proyección reutiliza `projectSnapshot()`
   con integridad `unknown` y `trustBoundary: structural-only`.
 - No interpreta eventos, mandatos, colas, leases o contabilidad. No conecta fuentes
@@ -35,7 +38,7 @@
 
 ## Ciclo de vida
 
-- `SQLiteStore` ahora registra `isClosed`, serializa el cierre con las operaciones y
+- `SQLiteStore` registra el cierre en un `WeakSet`, expone `isClosed`, serializa el cierre con las operaciones y
   hace `close()` idempotente. Una operación encolada antes del cierre termina primero;
   llamadas posteriores a lectura, inspección, snapshot y transacción fallan con
   `SQLiteStore is closed`.
@@ -53,9 +56,11 @@
 
 ## Auditoría de efectos del adaptador
 
-- La ruta admitida invoca únicamente `read()`. Un spy confirma cero llamadas a
-  `transact()`; antes/después se comparan SHA-256 del archivo SQLite, revisión y hash
-  canónico del estado y permanecen iguales.
+- La ruta admitida usa solo la capacidad de lectura capturada, que ejecuta
+  `SELECT revision,body`. Un `read()` de instancia adversarial que intentaría llamar
+  a `transact()` no es invocado; el spy de escrituras queda en cero. Antes/después se
+  comparan SHA-256 del archivo SQLite, revisión y hash canónico del estado y
+  permanecen iguales.
 - `IntegrityStore.read/inspect/reference/reconcile` pueden llamar a `recover()` y
   escribir referencias. El adaptador rechaza ese wrapper antes de leerlo; un spy
   demuestra que su `read()` no se llama.
@@ -94,8 +99,8 @@ dependencias.
 ## Archivos de esta PR
 
 - `src/persistence/store.ts`: estado de ciclo de vida y cierre idempotente.
-- `src/observability/operation-adapter.ts`: comprobación de entrada protegida por
-  manejo de errores.
+- `src/observability/operation-adapter.ts`: uso de capacidad de lectura registrada y
+  manejo de errores fail-closed.
 - `tests/sqlite-lifecycle-concurrency.test.ts`: concurrencia y ciclo de vida.
 - `tests/observability-operation-adapter.test.ts`: stores cerrados, proxies y objetos
   inválidos.

@@ -1,4 +1,4 @@
-import { SQLiteStore } from '../persistence/store.js';
+import { isSQLiteStoreInstance, readSQLiteDocument } from '../persistence/store.js';
 import { digest } from '../genesis/model.js';
 import { projectSnapshot, type ObservabilityReport, type ObservabilitySnapshot } from './projection.js';
 
@@ -19,8 +19,8 @@ export async function observeOperationDocument(
   capturedAt: number
 ): Promise<OperationObservation> {
   try {
-    if (store?.constructor !== SQLiteStore) return { status: 'unknown', reason: 'unsupported-store', report: null };
-    const row = await (store as SQLiteStore).read<unknown>(documentId);
+    if (!isSQLiteStoreInstance(store)) return { status: 'unknown', reason: 'unsupported-store', report: null };
+    const row = await readSQLiteDocument(store, documentId);
     if (!row) return { status: 'unknown', reason: 'missing-document', report: null };
     const snapshot: ObservabilitySnapshot = {
       schema: 'CHX012-SNAPSHOT-1', snapshotId, capturedAt,

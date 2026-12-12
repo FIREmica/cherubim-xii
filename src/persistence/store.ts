@@ -12,6 +12,16 @@ export interface DocumentStore {
   close(): Promise<void>;
   inspect?<T,R>(id:string,read:(current:Versioned<T>|undefined)=>R|Promise<R>):Promise<R>;
 }
+const readonlySQLiteReaders = new WeakMap<object, (id: string) => Promise<Versioned<unknown> | undefined>>();
+const closedSQLiteStores = new WeakSet<object>();
+export function isSQLiteStoreInstance(value: unknown): value is SQLiteStore {
+  return typeof value === 'object' && value !== null && readonlySQLiteReaders.has(value);
+}
+export function readSQLiteDocument(store: SQLiteStore, id: string): Promise<Versioned<unknown> | undefined> {
+  const reader = readonlySQLiteReaders.get(store);
+  if (!reader) throw new Error('SQLiteStore instance is not registered');
+  return reader(id);
+}
 function encode(state: unknown): string {
   const body = JSON.stringify(state);
   if (!body || Buffer.byteLength(body) > 2_000_000) throw new Error('Documento excede límite de persistencia');
@@ -31,7 +41,6 @@ class Serial {
 }
 export class SQLiteStore extends Serial implements DocumentStore {
   private readonly db: DatabaseSync;
-  private closed = false;
   constructor(path: string) {
     super(resolve(path).toLowerCase()); mkdirSync(dirname(path), { recursive: true });
     this.db = new DatabaseSync(path, { allowExtension: false });
@@ -42,12 +51,18 @@ export class SQLiteStore extends Serial implements DocumentStore {
       if (version > 1) throw new Error('Migración futura desconocida');
       this.db.exec('CREATE TABLE IF NOT EXISTS documents(id TEXT PRIMARY KEY, revision INTEGER NOT NULL CHECK(revision>0), body TEXT NOT NULL); PRAGMA user_version=1; COMMIT');
     } catch (error) { this.db.exec('ROLLBACK'); this.db.close(); throw error; }
+    const db = this.db, serial = this.serial.bind(this), instance = this;
+    readonlySQLiteReaders.set(this, id => serial(async () => {
+      if (closedSQLiteStores.has(instance)) throw new Error('SQLiteStore is closed');
+      const row = db.prepare('SELECT revision,body FROM documents WHERE id=?').get(id) as { revision: number; body: string } | undefined;
+      return row ? { revision: row.revision, state: JSON.parse(row.body) as unknown } : undefined;
+    }));
   }
   async read<T>(id: string): Promise<Versioned<T> | undefined> {
     return this.serial(async () => { this.assertOpen(); return this.get<T>(id); });
   }
-  get isClosed(): boolean { return this.closed; }
-  private assertOpen(): void { if (this.closed) throw new Error('SQLiteStore is closed'); }
+  get isClosed(): boolean { return closedSQLiteStores.has(this); }
+  private assertOpen(): void { if (closedSQLiteStores.has(this)) throw new Error('SQLiteStore is closed'); }
   private get<T>(id: string): Versioned<T> | undefined {
     const row = this.db.prepare('SELECT revision,body FROM documents WHERE id=?').get(id) as { revision: number; body: string } | undefined;
     return row ? { revision: row.revision, state: JSON.parse(row.body) as T } : undefined;
@@ -84,7 +99,7 @@ export class SQLiteStore extends Serial implements DocumentStore {
       this.db.exec('COMMIT');return result;
     }catch(error){this.db.exec('ROLLBACK');throw error;}});
   }
-  async close(): Promise<void> { return this.serial(async () => { if (this.closed) return; this.db.close(); this.closed = true; }); }
+  async close(): Promise<void> { return this.serial(async () => { if (closedSQLiteStores.has(this)) return; this.db.close(); closedSQLiteStores.add(this); }); }
 }
 export class PostgresStore implements DocumentStore {
   private constructor(private readonly pool: Pool) {}

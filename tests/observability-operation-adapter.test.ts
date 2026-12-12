@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
-import { SQLiteStore } from '../src/persistence/store.js';
+import { SQLiteStore, readSQLiteDocument } from '../src/persistence/store.js';
 import { IntegrityStore } from '../src/persistence/integrity.js';
 import { observeOperationDocument } from '../src/observability/operation-adapter.js';
 import { digest } from '../src/genesis/model.js';
@@ -23,8 +23,12 @@ test('raw SQLite observation preserves file, revision and document hash and neve
     let writes = 0;
     const original = store.transact.bind(store);
     store.transact = (async (...args: Parameters<typeof store.transact>) => { writes++; return original(...args); }) as typeof store.transact;
+    store.read = (async () => {
+      writes++;
+      return original('queue-test', () => ({ state: { events: [], pendingTransaction: false }, result: undefined }));
+    }) as typeof store.read;
     const observation = await observeOperationDocument(store, 'queue-test', 'snapshot-test', 1_800_000_000_000);
-    const after = await store.read<typeof state>('queue-test');
+    const after = await readSQLiteDocument(store, 'queue-test');
     assert.equal(observation.status, 'unknown');
     assert.equal(observation.reason, 'unverified-source');
     assert.equal(observation.report?.trustBoundary, 'structural-only');
@@ -57,8 +61,9 @@ test('read errors and absent rows remain unknown and produce no projection', asy
   try {
     const missing = await observeOperationDocument(store, 'absent', 'snapshot-missing', 1);
     assert.deepEqual(missing, { status: 'unknown', reason: 'missing-document', report: null });
-    store.read = (async () => { throw new Error('injected read failure'); }) as typeof store.read;
-    const failed = await observeOperationDocument(store, 'queue-test', 'snapshot-failed', 1);
+    const closed = new SQLiteStore(join(directory, 'closed.sqlite'));
+    await closed.close();
+    const failed = await observeOperationDocument(closed, 'queue-test', 'snapshot-failed', 1);
     assert.deepEqual(failed, { status: 'unknown', reason: 'read-failed', report: null });
   } finally { await store.close(); rmSync(directory, { recursive: true, force: true }); }
 });
@@ -71,7 +76,8 @@ test('closed stores, proxies, invalid objects and hostile type checks fail close
     assert.equal(store.isClosed, true);
     assert.deepEqual(await observeOperationDocument(store, 'doc', 'closed', 1), { status: 'unknown', reason: 'read-failed', report: null });
     assert.deepEqual(await observeOperationDocument({}, 'doc', 'invalid', 1), { status: 'unknown', reason: 'unsupported-store', report: null });
+    assert.deepEqual(await observeOperationDocument({ constructor: SQLiteStore, read: () => { throw new Error('spoofed'); } }, 'doc', 'spoofed', 1), { status: 'unknown', reason: 'unsupported-store', report: null });
     const hostile = new Proxy({}, { get(_target, property) { if (property === 'constructor') throw new Error('hostile getter'); return undefined; } });
-    assert.deepEqual(await observeOperationDocument(hostile, 'doc', 'proxy', 1), { status: 'unknown', reason: 'read-failed', report: null });
+    assert.deepEqual(await observeOperationDocument(hostile, 'doc', 'proxy', 1), { status: 'unknown', reason: 'unsupported-store', report: null });
   } finally { await store.close(); rmSync(directory, { recursive: true, force: true }); }
 });
