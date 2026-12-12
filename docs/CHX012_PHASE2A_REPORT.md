@@ -1,74 +1,108 @@
-# CHX-012 Fase 2A — informe de observabilidad de solo lectura
+# CHX-012 Fase 2A — informe de observabilidad y auditoría SQLite
 
 ## Base y alcance
 
 - Repositorio: `FIREmica/cherubim-xii`.
-- Base `origin/main`: `b6c3888544e1fba718d9380a3c240f6ce368de29`.
-- La base contiene el merge de PR #17 (`21dbc30`) y PR #18 (`b6c3888`).
-- Rama: `feat/chx-012-phase2a-readonly-adapters`.
-- Adaptador deliberadamente limitado a un `SQLiteStore` ya abierto. No abre
-  archivos, inicializa bases, inicia servicios o agentes, consulta proveedores ni
-  escribe datos. Los resultados siempre tienen `status: unknown` hasta contar con
-  una ruta que autentique e interprete la fuente.
+- Base PR #19 / `origin/main`: `b6c3888544e1fba718d9380a3c240f6ce368de29`;
+  contiene los merges de PR #17 y #18.
+- Rama de trabajo: `feat/chx-012-phase2a-readonly-adapters`.
+- El adaptador solo admite `SQLiteStore` ya abierto. Cada resultado conserva
+  `status: unknown`; si existe una fila, la proyección reutiliza `projectSnapshot()`
+  con integridad `unknown` y `trustBoundary: structural-only`.
+- No interpreta eventos, mandatos, colas, leases o contabilidad. No conecta fuentes
+  operativas envueltas por `IntegrityStore`, PostgreSQL o servicios.
 
-## Mapa de dependencias y efectos observados
+## Hallazgos de concurrencia
 
-| Fuente/ruta | Dependencias | Efectos de lectura | Decisión |
-|---|---|---|---|
-| `projectSnapshot()` | Hechos acotados en memoria; `digest()` | Copias, ordena y proyecta en memoria | Reutilizado; conserva `trustBoundary: structural-only`. |
-| `SQLiteStore.read()` | Instancia SQLite ya inicializada; `SELECT revision,body` | Lectura SQL y cola serial interna en memoria | Única ruta integrada. Solo la instancia exacta de la clase inspeccionada; se calcula hash estructural y se marca integridad `unknown`. |
-| Constructor de `SQLiteStore` | Ruta de base SQLite | Crea directorio, abre base y aplica `journal_mode=WAL`, crea tabla y fija `user_version` | No se llama desde el adaptador. |
-| `IntegrityStore.read/inspect/reference/reconcile()` | Store base, referencias JSON y `recover()` | Recuperación puede escribir referencias mediante archivo temporal y rename | Prohibido; el adaptador rechaza el wrapper antes de leer. `checkSnapshotRows()` también reconcilia. |
-| `OperationQueue.snapshot()` | `DocumentStore.read()`, `verifyQueue()` | La verificación es lectura, pero el store operativo de consola es `IntegrityStore` | Excluido; no se invoca desde el adaptador. |
-| `Mandatum.view()/authorityView()` | `IntegrityStore.read()` y replay | La ruta de almacenamiento puede recuperar; replay de autoridad usa reloj | Excluido. |
-| MANDATUM operativo `view()` | `IntegrityStore.read()` para EDEN, inspección, cola y guards | Lecturas pasan por recuperación; valida estado y guardas | Excluido. No se llama `reconcileEden`, `refreshEden` ni `prepareEden`. |
-| Auditoría `LocalAudit.record()` | Filesystem | Crea directorio y agrega evento JSONL | Solo escritura; no se integra ni se emite auditoría durante observación. |
+- `Serial` usa un mapa estático de promesas indexado por ruta normalizada. Serializa
+  operaciones entre instancias `SQLiteStore` dentro de este proceso. No coordina
+  procesos distintos.
+- SQLite aplica bloqueos entre procesos. Una prueba con un proceso Node separado
+  abrió `BEGIN IMMEDIATE`, cambió una fila sin confirmar y mantuvo el lock. Durante
+  ese intervalo, una lectura local obtuvo la revisión/estado previamente confirmados
+  (revisión 1, versión 1), no los bytes no confirmados. La escritura local concurrente
+  esperó el `busy_timeout=5000` y falló con `errcode=5` (`SQLITE_BUSY`); después, al
+  confirmar el proceso externo, una lectura obtuvo revisión 2 / versión 2.
+- Dos instancias locales abiertas en la misma ruta realizaron lecturas concurrentes
+  y dos transacciones de escritura. La serialización por ruta produjo revisiones 2 y
+  3, cada una ligada al estado de la misma fila; 20 lecturas concurrentes observaron
+  pares revisión/estado coherentes.
+- La garantía probada es de una fila/documento por `SELECT`. No se afirma una
+  instantánea coherente entre varias lecturas independientes o múltiples documentos.
+  `snapshotDocuments()` usa una transacción SQLite de lectura para su recorrido, pero
+  `IntegrityStore.checkSnapshotRows()` puede reconciliar/escribir y esa ruta no está
+  integrada ni se certifica aquí como inspección no mutante.
 
-La observación integrada solo entrega metadatos de una fila SQLite ya abierta:
-revisión y hash canónico del estado. No interpreta eventos, mandatos, colas,
-leases o contabilidad. Para una fila ausente, un store no admitido o un error de
-lectura devuelve `unknown` sin proyección. Así no presenta una colección ausente
-como un sistema sano vacío.
+## Ciclo de vida
 
-## Evidencia y límites
+- `SQLiteStore` ahora registra `isClosed`, serializa el cierre con las operaciones y
+  hace `close()` idempotente. Una operación encolada antes del cierre termina primero;
+  llamadas posteriores a lectura, inspección, snapshot y transacción fallan con
+  `SQLiteStore is closed`.
+- Probado: lectura concurrente que se encola antes del cierre; cierre simultáneo con
+  transacción activa; dos `close()` simultáneos; cierre independiente de dos
+  instancias sobre la misma ruta; lectura desde la instancia restante; reapertura y
+  lectura de la base temporal después del cierre.
+- Un error de almacenamiento sigue siendo error. El adaptador captura errores de
+  lectura, incluidos store cerrado, y devuelve `{status: unknown, report: null}`.
+  Proxy con getter hostil y objeto inválido también terminan como `unknown` sin
+  escapar una excepción desde la comprobación de tipo.
+- `close()` no cancela una operación que ya está ejecutándose: espera su turno en la
+  cola serial. Esto se verificó para lectura y transacción. No se prueba terminación
+  abrupta del proceso ni corrupción del archivo.
 
-Pruebas reproducibles ejecutadas:
+## Auditoría de efectos del adaptador
+
+- La ruta admitida invoca únicamente `read()`. Un spy confirma cero llamadas a
+  `transact()`; antes/después se comparan SHA-256 del archivo SQLite, revisión y hash
+  canónico del estado y permanecen iguales.
+- `IntegrityStore.read/inspect/reference/reconcile` pueden llamar a `recover()` y
+  escribir referencias. El adaptador rechaza ese wrapper antes de leerlo; un spy
+  demuestra que su `read()` no se llama.
+- Construir `SQLiteStore` crea directorios/tablas y cambia PRAGMAs; el adaptador no
+  construye stores. La fuente de prueba ya inicializada se conserva en almacenamiento
+  temporal.
+- Las filas ausentes no se convierten en reportes saludables vacíos. Estados
+  contradictorios o marcados como pendientes se dejan sin interpretar; una fila
+  existente permanece `unknown` e incompleta.
+
+## Evidencia reproducible
 
 ```text
 npm run build
-node --test dist/tests/observability-projection.test.js dist/tests/observability-operation-adapter.test.js
+node --test dist/tests/observability-projection.test.js dist/tests/observability-operation-adapter.test.js dist/tests/sqlite-lifecycle-concurrency.test.js
 npm run verify
 git diff --check
 ```
 
-- Compilación TypeScript: correcta.
-- Pruebas focalizadas: 13/13 pasan (3 nuevas y 10 del proyector).
-- Suite completa: 289 pruebas; 279 pasan, 0 fallan, 10 omitidas.
-- Las 10 omitidas corresponden a pruebas PostgreSQL aisladas; no se inició ni
-  conectó un servicio PostgreSQL.
-- No se instalaron dependencias ni se modificaron manifiestos; `npm audit` no se
-  ejecutó porque no hubo cambios de dependencias.
-- La prueba adversarial guarda una fila con marcador de transacción pendiente y
-  eventos contradictorios: la proyección permanece `unknown`/incomplete, sin
-  interpretación semántica. Otra prueba pasa un `IntegrityStore` cuya lectura
-  espía lanza si se invoca: el adaptador lo rechaza antes de esa llamada, evitando
-  su posible recuperación automática.
-- Para una consulta al store SQLite directo, las pruebas comparan SHA-256 de los
-  bytes de la base, revisión y hash del estado antes y después, y verifican que el
-  espía de `transact()` permanece en cero. La fila, el hash de archivo y la revisión
-  se mantienen idénticos.
-- La observación del archivo SQLite de prueba demuestra el camino de lectura
-  elegido; no demuestra integridad criptográfica, seguridad contra escritores
-  externos ni concurrencia con procesos ajenos. Por eso la integridad sigue
-  `unknown` y el límite de confianza `structural-only`.
-- No hay integración del almacén de consola envuelto, archivos de referencias,
-  PostgreSQL, MANDATUM, auditoría, workers, modelos o servicios reales.
+Base de todas las pruebas: bases SQLite dentro de directorios temporales. El único
+writer externo es un proceso Node hijo contra una base temporal dedicada. No se
+inició PostgreSQL, worker, servicio persistente o inferencia; no se instalaron
+dependencias.
 
-## Archivos
+## Resultados de validación
 
-- `src/observability/operation-adapter.ts`: adaptador fail-closed de lectura acotada.
-- `tests/observability-operation-adapter.test.ts`: pruebas de no mutación y rechazos.
+- `npm run build`: correcto.
+- Pruebas focalizadas (proyector, adaptador y ciclo de vida/concurrencia): 18 totales,
+  18 aprobadas, 0 omitidas y 0 fallidas.
+- `npm run verify`: 294 totales, 284 aprobadas, 10 omitidas y 0 fallidas.
+- Las 10 omitidas son las pruebas PostgreSQL que exigen el clúster local aislado;
+  se dejaron omitidas intencionalmente y no se inició ni conectó ese servicio.
+- `git diff --check`: sin errores.
+- Dependencias sin cambios; no se ejecutó `npm audit`.
+
+## Archivos de esta PR
+
+- `src/persistence/store.ts`: estado de ciclo de vida y cierre idempotente.
+- `src/observability/operation-adapter.ts`: comprobación de entrada protegida por
+  manejo de errores.
+- `tests/sqlite-lifecycle-concurrency.test.ts`: concurrencia y ciclo de vida.
+- `tests/observability-operation-adapter.test.ts`: stores cerrados, proxies y objetos
+  inválidos.
 - `docs/CHX012_PHASE2A_REPORT.md`: este informe.
 
-No se modificaron mandatos, identidades, claves, permisos, grants, leases, fencing,
-EDEN-0001, configuraciones de despliegue o dependencias.
+La evidencia no prueba una snapshot multifuente, integridad criptográfica,
+disponibilidad frente a escritores externos, ni corrección de todos los modos de
+fallo del sistema operativo. La fuente observada sigue sin certificación semántica y
+criptográfica; no elevar a `verified` ni ampliar la integración sin mecanismos
+independientes demostrables.

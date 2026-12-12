@@ -18,8 +18,8 @@ export async function observeOperationDocument(
   snapshotId: string,
   capturedAt: number
 ): Promise<OperationObservation> {
-  if (store?.constructor !== SQLiteStore) return { status: 'unknown', reason: 'unsupported-store', report: null };
   try {
+    if (store?.constructor !== SQLiteStore) return { status: 'unknown', reason: 'unsupported-store', report: null };
     const row = await (store as SQLiteStore).read<unknown>(documentId);
     if (!row) return { status: 'unknown', reason: 'missing-document', report: null };
     const snapshot: ObservabilitySnapshot = {

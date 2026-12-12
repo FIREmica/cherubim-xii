@@ -62,3 +62,16 @@ test('read errors and absent rows remain unknown and produce no projection', asy
     assert.deepEqual(failed, { status: 'unknown', reason: 'read-failed', report: null });
   } finally { await store.close(); rmSync(directory, { recursive: true, force: true }); }
 });
+
+test('closed stores, proxies, invalid objects and hostile type checks fail closed as unknown', async () => {
+  const directory = mkdtempSync(join(tmpdir(), 'chx012-invalid-'));
+  const store = new SQLiteStore(join(directory, 'source.sqlite'));
+  await store.close();
+  try {
+    assert.equal(store.isClosed, true);
+    assert.deepEqual(await observeOperationDocument(store, 'doc', 'closed', 1), { status: 'unknown', reason: 'read-failed', report: null });
+    assert.deepEqual(await observeOperationDocument({}, 'doc', 'invalid', 1), { status: 'unknown', reason: 'unsupported-store', report: null });
+    const hostile = new Proxy({}, { get(_target, property) { if (property === 'constructor') throw new Error('hostile getter'); return undefined; } });
+    assert.deepEqual(await observeOperationDocument(hostile, 'doc', 'proxy', 1), { status: 'unknown', reason: 'read-failed', report: null });
+  } finally { await store.close(); rmSync(directory, { recursive: true, force: true }); }
+});
