@@ -2,7 +2,7 @@ import {AGENTS} from '../core/registry.js';
 import {PURPOSES,evaluateCycle,CRITERIA,type Observation,type Cycle} from '../council/model.js';
 import {observeAuthorized,sourceHash} from '../council/engine.js';
 import {digest,verifySigned,fingerprint,type Signed} from '../genesis/model.js';
-import {IntegrityStore} from '../persistence/integrity.js';
+import {IntegrityStore,inspectIntegrityDocument,type ReadonlyInspection} from '../persistence/integrity.js';
 import {existsSync,lstatSync,readdirSync,realpathSync} from 'node:fs';
 import {dirname,join,resolve} from 'node:path';
 import {randomUUID} from 'node:crypto';
@@ -47,6 +47,16 @@ export interface MandatumState {schema:1;catalogHash:string;records:RecordState[
 type Signer=<T>(payload:T)=>Signed<T>;
 interface Aggregate {proof:Signed<MandatumState>;authority:AuthorityLedger|null}
 type Stored=Signed<MandatumState>|Aggregate;
+export type MandatumReadonlyRead =
+ | {status:'available';revision:number;stateHash:string;proof:Signed<MandatumState>;authorityPresent:boolean;signatureVerification:'valid-under-supplied-keys';trustBoundary:'structural-only'}
+ | {status:'indeterminate';reason:'prepared-transaction'|'reference-changed'}
+ | {status:'unknown';reason:'unsupported-instance'|'missing-document'|'invalid-state'|'read-failed'|'unsupported-base'|'restore-quarantine'|'missing-reference'|'invalid-reference'|'unsafe-reference'|'reference-mismatch'};
+const readonlyMandatumReaders=new WeakMap<object,()=>Promise<MandatumReadonlyRead>>();
+export async function readMandatumReadonly(source:unknown):Promise<MandatumReadonlyRead>{
+ if(typeof source!=='object'||source===null)return{status:'unknown',reason:'unsupported-instance'};
+ const read=readonlyMandatumReaders.get(source);if(!read)return{status:'unknown',reason:'unsupported-instance'};
+ try{return await read();}catch{return{status:'unknown',reason:'read-failed'};}
+}
 const catalogHash=digest(MANDATES);
 const nonce=(n:string)=>typeof n==='string'&&/^[A-Za-z0-9-]{1,80}$/.test(n);
 const sameKeys=(o:object,keys:string)=>Object.keys(o).sort().join(',')===keys;
@@ -84,7 +94,7 @@ export function verifyMandatum(proof:Signed<MandatumState>,root:string,human:str
  return (s.previewHistory?.length??0)===Math.max(0,s.commands.filter(c=>c.payload.kind==='eden-prepare'||c.payload.kind==='eden-refresh').length-1)&&digest(records)===digest(s.records)&&digest(eden)===digest(s.eden);
 }catch{return false;}}
 export class Mandatum{
- constructor(private readonly store:IntegrityStore,private readonly root:string,private readonly human:string,private readonly clock=Date.now){if(!(store instanceof IntegrityStore)||store.context!==fingerprint(root)||fingerprint(root)===fingerprint(human))throw Error('Ancla o autoridad inválida')}
+ constructor(private readonly store:IntegrityStore,private readonly root:string,private readonly human:string,private readonly clock=Date.now){if(!(store instanceof IntegrityStore)||store.context!==fingerprint(root)||fingerprint(root)===fingerprint(human))throw Error('Ancla o autoridad inválida');readonlyMandatumReaders.set(this,async()=>{const inspected:ReadonlyInspection<Stored>=await inspectIntegrityDocument<Stored>(store,'console-mandatum');if(inspected.status==='indeterminate')return{status:'indeterminate',reason:inspected.reason};if(inspected.status==='unknown')return{status:'unknown',reason:inspected.reason};try{const aggregate=this.load(inspected.state);return{status:'available',revision:inspected.revision,stateHash:inspected.stateHash,proof:structuredClone(aggregate.proof),authorityPresent:aggregate.authority!==null,signatureVerification:'valid-under-supplied-keys',trustBoundary:'structural-only'};}catch{return{status:'unknown',reason:'invalid-state'};}});}
  private load(value:Stored):Aggregate{const a='proof' in value?value:{proof:value,authority:null};if(!sameKeys(a,'authority,proof')||!verifyMandatum(a.proof,this.root,this.human))throw Error('Mandatos alterados');validateAuthority(a.authority,a.proof.payload,this.root,this.human);return a;}
  async view():Promise<Signed<MandatumState>|null>{const row=await this.store.read<Stored>('console-mandatum');return row?this.load(row.state).proof:null;}
  async authorityView():Promise<AuthorityView|null>{const row=await this.store.read<Stored>('console-mandatum');if(!row)return null;const a=this.load(row.state);return a.authority?replayAuthority(a.authority,a.proof.payload,this.root,this.human,this.clock()):null;}

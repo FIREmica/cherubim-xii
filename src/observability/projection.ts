@@ -8,6 +8,8 @@ export const EVENT_CATEGORIES = [
   'task.claimed', 'task.started', 'task.completed', 'task.failed',
   'worker.heartbeat', 'worker.lease_expired', 'worker.fence_rejected',
   'control.suspended', 'control.cancelled', 'control.revoked', 'control.resumed',
+  'mandate.assigned', 'mandate.reviewed', 'mandate.suspended', 'mandate.resumed', 'mandate.revoked',
+  'mandate.preview.prepared', 'mandate.preview.refreshed',
   'integrity.verified', 'integrity.rejected', 'evidence.exported',
   'accounting.reserved', 'accounting.attempted', 'accounting.receipted',
   'accounting.indeterminate', 'accounting.reconciled', 'resource.sampled',
