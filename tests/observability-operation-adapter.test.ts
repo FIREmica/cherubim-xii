@@ -116,3 +116,21 @@ test('Conscience report and evidence capabilities are not probed by the readonly
   assert.equal(evidenceReads, 0);
   assert.equal(storeReads, 0);
 });
+
+test('console view is not probed because it includes a recovery-capable queue snapshot', async () => {
+  let viewReads = 0;
+  let currentReads = 0;
+  let workerReads = 0;
+  const candidate = Object.defineProperties({}, {
+    view: { get() { viewReads++; return async () => { throw new Error('view snapshots queue and samples live processes'); }; } },
+    current: { get() { currentReads++; throw new Error('current reads persistent pointer'); } },
+    workers: { get() { workerReads++; throw new Error('worker state is live process state'); } }
+  });
+
+  const result = await observeOperationDocument(candidate, 'console-operation', 'console-not-inspected', 1);
+
+  assert.deepEqual(result, { status: 'unknown', reason: 'unsupported-store', report: null });
+  assert.equal(viewReads, 0);
+  assert.equal(currentReads, 0);
+  assert.equal(workerReads, 0);
+});
