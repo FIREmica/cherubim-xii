@@ -81,3 +81,20 @@ test('closed stores, proxies, invalid objects and hostile type checks fail close
     assert.deepEqual(await observeOperationDocument(hostile, 'doc', 'proxy', 1), { status: 'unknown', reason: 'unsupported-store', report: null });
   } finally { await store.close(); rmSync(directory, { recursive: true, force: true }); }
 });
+
+test('operation queue snapshots are not inspected by the readonly document adapter', async () => {
+  let snapshotReads = 0;
+  let readReads = 0;
+  let snapshotCalls = 0;
+  const candidate = Object.defineProperties({}, {
+    snapshot: { get() { snapshotReads++; return async () => { snapshotCalls++; throw new Error('recovery-capable queue snapshot must not run'); }; } },
+    read: { get() { readReads++; return async () => { throw new Error('queue read must not run'); }; } }
+  });
+
+  const result = await observeOperationDocument(candidate, 'operation-queue', 'queue-not-inspected', 1);
+
+  assert.deepEqual(result, { status: 'unknown', reason: 'unsupported-store', report: null });
+  assert.equal(snapshotReads, 0);
+  assert.equal(snapshotCalls, 0);
+  assert.equal(readReads, 0);
+});

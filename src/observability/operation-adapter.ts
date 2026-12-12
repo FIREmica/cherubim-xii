@@ -12,6 +12,8 @@ export type OperationObservation =
  * Reads a document only from the already-open, inspected SQLite implementation.
  * IntegrityStore and arbitrary DocumentStore implementations are rejected because
  * their read paths may recover, reconcile, or otherwise mutate state.
+ * OperationQueue instances are not read capabilities: snapshot() delegates to the
+ * recovery-capable store read path and must never be probed by this adapter.
  * The document is deliberately not interpreted as operational truth.
  */
 export async function observeOperationDocument(
