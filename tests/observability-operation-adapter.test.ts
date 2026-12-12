@@ -98,3 +98,21 @@ test('operation queue snapshots are not inspected by the readonly document adapt
   assert.equal(snapshotCalls, 0);
   assert.equal(readReads, 0);
 });
+
+test('Conscience report and evidence capabilities are not probed by the readonly document adapter', async () => {
+  let reportReads = 0;
+  let evidenceReads = 0;
+  let storeReads = 0;
+  const candidate = Object.defineProperties({}, {
+    report: { get() { reportReads++; return async () => { throw new Error('report uses recovery-capable store.read'); }; } },
+    evidence: { get() { evidenceReads++; return async () => { throw new Error('evidence uses recovery-capable store.read'); }; } },
+    store: { get() { storeReads++; throw new Error('store must not be inspected'); } }
+  });
+
+  const result = await observeOperationDocument(candidate, 'ai-ledger', 'conscience-not-inspected', 1);
+
+  assert.deepEqual(result, { status: 'unknown', reason: 'unsupported-store', report: null });
+  assert.equal(reportReads, 0);
+  assert.equal(evidenceReads, 0);
+  assert.equal(storeReads, 0);
+});
