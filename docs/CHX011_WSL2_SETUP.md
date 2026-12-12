@@ -56,3 +56,7 @@ La disponibilidad observada varió entre muestras. La última medición después
     npm audit --audit-level=low
 
 La suite no requiere el shell de Windows y ejecuta las pruebas de CHX-011 dentro del clone. PostgreSQL, pwsh y navegadores de Playwright no estaban instalados/disponibles en Ubuntu; las pruebas PostgreSQL se reportan como omitidas y no se descargó ningún navegador.
+
+## Despliegues de vista previa en Vercel Hobby
+
+El proyecto Vercel conectado a este repositorio usa el plan Hobby. En repositorios privados, los commits que deban generar despliegues deben estar atribuidos a la cuenta GitHub vinculada al propietario del equipo Vercel (`FIREmica`). Los commits atribuidos a otra cuenta pueden quedar bloqueados por falta de acceso de colaboración. Mantener la identidad Git de los entornos de trabajo alineada con `FIREmica`; no reescribir commits existentes ni cambiar a Pro como solución automática.
