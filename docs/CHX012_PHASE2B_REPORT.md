@@ -97,10 +97,22 @@ para `feat/chx-012-phase2b-integrity-readonly` en `vercel.json`; no cambia la re
 configuración global del proyecto.
 
 La documentación de Vercel se consultó mediante el complemento. Tras publicar la
-rama y abrir la PR draft #21, `list_deployments` se consultó para el proyecto
-`cherubim-xii` y la rama exacta; devolvió cero deployments. La PR está abierta en
-borrador contra `main`. PR #20 está fusionada. Esta fase no modifica `main`
-directamente ni ejecutó un deployment manual.
+rama y abrir la PR #21, `list_deployments` para el proyecto `cherubim-xii` y la rama
+exacta devolvió cero deployments. PR #21 se fusionó el 12 de diciembre de 2026; su
+merge commit es `ed7ce7e0bcc1ea11ab971f5f5e4d2f602fde8756`. PR #20 también estaba
+fusionada en la base.
+
+Después del merge, Vercel creó automáticamente para `main`/`ed7ce7e` el deployment
+`dpl_C1cmhopZmiwanRuLBNnHRMeRAAiC`, con target `production` y estado `READY`. No se
+ejecutó un deployment manual. El check combinado de GitHub mostró Vercel `success`,
+pero no hubo workflow de GitHub Actions para esta PR: el filtro existente no incluía
+los archivos `src/persistence/integrity.ts`, `src/observability/**` ni sus pruebas.
+La suite y compilación descritas arriba son validación local del mismo árbol de
+archivos que quedó en `main`; no deben presentarse como CI remota.
+
+La rama de Fase 2B no modificó `main` directamente; el cambio se integró mediante
+PR. El deployment automático a `production` es un efecto de la integración de Vercel,
+no una acción manual de este trabajo.
 
 ## Archivos previstos
 
@@ -113,7 +125,8 @@ directamente ni ejecutó un deployment manual.
 
 ## Identificación final tras rebase
 
-- Rama: `feat/chx-012-phase2b-integrity-readonly`
-- Commit de implementación: `de56234f95c0a06561facdf9affce74ca021df25`
+- Rama integrada: `feat/chx-012-phase2b-integrity-readonly`
+- HEAD de PR: `48a93273b97d740e20c19aee8f0bda7d4a56b761`
+- Merge en main: `ed7ce7e0bcc1ea11ab971f5f5e4d2f602fde8756`
 - Base: `ca207ff50b21c742b279bbe5c2b2ed7587aeaca1`
-- PR draft: https://github.com/FIREmica/cherubim-xii/pull/21
+- PR fusionada: https://github.com/FIREmica/cherubim-xii/pull/21
