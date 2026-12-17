@@ -110,6 +110,10 @@ test('EDEN executes an approved synthetic mission through the existing determini
     assert.equal(bundle.receipt.model.tokens, 0);
     assert.equal(verifyEdenDeliveryReceipt(bundle.receipt, bundle.deliverable, profile, missionContract, plan, result), true);
     assert.equal(verifyEdenDeliveryReceipt(bundle.receipt, { ...bundle.deliverable, contentHash: 'f'.repeat(64) }, profile, missionContract, plan, result), false);
+    const { receiptHash: _oldHash, ...receiptBody } = bundle.receipt;
+    const changedTime = { ...receiptBody, issuedAt: 201 };
+    const mismatchedReceipt = { ...changedTime, receiptHash: digest(changedTime) };
+    assert.equal(verifyEdenDeliveryReceipt(mismatchedReceipt, bundle.deliverable, profile, missionContract, plan, result), false);
     assert.equal(JSON.stringify(bundle).includes('private-key'), false);
   } finally {
     await f.cleanup();
