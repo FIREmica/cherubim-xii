@@ -387,7 +387,7 @@ form.append(name.label,sector.label,brief.label,plan.label,budget.label,planning
      else if(queueStatus==='completed'){
       m.append(el('p',es?'Ejecución determinista completada. El resultado no se añade automáticamente a la memoria.':'Deterministic execution completed. The result is not added to memory automatically.'));
       if(mission.delivery){
-       const receipt=mission.delivery.receipt,deliveryPanel=panel(es?'Entregable verificable':'Verifiable deliverable',es?'Hash local comprobado · pendiente de revisión humana · sin aceptación ni publicación automática.':'Local hash verified · pending human review · no automatic acceptance or publication.');
+       const receipt=mission.delivery.receipt,deliveryPanel=panel(es?'Recibo de entregable':'Deliverable receipt',es?'Hashes declarados por el resultado firmado; esta vista no lee el archivo. Pendiente de revisión humana, sin aceptación ni publicación automática.':'Hashes declared by the signed result; this view does not read the file. Pending human review; no automatic acceptance or publication.');
        deliveryPanel.dataset.testid='eden-delivery-'+mission.id;
        if(mission.grantHash)deliveryPanel.append(el('p','Queue grant SHA-256: '+mission.grantHash));
        deliveryPanel.append(el('p','Receipt SHA-256: '+receipt.receiptHash));
@@ -396,7 +396,7 @@ form.append(name.label,sector.label,brief.label,plan.label,budget.label,planning
        const evidence=el('details');evidence.append(el('summary',es?'Ver entregable y recibo':'Inspect deliverable and receipt'),json({deliverable:mission.delivery.deliverable,receipt}));deliveryPanel.append(evidence);
        m.append(deliveryPanel);
       }else if(mission.deliveryStatus==='unverifiable'){
-       m.append(el('p',es?'El trabajo figura completado, pero no se pudo verificar el vínculo del entregable. No se ofrece como aceptable.':'The job is completed, but the deliverable binding could not be verified. It is not presented as acceptable.','warning'));
+       m.append(el('p',es?'El trabajo figura completado, pero no se pudo verificar el vínculo de los metadatos del entregable. No se ofrece como aceptable.':'The job is completed, but the deliverable metadata binding could not be verified. It is not presented as acceptable.','warning'));
       }
       const result=el('details');result.append(el('summary',es?'Informe firmado de la cola':'Queue result report'),json(mission.result));m.append(result);
      }else if(queueStatus==='missing')m.append(el('p',es?'La cola o el vínculo firmado ya no existe. Se requiere conciliación humana; no se crea otra concesión automáticamente.':'The queue or signed binding is missing. Human reconciliation is required; no replacement grant is created automatically.'));
