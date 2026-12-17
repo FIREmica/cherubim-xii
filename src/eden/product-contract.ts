@@ -187,10 +187,11 @@ export function isEdenOrganizationProfile(value: unknown): value is EdenOrganiza
     if (!isObject(role) || !hasExactKeys(role, [
       'id', 'departmentId', 'guardianId', 'contractHash', 'mandate', 'responsibilities',
       'objectives', 'authority', 'executionAuthority',
-    ]) || !GUARDIAN_ID.test(role.guardianId) || roleGuardians.has(role.guardianId)
+    ]) || typeof role.id !== 'string' || typeof role.departmentId !== 'string' || typeof role.guardianId !== 'string'
+      || !GUARDIAN_ID.test(role.guardianId) || roleGuardians.has(role.guardianId)
       || role.departmentId !== departmentByGuardian.get(role.guardianId)
       || role.id !== profile.organizationId + ':' + role.guardianId
-      || !HASH.test(role.contractHash) || !boundedText(role.mandate, 500)
+      || typeof role.contractHash !== 'string' || !HASH.test(role.contractHash) || !boundedText(role.mandate, 500)
       || !boundedStringList(role.responsibilities, 6, 200)
       || !boundedStringList(role.objectives, 6, 240)
       || role.authority !== 'inherited-only' || role.executionAuthority !== false) return false;
@@ -357,7 +358,7 @@ export function isEdenAcceptanceRecord(value: unknown): value is EdenAcceptanceR
   for (const criterion of acceptance.criteria) {
     if (!isObject(criterion) || !hasExactKeys(criterion, ['criterionId', 'outcome', 'evidenceHash'])
       || !boundedText(criterion.criterionId, 80, true) || ids.has(criterion.criterionId)
-      || !['pass', 'fail', 'not-applicable'].includes(criterion.outcome)
+      || typeof criterion.outcome !== 'string' || !['pass', 'fail', 'not-applicable'].includes(criterion.outcome)
       || (criterion.evidenceHash !== null && (typeof criterion.evidenceHash !== 'string' || !HASH.test(criterion.evidenceHash)))) return false;
     ids.add(criterion.criterionId);
   }
