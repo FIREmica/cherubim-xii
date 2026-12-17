@@ -12,14 +12,15 @@
     "https://github.com/FIREmica/cherubim-xii/pull/26",
     "https://github.com/FIREmica/cherubim-xii/pull/27",
     "https://github.com/FIREmica/cherubim-xii/pull/28",
-    "https://github.com/FIREmica/cherubim-xii/pull/29"
+    "https://github.com/FIREmica/cherubim-xii/pull/29",
+    "https://github.com/FIREmica/cherubim-xii/pull/30"
   ],
-  "draft": false,
+  "draft": true,
   "main": "3a88d4f9ca3b33bd82e87628540a8677de03d07b",
   "currentChange": {
     "base": "3a88d4f9ca3b33bd82e87628540a8677de03d07b",
     "implementationCommit": "d56f9a48ca10308f26b482dae2a42257cd2a99c1",
-    "pullRequest": null,
+    "pullRequest": "https://github.com/FIREmica/cherubim-xii/pull/30",
     "report": "docs/CHX012_PHASE2H_RESOURCE_REPORT.md",
     "npmVerify": {
       "total": 318,
@@ -29,10 +30,10 @@
       "skippedReason": "PostgreSQL aislado no iniciado"
     },
     "latestRemoteCi": {
-      "runId": 48934113916,
+      "runId": 49966751684,
       "result": "success",
-      "testedSha": "07aaf1bf2046e4fea0225aa24eb012cd127eb272",
-      "note": "PR #29 head; no workflow run on merge SHA 3a88d4f verified in this session"
+      "testedSha": "c685201c241899160823fd1f312712f0faafb087",
+      "note": "PR #30 head before this continuity-only refresh; verify latest head after push"
     }
   },
   "colloquiumRecoveredHead": "29edc21b47a598dbd86da693f6c19e58c999716c",
