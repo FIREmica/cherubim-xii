@@ -7,13 +7,13 @@
 Cuando una misión EDEN aparece completada en la cola CHERUBIM, el servicio de consola:
 
 1. Vuelve a leer el snapshot firmado de la cola existente.
-2. Comprueba que todas las tareas estén completadas y que sus hashes de progreso coincidan con el resultado.
+2. Comprueba que todas las tareas estén completadas y que sus hashes de progreso coincidan con el resultado firmado.
 3. Recupera el instante de finalización del progreso firmado.
 4. Reconstruye el perfil y contrato de misión existentes.
-5. Verifica plan, especificación, resultado, informe y vínculo con el mandato mediante `buildEdenDelivery`.
+5. Verifica el plan, la especificación, el resultado, los metadatos y el hash de informe declarados por el resultado firmado, y el vínculo con el mandato mediante `buildEdenDelivery`. No abre ni lee los bytes del archivo.
 6. Expone el entregable, la ruta relativa del informe, sus hashes y el recibo local en `/api/state`.
 
-La vista muestra el hash de la concesión de la cola por separado del recibo de entrega. La concesión de cola autoriza ejecución determinista acotada; el contrato `inferenceGrant` sigue `not-issued`, con reserva de tokens cero. Son controles distintos.
+La vista muestra el hash de la concesión de la cola por separado del recibo de entrega. El hash del informe es el valor declarado por el resultado firmado; esta vista no demuestra que el archivo exista ni que sus bytes actuales coincidan. La concesión de cola autoriza ejecución determinista acotada; el contrato `inferenceGrant` sigue `not-issued`, con reserva de tokens cero. Son controles distintos.
 
 ## Estados
 
