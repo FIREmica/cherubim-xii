@@ -24,6 +24,8 @@ on:
       - 'tests/observability-*.test.ts'
       - 'src/eden/product-contract.ts'
       - 'tests/eden-product-contract.test.ts'
+      - 'src/eden/delivery.ts'
+      - 'tests/eden-delivery.test.ts'
       - 'package.json'
       - 'package-lock.json'
       - '.github/workflows/chx012-sqlite-close.yml'
@@ -56,5 +58,7 @@ jobs:
         run: node --test dist/tests/observability-mandatum-audit-adapter.test.js dist/tests/mandatum.test.js
       - name: EDEN product contract tests
         run: node --test dist/tests/eden-product-contract.test.js
+      - name: EDEN mission delivery tests
+        run: node --test dist/tests/eden-delivery.test.js
       - name: Full verification suite
         run: npm run verify
