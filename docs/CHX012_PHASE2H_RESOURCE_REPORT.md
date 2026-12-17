@@ -1,8 +1,8 @@
 # CHX-012 Fase 2H — captura puntual de recursos del proceso local
 
-**Estado:** candidato implementado en rama aislada; sin integración en consola ni captura automática.
-**Base:** `main` en `3a88d4f9ca3b33bd82e87628540a8677de03d07b`.
-**Rama:** `feat/chx-012-phase2h-process-resources`.
+**Estado:** adaptador integrado en `main` por PR #30 (`085df3bd9139876edfe69f5a175dedecf685128f`). Esta fase no incorporó una vista de consola; esa interfaz se registra separadamente en el informe 2I.
+**Base de desarrollo:** `main` en `3a88d4f9ca3b33bd82e87628540a8677de03d07b`.
+**Rama de desarrollo:** `feat/chx-012-phase2h-process-resources`.
 
 ## Alcance
 

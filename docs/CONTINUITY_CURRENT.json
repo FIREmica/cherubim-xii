@@ -1,9 +1,9 @@
 {
   "schema": "CHERUBIM-CURRENT-CONTINUITY-1",
   "date": "2026-12-17",
-  "phase": "CHX-013 Fase 1: continuidad verificable; PR documental en revisión",
+  "phase": "CHX-012 Fase 2I: vista independiente de recursos locales, en rama de revisión",
   "repository": "FIREmica/cherubim-xii",
-  "branch": "docs/chx013-baseline-continuity",
+  "branch": "feat/chx-012-phase2i-process-resource-view",
   "pullRequests": [
     "https://github.com/FIREmica/cherubim-xii/pull/21",
     "https://github.com/FIREmica/cherubim-xii/pull/23",
@@ -14,22 +14,40 @@
     "https://github.com/FIREmica/cherubim-xii/pull/28",
     "https://github.com/FIREmica/cherubim-xii/pull/29",
     "https://github.com/FIREmica/cherubim-xii/pull/30",
-    "https://github.com/FIREmica/cherubim-xii/pull/31"
+    "https://github.com/FIREmica/cherubim-xii/pull/32"
   ],
   "draft": true,
-  "main": "70948f9fc6e8cc12236cd145402e2d183d8a44a6",
+  "main": "085df3bd9139876edfe69f5a175dedecf685128f",
   "currentChange": {
-    "phase": "CHX-013 Fase 1 — continuidad documental",
-    "baseMain": "70948f9fc6e8cc12236cd145402e2d183d8a44a6",
-    "planPullRequest": "https://github.com/FIREmica/cherubim-xii/pull/31",
-    "planMergeCommit": "70948f9fc6e8cc12236cd145402e2d183d8a44a6",
-    "branch": "docs/chx013-baseline-continuity",
-    "report": "docs/CHX013_BASELINE_CONTINUITY.md",
-    "scope": "README, ROADMAP, evaluación técnica, continuidad estructurada y documento canónico",
-    "runtimeChanges": false,
-    "servicesStarted": false,
-    "inferenceStarted": false,
-    "productionDeployment": false
+    "base": "085df3bd9139876edfe69f5a175dedecf685128f",
+    "implementationCommit": "f5f047ba9b7b0b61a8a75a249cb9f712ad89a044",
+    "pullRequest": "https://github.com/FIREmica/cherubim-xii/pull/32",
+    "reviewStatus": "draft",
+    "report": "docs/CHX012_PHASE2I_CONSOLE_RESOURCE_REPORT.md",
+    "npmVerify": {
+      "total": 319,
+      "passed": 309,
+      "skipped": 10,
+      "failed": 0,
+      "skippedReason": "PostgreSQL aislado no iniciado"
+    },
+    "focusedPlaywright": { "total": 1, "passed": 1, "failed": 0, "spec": "tests/ui/observability.spec.mjs" },
+    "latestRemoteCi": {
+      "runId": 49969615600,
+      "result": "success",
+      "testedSha": "e9b304b93fe8ae970d0f095e4790870eed3b486d",
+      "note": "Passó tras añadir rutas de consola; esta actualización documental activa una nueva corrida"
+    },
+    "vercelPreview": "READY; creado automáticamente por PR #32, sin despliegue manual"
+  },
+  "phase2H": {
+    "pullRequest": "https://github.com/FIREmica/cherubim-xii/pull/30",
+    "mergeCommit": "085df3bd9139876edfe69f5a175dedecf685128f",
+    "mergedAt": "2026-12-17T03:22:02Z",
+    "mergedBy": "FIREmica",
+    "ciRun": 49967001782,
+    "ciResult": "success",
+    "testedHead": "5c9bb999110b4ab0d4265e0ebb6ec05b55d2d58d"
   },
   "colloquiumRecoveredHead": "29edc21b47a598dbd86da693f6c19e58c999716c",
   "frozenRootCheckpoint": {
@@ -110,26 +128,31 @@
   },
   "maturity": "docs/AGENT_MATURITY_20261208.md",
   "commercialRoadmap": "docs/GITHUB_APP_TECHNICAL_ROADMAP.md",
-  "report": "docs/CHX013_BASELINE_CONTINUITY.md",
+  "report": "docs/CHX012_PHASE2I_CONSOLE_RESOURCE_REPORT.md",
   "verification": {
-    "evidenceSource": "docs/CHX012_PHASE2H_RESOURCE_REPORT.md and PR #30",
-    "testedHead": "5c9bb999110b4ab0d4265e0ebb6ec05b55d2d58d",
+    "baseSha": "ca207ff50b21c742b279bbe5c2b2ed7587aeaca1",
+    "mainSha": "085df3bd9139876edfe69f5a175dedecf685128f",
+    "build": "passed",
     "totalTests": 318,
     "passed": 308,
     "skipped": 10,
     "failed": 0,
     "skippedReason": "PostgreSQL aislado no iniciado",
     "githubWorkflowRun": 49967001782,
-    "githubStatus": "success for PR #30 head 5c9bb999110b4ab0d4265e0ebb6ec05b55d2d58d",
-    "currentDocumentationHeadTests": "not-run",
-    "note": "La evidencia de PR #30 no se presenta como ejecución de la suite sobre los commits documentales posteriores."
+    "githubStatus": "success for PR #30 head 5c9bb999110b4ab0d4265e0ebb6ec05b55d2d58d; merged by FIREmica as 085df3bd9139876edfe69f5a175dedecf685128f",
+    "vercelProduction": "READY, created automatically after PR #25 merge; no manual deployment initiated by this work",
+    "vercelPreviewPR26": "READY, created automatically after PR #26 opened; no manual deployment initiated by this work"
   },
   "chx012": {
-    "operationRead": "SQLite captured SELECT; IntegrityStore.inspectReadonly; Genesis and MANDATUM audit readers; explicit process-only CPU/RSS sample",
+    "operationRead": "SQLite captured SELECT; IntegrityStore.inspectReadonly; Genesis and MANDATUM audit readers; explicit process-only CPU/RSS sample via separate authenticated page",
     "trustBoundary": "structural-only",
     "cryptographicIntegrityVerified": false,
     "multiSourceSnapshot": false,
     "operationalIntegration": false,
+    "integratedSources": ["IntegrityStore structural inspection", "Genesis audit events", "MANDATUM audit events", "explicit process CPU/RSS resource sample"],
+    "processResourceAdapter": "explicit one-shot sample; unverified; standalone authenticated page and GET API, no state endpoint, queue, worker, persistence or timer",
+    "consoleResourceView": "separate read-only page; no ConsoleOperation.view or ConsoleService.state call",
+    "excludedSources": ["OperationQueue.snapshot", "Conscience.report/evidence", "ConsoleOperation.view"],
     "integratedSources": [
       "IntegrityStore structural inspection",
       "Genesis audit events",

@@ -7,6 +7,20 @@ import { request } from 'node:http';
 import { startConsole } from '../src/console/server.js';
 async function fixture(){const folder=mkdtempSync(join(tmpdir(),'chx-console-'));const app=await startConsole({directory:folder,port:0});return{...app,folder,cleanup:async()=>{await app.close();rmSync(folder,{recursive:true,force:true});}};}
 const password='synthetic-console-test-passphrase-only';
+test('vista puntual de recursos usa sesión observadora sin consultar el estado operativo',async()=>{
+ const f=await fixture();try{
+  const post=async(path:string,body:unknown,cookie='',csrf='')=>fetch(f.origin+path,{method:'POST',headers:{Origin:f.origin,'Content-Type':'application/json',Cookie:cookie,'X-CSRF-Token':csrf},body:JSON.stringify(body)});
+  const page=await fetch(f.origin+'/observability');assert.equal(page.status,200);const html=await page.text();assert.match(html,/Recursos del proceso local/);assert.doesNotMatch(html,/\/api\/state|src="\/client\.js"/);
+  assert.equal((await fetch(f.origin+'/api/observability/resources')).status,401);
+  await post('/api/setup',{passphrase:password});const login=await post('/api/login',{passphrase:password,readOnly:true});assert.equal(login.status,200);
+  const cookie=login.headers.get('set-cookie')!.split(';')[0]!;const auth=await login.json() as {csrf:string;role:string};assert.equal(auth.role,'observer');
+  const client=await fetch(f.origin+'/observability-client.js');assert.equal(client.status,200);assert.match(await client.text(),/api\/observability\/resources/);
+  const response=await fetch(f.origin+'/api/observability/resources',{headers:{Cookie:cookie}});assert.equal(response.status,200);assert.equal(response.headers.get('cache-control'),'no-store');
+  const observation=await response.json() as {status:string;snapshot:{sources:{kind:string;integrity:string}[];resources:{scope:string;rssBytes:number;cpuUserMicros:number;cpuSystemMicros:number}[]}};
+  assert.equal(observation.status,'available');assert.equal(observation.snapshot.sources[0]?.kind,'resource');assert.equal(observation.snapshot.sources[0]?.integrity,'unverified');assert.equal(observation.snapshot.resources.length,1);assert.equal(observation.snapshot.resources[0]?.scope,'process');assert.ok(observation.snapshot.resources[0]!.rssBytes>=0);assert.ok(observation.snapshot.resources[0]!.cpuUserMicros>=0);assert.ok(observation.snapshot.resources[0]!.cpuSystemMicros>=0);assert.doesNotMatch(JSON.stringify(observation),/"pid"/);
+  await post('/api/logout',{},cookie,auth.csrf);assert.equal((await fetch(f.origin+'/api/observability/resources',{headers:{Cookie:cookie}})).status,401);
+ }finally{await f.cleanup();}
+});
 test('consola autentica, limita origen/CSRF/rol y ejecuta solo misión autorizada',async()=>{
  const f=await fixture();try{
   const post=async(path:string,body:unknown,cookie='',csrf='')=>fetch(f.origin+path,{method:'POST',headers:{Origin:f.origin,'Content-Type':'application/json',Cookie:cookie,'X-CSRF-Token':csrf},body:JSON.stringify(body)});
