@@ -67,6 +67,8 @@ export interface EdenMissionContract {
   readonly priority: 'alta' | 'media' | 'baja';
   readonly successCriteria: string;
   readonly lifecycle: EdenMissionLifecycle;
+  readonly declaredBudgetTokens: number;
+  readonly executionMode: 'manual';
   readonly createdAt: number;
   readonly approvedAt: number | null;
   readonly technicalGrant: {
@@ -249,7 +251,7 @@ export function toEdenOrganizationProfile(record: OrganizationRecord): EdenOrgan
 export function isEdenMissionContract(value: unknown): value is EdenMissionContract {
   if (!isObject(value) || !hasExactKeys(value, [
     'contractVersion', 'organizationId', 'missionId', 'title', 'objective', 'area',
-    'responsibleGuardianId', 'priority', 'successCriteria', 'lifecycle', 'createdAt',
+    'responsibleGuardianId', 'priority', 'successCriteria', 'lifecycle', 'declaredBudgetTokens', 'executionMode', 'createdAt',
     'approvedAt', 'technicalGrant', 'execution',
   ])) return false;
   const mission = value as unknown as EdenMissionContract;
@@ -259,7 +261,8 @@ export function isEdenMissionContract(value: unknown): value is EdenMissionContr
     || !GUARDIAN_ID.test(mission.responsibleGuardianId)
     || !['alta', 'media', 'baja'].includes(mission.priority) || !boundedText(mission.successCriteria, 600)
     || !['proposed', 'approved-for-engine-review'].includes(mission.lifecycle)
-    || !safeTime(mission.createdAt)
+    || !Number.isSafeInteger(mission.declaredBudgetTokens) || mission.declaredBudgetTokens < 0 || mission.declaredBudgetTokens > 100_000_000
+    || mission.executionMode !== 'manual' || !safeTime(mission.createdAt)
     || (mission.lifecycle === 'proposed' ? mission.approvedAt !== null : !safeTime(mission.approvedAt))
     || !isObject(mission.technicalGrant) || !hasExactKeys(mission.technicalGrant, ['status', 'grantId', 'reservedTokens'])
     || mission.technicalGrant.status !== 'not-issued' || mission.technicalGrant.grantId !== null
@@ -292,6 +295,8 @@ export function toEdenMissionContract(organization: OrganizationRecord, mission:
     priority: mission.priority,
     successCriteria: mission.successCriteria,
     lifecycle: mission.status,
+    declaredBudgetTokens: mission.budgetTokens,
+    executionMode: 'manual',
     createdAt: mission.createdAt,
     approvedAt: mission.approvedAt,
     technicalGrant: { status: 'not-issued', grantId: null, reservedTokens: 0 },
