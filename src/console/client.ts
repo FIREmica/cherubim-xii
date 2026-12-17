@@ -389,6 +389,7 @@ form.append(name.label,sector.label,brief.label,plan.label,budget.label,planning
       if(mission.delivery){
        const receipt=mission.delivery.receipt,deliveryPanel=panel(es?'Entregable verificable':'Verifiable deliverable',es?'Hash local comprobado · pendiente de revisión humana · sin aceptación ni publicación automática.':'Local hash verified · pending human review · no automatic acceptance or publication.');
        deliveryPanel.dataset.testid='eden-delivery-'+mission.id;
+       if(mission.grantHash)deliveryPanel.append(el('p','Queue grant SHA-256: '+mission.grantHash));
        deliveryPanel.append(el('p','Receipt SHA-256: '+receipt.receiptHash));
        deliveryPanel.append(el('p',(es?'Informe: ':'Report: ')+receipt.reportPath+' · '+receipt.reportBytes+' bytes'));
        deliveryPanel.append(el('p','Report SHA-256: '+receipt.reportHash));
