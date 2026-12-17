@@ -32,7 +32,13 @@
       "skippedReason": "PostgreSQL aislado no iniciado"
     },
     "focusedPlaywright": { "total": 1, "passed": 1, "failed": 0, "spec": "tests/ui/observability.spec.mjs" },
-    "latestRemoteCi": "pending after console paths were added to the workflow filter"
+    "latestRemoteCi": {
+      "runId": 49969615600,
+      "result": "success",
+      "testedSha": "e9b304b93fe8ae970d0f095e4790870eed3b486d",
+      "note": "Passó tras añadir rutas de consola; esta actualización documental activa una nueva corrida"
+    },
+    "vercelPreview": "READY; creado automáticamente por PR #32, sin despliegue manual"
   },
   "phase2H": {
     "pullRequest": "https://github.com/FIREmica/cherubim-xii/pull/30",

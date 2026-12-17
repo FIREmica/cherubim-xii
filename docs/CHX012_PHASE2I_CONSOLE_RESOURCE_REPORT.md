@@ -1,6 +1,6 @@
 # CHX-012 Fase 2I — vista independiente de recursos locales
 
-**Estado:** PR #32 en borrador; CI remota en curso.
+**Estado:** PR #32 en borrador; CI y Preview remotos aprobados para el commit de implementación.
 **Base:** `main` en `085df3bd9139876edfe69f5a175dedecf685128f` (merge de PR #30).
 **Rama:** `feat/chx-012-phase2i-process-resource-view`.
 
@@ -26,6 +26,8 @@
 - La prueba de interfaz verifica autenticación de observador, captura explícita, cierre de sesión, adaptación móvil y ausencia de solicitudes a `/api/state`.
 - `npm run verify`: 319 pruebas; 309 aprobadas, 10 omitidas por requerir PostgreSQL aislado, 0 fallidas.
 - Resultado Playwright focalizado: 1/1 aprobado en `observability.spec.mjs`.
+- GitHub Actions: `success` en PR #32, run `49969615600`, HEAD `e9b304b93fe8ae970d0f095e4790870eed3b486d`.
+- Vercel Preview: `READY`, creado automáticamente; no hubo despliegue manual.
 
 ## Seguridad y operación
 
