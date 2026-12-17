@@ -105,7 +105,7 @@ export function isEdenDeliveryReceipt(value: unknown): value is EdenDeliveryRece
     && HASH.test(receipt.deliverableHash)
     && REPORT_PATH.test(receipt.reportPath)
     && HASH.test(receipt.reportHash)
-    && Number.isSafeInteger(receipt.reportBytes) && receipt.reportBytes > 0 && receipt.reportBytes <= 10_000_000
+    && Number.isSafeInteger(receipt.reportBytes) && receipt.reportBytes > 0 && receipt.reportBytes <= 100_000_000
     && isObject(receipt.model)
     && hasExactKeys(receipt.model, ['status', 'provider', 'tokens'])
     && receipt.model.status === 'not-connected'
@@ -234,7 +234,8 @@ export function verifyEdenDeliveryReceipt(
       && receipt.deliverableHash === digest(deliverable)
       && receipt.reportPath === result.report.path
       && receipt.reportHash === result.report.sha256
-      && receipt.reportBytes === result.report.bytes;
+      && receipt.reportBytes === result.report.bytes
+      && receipt.issuedAt === deliverable.createdAt;
   } catch {
     return false;
   }
