@@ -1,3 +1,35 @@
+# CHX-013 — Programa integrado CHERUBIM-XII / EDEN
+
+**Estado:** plan aprobado e integrado en PR #31; Fase 1 de continuidad documental en revisión.  
+**Main al corte:** `70948f9fc6e8cc12236cd145402e2d183d8a44a6`.  
+**Plan:** [docs/CHX013_PRODUCT_EXPANSION_PLAN.md](docs/CHX013_PRODUCT_EXPANSION_PLAN.md).  
+**Continuidad:** [docs/CHX013_BASELINE_CONTINUITY.md](docs/CHX013_BASELINE_CONTINUITY.md).
+
+Objetivo: EDEN como experiencia de producto sobre CHERUBIM-XII, reutilizando el core, las doce identidades y los mecanismos de autoridad existentes. Prioridad local-first, determinismo, evidencia reproducible y autonomía supervisada.
+
+## Secuencia aprobada
+
+1. **Fase 0 — plan:** PR #31 fusionada.
+2. **Fase 1 — continuidad verificable:** rama `docs/chx013-baseline-continuity`; actualización documental y baseline post-PR #30.
+3. **Fase 2 — EDEN product contract:** contratos de perfiles, departamentos, roles organizacionales, misiones y entregables.
+4. **Fase 3 — mission-to-delivery:** flujo vertical local y determinista.
+5. **Fase 4 — product console:** integración del flujo en la consola existente.
+6. **Fase 5 — collective intelligence evaluation:** benchmark offline; sin inferencia real.
+7. **Fase 6 — provider routing:** abstracción con mocks; sin llamadas externas.
+8. **Fase 7 — mission economy:** recibos válidos, conciliación y coste desconocido cuando falte evidencia.
+9. **Fase 8 — supervised self-development:** candidato, diff, análisis y pruebas en aislamiento aprobado; revisión y publicación manual.
+10. **Fase 9 — hybrid readiness:** threat model, identidad, aislamiento, custodia, backup/restore y respuesta a incidentes; no habilita cloud runtime.
+
+El titular autorizó el desarrollo de las fases siguientes dentro de este plan. Cada fase requiere rama y PR independientes desde el último `main` aprobado, alcance limitado, criterios de salida y reporte honesto de pruebas. La autorización no elimina controles de seguridad ni concede por sí sola gasto de inferencia, acceso a secretos, proveedores reales, despliegues, cambios de claves/mandatos o activación de servicios persistentes.
+
+## Baseline actual
+
+CHX-012 permanece en observabilidad parcial y `structural-only`; la muestra de recursos es puntual, de proceso e `unverified`. Cola, contabilidad Conscience y vista de consola continúan excluidas. CHX-011 no proporciona sandbox de sistema operativo. EDEN es single-supervisor local y no tiene tenant isolation ni billing. No duplicar runtime, scheduler, cola ni memoria.
+
+La evidencia de PR #30 informa 318 pruebas (308 aprobadas, 10 omitidas por PostgreSQL aislado, 0 fallidas) y GitHub Actions exitoso sobre el head de esa PR. No afirmar que esas pruebas se ejecutaron sobre cada commit documental posterior.
+
+---
+
 # CHX-006 — Consola local
 
 Manifestación implementada en rama. Parche de alias específico autorizado incorporado.

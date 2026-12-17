@@ -153,6 +153,17 @@
     "processResourceAdapter": "explicit one-shot sample; unverified; standalone authenticated page and GET API, no state endpoint, queue, worker, persistence or timer",
     "consoleResourceView": "separate read-only page; no ConsoleOperation.view or ConsoleService.state call",
     "excludedSources": ["OperationQueue.snapshot", "Conscience.report/evidence", "ConsoleOperation.view"],
+    "integratedSources": [
+      "IntegrityStore structural inspection",
+      "Genesis audit events",
+      "MANDATUM audit events"
+    ],
+    "processResourceAdapter": "explicit one-shot sample; unverified; no console, queue, worker, persistence, timer or endpoint integration",
+    "excludedSources": [
+      "OperationQueue.snapshot",
+      "Conscience.report/evidence",
+      "ConsoleOperation.view"
+    ],
     "eden0001Activated": false,
     "workersOrInferenceStarted": false
   },
@@ -164,9 +175,9 @@
     "sessionReceipt": ".git/colloquium-0007-session.json"
   },
   "next": [
-    "Revisar CI y la vista de recursos de la PR siguiente; mantener la muestra manual y de una sola captura",
-    "Mantener OperationQueue.snapshot(), Conscience.report/evidence y ConsoleOperation.view() excluidos y unknown",
-    "Al evaluar Fase 3 de evidencia y alertas, conservar carácter informativo y ausencia de acciones automáticas"
+    "Revisar y aceptar la PR documental de continuidad CHX-013 Fase 1",
+    "Continuar con EDEN product contract en una rama independiente desde el main aprobado",
+    "Mantener no inferencia real, no proveedores externos, no servicios persistentes y no producción sin autorización específica"
   ],
   "colloquiumLimits": {
     "merge": false,
@@ -220,5 +231,27 @@
     "diagnosisHash": "77400dc9a61eab4e48f6d5a833f1897ad20e07d8e84448f91b791944b03bf7fd",
     "structuralError": "Invalid section: nextStep",
     "generatedSemanticReviewPending": true
+  },
+  "historicalVerification": {
+    "baseSha": "ca207ff50b21c742b279bbe5c2b2ed7587aeaca1",
+    "mainSha": "dbc071e32fc3fbec0820ed6c4dbf3c5af5d47638",
+    "build": "passed",
+    "totalTests": 313,
+    "passed": 303,
+    "skipped": 10,
+    "failed": 0,
+    "skippedReason": "PostgreSQL aislado no iniciado",
+    "githubWorkflowRun": 5,
+    "githubStatus": "CHX-012 SQLite and observability validation run 5 succeeded for main SHA abf60e6baf8831b91726b43bbee2d0604ba19d43",
+    "vercelProduction": "READY, created automatically after PR #25 merge; no manual deployment initiated by this work",
+    "vercelPreviewPR26": "READY, created automatically after PR #26 opened; no manual deployment initiated by this work"
+  },
+  "authorizations": {
+    "planCHX013": "approved-and-merged-by-human",
+    "phase1": "authorized-documentation-only",
+    "phases2to9": "authorized-as-independent-deliveries-under-CHX013-plan",
+    "inferenceOrPaidProviders": "requires-separate-specific-authorization",
+    "secretsKeysAndMandates": "existing-controls-remain-in-force",
+    "productionDeploymentAndPersistentServices": "not-authorized-by-this-documentation-phase"
   }
 }
