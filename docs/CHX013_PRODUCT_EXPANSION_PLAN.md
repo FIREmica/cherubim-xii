@@ -1,0 +1,114 @@
+# Programa técnico ejecutable — CHERUBIM-XII / EDEN
+
+**Estado:** propuesta de planificación en revisión; no autoriza ejecución operativa.
+**Base auditada:** `main` en `085df3bd9139876edfe69f5a175dedecf685128f` (merge PR #30).
+**Decisiones del titular:** objetivo integrado (producto + autodesarrollo + inteligencia colectiva + plataforma), autonomía supervisada, infraestructura híbrida, prioridad producto funcional.
+**Restricciones:** no modificar `main`; no iniciar servicios/workers/PostgreSQL; no ejecutar inferencia; no desplegar; no consumir presupuesto; no tocar claves, concesiones, ledgers ni evidencias históricas; no crear scheduler, cola, memoria o motor paralelo.
+
+## 1. Resultado de producto
+
+Construir EDEN como experiencia de producto sobre CHERUBIM-XII, no como un segundo runtime. Un supervisor podrá definir una organización, revisar su estructura, crear una misión, aprobar explícitamente cada paso sensible y recibir un resultado reproducible con procedencia, costes conocidos y estado de validación.
+
+El producto inicial será **local-first y determinista**. La infraestructura híbrida se diseña mediante contratos/adaptadores, pero ningún proveedor remoto, cuenta multiusuario, worker permanente o despliegue queda activado por este plan.
+
+## 2. Auditoría de baseline y problemas de continuidad
+
+- `main` está en el merge verificado de PR #30, SHA `085df3bd9139876edfe69f5a175dedecf685128f`.
+- PR #30 añade captura puntual de CPU acumulada y memoria RSS del proceso; no equivale a consumo por misión ni a telemetría continua.
+- `README.md`, `ROADMAP.md` y `docs/PROJECT_ASSESSMENT_2026-12-12.md` todavía citan el HEAD anterior a PR #30 y cifras antiguas de validación. Deben actualizarse desde evidencia nueva, sin inferir pruebas que no se ejecutaron.
+- `DEVELOPMENT_CHECKPOINT.json` contiene datos históricos de COLLOQUIUM y límites explícitos. `AGENTS.md` contiene órdenes antiguas, varias de ellas incompatibles entre sí. No sobrescribirlos ni reinterpretarlos por conveniencia; una continuidad nueva debe declarar precedencia, estado actual y qué autorizaciones están consumidas.
+- EDEN ya implementa organizaciones locales firmadas, catálogo, ciclo de aprobación, misiones deterministas, memoria estructurada aislada por organización y scanner estático acotado. No duplicar esas capacidades.
+- La implementación EDEN documenta límites claros: single-supervisor local, sin tenant isolation multiusuario, sin billing, sin planificación general ni ejecución autónoma.
+- CHX-012 es observabilidad parcial y específica por fuente. `structural-only` no es una raíz de confianza externa ni una certificación criptográfica independiente.
+- CHX-011 no constituye sandbox de sistema operativo. Ningún candidato de código no confiable debe ejecutarse en el host.
+
+## 3. Arquitectura objetivo
+
+1. **CHERUBIM Core:** doce identidades canónicas, Constitución, MANDATUM, Custodia, Memory, IntegrityStore, auditoría, economía y cola existentes. Sin identidades adicionales ni autoridad implícita.
+2. **EDEN Product:** organizaciones, áreas/departamentos, perfiles, misiones, entregables, panel de supervisión y catálogo. Reutiliza contratos y persistencia existentes.
+3. **Capability adapters:** interfaces para proveedor local/remoto, herramientas y almacenamiento. La selección de proveedor es una decisión declarativa; los secretos y credenciales nunca se exponen a agentes.
+4. **Governed execution:** propuesta → evaluación determinista → aprobación humana → concesión criptográfica existente → ejecución acotada → verificación → recibo → conciliación. La aprobación de UI no sustituye la concesión técnica.
+5. **Evidence plane:** procedencia por campo, hashes, versiones, estado unknown/incomplete cuando falte evidencia, y exportación verificable. No declarar anclaje externo hasta implementarlo y probarlo con una raíz independiente.
+6. **Hybrid deployment:** modo local primero; cloud como adaptador futuro, con límites de tenant, identidad, red, secretos, backup/restore y threat model antes de habilitarlo.
+
+## 4. Secuencia de entrega y PR independientes
+
+Cada fila es una entrega separada, con rama propia y PR propia. Las PR serán draft hasta superar sus criterios. No encadenar ramas dependientes de PR no fusionadas: cada fase se rebase/crea desde el último `main` aprobado.
+
+| Orden | Entrega | Rama sugerida | Alcance | Criterio de salida |
+|---|---|---|---|---|
+| 0 | Plan y baseline | `docs/chx013-product-expansion-plan` | Este documento; mapa de riesgos, secuencia y límites. | Revisión humana del plan. |
+| 1 | Continuidad verificable | `docs/chx013-baseline-continuity` | Actualizar README/ROADMAP/assessment; documento de continuidad único posterior a PR #30; tabla de fuentes y autorizaciones; dejar checkpoint histórico intacto. | HEAD y evidencia exactos; cifras de pruebas con fecha, entorno y omisiones; contradicciones listadas, no borradas. |
+| 2 | EDEN product contract | `feat/eden-product-contract` | Contratos de perfiles, departamentos, roles organizacionales, misión, entregable, aceptación y ciclo de vida usando tipos existentes. Solo diseño/validación determinista. | Compatibilidad con doce identidades y MANDATUM; no autoridad nueva; tests unitarios offline. |
+| 3 | Mission-to-delivery vertical slice | `feat/eden-mission-delivery` | Un caso de uso local sintético: brief → propuesta → plan → aprobación → ejecución determinista existente → entregable → recibo verificable. | Reproducible, idempotente, cancelable; sin proveedor ni worker residente. |
+| 4 | Product console | `feat/eden-supervisor-console` | Integrar el flujo en la consola existente; vistas de organización, misión, aprobaciones, evidencias y estado. | RBAC/CSRF backend; observer read-only; pruebas UI sin servicio externo. |
+| 5 | Collective intelligence evaluation | `feat/chx014-collective-evaluation` | Benchmark offline de deliberación contra baseline determinista; conjuntos congelados, scoring ciego y coste cero de inferencia. | Métricas de calidad, cobertura, abstención, latencia local y reproducibilidad; no proclamar superioridad sin evidencia. |
+| 6 | Provider abstraction | `feat/chx015-provider-routing` | Contrato provider-neutral y políticas de selección por capacidad/coste/privacidad/disponibilidad. Mocks solamente. | Tests de timeout, rechazo, redacción, límites y no-retry; no llamadas reales. |
+| 7 | Economy & metering | `feat/chx016-mission-economy` | Contabilidad por misión/agente usando recibos válidos; separar estimación, reserva, consumo y desconocido. | No inventar uso; ledger existente como autoridad; no presupuesto operativo nuevo. |
+| 8 | Supervised self-development | `feat/chx017-self-development` | Pipeline de candidato: propuesta, hash, diff, análisis, pruebas en entorno aislado aprobado, revisión y publicación manual. | No auto-merge, no auto-apply, no acceso a secretos; aislamiento OS real antes de ejecutar código no confiable. |
+| 9 | Hybrid readiness | `docs/eden-hybrid-readiness` | Threat model, tenant isolation, identity, key custody, deployment topology, backup/restore, observability and incident response. | Revisión de seguridad y pruebas de aislamiento antes de cualquier cloud runtime. |
+
+## 5. Definición de terminado común
+
+- Rama creada desde SHA conocido y comparación contra `main` antes de editar.
+- Alcance limitado a una sola entrega; ninguna PR mezcla cambios funcionales no relacionados.
+- Tests deterministas focalizados durante desarrollo; suite completa solo cuando exista autorización y runner adecuado.
+- No iniciar PostgreSQL, workers, consola residente, inferencia ni servicios de terceros bajo esta orden.
+- No ejecutar ni promover artefactos/código de usuario; pruebas con fixtures sintéticos.
+- Rechazo por defecto; grants con scope, expiración, nonce, revocación y binding de recurso según contratos existentes.
+- Toda acción con side effect exige aprobación y concesión técnica independientes.
+- Auditoría no contiene secretos ni texto privado innecesario.
+- Fallos de auditoría, cancelación, timeout y fencing deben fallar de forma segura.
+- Reportar pruebas ejecutadas realmente, omitidas y no ejecutadas por separado.
+- PR draft; no merge, release ni promoción sin orden humana separada.
+
+## 6. Modelo de autonomía supervisada
+
+Autonomía permitida dentro de un mandato: análisis local, clasificación determinista, planificación, preparación de cambios y ejecución de tareas sintéticas expresamente autorizadas.
+
+Siempre requiere autorización humana/guardia existente: acceso a recursos externos, escritura en repositorios, publicación, despliegue, modificación de permisos/mandatos, gasto de inferencia, acceso a secretos, migraciones, cambios de claves y operaciones irreversibles.
+
+Prohibido: auto-firmar grants, elevar privilegios, modificar Constitución/mandato propio, desbloquear presupuesto histórico, ejecutar código no confiable en el host, auto-merge o ocultar abstenciones/fallos.
+
+## 7. Métricas de producto
+
+- Mission completion: entregables aceptados / misiones cerradas.
+- First-pass acceptance: entregables aceptados sin retrabajo / entregables revisados.
+- Correct denial: acciones fuera de alcance bloqueadas correctamente.
+- Traceability: acciones con actor, mandato, grant, recurso y recibo trazables.
+- Recovery: misiones recuperadas sin duplicar side effects.
+- Cost per accepted delivery: coste conciliado / entregables aceptados; desconocido si falta recibo.
+- Human review time: tiempo de revisión medido, no estimado.
+- Model quality: evaluación ciega por tarea, solo cuando exista autorización separada para inferencia real.
+
+No usar número de agentes, tokens generados ni actividad como métrica de éxito por sí solos.
+
+## 8. Riesgos que bloquean expansión
+
+| Riesgo | Bloqueo requerido |
+|---|---|
+| Continuidad contradictoria | Resolver precedencia documental antes de cambiar permisos o estados. |
+| Raíz de confianza local | No prometer resistencia al administrador del host; diseñar ancla independiente antes de claims fuertes. |
+| Observabilidad parcial | Cada fuente tiene contrato explícito; desconocido no equivale a cero. |
+| Sandbox insuficiente | No ejecutar candidatos no confiables hasta tener aislamiento OS demostrado. |
+| EDEN single-user | No vender ni habilitar multi-tenant antes de aislamiento y pruebas adversariales. |
+| Proveedor híbrido | Sin credenciales, red o llamadas reales hasta autorización específica. |
+| Costes no conciliados | No declarar saldo disponible si el historial es indeterminado. |
+| Despliegue automático desde main | Evitar cambios de aplicación/web en PR de documentación; revisar política Vercel antes de PR con runtime. |
+
+## 9. Autorizaciones y límites
+
+Este plan autoriza únicamente planificación/documentación en su propia rama y PR. No autoriza implementar las fases 1–9, ejecutar suites que levanten servicios, crear credenciales, consumir inferencia, iniciar procesos persistentes, desplegar, fusionar ni modificar `main`.
+
+La siguiente decisión humana requerida después de revisar esta PR es autorizar por separado la fase 1 (continuidad) o solicitar ajustes. Cada entrega funcional posterior requiere alcance, rama, PR y aceptación independientes.
+
+## 10. Referencias de baseline
+
+- PR #30: https://github.com/FIREmica/cherubim-xii/pull/30
+- HEAD auditado: https://github.com/FIREmica/cherubim-xii/commit/085df3bd9139876edfe69f5a175dedecf685128f
+- EDEN native integration: `docs/EDEN_NATIVE_INTEGRATION.md`
+- Project assessment (histórico, 2026-12-12): `docs/PROJECT_ASSESSMENT_2026-12-12.md`
+- Constitución: `CONSTITUTION.md`
+- Arquitectura: `docs/ARCHITECTURE.md`
+- Instrucciones de repositorio: `AGENTS.md`
+- Checkpoint histórico congelado: `DEVELOPMENT_CHECKPOINT.json`
