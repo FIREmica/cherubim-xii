@@ -71,7 +71,7 @@ export interface EdenMissionContract {
   readonly executionMode: 'manual';
   readonly createdAt: number;
   readonly approvedAt: number | null;
-  readonly technicalGrant: {
+  readonly inferenceGrant: {
     readonly status: 'not-issued';
     readonly grantId: null;
     readonly reservedTokens: 0;
@@ -252,7 +252,7 @@ export function isEdenMissionContract(value: unknown): value is EdenMissionContr
   if (!isObject(value) || !hasExactKeys(value, [
     'contractVersion', 'organizationId', 'missionId', 'title', 'objective', 'area',
     'responsibleGuardianId', 'priority', 'successCriteria', 'lifecycle', 'declaredBudgetTokens', 'executionMode', 'createdAt',
-    'approvedAt', 'technicalGrant', 'execution',
+    'approvedAt', 'inferenceGrant', 'execution',
   ])) return false;
   const mission = value as unknown as EdenMissionContract;
   if (mission.contractVersion !== EDEN_PRODUCT_CONTRACT_VERSION || !ORGANIZATION_ID.test(mission.organizationId)
@@ -264,9 +264,9 @@ export function isEdenMissionContract(value: unknown): value is EdenMissionContr
     || !Number.isSafeInteger(mission.declaredBudgetTokens) || mission.declaredBudgetTokens < 0 || mission.declaredBudgetTokens > 100_000_000
     || mission.executionMode !== 'manual' || !safeTime(mission.createdAt)
     || (mission.lifecycle === 'proposed' ? mission.approvedAt !== null : !safeTime(mission.approvedAt))
-    || !isObject(mission.technicalGrant) || !hasExactKeys(mission.technicalGrant, ['status', 'grantId', 'reservedTokens'])
-    || mission.technicalGrant.status !== 'not-issued' || mission.technicalGrant.grantId !== null
-    || mission.technicalGrant.reservedTokens !== 0
+    || !isObject(mission.inferenceGrant) || !hasExactKeys(mission.inferenceGrant, ['status', 'grantId', 'reservedTokens'])
+    || mission.inferenceGrant.status !== 'not-issued' || mission.inferenceGrant.grantId !== null
+    || mission.inferenceGrant.reservedTokens !== 0
     || !isObject(mission.execution) || !hasExactKeys(mission.execution, ['status', 'executionId', 'specificationHash', 'queueId'])) return false;
   const execution = mission.execution;
   return execution.status === 'not-prepared'
@@ -299,7 +299,7 @@ export function toEdenMissionContract(organization: OrganizationRecord, mission:
     executionMode: 'manual',
     createdAt: mission.createdAt,
     approvedAt: mission.approvedAt,
-    technicalGrant: { status: 'not-issued', grantId: null, reservedTokens: 0 },
+    inferenceGrant: { status: 'not-issued', grantId: null, reservedTokens: 0 },
     execution: {
       status: mission.engineStatus,
       executionId: mission.engineExecutionId,
