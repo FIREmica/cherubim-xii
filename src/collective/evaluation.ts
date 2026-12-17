@@ -182,7 +182,7 @@ export function verifyCollectiveEvaluationReport(value: unknown): value is Colle
         || typeof row.falseNegative !== 'boolean' || typeof row.executionFailed !== 'boolean'
         || (row.planHash !== null && !HASH.test(row.planHash))
         || !integer(row.taskCount) || !integer(row.agentCount) || !integer(row.coordinationMessages)
-        || !integer(row.toolCalls) || !Array.isArray(row.evidenceHashes) || !row.evidenceHashes.every(hash => HASH.test(hash))
+        || !integer(row.toolCalls) || !Array.isArray(row.evidenceHashes) || !row.evidenceHashes.every((hash: unknown) => typeof hash === 'string' && HASH.test(hash))
         || !integer(row.modelCalls) || !integer(row.modelTokens)) return false;
     }
     const rows = report.rows;
