@@ -114,16 +114,15 @@ test('console projects a completed queue mission as a human-pending verifiable d
     };
     const organization = before.edenOrganizations.organizations.find(item => item.id === approved.organizationId)!;
     const mission = organization.missions.find(item => item.id === proposed.mission.id)!;
-    assert.ok(mission.engineExecutionId);
-    assert.ok(mission.engineQueueId);
-    assert.ok(mission.grantHash);
+    const executionId = mission.engineExecutionId, queueId = mission.engineQueueId;
+    if (!executionId || !queueId || !mission.grantHash) throw new Error('La misión no quedó vinculada a la cola');
 
     mkdirSync(join(folder, 'workers'), { recursive: true });
     const queue = new OperationQueue(
       app.service.store,
-      mission.engineQueueId!,
+      queueId,
       keys.root.publicKey,
-      new FileStop(join(folder, 'operation-stop', mission.engineQueueId!)),
+      new FileStop(join(folder, 'operation-stop', queueId)),
     );
     const workerId = 'worker-console-delivery';
     const worker = KeyVault.create(join(folder, 'workers', workerId + '.pem'), passphrase);
@@ -131,29 +130,29 @@ test('console projects a completed queue mission as a human-pending verifiable d
       kind: 'register-worker', workerId, agentId: 'CHX-05', publicKey: worker.publicKey, nonce: 'register-console-worker',
     }));
     const claim = await queue.claim(worker.signed({
-      kind: 'claim', workerId, jobId: mission.engineExecutionId!, fence: 0, nonce: 'claim-console-job',
+      kind: 'claim', workerId, jobId: executionId, fence: 0, nonce: 'claim-console-job',
     }));
-    assert.ok(claim);
-    assert.equal(claim.spec.kind, 'collective-mission');
-    const execution = await executeCollectiveMission(claim.spec.collectivePlan, folder, [], syntheticRegistry());
-    for (let index = 0; index < claim.spec.collectivePlan.tasks.length; index++) {
-      const task = claim.spec.collectivePlan.tasks[index]!;
+    if (!claim || claim.spec.kind !== 'collective-mission') throw new Error('La misión no pudo reclamarse');
+    const plan = claim.spec.collectivePlan;
+    const execution = await executeCollectiveMission(plan, folder, [], syntheticRegistry());
+    for (let index = 0; index < plan.tasks.length; index++) {
+      const task = plan.tasks[index]!;
       const result = execution.tasks.find(item => item.taskId === task.id);
       assert.ok(result);
       await queue.heartbeat(worker.signed({
-        kind: 'heartbeat', workerId, jobId: mission.engineExecutionId!, fence: claim.fence, nonce: 'heartbeat-' + index,
+        kind: 'heartbeat', workerId, jobId: executionId, fence: claim.fence, nonce: 'heartbeat-' + index,
       }));
       await queue.progress(worker.signed({
-        kind: 'progress', workerId, jobId: mission.engineExecutionId!, fence: claim.fence, nonce: 'progress-start-' + index,
+        kind: 'progress', workerId, jobId: executionId, fence: claim.fence, nonce: 'progress-start-' + index,
         progress: { taskId: task.id, agentId: task.agentId, status: 'running', startedAt: null, completedAt: null, resultHash: null },
       }));
       await queue.progress(worker.signed({
-        kind: 'progress', workerId, jobId: mission.engineExecutionId!, fence: claim.fence, nonce: 'progress-done-' + index,
+        kind: 'progress', workerId, jobId: executionId, fence: claim.fence, nonce: 'progress-done-' + index,
         progress: { taskId: task.id, agentId: task.agentId, status: 'completed', startedAt: null, completedAt: null, resultHash: result.resultHash },
       }));
     }
     await queue.complete(worker.signed({
-      kind: 'complete', workerId, jobId: mission.engineExecutionId!, fence: claim.fence, nonce: 'complete-console-job',
+      kind: 'complete', workerId, jobId: executionId, fence: claim.fence, nonce: 'complete-console-job',
       result: { synthetic: false, collective: execution },
     }));
 
@@ -163,17 +162,18 @@ test('console projects a completed queue mission as a human-pending verifiable d
     };
     const completedMission = state.edenOrganizations.organizations.find(item => item.id === approved.organizationId)!.missions.find(item => item.id === proposed.mission.id)!;
     assert.equal(completedMission.deliveryStatus, 'pending-human-review');
-    assert.ok(completedMission.delivery);
-    assert.equal(completedMission.delivery!.deliverable.contentHash, execution.report.sha256);
-    assert.equal(completedMission.delivery!.receipt.reportHash, execution.report.sha256);
-    assert.equal(completedMission.delivery!.receipt.acceptanceStatus, 'pending-human-review');
+    const delivery = completedMission.delivery;
+    if (!delivery) throw new Error('La consola no proyectó el entregable');
+    assert.equal(delivery.deliverable.contentHash, execution.report.sha256);
+    assert.equal(delivery.receipt.reportHash, execution.report.sha256);
+    assert.equal(delivery.receipt.acceptanceStatus, 'pending-human-review');
     assert.equal(state.operation.processes.length, 0);
 
     const observerState = await app.service.state(true) as unknown as {
       edenOrganizations: { organizations: { id: string; missions: MissionView[] }[] };
     };
     const observerMission = observerState.edenOrganizations.organizations.find(item => item.id === approved.organizationId)!.missions.find(item => item.id === proposed.mission.id)!;
-    assert.equal(observerMission.delivery?.receipt.receiptHash, completedMission.delivery!.receipt.receiptHash);
+    assert.equal(observerMission.delivery?.receipt.receiptHash, delivery.receipt.receiptHash);
 
     const client = await fetch(app.origin + '/client.js');
     assert.equal(client.status, 200);
