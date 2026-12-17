@@ -104,16 +104,17 @@ export class ConsoleService {
     let delivery:EdenDeliveryBundle|null=null,deliveryStatus:'not-ready'|'pending-human-review'|'unverifiable'='not-ready';
     if(job?.status==='completed'){
      try{
-      if(job.spec.kind!=='collective-mission'||!job.result?.collective||!job.completion)throw new Error('Resultado colectivo ausente');
+      const collectiveResult=job.result?.collective;
+      if(job.spec.kind!=='collective-mission'||!collectiveResult||!job.completion)throw new Error('Resultado colectivo ausente');
       const plan=job.spec.collectivePlan;
       const completedAt=plan.tasks.map(task=>{
-       const progress=job.progress?.[task.id],result=job.result!.collective!.tasks.find(item=>item.taskId===task.id);
+       const progress=job.progress?.[task.id],result=collectiveResult.tasks.find(item=>item.taskId===task.id);
        if(!progress||progress.status!=='completed'||progress.agentId!==task.agentId||progress.resultHash!==result?.resultHash||progress.completedAt===null||!Number.isSafeInteger(progress.completedAt))throw new Error('Progreso de tarea incompleto');
        return progress.completedAt;
       });
       if(completedAt.length!==plan.tasks.length||completedAt.length===0)throw new Error('No hay evidencia de finalización');
       const issuedAt=Math.max(...completedAt);
-      delivery=buildEdenDelivery(toEdenOrganizationProfile(organization),toEdenMissionContract(organization,mission),plan,job.result.collective,issuedAt);
+      delivery=buildEdenDelivery(toEdenOrganizationProfile(organization),toEdenMissionContract(organization,mission),plan,collectiveResult,issuedAt);
       deliveryStatus='pending-human-review';
      }catch{delivery=null;deliveryStatus='unverifiable';}
     }
