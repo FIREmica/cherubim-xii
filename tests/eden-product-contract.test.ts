@@ -49,7 +49,7 @@ function mission(): OrganizationMission {
   return {
     id: missionId, title: 'Revisar entregable', objective: 'Validar un resultado sintético.',
     area: 'developer', guardianId: 'CHX-04', priority: 'alta', successCriteria: 'Criterios reproducibles.',
-    budgetTokens: 0, status: 'approved-for-engine-review', executionMode: 'manual',
+    budgetTokens: 1200, status: 'approved-for-engine-review', executionMode: 'manual',
     grantStatus: 'not-issued', grantId: null, reservedTokens: 0, approvedAt: 110,
     engineStatus: 'not-prepared', engineExecutionId: null, engineSpecHash: null,
     engineQueueId: null, createdAt: 105,
@@ -100,6 +100,8 @@ test('organization profile rejects role escalation, duplicate guardians and unkn
 test('mission projection preserves manual execution and never creates a technical grant', () => {
   const contract = toEdenMissionContract(organization(), mission());
   assert.equal(contract.lifecycle, 'approved-for-engine-review');
+  assert.equal(contract.declaredBudgetTokens, 1200);
+  assert.equal(contract.executionMode, 'manual');
   assert.deepEqual(contract.technicalGrant, { status: 'not-issued', grantId: null, reservedTokens: 0 });
   assert.deepEqual(contract.execution, { status: 'not-prepared', executionId: null, specificationHash: null, queueId: null });
   assert.equal(isEdenMissionContract(contract), true);
