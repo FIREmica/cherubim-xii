@@ -1,4 +1,4 @@
-name: CHX-012 SQLite and observability validation
+name: CHX-012 SQLite, observability and EDEN validation
 
 on:
   pull_request:
@@ -14,6 +14,8 @@ on:
       - 'tests/mandatum.test.ts'
       - 'tests/integrity-store*.test.ts'
       - 'tests/observability-*.test.ts'
+      - 'src/eden/product-contract.ts'
+      - 'tests/eden-product-contract.test.ts'
       - 'package.json'
       - 'package-lock.json'
       - '.github/workflows/chx012-sqlite-close.yml'
@@ -44,5 +46,7 @@ jobs:
         run: node --test dist/tests/observability-genesis-audit-adapter.test.js
       - name: MANDATUM audit read-only adapter tests
         run: node --test dist/tests/observability-mandatum-audit-adapter.test.js dist/tests/mandatum.test.js
+      - name: EDEN product contract tests
+        run: node --test dist/tests/eden-product-contract.test.js
       - name: Full verification suite
         run: npm run verify
