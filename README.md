@@ -1,30 +1,12 @@
-# Estado actual verificado — CHX-012, 12 de diciembre de 2026
+# Estado actual verificado — CHX-013 / CHERUBIM-XII, 17 de diciembre de 2026
 
-`main` está en `dbc071e32fc3fbec0820ed6c4dbf3c5af5d47638`; PR #26 sincronizó
-continuidad y evaluación. PR #23 integró eventos GÉNESIS de solo lectura; #24
-incorporó auditoría MANDATUM y #25 endureció su lector
-para evitar despacho dinámico a `this.load()`. Los lectores usan `projectSnapshot()`
-y mantienen `trustBoundary: structural-only`; no hay snapshot multifuente ni
-verificación criptográfica con ancla independiente.
+`main` está en `70948f9fc6e8cc12236cd145402e2d183d8a44a6`. PR #30 integró CHX-012 Fase 2H en `085df3bd9139876edfe69f5a175dedecf685128f`; PR #31 aprobó e integró el plan de expansión CHX-013/EDEN. La continuidad vigente, la precedencia documental y los límites están en [CHX-013 baseline continuity](docs/CHX013_BASELINE_CONTINUITY.md).
 
-`npm run build` pasó. `npm run verify`: 313 pruebas, 303 aprobadas, 10 omitidas por
-requerir PostgreSQL aislado y 0 fallidas. Las pruebas focalizadas MANDATUM/auditoría
-pasaron 13/13. `npm audit`: cero vulnerabilidades conocidas; `git diff --check` pasó.
-La evidencia está en [el informe Fase 2D](docs/CHX012_PHASE2D_REPORT.md). El
-checkpoint raíz `DEVELOPMENT_CHECKPOINT.json` permanece congelado.
+CHX-012 incluye una muestra puntual y explícita de CPU acumulada/RSS del proceso Node. No es porcentaje de CPU, coste por misión, telemetría continua ni snapshot multifuente. La confianza sigue siendo `structural-only`; integridad de esa muestra `unverified`. `OperationQueue.snapshot()`, Conscience y `ConsoleOperation.view()` permanecen excluidos y `unknown`.
 
-Vercel creó automáticamente un deployment `production` `READY` tras la fusión de
-#25; no se inició un despliegue manual. No se iniciaron workers, PostgreSQL,
-EDEN-0001 ni inferencia. La [evaluación técnica del proyecto](docs/PROJECT_ASSESSMENT_2026-12-12.md)
-resume estado, riesgos y dirección recomendada.
+La evidencia de PR #30 informa `npm run verify`: 318 pruebas, 308 aprobadas, 10 omitidas por requerir PostgreSQL aislado y 0 fallidas. GitHub Actions ejecutó el workflow CHX-012 con éxito sobre el head de PR #30 `5c9bb999110b4ab0d4265e0ebb6ec05b55d2d58d`. No se repitió la suite en el nuevo HEAD documental. Ver [informe Fase 2H](docs/CHX012_PHASE2H_RESOURCE_REPORT.md).
 
-Vercel también generó automáticamente un Preview `READY` al abrir la PR #26; no se
-inició manualmente ni se promovió a producción.
-
-**Siguiente línea recomendada:** evaluar otra fuente CHX-012 solo después de demostrar
-una ruta no mutante. `OperationQueue.snapshot()` permanece fuera porque su ruta puede
-recuperar o escribir; pasar una cola al adaptador debe permanecer `unknown`. Esta
-recomendación no autoriza integración operativa.
+EDEN continúa como producto local-first sobre el core existente. No se activaron EDEN-0001, workers persistentes, PostgreSQL ni inferencia. La expansión CHX-013 está autorizada por entregas independientes; proveedores reales, gasto de inferencia, secretos, servicios persistentes y producción mantienen sus controles específicos. `DEVELOPMENT_CHECKPOINT.json` permanece congelado.
 
 # Antecedente histórico — COLLOQUIUM-0006
 

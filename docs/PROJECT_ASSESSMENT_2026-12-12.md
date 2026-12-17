@@ -1,4 +1,4 @@
-# Evaluación técnica de CHERUBIM XII — 12 de diciembre de 2026
+# Evaluación técnica de CHERUBIM XII — actualización de continuidad, 17 de diciembre de 2026
 
 ## Qué es hoy
 
@@ -18,26 +18,20 @@ operativos, aislamiento del sistema operativo y garantías externas.
 
 ## Estado comprobable
 
-- `main`: `dbc071e32fc3fbec0820ed6c4dbf3c5af5d47638`; PR #23–#26 integradas.
-- CHX-012 observa un conjunto acotado de eventos GÉNESIS y auditoría MANDATUM; el
-  inspector SQLite y el lector MANDATUM evitan las rutas de lectura con recuperación
-  o despacho dinámico peligroso cubiertas por las pruebas.
-- Confianza declarada: `structural-only`. No existe snapshot multifuente ni raíz
-  criptográfica externa demostrada. Firmas bajo claves suministradas no prueban por
-  sí solas la identidad civil del titular ni la custodia de la raíz.
-- Validación local sobre el árbol de código que coincide con `main`: compilación
-  correcta; 313 pruebas, 303 aprobadas, 10 omitidas por PostgreSQL aislado no iniciado,
-  ninguna fallida. `npm audit` informa cero vulnerabilidades conocidas.
-- Vercel produjo automáticamente un deployment de producción `READY` después de la
-  fusión de PR #25. No fue un despliegue manual de esta tarea ni demuestra por sí solo
-  el comportamiento de extremo a extremo en producción.
-- Vercel informó un Preview `READY` generado automáticamente al abrir PR #26; la PR
-  luego se integró mediante `dbc071e32fc3fbec0820ed6c4dbf3c5af5d47638`.
-- CHX-011 sigue sin sandbox de sistema operativo. La prueba en copia temporal ejecuta
-  procesos con los permisos del usuario local; no debe tratarse como confinamiento
-  para código hostil. EDEN-0001, workers persistentes e inferencia no se activaron.
+- `main`: `70948f9fc6e8cc12236cd145402e2d183d8a44a6`. PR #30 integró CHX-012 Fase 2H mediante `085df3bd9139876edfe69f5a175dedecf685128f`; PR #31 integró el plan CHX-013 mediante squash.
+- CHX-012 mantiene fuentes específicas: inspección estructural SQLite/IntegrityStore, eventos GÉNESIS, auditoría MANDATUM y una muestra puntual del proceso Node. Esta última informa CPU acumulada y RSS, con alcance `process`, integridad `unverified` y frontera `structural-only`.
+- `OperationQueue.snapshot()`, `Conscience.report/evidence` y `ConsoleOperation.view()` permanecen excluidos. No hay snapshot multifuente, ancla externa, telemetría continua ni medición de coste por misión.
+- Validación documentada en PR #30: 318 pruebas, 308 aprobadas, 10 omitidas por requerir PostgreSQL aislado y 0 fallidas. GitHub Actions, workflow CHX-012, ejecución 10, terminó `success` para el head de PR #30 `5c9bb999110b4ab0d4265e0ebb6ec05b55d2d58d`. Esta evidencia no equivale a una nueva ejecución sobre el HEAD documental actual.
+- Vercel reportó `success` para el merge de PR #30 y `READY` para el Preview de PR #31. No se inició un despliegue manual de producción; los previews/despliegues automáticos deben distinguirse de una aceptación funcional.
+- GitHub reportó `main` sin protección y sin checks obligatorios en la consulta del 17/12/2026. No se modificó la configuración de protección en esta fase.
+- Confianza declarada: `structural-only`. No existe snapshot multifuente ni raíz criptográfica externa demostrada. Firmas bajo claves suministradas no prueban por sí solas identidad civil ni custodia independiente de la raíz.
+- CHX-011 sigue sin sandbox de sistema operativo. La ejecución en copia temporal conserva los permisos del usuario local y no confina código hostil.
+- EDEN ya implementa organizaciones locales firmadas, catálogo, ciclo de aprobación, misiones deterministas, memoria estructurada aislada por organización y scanner estático acotado. Continúa single-supervisor local, sin tenant isolation multiusuario, billing, planificación general ni ejecución autónoma completa.
+- La última evidencia versionada mantiene EDEN-0001, workers persistentes e inferencia inactivos. Esta actualización fue documental; no inició PostgreSQL, servicios, workers ni modelos.
 
-## Mi valoración
+La línea base, precedencia documental, autorizaciones y fuentes están desarrolladas en [CHX-013 baseline continuity](CHX013_BASELINE_CONTINUITY.md). La valoración cualitativa que sigue corresponde al análisis original del 12/12 y se conserva como tal.
+
+## Mi valoración original — 12 de diciembre de 2026
 
 Veo potencial real en un segmento concreto: orquestación supervisada y auditable de
 tareas para organizaciones que necesitan límites explícitos, aprobación humana,

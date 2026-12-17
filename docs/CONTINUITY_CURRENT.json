@@ -1,9 +1,9 @@
 {
   "schema": "CHERUBIM-CURRENT-CONTINUITY-1",
   "date": "2026-12-17",
-  "phase": "CHX-012 Fase 2H: captura puntual de recursos del proceso local, en revisión aislada",
+  "phase": "CHX-013 Fase 1: continuidad verificable; PR documental en revisión",
   "repository": "FIREmica/cherubim-xii",
-  "branch": "feat/chx-012-phase2h-process-resources",
+  "branch": "docs/chx013-baseline-continuity",
   "pullRequests": [
     "https://github.com/FIREmica/cherubim-xii/pull/21",
     "https://github.com/FIREmica/cherubim-xii/pull/23",
@@ -13,28 +13,23 @@
     "https://github.com/FIREmica/cherubim-xii/pull/27",
     "https://github.com/FIREmica/cherubim-xii/pull/28",
     "https://github.com/FIREmica/cherubim-xii/pull/29",
-    "https://github.com/FIREmica/cherubim-xii/pull/30"
+    "https://github.com/FIREmica/cherubim-xii/pull/30",
+    "https://github.com/FIREmica/cherubim-xii/pull/31"
   ],
   "draft": true,
-  "main": "3a88d4f9ca3b33bd82e87628540a8677de03d07b",
+  "main": "70948f9fc6e8cc12236cd145402e2d183d8a44a6",
   "currentChange": {
-    "base": "3a88d4f9ca3b33bd82e87628540a8677de03d07b",
-    "implementationCommit": "d56f9a48ca10308f26b482dae2a42257cd2a99c1",
-    "pullRequest": "https://github.com/FIREmica/cherubim-xii/pull/30",
-    "report": "docs/CHX012_PHASE2H_RESOURCE_REPORT.md",
-    "npmVerify": {
-      "total": 318,
-      "passed": 308,
-      "skipped": 10,
-      "failed": 0,
-      "skippedReason": "PostgreSQL aislado no iniciado"
-    },
-    "latestRemoteCi": {
-      "runId": 49966751684,
-      "result": "success",
-      "testedSha": "c685201c241899160823fd1f312712f0faafb087",
-      "note": "PR #30 head before this continuity-only refresh; verify latest head after push"
-    }
+    "phase": "CHX-013 Fase 1 — continuidad documental",
+    "baseMain": "70948f9fc6e8cc12236cd145402e2d183d8a44a6",
+    "planPullRequest": "https://github.com/FIREmica/cherubim-xii/pull/31",
+    "planMergeCommit": "70948f9fc6e8cc12236cd145402e2d183d8a44a6",
+    "branch": "docs/chx013-baseline-continuity",
+    "report": "docs/CHX013_BASELINE_CONTINUITY.md",
+    "scope": "README, ROADMAP, evaluación técnica, continuidad estructurada y documento canónico",
+    "runtimeChanges": false,
+    "servicesStarted": false,
+    "inferenceStarted": false,
+    "productionDeployment": false
   },
   "colloquiumRecoveredHead": "29edc21b47a598dbd86da693f6c19e58c999716c",
   "frozenRootCheckpoint": {
@@ -115,20 +110,19 @@
   },
   "maturity": "docs/AGENT_MATURITY_20261208.md",
   "commercialRoadmap": "docs/GITHUB_APP_TECHNICAL_ROADMAP.md",
-  "report": "docs/CHX012_PHASE2H_RESOURCE_REPORT.md",
+  "report": "docs/CHX013_BASELINE_CONTINUITY.md",
   "verification": {
-    "baseSha": "ca207ff50b21c742b279bbe5c2b2ed7587aeaca1",
-    "mainSha": "dbc071e32fc3fbec0820ed6c4dbf3c5af5d47638",
-    "build": "passed",
-    "totalTests": 313,
-    "passed": 303,
+    "evidenceSource": "docs/CHX012_PHASE2H_RESOURCE_REPORT.md and PR #30",
+    "testedHead": "5c9bb999110b4ab0d4265e0ebb6ec05b55d2d58d",
+    "totalTests": 318,
+    "passed": 308,
     "skipped": 10,
     "failed": 0,
     "skippedReason": "PostgreSQL aislado no iniciado",
-    "githubWorkflowRun": 5,
-    "githubStatus": "CHX-012 SQLite and observability validation run 5 succeeded for main SHA abf60e6baf8831b91726b43bbee2d0604ba19d43",
-    "vercelProduction": "READY, created automatically after PR #25 merge; no manual deployment initiated by this work",
-    "vercelPreviewPR26": "READY, created automatically after PR #26 opened; no manual deployment initiated by this work"
+    "githubWorkflowRun": 49967001782,
+    "githubStatus": "success for PR #30 head 5c9bb999110b4ab0d4265e0ebb6ec05b55d2d58d",
+    "currentDocumentationHeadTests": "not-run",
+    "note": "La evidencia de PR #30 no se presenta como ejecución de la suite sobre los commits documentales posteriores."
   },
   "chx012": {
     "operationRead": "SQLite captured SELECT; IntegrityStore.inspectReadonly; Genesis and MANDATUM audit readers; explicit process-only CPU/RSS sample",
@@ -136,9 +130,17 @@
     "cryptographicIntegrityVerified": false,
     "multiSourceSnapshot": false,
     "operationalIntegration": false,
-    "integratedSources": ["IntegrityStore structural inspection", "Genesis audit events", "MANDATUM audit events"],
+    "integratedSources": [
+      "IntegrityStore structural inspection",
+      "Genesis audit events",
+      "MANDATUM audit events"
+    ],
     "processResourceAdapter": "explicit one-shot sample; unverified; no console, queue, worker, persistence, timer or endpoint integration",
-    "excludedSources": ["OperationQueue.snapshot", "Conscience.report/evidence", "ConsoleOperation.view"],
+    "excludedSources": [
+      "OperationQueue.snapshot",
+      "Conscience.report/evidence",
+      "ConsoleOperation.view"
+    ],
     "eden0001Activated": false,
     "workersOrInferenceStarted": false
   },
@@ -150,9 +152,9 @@
     "sessionReceipt": ".git/colloquium-0007-session.json"
   },
   "next": [
-    "Revisar el adaptador de recursos y mantenerlo separado de la consola y de toda captura recurrente",
-    "Mantener OperationQueue.snapshot(), Conscience.report/evidence y ConsoleOperation.view() excluidos y unknown",
-    "No afirmar snapshot multifuente, integridad criptográfica, métricas de misión o trust externo"
+    "Revisar y aceptar la PR documental de continuidad CHX-013 Fase 1",
+    "Continuar con EDEN product contract en una rama independiente desde el main aprobado",
+    "Mantener no inferencia real, no proveedores externos, no servicios persistentes y no producción sin autorización específica"
   ],
   "colloquiumLimits": {
     "merge": false,
@@ -206,5 +208,27 @@
     "diagnosisHash": "77400dc9a61eab4e48f6d5a833f1897ad20e07d8e84448f91b791944b03bf7fd",
     "structuralError": "Invalid section: nextStep",
     "generatedSemanticReviewPending": true
+  },
+  "historicalVerification": {
+    "baseSha": "ca207ff50b21c742b279bbe5c2b2ed7587aeaca1",
+    "mainSha": "dbc071e32fc3fbec0820ed6c4dbf3c5af5d47638",
+    "build": "passed",
+    "totalTests": 313,
+    "passed": 303,
+    "skipped": 10,
+    "failed": 0,
+    "skippedReason": "PostgreSQL aislado no iniciado",
+    "githubWorkflowRun": 5,
+    "githubStatus": "CHX-012 SQLite and observability validation run 5 succeeded for main SHA abf60e6baf8831b91726b43bbee2d0604ba19d43",
+    "vercelProduction": "READY, created automatically after PR #25 merge; no manual deployment initiated by this work",
+    "vercelPreviewPR26": "READY, created automatically after PR #26 opened; no manual deployment initiated by this work"
+  },
+  "authorizations": {
+    "planCHX013": "approved-and-merged-by-human",
+    "phase1": "authorized-documentation-only",
+    "phases2to9": "authorized-as-independent-deliveries-under-CHX013-plan",
+    "inferenceOrPaidProviders": "requires-separate-specific-authorization",
+    "secretsKeysAndMandates": "existing-controls-remain-in-force",
+    "productionDeploymentAndPersistentServices": "not-authorized-by-this-documentation-phase"
   }
 }
