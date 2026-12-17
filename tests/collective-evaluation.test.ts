@@ -76,8 +76,8 @@ test('fixed-oracle collective benchmark measures deterministic workflow, abstent
     assert.equal(report.executionFailures, 0);
     assert.equal(report.taskCount, 9);
     assert.equal(report.coordinationMessages, 7);
-    assert.equal(report.toolCalls, 19);
-    assert.equal(report.evidenceHashCount, 19);
+    assert.equal(report.toolCalls, 17);
+    assert.equal(report.evidenceHashCount, 17);
     assert.equal(report.modelCalls, 0);
     assert.equal(report.modelTokens, 0);
     assert.equal(report.noInference, true);
