@@ -13,14 +13,16 @@
     "https://github.com/FIREmica/cherubim-xii/pull/27",
     "https://github.com/FIREmica/cherubim-xii/pull/28",
     "https://github.com/FIREmica/cherubim-xii/pull/29",
-    "https://github.com/FIREmica/cherubim-xii/pull/30"
+    "https://github.com/FIREmica/cherubim-xii/pull/30",
+    "https://github.com/FIREmica/cherubim-xii/pull/32"
   ],
   "draft": true,
   "main": "085df3bd9139876edfe69f5a175dedecf685128f",
   "currentChange": {
     "base": "085df3bd9139876edfe69f5a175dedecf685128f",
     "implementationCommit": "f5f047ba9b7b0b61a8a75a249cb9f712ad89a044",
-    "pullRequest": null,
+    "pullRequest": "https://github.com/FIREmica/cherubim-xii/pull/32",
+    "reviewStatus": "draft",
     "report": "docs/CHX012_PHASE2I_CONSOLE_RESOURCE_REPORT.md",
     "npmVerify": {
       "total": 319,
@@ -30,7 +32,7 @@
       "skippedReason": "PostgreSQL aislado no iniciado"
     },
     "focusedPlaywright": { "total": 1, "passed": 1, "failed": 0, "spec": "tests/ui/observability.spec.mjs" },
-    "latestRemoteCi": "pending PR"
+    "latestRemoteCi": "pending after console paths were added to the workflow filter"
   },
   "phase2H": {
     "pullRequest": "https://github.com/FIREmica/cherubim-xii/pull/30",

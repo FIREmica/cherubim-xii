@@ -1,6 +1,6 @@
 # CHX-012 Fase 2I — vista independiente de recursos locales
 
-**Estado:** implementación aislada; revisión remota pendiente.
+**Estado:** PR #32 en borrador; CI remota en curso.
 **Base:** `main` en `085df3bd9139876edfe69f5a175dedecf685128f` (merge de PR #30).
 **Rama:** `feat/chx-012-phase2i-process-resource-view`.
 
