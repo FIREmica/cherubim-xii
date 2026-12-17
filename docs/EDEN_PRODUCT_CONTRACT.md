@@ -18,7 +18,7 @@ Esta fase no introduce otra organización, departamento, misión, mandato ni ide
 - **Organization profile:** proyección de solo lectura para presentación del perfil organizacional. No representa una cuenta, usuario, sesión o nueva identidad.
 - **Department profile:** conserva el ID, nombre y propósito del departamento y proyecta los guardianes asignados.
 - **Organizational role profile:** se deriva de un mandato existente y queda ligado a un departamento y al hash del contrato. La autoridad es siempre `inherited-only`; `executionAuthority` siempre es `false`. No añade herramientas ni permisos.
-- **Mission contract:** conserva el ciclo de vida de la misión. El contrato exige ejecución manual, grant `not-issued`, ID nulo y reserva cero; aprobación para revisión del motor no equivale a autorización técnica.
+- **Mission contract:** conserva el ciclo de vida y el techo declarado de tokens como metadato, separado de la reserva real. Exige ejecución manual, grant `not-issued`, ID nulo y reserva cero; aprobación para revisión del motor no equivale a autorización técnica.
 - **Deliverable contract:** contiene solo metadatos acotados, hash, tipo MIME, tamaño, organización, misión y guardián responsable. No contiene bytes, rutas locales, URLs ni acceso a almacenamiento.
 - **Acceptance record:** vincula una decisión del supervisor humano con el entregable y criterios. `signatureStatus: not-represented` deja claro que el contrato no es una firma ni prueba criptográfica de aceptación.
 - **Lifecycle policy:** define transiciones deterministas de entregables; no persiste eventos ni cambia estados por sí sola.
