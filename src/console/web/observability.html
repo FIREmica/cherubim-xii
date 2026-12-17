@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>CHERUBIM XII · Recursos locales</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/observability-client.js"></script>
+</head>
+<body>
+  <main class="login-form">
+    <section class="login-card" aria-labelledby="title">
+      <div class="overline">CHERUBIM XII · OBSERVABILIDAD</div>
+      <h1 id="title">Recursos del proceso local</h1>
+      <p>Vista puntual de CPU acumulada y memoria RSS. Requiere una sesión de solo lectura. No muestra cola, tareas, trabajadores ni datos de misiones.</p>
+      <form id="login-form">
+        <label for="passphrase">Frase de acceso</label>
+        <input id="passphrase" name="passphrase" type="password" minlength="24" maxlength="128" autocomplete="current-password" required>
+        <button class="primary" type="submit">Entrar como observador</button>
+      </form>
+      <div class="actions">
+        <button id="sample" type="button" disabled>Tomar una muestra</button>
+        <button id="logout" type="button" hidden>Cerrar sesión</button>
+      </div>
+      <p id="message" role="status" aria-live="polite">No hay una muestra activa.</p>
+      <dl id="metrics" hidden>
+        <dt>CPU usuario acumulada</dt><dd id="cpu-user"></dd>
+        <dt>CPU sistema acumulada</dt><dd id="cpu-system"></dd>
+        <dt>Memoria residente (RSS)</dt><dd id="rss"></dd>
+        <dt>Hora de captura</dt><dd id="observed-at"></dd>
+        <dt>Integridad de origen</dt><dd id="integrity"></dd>
+      </dl>
+      <p class="hint">Los contadores CPU se acumulan desde el inicio del proceso; no son un porcentaje. La muestra no se firma ni se conecta a una misión.</p>
+      <a href="/">Volver a la consola</a>
+    </section>
+  </main>
+</body>
+</html>
