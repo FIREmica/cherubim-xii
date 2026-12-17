@@ -15,12 +15,13 @@
     "https://github.com/FIREmica/cherubim-xii/pull/29",
     "https://github.com/FIREmica/cherubim-xii/pull/30"
   ],
-  "draft": true,
+  "draft": false,
   "main": "3a88d4f9ca3b33bd82e87628540a8677de03d07b",
   "currentChange": {
     "base": "3a88d4f9ca3b33bd82e87628540a8677de03d07b",
     "implementationCommit": "d56f9a48ca10308f26b482dae2a42257cd2a99c1",
     "pullRequest": "https://github.com/FIREmica/cherubim-xii/pull/30",
+    "reviewStatus": "ready-for-review",
     "report": "docs/CHX012_PHASE2H_RESOURCE_REPORT.md",
     "npmVerify": {
       "total": 318,
