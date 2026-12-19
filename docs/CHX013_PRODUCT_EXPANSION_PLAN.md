@@ -14,7 +14,7 @@
 - PR #41: continuidad documental fusionada en `ecadc9534be137f92d8cc7d6bbe036c85b1ff20c`.
 - PR #42: protección IPv4 loopback integrada en `158e9f6b689e7d34d8dd22e49a51bf818cf7d4e8`.
 - PR #43: actualización normativa y de autoridad integrada en `09054e25125b93f7ab96c2494403cfedf4051b9f`.
-- PR #44: normalización de hostname localhost absoluto integrada en `08ee42079bb543a339138be05994c4a09a91921d`.
+- PR #44: normalización de hostname localhost absoluto integrada en `63ff1440a2ab90520891b188125534c1c65d5eef`.
 - PR #45: reconciliación de `ROADMAP.md` y `docs/CONTINUITY_CURRENT.json` integrada en `08ee42079bb543a339138be05994c4a09a91921d`.
 - CHX-016: siguiente fase; no reutilizar ramas anteriores. Crear rama propia desde el `main` exacto tras fusionar esta reconciliación del snapshot posterior a #45.
 
