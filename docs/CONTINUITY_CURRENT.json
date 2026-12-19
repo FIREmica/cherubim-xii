@@ -1,9 +1,9 @@
 {
   "schema": "CHERUBIM-CURRENT-CONTINUITY-1",
-  "date": "2026-12-17",
-  "phase": "CHX-012 Fase 2I: vista independiente de recursos locales, en rama de revisión",
+  "date": "2026-12-19",
+  "phase": "CHX-013 / EDEN: fases 2–5 integradas; CHX-015 en corrección; CHX-016 pendiente",
   "repository": "FIREmica/cherubim-xii",
-  "branch": "feat/chx-012-phase2i-process-resource-view",
+  "branch": "main",
   "pullRequests": [
     "https://github.com/FIREmica/cherubim-xii/pull/21",
     "https://github.com/FIREmica/cherubim-xii/pull/23",
@@ -17,7 +17,7 @@
     "https://github.com/FIREmica/cherubim-xii/pull/32"
   ],
   "draft": true,
-  "main": "085df3bd9139876edfe69f5a175dedecf685128f",
+  "main": "736d7008467ce090105bbb0cf99f157efd4c2ab5",
   "currentChange": {
     "base": "085df3bd9139876edfe69f5a175dedecf685128f",
     "implementationCommit": "f5f047ba9b7b0b61a8a75a249cb9f712ad89a044",
@@ -31,7 +31,12 @@
       "failed": 0,
       "skippedReason": "PostgreSQL aislado no iniciado"
     },
-    "focusedPlaywright": { "total": 1, "passed": 1, "failed": 0, "spec": "tests/ui/observability.spec.mjs" },
+    "focusedPlaywright": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "spec": "tests/ui/observability.spec.mjs"
+    },
     "latestRemoteCi": {
       "runId": 49969615600,
       "result": "success",
@@ -149,16 +154,13 @@
     "cryptographicIntegrityVerified": false,
     "multiSourceSnapshot": false,
     "operationalIntegration": false,
-    "integratedSources": ["IntegrityStore structural inspection", "Genesis audit events", "MANDATUM audit events", "explicit process CPU/RSS resource sample"],
-    "processResourceAdapter": "explicit one-shot sample; unverified; standalone authenticated page and GET API, no state endpoint, queue, worker, persistence or timer",
-    "consoleResourceView": "separate read-only page; no ConsoleOperation.view or ConsoleService.state call",
-    "excludedSources": ["OperationQueue.snapshot", "Conscience.report/evidence", "ConsoleOperation.view"],
     "integratedSources": [
       "IntegrityStore structural inspection",
       "Genesis audit events",
       "MANDATUM audit events"
     ],
     "processResourceAdapter": "explicit one-shot sample; unverified; no console, queue, worker, persistence, timer or endpoint integration",
+    "consoleResourceView": "separate read-only page; no ConsoleOperation.view or ConsoleService.state call",
     "excludedSources": [
       "OperationQueue.snapshot",
       "Conscience.report/evidence",
@@ -253,5 +255,64 @@
     "inferenceOrPaidProviders": "requires-separate-specific-authorization",
     "secretsKeysAndMandates": "existing-controls-remain-in-force",
     "productionDeploymentAndPersistentServices": "not-authorized-by-this-documentation-phase"
+  },
+  "currentProgram": {
+    "updatedAt": "2026-12-19T09:10:00Z",
+    "mainSha": "736d7008467ce090105bbb0cf99f157efd4c2ab5",
+    "mergedPullRequests": [
+      {
+        "number": 34,
+        "mergeCommit": "fdaa1b04a32abdcaef7c61411a76b7b8f1cc6589"
+      },
+      {
+        "number": 35,
+        "mergeCommit": "c1b68e5537532daf6b09cd7c99fb2895a19b2278"
+      },
+      {
+        "number": 36,
+        "mergeCommit": "5dd5dd15a9ef4ae73bdc7674ac2deb46156a5db7"
+      },
+      {
+        "number": 37,
+        "mergeCommit": "eb068eb6b8a036b107fc7ac181954ed58ef040cd"
+      },
+      {
+        "number": 38,
+        "mergeCommit": "736d7008467ce090105bbb0cf99f157efd4c2ab5"
+      }
+    ],
+    "openPullRequests": [
+      {
+        "number": 39,
+        "phase": "CHX-015 provider routing",
+        "head": "7bbcfbf2c5efac8cfa0a453184fa12167d6053c6",
+        "originalBase": "c1b68e5537532daf6b09cd7c99fb2895a19b2278",
+        "aheadBy": 4,
+        "behindBy": 25,
+        "mergeable": false,
+        "blocker": "P2: rechazar todo IPv4 127.0.0.0/8 y sincronizar con main"
+      },
+      {
+        "number": 40,
+        "phase": "Corrección documental JSDoc EDEN",
+        "head": "68a34bc4db35f66e0bf4fec0eb1258d25c7d4eec",
+        "status": "draft; CI en ejecución"
+      },
+      {
+        "number": 41,
+        "phase": "Reconciliación documental de continuidad CHX-013",
+        "status": "draft; pendiente revisión Codex y CI",
+        "branch": "docs/chx013-continuity-refresh-20261219"
+      }
+    ],
+    "nextPhase": "CHX-016 Mission Economy",
+    "nextPhaseGate": "Comenzar en rama independiente desde el SHA exacto de main después de fusionar CHX-015",
+    "restrictions": [
+      "sin inferencia ni llamadas a proveedores",
+      "sin workers ni servicios persistentes",
+      "sin grants nuevos",
+      "sin cambios de producción",
+      "DEVELOPMENT_CHECKPOINT.json congelado"
+    ]
   }
 }

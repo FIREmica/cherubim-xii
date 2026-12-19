@@ -102,15 +102,15 @@ test('mission projection preserves manual execution and never creates a technica
   assert.equal(contract.lifecycle, 'approved-for-engine-review');
   assert.equal(contract.declaredBudgetTokens, 1200);
   assert.equal(contract.executionMode, 'manual');
-  assert.deepEqual(contract.technicalGrant, { status: 'not-issued', grantId: null, reservedTokens: 0 });
+  assert.deepEqual(contract.inferenceGrant, { status: 'not-issued', grantId: null, reservedTokens: 0 });
   assert.deepEqual(contract.execution, { status: 'not-prepared', executionId: null, specificationHash: null, queueId: null });
   assert.equal(isEdenMissionContract(contract), true);
 });
 
 test('mission contract rejects grant issuance and malformed execution bindings', () => {
   const contract = toEdenMissionContract(organization(), mission());
-  const grant = structuredClone(contract) as unknown as { technicalGrant: Record<string, unknown> };
-  grant.technicalGrant.grantId = 'grant-created';
+  const grant = structuredClone(contract) as unknown as { inferenceGrant: Record<string, unknown> };
+  grant.inferenceGrant.grantId = 'grant-created';
   assert.equal(isEdenMissionContract(grant), false);
   const execution = structuredClone(contract) as unknown as { execution: Record<string, unknown> };
   execution.execution = { status: 'prepared', executionId: 'invalid', specificationHash: hash, queueId: 'invalid' };

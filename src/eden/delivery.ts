@@ -119,8 +119,8 @@ export function isEdenDeliveryReceipt(value: unknown): value is EdenDeliveryRece
 }
 
 /**
- * Creates a content-addressed delivery bundle from an already verified local result.
- * It does not execute a mission, persist an artifact, issue a grant, or sign acceptance.
+ * Crea un paquete de entrega direccionado por contenido a partir de un resultado local ya verificado.
+ * No ejecuta misiones, persiste artefactos, emite concesiones ni firma aceptaciones.
  */
 export function buildEdenDelivery(
   profile: EdenOrganizationProfile,
@@ -135,8 +135,8 @@ export function buildEdenDelivery(
   if (profile.organizationId !== mission.organizationId || mission.lifecycle !== 'approved-for-engine-review'
     || mission.objective !== plan.objective || mission.execution.status !== 'prepared'
     || mission.execution.executionId !== plan.missionId || !mission.execution.queueId
-    || mission.technicalGrant.status !== 'not-issued' || mission.technicalGrant.grantId !== null
-    || mission.technicalGrant.reservedTokens !== 0
+    || mission.inferenceGrant.status !== 'not-issued' || mission.inferenceGrant.grantId !== null
+    || mission.inferenceGrant.reservedTokens !== 0
     || result.model.status !== 'not-connected' || result.model.provider !== null || result.model.tokens !== 0) {
     throw new Error('La misión no satisface el flujo local supervisado');
   }
@@ -210,9 +210,9 @@ export function verifyEdenDeliveryReceipt(
       && mission.execution.executionId === plan.missionId
       && mission.execution.specificationHash === specificationHash
       && mission.execution.queueId !== null
-      && mission.technicalGrant.status === 'not-issued'
-      && mission.technicalGrant.grantId === null
-      && mission.technicalGrant.reservedTokens === 0
+      && mission.inferenceGrant.status === 'not-issued'
+      && mission.inferenceGrant.grantId === null
+      && mission.inferenceGrant.reservedTokens === 0
       && result.model.status === 'not-connected'
       && result.model.provider === null
       && result.model.tokens === 0

@@ -1,26 +1,26 @@
 # CHX-013 — Programa integrado CHERUBIM-XII / EDEN
 
-**Estado:** plan aprobado e integrado en PR #31; Fase 1 de continuidad documental en revisión.  
-**Main al corte:** `70948f9fc6e8cc12236cd145402e2d183d8a44a6`.  
-**Plan:** [docs/CHX013_PRODUCT_EXPANSION_PLAN.md](docs/CHX013_PRODUCT_EXPANSION_PLAN.md).  
+**Estado al 19/12/2026:** Fases de producto EDEN y evaluación CHX-014 integradas; CHX-015 en corrección y sincronización; continuidad documental en actualización.
+**Main verificada:** `736d7008467ce090105bbb0cf99f157efd4c2ab5`.
+**Plan:** [docs/CHX013_PRODUCT_EXPANSION_PLAN.md](docs/CHX013_PRODUCT_EXPANSION_PLAN.md).
 **Continuidad:** [docs/CHX013_BASELINE_CONTINUITY.md](docs/CHX013_BASELINE_CONTINUITY.md).
 
 Objetivo: EDEN como experiencia de producto sobre CHERUBIM-XII, reutilizando el core, las doce identidades y los mecanismos de autoridad existentes. Prioridad local-first, determinismo, evidencia reproducible y autonomía supervisada.
 
-## Secuencia aprobada
+## Secuencia aprobada y estado
 
 1. **Fase 0 — plan:** PR #31 fusionada.
-2. **Fase 1 — continuidad verificable:** rama `docs/chx013-baseline-continuity`; actualización documental y baseline post-PR #30.
-3. **Fase 2 — EDEN product contract:** contratos de perfiles, departamentos, roles organizacionales, misiones y entregables.
-4. **Fase 3 — mission-to-delivery:** flujo vertical local y determinista.
-5. **Fase 4 — product console:** integración del flujo en la consola existente.
-6. **Fase 5 — collective intelligence evaluation:** benchmark offline; sin inferencia real.
-7. **Fase 6 — provider routing:** abstracción con mocks; sin llamadas externas.
-8. **Fase 7 — mission economy:** recibos válidos, conciliación y coste desconocido cuando falte evidencia.
-9. **Fase 8 — supervised self-development:** candidato, diff, análisis y pruebas en aislamiento aprobado; revisión y publicación manual.
-10. **Fase 9 — hybrid readiness:** threat model, identidad, aislamiento, custodia, backup/restore y respuesta a incidentes; no habilita cloud runtime.
+2. **Fase 1 — continuidad verificable:** PR #33 fusionada como baseline del 17/12; actualización al estado del 19/12 en revisión documental independiente.
+3. **Fase 2 — EDEN product contract:** PR #34 fusionada.
+4. **Fase 3 — mission-to-delivery:** PR #35 y PR #36 fusionadas. La revisión posterior detectó un JSDoc público en inglés; su corrección documental se tramita en PR #40.
+5. **Fase 4 — product console:** PR #37 fusionada.
+6. **Fase 5 — collective intelligence evaluation:** PR #38 fusionada. Benchmark determinista/offline; no demuestra superioridad colectiva general ni autoriza inferencia.
+7. **Fase 6 — provider routing:** PR #39 abierta; requiere sincronización con el main actual y corrección del rechazo de todo `127.0.0.0/8` en endpoints remotos.
+8. **Fase 7 — mission economy:** pendiente; iniciar en rama independiente solo después de fusionar CHX-015.
+9. **Fase 8 — supervised self-development:** pendiente; sin autoaplicación, auto-merge ni ejecución de código no confiable en el host.
+10. **Fase 9 — hybrid readiness:** pendiente; diseño y pruebas de aislamiento antes de cualquier cloud runtime.
 
-El titular autorizó el desarrollo de las fases siguientes dentro de este plan. Cada fase requiere rama y PR independientes desde el último `main` aprobado, alcance limitado, criterios de salida y reporte honesto de pruebas. La autorización no elimina controles de seguridad ni concede por sí sola gasto de inferencia, acceso a secretos, proveedores reales, despliegues, cambios de claves/mandatos o activación de servicios persistentes.
+Cada entrega conserva rama y PR independientes desde el último `main` aprobado. La autorización de desarrollo no elimina los controles de seguridad ni habilita gasto de inferencia, proveedores reales, secretos, servicios persistentes o cambios de producción. No hay auto-merge ni autoaprobación por agentes.
 
 ## Baseline actual
 
