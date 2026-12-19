@@ -1,21 +1,21 @@
 # Programa técnico ejecutable — CHERUBIM-XII / EDEN
 
-**Estado al 19/12/2026:** plan aprobado; entregas EDEN de fases 2–4 y evaluación CHX-014 integradas; CHX-015 en corrección. Las fases posteriores siguen sujetas a sus criterios de salida.
-**Base auditada:** `main` en `736d7008467ce090105bbb0cf99f157efd4c2ab5` (merge PR #38).
+**Estado al 19/12/2026:** plan aprobado; fases EDEN y CHX-014 integradas; CHX-015 routing integrado con corrección de seguridad pendiente en PR #42; continuidad normativa/documental en PR #43.
+**Base auditada:** `main` en `64902ae505991a2ef7b673a91b4b5faab33b2a3f`.
 **Decisiones del titular:** objetivo integrado (producto + autodesarrollo + inteligencia colectiva + plataforma), autonomía supervisada, infraestructura híbrida, prioridad producto funcional.
-**Restricciones vigentes:** no editar ni empujar directamente a `main`; integrar únicamente mediante PR revisadas. No iniciar servicios/workers/PostgreSQL ni ejecutar inferencia o llamadas a proveedores reales; no consumir presupuesto, crear secretos, emitir grants ni tocar claves, ledgers o evidencias históricas; no crear scheduler, cola, memoria o motor paralelo. No hacer despliegues manuales: el titular sí autorizó los despliegues automáticos de Vercel que sean consecuencia de fusiones aprobadas.
+**Restricciones vigentes:** no editar ni empujar directamente a `main`; integrar únicamente mediante PR revisadas. Fusión solo tras diff completo y actualizado, CI requerido verde en el head exacto y revisiones bloqueantes resueltas. El despliegue Vercel automático consecuencia de una fusión aprobada está autorizado; no hacer despliegues manuales. No iniciar inferencia real, proveedores/adaptadores, llamadas HTTP, workers/servicios persistentes, gastos/presupuesto, grants ni manejo de secretos. No tocar `DEVELOPMENT_CHECKPOINT.json`.
 
 ## Estado de ejecución al 19 de diciembre de 2026
 
-- PR #34: EDEN product contracts, fusionada.
-- PR #35 y #36: misión a entrega verificable, fusionadas.
-- PR #37: consola supervisora, fusionada.
-- PR #38: evaluación colectiva determinista CHX-014, fusionada.
-- PR #39: CHX-015 provider routing, abierta y divergente respecto de main; requiere sincronización y corrección de loopback IPv4 completo.
-- PR #40: corrección documental del JSDoc público de entrega, abierta; pendiente CI y revisión del head exacto.
-- CHX-016 Mission Economy comenzará en una rama nueva desde el main exacto solo después de integrar #39. No se reutilizará la rama de CHX-015.
+- PR #34, #35, #36, #37 y #38: fusionadas.
+- PR #40: JSDoc público corregido y fusionada en `3c7a4cdb532c5d13e373ef4f98b153d25bf91da8`.
+- PR #41: continuidad documental fusionada en `ecadc9534be137f92d8cc7d6bbe036c85b1ff20c`; no actualizó la fuente normativa `AGENTS.md`, por lo que el ajuste se tramita en PR #43.
+- PR #39: CHX-015 provider routing fusionada en `64902ae505991a2ef7b673a91b4b5faab33b2a3f`. Auditoría posterior encontró que el rango IPv4 loopback completo no se rechaza para endpoints remotos; PR #42 contiene la corrección y debe pasar CI/revisión antes de considerar CHX-015 endurecida.
+- PR #42: corrección de loopback IPv4, pruebas de límites y documentación; abierta en borrador.
+- PR #43: actualización normativa de `AGENTS.md` y reconciliación de documentos/JSON; abierta en borrador.
+- CHX-016 Mission Economy comenzará en una rama nueva desde el main exacto solo después de integrar #42 y #43. No reutilizar ramas anteriores.
 
-La planificación original siguiente se conserva como alcance y criterios técnicos; los estados actuales se rigen por esta sección y por la continuidad vigente.
+Los estados de pruebas se vinculan al commit y workflow que los generó. No atribuir resultados de CI a commits distintos ni declarar verificación completa del main sin una corrida correspondiente.
 
 ## 1. Resultado de producto
 
