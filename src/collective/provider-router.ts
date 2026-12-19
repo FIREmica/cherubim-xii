@@ -56,10 +56,11 @@ const REMOTE_KINDS = new Set<CollectiveProviderKind>(['openai-compatible', 'anth
 const ID = /^[a-z0-9][a-z0-9-]{1,47}$/;
 
 function isLoopback(hostname: string): boolean {
-  const normalized = hostname.startsWith('[') && hostname.endsWith(']')
+  const unbracketed = hostname.startsWith('[') && hostname.endsWith(']')
     ? hostname.slice(1, -1)
     : hostname;
-  if (normalized === 'localhost' || normalized === '::1') return true;
+  const normalized = unbracketed.endsWith('.') ? unbracketed.slice(0, -1) : unbracketed;
+  if (normalized.toLowerCase() === 'localhost' || normalized === '::1') return true;
   if (isIP(normalized) !== 4) return false;
   return Number(normalized.split('.', 1)[0]) === 127;
 }
