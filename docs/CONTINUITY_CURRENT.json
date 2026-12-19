@@ -1,7 +1,7 @@
 {
   "schema": "CHERUBIM-CURRENT-CONTINUITY-1",
   "date": "2026-12-19",
-  "phase": "CHX-015 integrado con corrección de seguridad pendiente en PR #42; autoridad/continuidad en PR #43; CHX-016 bloqueada",
+  "phase": "CHX-015 corrective hardening merged in PR #44; continuity reconciliation follow-up open in PR #45; CHX-016 held until that reconciliation is merged.",
   "repository": "FIREmica/cherubim-xii",
   "branch": "main",
   "pullRequests": [
@@ -17,7 +17,7 @@
     "https://github.com/FIREmica/cherubim-xii/pull/32"
   ],
   "draft": true,
-  "main": "64902ae505991a2ef7b673a91b4b5faab33b2a3f",
+  "main": "63ff1440a2ab90520891b188125534c1c65d5eef",
   "currentChange": {
     "base": "085df3bd9139876edfe69f5a175dedecf685128f",
     "implementationCommit": "f5f047ba9b7b0b61a8a75a249cb9f712ad89a044",
@@ -319,24 +319,34 @@
   },
   "latestDeliveryStatus": {
     "checkedDate": "2026-12-19",
-    "main": "09054e25125b93f7ab96c2494403cfedf4051b9f",
+    "main": "63ff1440a2ab90520891b188125534c1c65d5eef",
     "mergedPullRequests": {
       "39": "64902ae505991a2ef7b673a91b4b5faab33b2a3f",
       "40": "3c7a4cdb532c5d13e373ef4f98b153d25bf91da8",
       "41": "ecadc9534be137f92d8cc7d6bbe036c85b1ff20c",
       "42": "158e9f6b689e7d34d8dd22e49a51bf818cf7d4e8",
-      "43": "09054e25125b93f7ab96c2494403cfedf4051b9f"
+      "43": "09054e25125b93f7ab96c2494403cfedf4051b9f",
+      "44": "63ff1440a2ab90520891b188125534c1c65d5eef"
     },
-    "openPullRequests": [],
+    "openPullRequests": [
+      {
+        "number": 45,
+        "phase": "Post-PR #44 continuity reconciliation",
+        "branch": "fix/continuity-post-pr44-reconciliation",
+        "status": "draft; CI and Codex review required"
+      }
+    ],
     "findings": {
-      "chx015": "PR #42 merged; follow-up review found absolute localhost hostname https://localhost. was not normalized. Corrective PR pending.",
-      "governance": "PR #43 merged; its code review found the older currentProgram snapshot still conflicting. This is now explicitly labeled historical in the follow-up."
+      "chx015": "Resolved by PR #44: normalize absolute localhost hostnames and add remote rejection/local allowance regressions.",
+      "governance": "PR #43 continuity conflict corrected by marking currentProgram historical; root snapshot separately marked historical in PR #45."
     },
-    "nextPhase": "CHX-016 blocked pending the localhost root-dot hardening and continuity JSON reconciliation.",
+    "nextPhase": "CHX-016 Mission Economy remains gated until PR #45 reconciles continuity and passes exact-head review.",
     "frozenCheckpoint": "DEVELOPMENT_CHECKPOINT.json unchanged",
     "reviewedPullRequestHeads": {
-      "42": "550c812d3686a080bd7c6cb67c40b34e829c3bdf9",
+      "42": "550c812d3686a080bdc7cb67c40b34e829c3bdf9",
       "43": "1b25122515157077f43faf09dbdf1b0d721a632a"
     }
-  }
+  },
+  "status": "HISTORICAL — superseded by latestDeliveryStatus; this root snapshot is not authoritative.",
+  "supersededBy": "latestDeliveryStatus"
 }
