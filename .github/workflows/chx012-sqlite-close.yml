@@ -26,6 +26,8 @@ on:
       - 'tests/eden-product-contract.test.ts'
       - 'src/eden/delivery.ts'
       - 'tests/eden-delivery.test.ts'
+      - 'src/collective/evaluation.ts'
+      - 'tests/collective-evaluation.test.ts'
       - 'src/console/service.ts'
       - 'src/console/client.ts'
       - 'tests/eden-delivery-console.test.ts'
@@ -63,7 +65,7 @@ jobs:
         run: node --test dist/tests/eden-product-contract.test.js
       - name: EDEN mission delivery tests
         run: node --test dist/tests/eden-delivery.test.js
-      - name: EDEN supervisor console tests
-        run: node --test dist/tests/eden-delivery-console.test.js
+      - name: CHX-014 collective evaluation tests
+        run: node --test dist/tests/collective-evaluation.test.js
       - name: Full verification suite
         run: npm run verify
