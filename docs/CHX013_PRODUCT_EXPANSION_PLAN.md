@@ -115,7 +115,7 @@ La orden humana posterior al plan autorizó continuar el desarrollo de las fases
 
 La orden humana también permite los despliegues automáticos de Vercel que se produzcan como consecuencia de una fusión aprobada. No autoriza despliegues manuales adicionales. Siguen requiriendo autorización específica o permanecen bloqueados: inferencia real, proveedores reales, gasto, credenciales/secretos, workers o servicios persistentes, emisión de grants nuevos, cambios de Constitución/mandatos, operaciones de producción y ejecución de código no confiable fuera de aislamiento OS demostrado.
 
-Estado al corte de esta actualización: PR #34–#38 integradas; CHX-015 continúa en PR #39; corrección de JSDoc en PR #40; reconciliación documental en PR #41. CHX-016 Mission Economy debe comenzar en rama nueva desde el SHA exacto de `main` solo después de integrar CHX-015. Cada fase mantiene rama, PR, criterios de salida y evidencia propios.
+**Nota histórica — supersedida por el corte del 19/12/2026:** En aquel momento PR #34–#38 estaban integradas; CHX-015 continuaba en PR #39; JSDoc estaba en PR #40 y la continuidad en PR #41. La antigua condición de inicio de CHX-016 (integrar CHX-015) ya no es vigente. **Gate vigente:** CHX-016 solo puede comenzar desde el SHA exacto de `main` después de integrar PR #46, validar la continuidad posterior a #45 y comprobar de nuevo que no haya PR bloqueantes. Cada fase mantiene rama, PR, criterios de salida y evidencia propios.
 
 ## 10. Referencias de baseline
 
