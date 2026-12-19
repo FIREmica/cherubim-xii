@@ -1,37 +1,41 @@
 # CHX-013 — Programa integrado CHERUBIM-XII / EDEN
 
-**Estado al 19/12/2026:** fases EDEN y CHX-014 integradas; CHX-015 y su endurecimiento de loopback integrados mediante PR #39, #42 y #44. La reconciliación documental posterior a #44 está en PR #45.
-**Main verificada:** `63ff1440a2ab90520891b188125534c1c65d5eef` (baseline de esta actualización; confirmar nuevamente antes de integrar PR #45).
-**Plan:** [docs/CHX013_PRODUCT_EXPANSION_PLAN.md](docs/CHX013_PRODUCT_EXPANSION_PLAN.md).
-**Continuidad:** [docs/CHX013_BASELINE_CONTINUITY.md](docs/CHX013_BASELINE_CONTINUITY.md).
+**Corte de auditoría:** 19/12/2026 sobre `main` `08ee42079bb543a339138be05994c4a09a91921d`.
+**Estado:** PR #42, #43, #44 y #45 integradas; CHX-015 está endurecida. CHX-016 Mission Economy es la siguiente fase aprobada.
+**Continuidad:** [docs/CHX013_BASELINE_CONTINUITY.md](docs/CHX013_BASELINE_CONTINUITY.md) y [docs/CONTINUITY_CURRENT.json](docs/CONTINUITY_CURRENT.json).
+**Naturaleza del registro:** snapshot fechado; GitHub `main` y la colección de PR abiertas son la autoridad para el estado vivo. Revalidar SHA antes de cada integración.
 
 ## Secuencia aprobada y estado
 
 1. **Fase 0 — plan:** PR #31 fusionada.
-2. **Fase 1 — continuidad verificable:** PR #33 fusionada; reconciliación posterior en PR #41 fusionada, con corrección de autoridad y estado actual en PR #43.
+2. **Fase 1 — continuidad verificable:** PR #33, #41, #43 y #45 integradas; esta actualización cierra la reconciliación posterior a #45.
 3. **Fase 2 — EDEN product contract:** PR #34 fusionada.
 4. **Fase 3 — mission-to-delivery:** PR #35 y #36 fusionadas; PR #40 corrigió el JSDoc público.
 5. **Fase 4 — product console:** PR #37 fusionada.
 6. **Fase 5 — collective intelligence evaluation:** PR #38 fusionada. Benchmark determinista/offline; no demuestra superioridad colectiva general ni autoriza inferencia.
-7. **Fase 6 — provider routing:** PR #39 integró el router; PR #42 añadió la protección IPv4 loopback y PR #44 normalizó hostnames absolutos `localhost` (incluido punto DNS final), con pruebas de rechazo remoto y permiso local. La corrección de código está integrada; la revisión documental posterior se sigue en PR #45.
-8. **Fase 7 — mission economy:** pendiente; iniciar en rama independiente desde el `main` exacto después de fusionar una PR #45 completa y coherente.
+7. **Fase 6 — provider routing:** PR #39 integró el router; #42 cubrió IPv4 loopback y #44 normalizó hostnames absolutos `localhost` (incluido punto DNS final), con rechazo remoto y permiso local probado. Integrada.
+8. **Fase 7 — mission economy:** siguiente. Iniciar en rama independiente desde el SHA exacto de `main` después de integrar esta reconciliación posterior a #45. Reutilizar ledger y recibos existentes; distinguir estimación, reserva, consumo medido y desconocido; no crear presupuesto operativo.
 9. **Fase 8 — supervised self-development:** pendiente; sin autoaplicación, auto-merge ni ejecución de código no confiable en el host.
 10. **Fase 9 — hybrid readiness:** pendiente; diseño y pruebas de aislamiento antes de cualquier cloud runtime.
 
-## PRs abiertas y control de integración
+## Entregas integradas al corte
 
-- **#42:** integrada; corrección IPv4 loopback y pruebas deterministas.
-- **#43:** integrada; actualización de gobernanza y continuidad.
-- **#44:** integrada; normalización de `localhost` absoluto y regresiones de seguridad.
-- **#45:** única PR abierta en esta revisión; reconciliación de `docs/CONTINUITY_CURRENT.json` y de este roadmap. No fusionar hasta que CI y revisión correspondan al head exacto y los datos coincidan con GitHub.
+- **#42:** integrada; protección IPv4 loopback.
+- **#43:** integrada; autoridad normativa y continuidad.
+- **#44:** integrada; normalización de `localhost` absoluto y regresiones.
+- **#45:** integrada; reconciliación de continuidad y roadmap posterior a #44.
 
-Cada entrega conserva rama y PR independientes desde el último main aprobado. No escribir directamente en main. La fusión requiere diff completo actualizado, CI requerido verde sobre el head exacto y revisiones bloqueantes resueltas. El despliegue Vercel automático derivado de un merge aprobado está permitido; no hay despliegues manuales. No activar inferencia/proveedores, workers o servicios persistentes, presupuesto/gastos, grants ni secretos. `DEVELOPMENT_CHECKPOINT.json` permanece congelado.
+La lista anterior es histórica al corte de este documento; consultar GitHub para PR abiertas actuales.
 
-## Baseline actual
+Cada entrega conserva rama y PR independientes desde el último main aprobado. No escribir directamente en main. La fusión requiere diff completo actualizado, CI requerido verde sobre el head exacto y revisiones bloqueantes resueltas. Los despliegues automáticos autorizados derivados de fusiones aprobadas pueden ocurrir; no realizar despliegues manuales. No activar inferencia/proveedores, workers o servicios persistentes, presupuesto/gastos, grants ni secretos. `DEVELOPMENT_CHECKPOINT.json` permanece congelado.
+
+## Baseline y garantías
 
 CHX-012 permanece en observabilidad parcial y `structural-only`; la muestra de recursos es puntual, de proceso e `unverified`. Cola, contabilidad Conscience y vista de consola continúan excluidas. CHX-011 no proporciona sandbox de sistema operativo. EDEN es single-supervisor local y no tiene tenant isolation ni billing.
 
 Los resultados históricos de pruebas se atribuyen exclusivamente a sus commits y workflows de origen. No inferir que se ejecutaron sobre cada commit documental posterior.
+
+---
 
 ---
 
