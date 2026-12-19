@@ -26,11 +26,8 @@ on:
       - 'tests/eden-product-contract.test.ts'
       - 'src/eden/delivery.ts'
       - 'tests/eden-delivery.test.ts'
-      - 'src/collective/evaluation.ts'
-      - 'tests/collective-evaluation.test.ts'
-      - 'src/console/service.ts'
-      - 'src/console/client.ts'
-      - 'tests/eden-delivery-console.test.ts'
+      - 'src/collective/provider-router.ts'
+      - 'tests/collective-provider-router.test.ts'
       - 'package.json'
       - 'package-lock.json'
       - '.github/workflows/chx012-sqlite-close.yml'
@@ -65,7 +62,7 @@ jobs:
         run: node --test dist/tests/eden-product-contract.test.js
       - name: EDEN mission delivery tests
         run: node --test dist/tests/eden-delivery.test.js
-      - name: CHX-014 collective evaluation tests
-        run: node --test dist/tests/collective-evaluation.test.js
+      - name: CHX-015 provider routing tests
+        run: node --test dist/tests/collective-provider-router.test.js
       - name: Full verification suite
         run: npm run verify
