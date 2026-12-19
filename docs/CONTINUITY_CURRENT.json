@@ -343,7 +343,7 @@
     "nextPhase": "CHX-016 Mission Economy remains gated until PR #45 reconciles continuity and passes exact-head review.",
     "frozenCheckpoint": "DEVELOPMENT_CHECKPOINT.json unchanged",
     "reviewedPullRequestHeads": {
-      "42": "550c812d3686a080bdc7cb67c40b34e829c3bdf9",
+      "42": "550c812d3686a080bdc4cb67c40b34e829c3bdf9",
       "43": "1b25122515157077f43faf09dbdf1b0d721a632a"
     }
   },
