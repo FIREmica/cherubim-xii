@@ -313,38 +313,30 @@
       "sin grants nuevos",
       "sin cambios de producción",
       "DEVELOPMENT_CHECKPOINT.json congelado"
-    ]
+    ],
+    "status": "HISTORICAL — superseded by latestDeliveryStatus; retained only as the original 2026-12-19 09:10 UTC snapshot.",
+    "supersededBy": "latestDeliveryStatus"
   },
   "latestDeliveryStatus": {
     "checkedDate": "2026-12-19",
-    "main": "64902ae505991a2ef7b673a91b4b5faab33b2a3f",
+    "main": "09054e25125b93f7ab96c2494403cfedf4051b9f",
     "mergedPullRequests": {
       "39": "64902ae505991a2ef7b673a91b4b5faab33b2a3f",
       "40": "3c7a4cdb532c5d13e373ef4f98b153d25bf91da8",
-      "41": "ecadc9534be137f92d8cc7d6bbe036c85b1ff20c"
+      "41": "ecadc9534be137f92d8cc7d6bbe036c85b1ff20c",
+      "42": "158e9f6b689e7d34d8dd22e49a51bf818cf7d4e8",
+      "43": "09054e25125b93f7ab96c2494403cfedf4051b9f"
     },
-    "openPullRequests": [
-      {
-        "number": 42,
-        "title": "fix(chx015): reject full IPv4 loopback range",
-        "branch": "fix/chx015-ipv4-loopback-guard",
-        "head": "550c812d3686a080bdc4cb67c40b34e829c3bdf9",
-        "status": "draft",
-        "gate": "CI and fresh Codex review required"
-      },
-      {
-        "number": 43,
-        "title": "docs(governance): record scoped human delivery authority",
-        "branch": "docs/governance-authority-continuity-20261219",
-        "status": "draft",
-        "gate": "authority/continuity review required"
-      }
-    ],
+    "openPullRequests": [],
     "findings": {
-      "chx015": "PR #39 merged, but remote endpoint validation did not reject all IPv4 127.0.0.0/8; PR #42 is the corrective follow-up.",
-      "governance": "PR #41 merged without updating AGENTS.md; PR #43 records the scoped later human authorization and reconciles current status."
+      "chx015": "PR #42 merged; follow-up review found absolute localhost hostname https://localhost. was not normalized. Corrective PR pending.",
+      "governance": "PR #43 merged; its code review found the older currentProgram snapshot still conflicting. This is now explicitly labeled historical in the follow-up."
     },
-    "nextPhase": "CHX-016 blocked until PR #42 and PR #43 are reviewed and merged through their exact verified heads.",
-    "frozenCheckpoint": "DEVELOPMENT_CHECKPOINT.json unchanged"
+    "nextPhase": "CHX-016 blocked pending the localhost root-dot hardening and continuity JSON reconciliation.",
+    "frozenCheckpoint": "DEVELOPMENT_CHECKPOINT.json unchanged",
+    "reviewedPullRequestHeads": {
+      "42": "550c812d3686a080bd7c6cb67c40b34e829c3bdf9",
+      "43": "1b25122515157077f43faf09dbdf1b0d721a632a"
+    }
   }
 }
