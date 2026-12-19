@@ -1,3 +1,4 @@
+import { isIP } from 'node:net';
 import { collectiveProviderCandidates } from './provider.js';
 
 export type CollectiveProviderKind = 'llama-cpp' | 'ollama' | 'openai-compatible' | 'anthropic';
@@ -55,7 +56,12 @@ const REMOTE_KINDS = new Set<CollectiveProviderKind>(['openai-compatible', 'anth
 const ID = /^[a-z0-9][a-z0-9-]{1,47}$/;
 
 function isLoopback(hostname: string): boolean {
-  return hostname === '127.0.0.1' || hostname === 'localhost' || hostname === '[::1]';
+  const normalized = hostname.startsWith('[') && hostname.endsWith(']')
+    ? hostname.slice(1, -1)
+    : hostname;
+  if (normalized === 'localhost' || normalized === '::1') return true;
+  if (isIP(normalized) !== 4) return false;
+  return Number(normalized.split('.', 1)[0]) === 127;
 }
 
 function validCandidate(candidate: CollectiveProviderCandidate): boolean {
