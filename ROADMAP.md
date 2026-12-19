@@ -1,7 +1,7 @@
 # CHX-013 — Programa integrado CHERUBIM-XII / EDEN
 
-**Estado al 19/12/2026:** fases EDEN y CHX-014 integradas; CHX-015 integrado con una corrección de seguridad pendiente; continuidad normativa/documental en PR #43.
-**Main verificada:** `64902ae505991a2ef7b673a91b4b5faab33b2a3f`.
+**Estado al 19/12/2026:** fases EDEN y CHX-014 integradas; CHX-015 y su endurecimiento de loopback integrados mediante PR #39, #42 y #44. La reconciliación documental posterior a #44 está en PR #45.
+**Main verificada:** `63ff1440a2ab90520891b188125534c1c65d5eef` (baseline de esta actualización; confirmar nuevamente antes de integrar PR #45).
 **Plan:** [docs/CHX013_PRODUCT_EXPANSION_PLAN.md](docs/CHX013_PRODUCT_EXPANSION_PLAN.md).
 **Continuidad:** [docs/CHX013_BASELINE_CONTINUITY.md](docs/CHX013_BASELINE_CONTINUITY.md).
 
@@ -13,15 +13,17 @@
 4. **Fase 3 — mission-to-delivery:** PR #35 y #36 fusionadas; PR #40 corrigió el JSDoc público.
 5. **Fase 4 — product console:** PR #37 fusionada.
 6. **Fase 5 — collective intelligence evaluation:** PR #38 fusionada. Benchmark determinista/offline; no demuestra superioridad colectiva general ni autoriza inferencia.
-7. **Fase 6 — provider routing:** PR #39 fusionada. La revisión posterior detectó que el router no rechaza todo IPv4 `127.0.0.0/8` como loopback remoto; PR #42 contiene la corrección y pruebas de límites. La fase no se considera endurecida hasta que #42 pase CI y revisión.
-8. **Fase 7 — mission economy:** pendiente; iniciar en rama independiente solo después de integrar #42 y reconciliar continuidad.
+7. **Fase 6 — provider routing:** PR #39 integró el router; PR #42 añadió la protección IPv4 loopback y PR #44 normalizó hostnames absolutos `localhost` (incluido punto DNS final), con pruebas de rechazo remoto y permiso local. La corrección de código está integrada; la revisión documental posterior se sigue en PR #45.
+8. **Fase 7 — mission economy:** pendiente; iniciar en rama independiente desde el `main` exacto después de fusionar una PR #45 completa y coherente.
 9. **Fase 8 — supervised self-development:** pendiente; sin autoaplicación, auto-merge ni ejecución de código no confiable en el host.
 10. **Fase 9 — hybrid readiness:** pendiente; diseño y pruebas de aislamiento antes de cualquier cloud runtime.
 
 ## PRs abiertas y control de integración
 
-- **#42:** corrección de loopback IPv4 completa, pruebas deterministas de límites, preservación de selección-only e inferencia bloqueada.
-- **#43:** actualización de `AGENTS.md`, README, roadmap, continuidad base, plan de producto y JSON operativo para reflejar la autoridad acotada y los merges #39–#41.
+- **#42:** integrada; corrección IPv4 loopback y pruebas deterministas.
+- **#43:** integrada; actualización de gobernanza y continuidad.
+- **#44:** integrada; normalización de `localhost` absoluto y regresiones de seguridad.
+- **#45:** única PR abierta en esta revisión; reconciliación de `docs/CONTINUITY_CURRENT.json` y de este roadmap. No fusionar hasta que CI y revisión correspondan al head exacto y los datos coincidan con GitHub.
 
 Cada entrega conserva rama y PR independientes desde el último main aprobado. No escribir directamente en main. La fusión requiere diff completo actualizado, CI requerido verde sobre el head exacto y revisiones bloqueantes resueltas. El despliegue Vercel automático derivado de un merge aprobado está permitido; no hay despliegues manuales. No activar inferencia/proveedores, workers o servicios persistentes, presupuesto/gastos, grants ni secretos. `DEVELOPMENT_CHECKPOINT.json` permanece congelado.
 
