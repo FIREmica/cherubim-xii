@@ -17,7 +17,7 @@
 ## Garantías
 
 - La misión debe estar aprobada para revisión técnica y tener un vínculo de ejecución preparado que coincida con el plan y el hash de especificación.
-- El grant técnico permanece `not-issued`, ID nulo y reserva cero.
+- El grant de inferencia permanece `not-issued`, ID nulo y reserva cero. El grant firmado de la cola CHERUBIM es distinto y autoriza únicamente la ejecución determinista acotada.
 - Solo se aceptan resultados `not-connected` con cero tokens. No hay inferencia ni proveedor.
 - El entregable contiene metadatos y hash del informe; este módulo no guarda bytes ni rutas locales.
 - El recibo es content-addressed y verificable recalculando SHA-256. No es una firma humana, ancla externa ni certificación independiente.
@@ -25,4 +25,4 @@
 
 ## Fuera de alcance
 
-No se modifica el servicio HTTP ni la consola, no se arranca `ConsoleOperation.startJob`, no se inicia worker, PostgreSQL, scheduler o servicio persistente. Tampoco se emite grant, se publica el artefacto, se escribe memoria organizacional o se alteran mandatos. La integración UI y persistencia del entregable queda para una fase posterior.
+No se modifica el servicio HTTP ni la consola, no se arranca `ConsoleOperation.startJob`, no se inicia worker, PostgreSQL, scheduler o servicio persistente. Tampoco se emite grant de inferencia; la autorización firmada de la cola es independiente. No se publica el artefacto, se escribe memoria organizacional o se alteran mandatos. La integración UI y persistencia del entregable queda para una fase posterior.
