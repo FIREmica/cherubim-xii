@@ -107,3 +107,38 @@ test('local runtime discovery only checks the existing binary path and does not 
     rmSync(directory, { recursive: true, force: true });
   }
 });
+
+test('remote endpoints reject the complete IPv4 127.0.0.0/8 loopback range', () => {
+  const remotePolicy = { ...enabled, allowRemote: true, preferredProviderIds: ['remote-openai'] };
+  for (const host of ['127.0.0.0', '127.0.0.1', '127.0.0.2', '127.255.255.255']) {
+    assert.throws(() => resolveCollectiveProviderRoute(remotePolicy, [
+      { ...remote, endpoint: `https://${host}` },
+    ]), host);
+  }
+});
+
+test('remote endpoint loopback boundaries preserve adjacent non-loopback IPv4 addresses', () => {
+  const remotePolicy = { ...enabled, allowRemote: true, preferredProviderIds: ['remote-openai'] };
+  for (const host of ['126.255.255.255', '128.0.0.0']) {
+    const decision = resolveCollectiveProviderRoute(remotePolicy, [
+      { ...remote, endpoint: `https://${host}` },
+    ]);
+    assert.equal(decision.status, 'selected', host);
+  }
+});
+
+test('remote endpoints also reject localhost and IPv6 loopback', () => {
+  const remotePolicy = { ...enabled, allowRemote: true, preferredProviderIds: ['remote-openai'] };
+  for (const endpoint of ['https://localhost', 'https://[::1]']) {
+    assert.throws(() => resolveCollectiveProviderRoute(remotePolicy, [
+      { ...remote, endpoint },
+    ]), endpoint);
+  }
+});
+
+test('local provider endpoints continue to allow IPv4 loopback addresses across 127/8', () => {
+  for (const endpoint of ['http://127.0.0.1:11435', 'http://127.0.0.2:11435', 'http://127.255.255.255:11435', 'http://localhost:11435', 'http://[::1]:11435']) {
+    const decision = resolveCollectiveProviderRoute(enabled, [{ ...local, endpoint }]);
+    assert.equal(decision.status, 'selected', endpoint);
+  }
+});
