@@ -257,7 +257,7 @@
     "productionDeploymentAndPersistentServices": "not-authorized-by-this-documentation-phase"
   },
   "currentProgram": {
-    "updatedAt": "2026-12-19T09:07:20Z",
+    "updatedAt": "2026-12-19T09:10:00Z",
     "mainSha": "736d7008467ce090105bbb0cf99f157efd4c2ab5",
     "mergedPullRequests": [
       {
@@ -301,8 +301,8 @@
       {
         "number": 41,
         "phase": "Reconciliación documental de continuidad CHX-013",
-        "head": "7a8c82644c766b155723b19db7d8a2a3af151dc1",
-        "status": "draft; pendiente revisión Codex y CI"
+        "status": "draft; pendiente revisión Codex y CI",
+        "branch": "docs/chx013-continuity-refresh-20261219"
       }
     ],
     "nextPhase": "CHX-016 Mission Economy",
