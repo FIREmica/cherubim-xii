@@ -1,22 +1,23 @@
-# Estado actual verificado — CHX-013 / CHERUBIM-XII, 19 de diciembre de 2026
+# Estado de continuidad — CHX-013 / CHERUBIM-XII
 
-`main` está en `64902ae505991a2ef7b673a91b4b5faab33b2a3f`, commit firmado y verificado por GitHub. Estado de entregas:
-- PR #34 — contratos supervisados EDEN (merge `fdaa1b04a32abdcaef7c61411a76b7b8f1cc6589`).
-- PR #35 — conexión de misiones con entregas verificables (merge `c1b68e5537532daf6b09cd7c99fb2895a19b2278`).
-- PR #36 — entrega EDEN (merge `5dd5dd15a9ef4ae73bdc7674ac2deb46156a5db7`).
-- PR #37 — consola supervisora EDEN (merge `eb068eb6b8a036b107fc7ac181954ed58ef040cd`).
-- PR #38 — evaluación colectiva determinista CHX-014 (merge `736d7008467ce090105bbb0cf99f157efd4c2ab5`).
-- PR #40 — corrección JSDoc de entrega (merge `3c7a4cdb532c5d13e373ef4f98b153d25bf91da8`).
-- PR #41 — actualización documental de continuidad (merge `ecadc9534be137f92d8cc7d6bbe036c85b1ff20c`).
-- PR #39 — CHX-015 provider routing (merge `64902ae505991a2ef7b673a91b4b5faab33b2a3f`); la auditoría posterior detectó que la validación remota todavía acepta direcciones dentro de `127.0.0.0/8`. La corrección está aislada en PR #42 y no debe considerarse integrada.
+**Corte de auditoría:** 19/12/2026, sobre `main` `08ee42079bb543a339138be05994c4a09a91921d`.
+**PR #42, #43, #44 y #45:** integradas. PR #45 se fusionó en `08ee42079bb543a339138be05994c4a09a91921d`; CHX-015 (provider routing y endurecimiento loopback/localhost) está integrada.
+**Siguiente fase aprobada:** CHX-016 Mission Economy, en una rama independiente desde el `main` vigente, después de integrar esta reconciliación del snapshot posterior a #45.
+**Estado GitHub:** este bloque es una instantánea de auditoría, no un estado vivo. Antes de decidir, consultar la referencia `main` y la colección de PR abiertas directamente en GitHub.
+**Restricciones:** no inferencia ni proveedores reales; no workers ni servicios persistentes; no grants nuevos; no secretos ni cambios de producción; no despliegues manuales. `DEVELOPMENT_CHECKPOINT.json` permanece congelado.
 
-**PRs abiertas:** #42 (corrección de loopback IPv4) y #43 (autoridad normativa y continuidad actualizada). PR #41 quedó fusionada sin actualizar `AGENTS.md`; PR #43 corrige la fuente normativa y reconcilia los documentos de estado. No hay otras PR abiertas al momento de esta actualización.
+Entregas integradas relevantes:
+- PR #39 — CHX-015 provider routing: `64902ae505991a2ef7b673a91b4b5faab33b2a3f`.
+- PR #40 — JSDoc público: `3c7a4cdb532c5d13e373ef4f98b153d25bf91da8`.
+- PR #41 — continuidad: `ecadc9534be137f92d8cc7d6bbe036c85b1ff20c`.
+- PR #42 — protección IPv4 loopback: merge `158e9f6b689e7d34d8dd22e49a51bf818cf7d4e8`.
+- PR #43 — gobernanza y autoridad: merge `09054e25125b93f7ab96c2494403cfedf4051b9f`.
+- PR #44 — normalización de localhost absoluto: merge `08ee42079bb543a339138be05994c4a09a91921d`.
+- PR #45 — reconciliación documental posterior a #44: merge `08ee42079bb543a339138be05994c4a09a91921d`.
 
-Los workflows históricos se deben atribuir únicamente a los heads en los que se ejecutaron. No se afirma que toda la suite se haya repetido sobre el main actual. Node requerido: `>=24.15.0 <25`.
+La ejecución CI `50514274981` verificó el head de PR #45 `9cb137002cf902613d48a54a954fe66d43b63726`: build y suite completa finalizaron correctamente. No se atribuye esa ejecución a commits posteriores. La PR #45 no modificó dependencias ni código ejecutable; no se afirma que `npm audit` se haya ejecutado.
 
-CHX-015 está integrado funcionalmente, pero su endurecimiento de seguridad sigue pendiente de PR #42. CHX-016 Mission Economy no comenzará hasta integrar la corrección de CHX-015 y la reconciliación de continuidad; usará recibos existentes válidos, separando estimación, reserva, consumo medido y desconocido, sin crear presupuesto operativo. `DEVELOPMENT_CHECKPOINT.json` permanece congelado.
-
-La continuidad histórica y las decisiones de fase se conservan en [CHX-013 baseline continuity](docs/CHX013_BASELINE_CONTINUITY.md). La autoridad aplicable a esta entrega se documenta al inicio de `AGENTS.md`.
+CHX-016 debe reutilizar recibos válidos y el ledger existente, separando estimación, reserva, consumo medido y desconocido. No crear presupuesto operativo ni emitir grants.
 
 # Antecedente histórico — COLLOQUIUM-0006
 
