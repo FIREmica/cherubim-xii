@@ -12,7 +12,7 @@ Entregas integradas relevantes:
 - PR #41 — continuidad: `ecadc9534be137f92d8cc7d6bbe036c85b1ff20c`.
 - PR #42 — protección IPv4 loopback: merge `158e9f6b689e7d34d8dd22e49a51bf818cf7d4e8`.
 - PR #43 — gobernanza y autoridad: merge `09054e25125b93f7ab96c2494403cfedf4051b9f`.
-- PR #44 — normalización de localhost absoluto: merge `08ee42079bb543a339138be05994c4a09a91921d`.
+- PR #44 — normalización de localhost absoluto: merge `63ff1440a2ab90520891b188125534c1c65d5eef`.
 - PR #45 — reconciliación documental posterior a #44: merge `08ee42079bb543a339138be05994c4a09a91921d`.
 
 La ejecución CI `50514274981` verificó el head de PR #45 `9cb137002cf902613d48a54a954fe66d43b63726`: build y suite completa finalizaron correctamente. No se atribuye esa ejecución a commits posteriores. La PR #45 no modificó dependencias ni código ejecutable; no se afirma que `npm audit` se haya ejecutado.
