@@ -1,9 +1,21 @@
 # Programa técnico ejecutable — CHERUBIM-XII / EDEN
 
-**Estado:** propuesta de planificación en revisión; no autoriza ejecución operativa.
-**Base auditada:** `main` en `085df3bd9139876edfe69f5a175dedecf685128f` (merge PR #30).
+**Estado al 19/12/2026:** plan aprobado; entregas EDEN de fases 2–4 y evaluación CHX-014 integradas; CHX-015 en corrección. Las fases posteriores siguen sujetas a sus criterios de salida.
+**Base auditada:** `main` en `736d7008467ce090105bbb0cf99f157efd4c2ab5` (merge PR #38).
 **Decisiones del titular:** objetivo integrado (producto + autodesarrollo + inteligencia colectiva + plataforma), autonomía supervisada, infraestructura híbrida, prioridad producto funcional.
 **Restricciones:** no modificar `main`; no iniciar servicios/workers/PostgreSQL; no ejecutar inferencia; no desplegar; no consumir presupuesto; no tocar claves, concesiones, ledgers ni evidencias históricas; no crear scheduler, cola, memoria o motor paralelo.
+
+## Estado de ejecución al 19 de diciembre de 2026
+
+- PR #34: EDEN product contracts, fusionada.
+- PR #35 y #36: misión a entrega verificable, fusionadas.
+- PR #37: consola supervisora, fusionada.
+- PR #38: evaluación colectiva determinista CHX-014, fusionada.
+- PR #39: CHX-015 provider routing, abierta y divergente respecto de main; requiere sincronización y corrección de loopback IPv4 completo.
+- PR #40: corrección documental del JSDoc público de entrega, abierta; pendiente CI y revisión del head exacto.
+- CHX-016 Mission Economy comenzará en una rama nueva desde el main exacto solo después de integrar #39. No se reutilizará la rama de CHX-015.
+
+La planificación original siguiente se conserva como alcance y criterios técnicos; los estados actuales se rigen por esta sección y por la continuidad vigente.
 
 ## 1. Resultado de producto
 
