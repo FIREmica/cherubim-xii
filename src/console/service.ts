@@ -27,6 +27,8 @@ import {planObjective}from'../collective/planner.js';
 import {verifyAIProof}from'../conscience/rules.js';
 import {EdenOrganizations} from '../eden/organizations.js';
 import {EdenDeveloper,type DeveloperLanguage} from '../eden/developer.js';
+import {buildEdenDelivery,type EdenDeliveryBundle} from '../eden/delivery.js';
+import {toEdenMissionContract,toEdenOrganizationProfile} from '../eden/product-contract.js';
 import {edenMemoryStoreId} from '../eden/memory.js';
 interface Config {rootPublic:string;humanPublic:string;certificate:Signed<Certificate>}
 export interface Keys {root:KeyVault;human:KeyVault;agents:Map<string,KeyVault>}
@@ -97,7 +99,26 @@ export class ConsoleService {
   const operationController=this.operation(),operation=await operationController.view();
   const registry=await this.organizations().view();
   const memories=await Promise.all(registry.organizations.map(async organization=>{const memory=await this.ensureOrganizationMemory(organization.id),snapshot=await memory.snapshot();return{organizationId:organization.id,records:snapshot.records.filter(record=>!readOnly||record.scope==='collective').map(record=>({id:record.id,version:record.version,scope:record.scope,owner:record.owner,fact:record.fact,status:record.status,confidence:record.confidence,expiresAt:record.expiresAt,source:record.source.id}))};}));
-  const edenOrganizations={...registry,memories,organizations:await Promise.all(registry.organizations.map(async organization=>({...organization,missions:await Promise.all(organization.missions.map(async mission=>{const boundQueue=mission.engineQueueId?await operationController.viewQueue(mission.engineQueueId):undefined,job=mission.engineExecutionId?boundQueue?.jobs[mission.engineExecutionId]:undefined;if(mission.engineStatus==='prepared'&&job&&(job.spec.kind!=='collective-mission'||!job.spec.eden||job.spec.eden.organizationId!==organization.id||job.spec.eden.missionId!==mission.id||digest(job.spec)!==mission.engineSpecHash))throw new Error('Vínculo de ejecución EDEN alterado');return{...mission,queueStatus:job?.status??(mission.engineStatus==='prepared'?'missing':null),grantStatus:job?.grant?'issued':'not-issued',grantId:job?.grant?digest(job.grant):null,grantHash:job?.grant?digest(job.grant):null,result:job?.result??null};}))}))) };
+  const edenOrganizations={...registry,memories,organizations:await Promise.all(registry.organizations.map(async organization=>({...organization,missions:await Promise.all(organization.missions.map(async mission=>{const boundQueue=mission.engineQueueId?await operationController.viewQueue(mission.engineQueueId):undefined,job=mission.engineExecutionId?boundQueue?.jobs[mission.engineExecutionId]:undefined;
+    if(mission.engineStatus==='prepared'&&job&&(job.spec.kind!=='collective-mission'||!job.spec.eden||job.spec.eden.organizationId!==organization.id||job.spec.eden.missionId!==mission.id||digest(job.spec)!==mission.engineSpecHash))throw new Error('Vínculo de ejecución EDEN alterado');
+    let delivery:EdenDeliveryBundle|null=null,deliveryStatus:'not-ready'|'pending-human-review'|'unverifiable'='not-ready';
+    if(job?.status==='completed'){
+     try{
+      const collectiveResult=job.result?.collective;
+      if(job.spec.kind!=='collective-mission'||!collectiveResult||!job.completion)throw new Error('Resultado colectivo ausente');
+      const plan=job.spec.collectivePlan;
+      const completedAt=plan.tasks.map(task=>{
+       const progress=job.progress?.[task.id],result=collectiveResult.tasks.find(item=>item.taskId===task.id);
+       if(!progress||progress.status!=='completed'||progress.agentId!==task.agentId||progress.resultHash!==result?.resultHash||progress.completedAt===null||!Number.isSafeInteger(progress.completedAt))throw new Error('Progreso de tarea incompleto');
+       return progress.completedAt;
+      });
+      if(completedAt.length!==plan.tasks.length||completedAt.length===0)throw new Error('No hay evidencia de finalización');
+      const issuedAt=Math.max(...completedAt);
+      delivery=buildEdenDelivery(toEdenOrganizationProfile(organization),toEdenMissionContract(organization,mission),plan,collectiveResult,issuedAt);
+      deliveryStatus='pending-human-review';
+     }catch{delivery=null;deliveryStatus='unverifiable';}
+    }
+    return{...mission,queueStatus:job?.status??(mission.engineStatus==='prepared'?'missing':null),grantStatus:job?.grant?'issued':'not-issued',grantId:job?.grant?digest(job.grant):null,grantHash:job?.grant?digest(job.grant):null,result:job?.result??null,delivery,deliveryStatus};}))}))) };
   const colloquium={...await this.colloquium().view(),pilot:await this.pilot().view(),coordinated:await this.coordinated().view(),comparison:await this.comparison().view(),structured:await this.structured().view(),autocorrection:await this.autocorrection().view(),corrections:await this.corrections().view(),learningPilot:await this.learningPilot().view(),learningReady:await this.learningPilot().learningReady(),hybridPilot:await this.hybridPilot().view(),hybridPlan:makeHybridPlan(),hybridPlanHash:digest(makeHybridPlan()),hybridReference:deterministicHybridReference()};
   let liveTokens=0,liveEvidence=false;
   for(const [evidence,keyFile] of [

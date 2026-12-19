@@ -136,7 +136,7 @@ test('EDEN delivery refuses a mission without a prepared engine binding', async 
     const profile = toEdenOrganizationProfile(approved);
     const missionContract = toEdenMissionContract(approved, approved.missions[0]!);
     assert.equal(missionContract.execution.status, 'not-prepared');
-    assert.equal(missionContract.technicalGrant.status, 'not-issued');
+    assert.equal(missionContract.inferenceGrant.status, 'not-issued');
     assert.throws(() => buildEdenDelivery(profile, missionContract, {} as never, {} as never, 200));
   } finally {
     await f.cleanup();
