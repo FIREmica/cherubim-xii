@@ -26,10 +26,11 @@ El producto inicial será **local-first y determinista**. La infraestructura hí
 
 ## 2. Auditoría de baseline y problemas de continuidad
 
-- `main` está en el merge verificado de PR #30, SHA `085df3bd9139876edfe69f5a175dedecf685128f`.
-- PR #30 añade captura puntual de CPU acumulada y memoria RSS del proceso; no equivale a consumo por misión ni a telemetría continua.
-- `README.md`, `ROADMAP.md` y `docs/PROJECT_ASSESSMENT_2026-12-12.md` todavía citan el HEAD anterior a PR #30 y cifras antiguas de validación. Deben actualizarse desde evidencia nueva, sin inferir pruebas que no se ejecutaron.
-- `DEVELOPMENT_CHECKPOINT.json` contiene datos históricos de COLLOQUIUM y límites explícitos. `AGENTS.md` contiene órdenes antiguas, varias de ellas incompatibles entre sí. No sobrescribirlos ni reinterpretarlos por conveniencia; una continuidad nueva debe declarar precedencia, estado actual y qué autorizaciones están consumidas.
+**Antecedente histórico — corte del 17/12/2026, antes de PR #39–#45:** las siguientes observaciones describían el estado de `main` en PR #30 (`085df3bd9139876edfe69f5a175dedecf685128f`). No son diagnósticos del baseline vigente al 19/12/2026 y quedan supersedidas por las entregas #39–#45 y el corte documentado en el encabezado.
+
+- PR #30 añadió captura puntual de CPU acumulada y memoria RSS del proceso; no equivale a consumo por misión ni a telemetría continua. Esta limitación conceptual permanece.
+- En aquel corte, `README.md`, `ROADMAP.md` y `docs/PROJECT_ASSESSMENT_2026-12-12.md` citaban el HEAD anterior a PR #30 y cifras antiguas de validación. La continuidad posterior se actualizó mediante las PR #41, #43 y #45; no usar esa observación histórica como estado actual.
+- `DEVELOPMENT_CHECKPOINT.json` contiene datos históricos de COLLOQUIUM y límites explícitos. `AGENTS.md` conserva órdenes históricas junto con la orden humana posterior del 19/12/2026, que tiene precedencia para el alcance autorizado de CHX-013 y sus fases posteriores. El checkpoint permanece congelado; no sobrescribir evidencias ni reinterpretar autorizaciones criptográficas.
 - EDEN ya implementa organizaciones locales firmadas, catálogo, ciclo de aprobación, misiones deterministas, memoria estructurada aislada por organización y scanner estático acotado. No duplicar esas capacidades.
 - La implementación EDEN documenta límites claros: single-supervisor local, sin tenant isolation multiusuario, sin billing, sin planificación general ni ejecución autónoma.
 - CHX-012 es observabilidad parcial y específica por fuente. `structural-only` no es una raíz de confianza externa ni una certificación criptográfica independiente.
