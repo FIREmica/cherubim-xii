@@ -1,21 +1,22 @@
 # Programa técnico ejecutable — CHERUBIM-XII / EDEN
 
-**Estado al 19/12/2026:** plan aprobado; fases EDEN y CHX-014 integradas; CHX-015 routing integrado con corrección de seguridad pendiente en PR #42; continuidad normativa/documental en PR #43.
-**Base auditada:** `main` en `64902ae505991a2ef7b673a91b4b5faab33b2a3f`.
+**Corte de auditoría:** 19/12/2026 sobre `main` `08ee42079bb543a339138be05994c4a09a91921d`. PR #42–#45 están integradas; CHX-015 (provider routing y endurecimiento loopback/localhost) está completa.
 **Decisiones del titular:** objetivo integrado (producto + autodesarrollo + inteligencia colectiva + plataforma), autonomía supervisada, infraestructura híbrida, prioridad producto funcional.
-**Restricciones vigentes:** no editar ni empujar directamente a `main`; integrar únicamente mediante PR revisadas. Fusión solo tras diff completo y actualizado, CI requerido verde en el head exacto y revisiones bloqueantes resueltas. El despliegue Vercel automático consecuencia de una fusión aprobada está autorizado; no hacer despliegues manuales. No iniciar inferencia real, proveedores/adaptadores, llamadas HTTP, workers/servicios persistentes, gastos/presupuesto, grants ni manejo de secretos. No tocar `DEVELOPMENT_CHECKPOINT.json`.
+**Siguiente entrega:** CHX-016 Mission Economy, en rama nueva desde el SHA exacto de `main` después de integrar la reconciliación documental posterior a #45.
+**Restricciones vigentes:** no editar ni empujar directamente a `main`; integrar únicamente mediante PR revisadas. Fusión solo tras diff completo y actualizado, CI requerido verde en el head exacto y revisiones bloqueantes resueltas. Los despliegues automáticos expresamente autorizados derivados de una fusión aprobada están permitidos; no hacer despliegues manuales. No iniciar inferencia real, proveedores/adaptadores, llamadas HTTP, workers/servicios persistentes, gastos/presupuesto, grants ni manejo de secretos. No tocar `DEVELOPMENT_CHECKPOINT.json`.
+**Naturaleza del corte:** snapshot fechado; consultar GitHub para SHA y PR abiertos actuales. Los resultados de workflows se atribuyen únicamente al SHA exacto probado.
 
 ## Estado de ejecución al 19 de diciembre de 2026
 
 - PR #34, #35, #36, #37 y #38: fusionadas.
+- PR #39: CHX-015 provider routing integrada en `64902ae505991a2ef7b673a91b4b5faab33b2a3f`.
 - PR #40: JSDoc público corregido y fusionada en `3c7a4cdb532c5d13e373ef4f98b153d25bf91da8`.
-- PR #41: continuidad documental fusionada en `ecadc9534be137f92d8cc7d6bbe036c85b1ff20c`; no actualizó la fuente normativa `AGENTS.md`, por lo que el ajuste se tramita en PR #43.
-- PR #39: CHX-015 provider routing fusionada en `64902ae505991a2ef7b673a91b4b5faab33b2a3f`. Auditoría posterior encontró que el rango IPv4 loopback completo no se rechaza para endpoints remotos; PR #42 contiene la corrección y debe pasar CI/revisión antes de considerar CHX-015 endurecida.
-- PR #42: corrección de loopback IPv4, pruebas de límites y documentación; abierta en borrador.
-- PR #43: actualización normativa de `AGENTS.md` y reconciliación de documentos/JSON; abierta en borrador.
-- CHX-016 Mission Economy comenzará en una rama nueva desde el main exacto solo después de integrar #42 y #43. No reutilizar ramas anteriores.
-
-Los estados de pruebas se vinculan al commit y workflow que los generó. No atribuir resultados de CI a commits distintos ni declarar verificación completa del main sin una corrida correspondiente.
+- PR #41: continuidad documental fusionada en `ecadc9534be137f92d8cc7d6bbe036c85b1ff20c`.
+- PR #42: protección IPv4 loopback integrada en `158e9f6b689e7d34d8dd22e49a51bf818cf7d4e8`.
+- PR #43: actualización normativa y de autoridad integrada en `09054e25125b93f7ab96c2494403cfedf4051b9f`.
+- PR #44: normalización de hostname localhost absoluto integrada en `08ee42079bb543a339138be05994c4a09a91921d`.
+- PR #45: reconciliación de `ROADMAP.md` y `docs/CONTINUITY_CURRENT.json` integrada en `08ee42079bb543a339138be05994c4a09a91921d`.
+- CHX-016: siguiente fase; no reutilizar ramas anteriores. Crear rama propia desde el `main` exacto tras fusionar esta reconciliación del snapshot posterior a #45.
 
 ## 1. Resultado de producto
 
