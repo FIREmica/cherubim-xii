@@ -1,33 +1,30 @@
 # CHX-013 — continuidad verificable del baseline
 
-**Actualización:** 19 de diciembre de 2026  
-**Repositorio:** `FIREmica/cherubim-xii`  
-**Main verificada:** `64902ae505991a2ef7b673a91b4b5faab33b2a3f`  
-**Fases integradas:** EDEN product contract (#34), mission delivery (#35/#36), supervisor console (#37), CHX-014 (#38), CHX-015 routing (#39), corrección JSDoc (#40) y continuidad documental (#41).  
-**Correcciones abiertas:** PR #42 (loopback IPv4) y PR #43 (autoridad normativa y reconciliación documental).  
+**Corte de auditoría:** 19 de diciembre de 2026.
+**Repositorio:** `FIREmica/cherubim-xii`.
+**Main al corte:** `08ee42079bb543a339138be05994c4a09a91921d` (snapshot; verificar GitHub antes de nuevas decisiones).
+**Fases integradas:** EDEN product contract (#34), mission delivery (#35/#36), supervisor console (#37), CHX-014 (#38), CHX-015 routing (#39), JSDoc (#40), continuidad (#41), loopback IPv4 (#42), gobernanza (#43), normalización localhost (#44) y reconciliación posterior (#45).
+**Siguiente fase:** CHX-016 Mission Economy, una vez integrada esta reconciliación posterior a #45.
 **Checkpoint raíz:** `DEVELOPMENT_CHECKPOINT.json`, congelado y no modificable.
 
-## Estado actual y precedencia
+## Estado al corte y precedencia
 
-El SHA real de `main` y el estado de PR fusionadas son la fuente para determinar qué código está integrado. La secuencia de fases y las garantías se rigen por la Constitución, los contratos canónicos, MANDATUM, las políticas de seguridad y las autorizaciones humanas aplicables.
+El SHA real de `main` y la colección de PR de GitHub determinan el estado vivo. Este documento conserva un snapshot fechado; sus listas no sustituyen la consulta en vivo. La secuencia de fases y las garantías se rigen por la Constitución, los contratos canónicos, MANDATUM, las políticas de seguridad y las autorizaciones humanas aplicables.
 
-- PR #34 se fusionó en `fdaa1b04a32abdcaef7c61411a76b7b8f1cc6589`.
-- PR #35 se fusionó en `c1b68e5537532daf6b09cd7c99fb2895a19b2278`.
-- PR #36 se fusionó en `5dd5dd15a9ef4ae73bdc7674ac2deb46156a5db7`.
-- PR #37 se fusionó en `eb068eb6b8a036b107fc7ac181954ed58ef040cd`.
-- PR #38 se fusionó en `736d7008467ce090105bbb0cf99f157efd4c2ab5`.
-- PR #40 se fusionó en `3c7a4cdb532c5d13e373ef4f98b153d25bf91da8`.
-- PR #41 se fusionó en `ecadc9534be137f92d8cc7d6bbe036c85b1ff20c`, pero no actualizó `AGENTS.md`; la corrección normativa se tramita en PR #43.
-- PR #39 se fusionó en `64902ae505991a2ef7b673a91b4b5faab33b2a3f`. La auditoría posterior comprobó que `isLoopback()` aún no rechazaba el rango IPv4 completo `127.0.0.0/8` en endpoints remotos. PR #42 corrige ese defecto; hasta su integración, CHX-015 no se considera endurecida.
-- PR #42 y #43 son las únicas PR abiertas conocidas en este corte. #42 requiere CI y revisión de seguridad; #43 requiere validación documental y revisión de autoridad.
+- PR #42 se fusionó en `158e9f6b689e7d34d8dd22e49a51bf818cf7d4e8`.
+- PR #43 se fusionó en `09054e25125b93f7ab96c2494403cfedf4051b9f`.
+- PR #44 se fusionó en `63ff1440a2ab90520891b188125534c1c65d5eef`.
+- PR #45 se fusionó en `08ee42079bb543a339138be05994c4a09a91921d`.
+- CHX-015 queda endurecida: rango IPv4 loopback y normalización de hostname absoluto localhost, incluido punto DNS final.
+- Al corte de este snapshot no había PR abiertas tras la fusión #45; consultar GitHub para el estado actual.
 
-Node requerido: `>=24.15.0 <25`. Los resultados de workflows y pruebas solo se atribuyen al SHA exacto donde fueron ejecutados; no se afirma una suite completa sobre el main actual.
+Node requerido: `>=24.15.0 <25`. La PR #45 fue validada por GitHub Actions en el head `9cb137002cf902613d48a54a954fe66d43b63726`: instalación de dependencias bloqueadas, build y suite completa finalizaron correctamente. Esa ejecución no se atribuye a commits posteriores. La PR #45 no modificó dependencias; no se afirma que `npm audit` se ejecutara.
 
 ## Límites operativos vigentes
 
-CHX-015 continúa siendo selección de ruta, no invocación de proveedor. No iniciar inferencia, adaptadores, llamadas HTTP, procesos, workers ni servicios persistentes; no emitir grants, acceder a secretos ni alterar producción. Los despliegues automáticos asociados a fusiones aprobadas están autorizados; no realizar despliegues manuales.
+CHX-015 sigue siendo selección de ruta, no invocación de proveedor. No iniciar inferencia, adaptadores reales, llamadas HTTP, procesos, workers ni servicios persistentes; no emitir grants, acceder a secretos ni alterar producción. No realizar despliegues manuales.
 
-CHX-016 Mission Economy queda condicionada a la corrección e integración de CHX-015 (#42) y a la reconciliación de continuidad (#43). Debe usar recibos existentes válidos, mantener estimación, reserva, consumo medido y desconocido como estados distintos, y reutilizar el ledger existente sin crear presupuesto operativo. CHX-017 y Hybrid Readiness continúan pendientes.
+CHX-016 Mission Economy debe usar recibos existentes válidos, mantener estimación, reserva, consumo medido y desconocido como estados distintos, y reutilizar el ledger existente sin crear presupuesto operativo. CHX-017 y Hybrid Readiness continúan pendientes.
 
 **Nota histórica:** el contenido que sigue conserva los cortes, resultados, hashes y límites de fases anteriores como evidencia histórica; sus referencias de main no describen el estado actual.
 

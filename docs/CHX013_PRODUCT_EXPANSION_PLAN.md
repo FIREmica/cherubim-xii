@@ -1,21 +1,22 @@
 # Programa técnico ejecutable — CHERUBIM-XII / EDEN
 
-**Estado al 19/12/2026:** plan aprobado; fases EDEN y CHX-014 integradas; CHX-015 routing integrado con corrección de seguridad pendiente en PR #42; continuidad normativa/documental en PR #43.
-**Base auditada:** `main` en `64902ae505991a2ef7b673a91b4b5faab33b2a3f`.
+**Corte de auditoría:** 19/12/2026 sobre `main` `08ee42079bb543a339138be05994c4a09a91921d`. PR #42–#45 están integradas; CHX-015 (provider routing y endurecimiento loopback/localhost) está completa.
 **Decisiones del titular:** objetivo integrado (producto + autodesarrollo + inteligencia colectiva + plataforma), autonomía supervisada, infraestructura híbrida, prioridad producto funcional.
-**Restricciones vigentes:** no editar ni empujar directamente a `main`; integrar únicamente mediante PR revisadas. Fusión solo tras diff completo y actualizado, CI requerido verde en el head exacto y revisiones bloqueantes resueltas. El despliegue Vercel automático consecuencia de una fusión aprobada está autorizado; no hacer despliegues manuales. No iniciar inferencia real, proveedores/adaptadores, llamadas HTTP, workers/servicios persistentes, gastos/presupuesto, grants ni manejo de secretos. No tocar `DEVELOPMENT_CHECKPOINT.json`.
+**Siguiente entrega:** CHX-016 Mission Economy, en rama nueva desde el SHA exacto de `main` después de integrar la reconciliación documental posterior a #45.
+**Restricciones vigentes:** no editar ni empujar directamente a `main`; integrar únicamente mediante PR revisadas. Fusión solo tras diff completo y actualizado, CI requerido verde en el head exacto y revisiones bloqueantes resueltas. Los despliegues automáticos expresamente autorizados derivados de una fusión aprobada están permitidos; no hacer despliegues manuales. No iniciar inferencia real, proveedores/adaptadores, llamadas HTTP, workers/servicios persistentes, gastos/presupuesto, grants ni manejo de secretos. No tocar `DEVELOPMENT_CHECKPOINT.json`.
+**Naturaleza del corte:** snapshot fechado; consultar GitHub para SHA y PR abiertos actuales. Los resultados de workflows se atribuyen únicamente al SHA exacto probado.
 
 ## Estado de ejecución al 19 de diciembre de 2026
 
 - PR #34, #35, #36, #37 y #38: fusionadas.
+- PR #39: CHX-015 provider routing integrada en `64902ae505991a2ef7b673a91b4b5faab33b2a3f`.
 - PR #40: JSDoc público corregido y fusionada en `3c7a4cdb532c5d13e373ef4f98b153d25bf91da8`.
-- PR #41: continuidad documental fusionada en `ecadc9534be137f92d8cc7d6bbe036c85b1ff20c`; no actualizó la fuente normativa `AGENTS.md`, por lo que el ajuste se tramita en PR #43.
-- PR #39: CHX-015 provider routing fusionada en `64902ae505991a2ef7b673a91b4b5faab33b2a3f`. Auditoría posterior encontró que el rango IPv4 loopback completo no se rechaza para endpoints remotos; PR #42 contiene la corrección y debe pasar CI/revisión antes de considerar CHX-015 endurecida.
-- PR #42: corrección de loopback IPv4, pruebas de límites y documentación; abierta en borrador.
-- PR #43: actualización normativa de `AGENTS.md` y reconciliación de documentos/JSON; abierta en borrador.
-- CHX-016 Mission Economy comenzará en una rama nueva desde el main exacto solo después de integrar #42 y #43. No reutilizar ramas anteriores.
-
-Los estados de pruebas se vinculan al commit y workflow que los generó. No atribuir resultados de CI a commits distintos ni declarar verificación completa del main sin una corrida correspondiente.
+- PR #41: continuidad documental fusionada en `ecadc9534be137f92d8cc7d6bbe036c85b1ff20c`.
+- PR #42: protección IPv4 loopback integrada en `158e9f6b689e7d34d8dd22e49a51bf818cf7d4e8`.
+- PR #43: actualización normativa y de autoridad integrada en `09054e25125b93f7ab96c2494403cfedf4051b9f`.
+- PR #44: normalización de hostname localhost absoluto integrada en `63ff1440a2ab90520891b188125534c1c65d5eef`.
+- PR #45: reconciliación de `ROADMAP.md` y `docs/CONTINUITY_CURRENT.json` integrada en `08ee42079bb543a339138be05994c4a09a91921d`.
+- CHX-016: siguiente fase; no reutilizar ramas anteriores. Crear rama propia desde el `main` exacto tras fusionar esta reconciliación del snapshot posterior a #45.
 
 ## 1. Resultado de producto
 
@@ -25,10 +26,11 @@ El producto inicial será **local-first y determinista**. La infraestructura hí
 
 ## 2. Auditoría de baseline y problemas de continuidad
 
-- `main` está en el merge verificado de PR #30, SHA `085df3bd9139876edfe69f5a175dedecf685128f`.
-- PR #30 añade captura puntual de CPU acumulada y memoria RSS del proceso; no equivale a consumo por misión ni a telemetría continua.
-- `README.md`, `ROADMAP.md` y `docs/PROJECT_ASSESSMENT_2026-12-12.md` todavía citan el HEAD anterior a PR #30 y cifras antiguas de validación. Deben actualizarse desde evidencia nueva, sin inferir pruebas que no se ejecutaron.
-- `DEVELOPMENT_CHECKPOINT.json` contiene datos históricos de COLLOQUIUM y límites explícitos. `AGENTS.md` contiene órdenes antiguas, varias de ellas incompatibles entre sí. No sobrescribirlos ni reinterpretarlos por conveniencia; una continuidad nueva debe declarar precedencia, estado actual y qué autorizaciones están consumidas.
+**Antecedente histórico — corte del 17/12/2026, antes de PR #39–#45:** las siguientes observaciones describían el estado de `main` en PR #30 (`085df3bd9139876edfe69f5a175dedecf685128f`). No son diagnósticos del baseline vigente al 19/12/2026 y quedan supersedidas por las entregas #39–#45 y el corte documentado en el encabezado.
+
+- PR #30 añadió captura puntual de CPU acumulada y memoria RSS del proceso; no equivale a consumo por misión ni a telemetría continua. Esta limitación conceptual permanece.
+- En aquel corte, `README.md`, `ROADMAP.md` y `docs/PROJECT_ASSESSMENT_2026-12-12.md` citaban el HEAD anterior a PR #30 y cifras antiguas de validación. La continuidad posterior se actualizó mediante las PR #41, #43 y #45; no usar esa observación histórica como estado actual.
+- `DEVELOPMENT_CHECKPOINT.json` contiene datos históricos de COLLOQUIUM y límites explícitos. `AGENTS.md` conserva órdenes históricas junto con la orden humana posterior del 19/12/2026, que tiene precedencia para el alcance autorizado de CHX-013 y sus fases posteriores. El checkpoint permanece congelado; no sobrescribir evidencias ni reinterpretar autorizaciones criptográficas.
 - EDEN ya implementa organizaciones locales firmadas, catálogo, ciclo de aprobación, misiones deterministas, memoria estructurada aislada por organización y scanner estático acotado. No duplicar esas capacidades.
 - La implementación EDEN documenta límites claros: single-supervisor local, sin tenant isolation multiusuario, sin billing, sin planificación general ni ejecución autónoma.
 - CHX-012 es observabilidad parcial y específica por fuente. `structural-only` no es una raíz de confianza externa ni una certificación criptográfica independiente.
@@ -114,7 +116,7 @@ La orden humana posterior al plan autorizó continuar el desarrollo de las fases
 
 La orden humana también permite los despliegues automáticos de Vercel que se produzcan como consecuencia de una fusión aprobada. No autoriza despliegues manuales adicionales. Siguen requiriendo autorización específica o permanecen bloqueados: inferencia real, proveedores reales, gasto, credenciales/secretos, workers o servicios persistentes, emisión de grants nuevos, cambios de Constitución/mandatos, operaciones de producción y ejecución de código no confiable fuera de aislamiento OS demostrado.
 
-Estado al corte de esta actualización: PR #34–#38 integradas; CHX-015 continúa en PR #39; corrección de JSDoc en PR #40; reconciliación documental en PR #41. CHX-016 Mission Economy debe comenzar en rama nueva desde el SHA exacto de `main` solo después de integrar CHX-015. Cada fase mantiene rama, PR, criterios de salida y evidencia propios.
+**Nota histórica — supersedida por el corte del 19/12/2026:** En aquel momento PR #34–#38 estaban integradas; CHX-015 continuaba en PR #39; JSDoc estaba en PR #40 y la continuidad en PR #41. La antigua condición de inicio de CHX-016 (integrar CHX-015) ya no es vigente. **Gate vigente:** CHX-016 solo puede comenzar desde el SHA exacto de `main` después de integrar PR #46, validar la continuidad posterior a #45 y comprobar de nuevo que no haya PR bloqueantes. Cada fase mantiene rama, PR, criterios de salida y evidencia propios.
 
 ## 10. Referencias de baseline
 
