@@ -1,7 +1,7 @@
 {
   "schema": "CHERUBIM-CURRENT-CONTINUITY-1",
   "date": "2026-12-19",
-  "phase": "CHX-013 / EDEN: fases 2–5 integradas; CHX-015 en corrección; CHX-016 pendiente",
+  "phase": "CHX-015 integrado con corrección de seguridad pendiente en PR #42; autoridad/continuidad en PR #43; CHX-016 bloqueada",
   "repository": "FIREmica/cherubim-xii",
   "branch": "main",
   "pullRequests": [
@@ -17,7 +17,7 @@
     "https://github.com/FIREmica/cherubim-xii/pull/32"
   ],
   "draft": true,
-  "main": "736d7008467ce090105bbb0cf99f157efd4c2ab5",
+  "main": "64902ae505991a2ef7b673a91b4b5faab33b2a3f",
   "currentChange": {
     "base": "085df3bd9139876edfe69f5a175dedecf685128f",
     "implementationCommit": "f5f047ba9b7b0b61a8a75a249cb9f712ad89a044",
@@ -314,5 +314,37 @@
       "sin cambios de producción",
       "DEVELOPMENT_CHECKPOINT.json congelado"
     ]
+  },
+  "latestDeliveryStatus": {
+    "checkedDate": "2026-12-19",
+    "main": "64902ae505991a2ef7b673a91b4b5faab33b2a3f",
+    "mergedPullRequests": {
+      "39": "64902ae505991a2ef7b673a91b4b5faab33b2a3f",
+      "40": "3c7a4cdb532c5d13e373ef4f98b153d25bf91da8",
+      "41": "ecadc9534be137f92d8cc7d6bbe036c85b1ff20c"
+    },
+    "openPullRequests": [
+      {
+        "number": 42,
+        "title": "fix(chx015): reject full IPv4 loopback range",
+        "branch": "fix/chx015-ipv4-loopback-guard",
+        "head": "550c812d3686a080bdc4cb67c40b34e829c3bdf9",
+        "status": "draft",
+        "gate": "CI and fresh Codex review required"
+      },
+      {
+        "number": 43,
+        "title": "docs(governance): record scoped human delivery authority",
+        "branch": "docs/governance-authority-continuity-20261219",
+        "status": "draft",
+        "gate": "authority/continuity review required"
+      }
+    ],
+    "findings": {
+      "chx015": "PR #39 merged, but remote endpoint validation did not reject all IPv4 127.0.0.0/8; PR #42 is the corrective follow-up.",
+      "governance": "PR #41 merged without updating AGENTS.md; PR #43 records the scoped later human authorization and reconciles current status."
+    },
+    "nextPhase": "CHX-016 blocked until PR #42 and PR #43 are reviewed and merged through their exact verified heads.",
+    "frozenCheckpoint": "DEVELOPMENT_CHECKPOINT.json unchanged"
   }
 }

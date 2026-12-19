@@ -1,3 +1,18 @@
+# Orden humana posterior aplicable a entregas autorizadas — 19 de diciembre de 2026
+
+Esta orden posterior del titular sustituye las restricciones anteriores **solo para el alcance de desarrollo y entrega de CHERUBIM XII expresamente autorizado en esta conversación y en sus instrucciones de trabajo vigentes**. No reescribe ni invalida autorizaciones criptográficas, la Constitución, identidades, claves, evidencias, concesiones, ni órdenes de otros proyectos o fases no incluidas en ese alcance.
+
+- El trabajo de código y documentación se realiza en ramas independientes y mediante PRs. Está prohibido escribir directamente en `main`.
+- La fusión de una PR queda autorizada únicamente después de revisar el diff completo y actualizado, confirmar que la rama está basada en el `main` vigente, verificar los controles CI requeridos en el head exacto, resolver todos los hallazgos/revisiones bloqueantes y preservar las garantías de seguridad y continuidad.
+- Una fusión aprobada puede disparar el despliegue automático de Vercel configurado para el repositorio. Ese despliegue automático no autoriza despliegues manuales ni cambios directos de configuración.
+- Siguen prohibidos: inferencia real, invocación de proveedores o adaptadores, activación de workers o servicios persistentes, gastos o ampliaciones de presupuesto, creación o modificación de grants, gestión/exportación de secretos y modificaciones operativas de producción fuera del flujo de fusión aprobado.
+- Las fases CHX-010/CHX-011 y sus límites históricos se conservan como antecedentes. Cualquier sustitución de una restricción se limita al trabajo de CHX-013 y entregas posteriores que hayan sido autorizadas expresamente; no implica aceptación de EDEN, ejecución de misiones ni concesión de permisos criptográficos.
+- `DEVELOPMENT_CHECKPOINT.json` permanece congelado y no debe editarse salvo orden específica que lo revoque expresamente.
+
+La orden no permite auto-merge: cada fusión requiere verificación humana del estado exacto de la PR y del SHA esperado.
+
+---
+
 # Orden humana vigente — CHX-011 autorreparación supervisada (10 de diciembre de 2026)
 
 - El titular autoriza actualizar esta continuidad y desarrollar CHX-011 en la rama `feat/chx-011-autorreparacion-supervisada`.
