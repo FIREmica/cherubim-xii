@@ -3,7 +3,7 @@
 **Estado al 19/12/2026:** plan aprobado; entregas EDEN de fases 2–4 y evaluación CHX-014 integradas; CHX-015 en corrección. Las fases posteriores siguen sujetas a sus criterios de salida.
 **Base auditada:** `main` en `736d7008467ce090105bbb0cf99f157efd4c2ab5` (merge PR #38).
 **Decisiones del titular:** objetivo integrado (producto + autodesarrollo + inteligencia colectiva + plataforma), autonomía supervisada, infraestructura híbrida, prioridad producto funcional.
-**Restricciones:** no modificar `main`; no iniciar servicios/workers/PostgreSQL; no ejecutar inferencia; no desplegar; no consumir presupuesto; no tocar claves, concesiones, ledgers ni evidencias históricas; no crear scheduler, cola, memoria o motor paralelo.
+**Restricciones vigentes:** no editar ni empujar directamente a `main`; integrar únicamente mediante PR revisadas. No iniciar servicios/workers/PostgreSQL ni ejecutar inferencia o llamadas a proveedores reales; no consumir presupuesto, crear secretos, emitir grants ni tocar claves, ledgers o evidencias históricas; no crear scheduler, cola, memoria o motor paralelo. No hacer despliegues manuales: el titular sí autorizó los despliegues automáticos de Vercel que sean consecuencia de fusiones aprobadas.
 
 ## Estado de ejecución al 19 de diciembre de 2026
 
@@ -110,14 +110,16 @@ No usar número de agentes, tokens generados ni actividad como métrica de éxit
 
 ## 9. Autorizaciones y límites
 
-Este plan autoriza únicamente planificación/documentación en su propia rama y PR. No autoriza implementar las fases 1–9, ejecutar suites que levanten servicios, crear credenciales, consumir inferencia, iniciar procesos persistentes, desplegar, fusionar ni modificar `main`.
+La orden humana posterior al plan autorizó continuar el desarrollo de las fases CHX-013 en entregas independientes, con revisión y aceptación verificables. Se permite corregir código y documentación en ramas/PR, y fusionar por PR cuando el diff esté completo, actualizado, con CI satisfactorio, sin hallazgos bloqueantes y con garantías preservadas. Está prohibido editar o empujar directamente a `main`.
 
-La siguiente decisión humana requerida después de revisar esta PR es autorizar por separado la fase 1 (continuidad) o solicitar ajustes. Cada entrega funcional posterior requiere alcance, rama, PR y aceptación independientes.
+La orden humana también permite los despliegues automáticos de Vercel que se produzcan como consecuencia de una fusión aprobada. No autoriza despliegues manuales adicionales. Siguen requiriendo autorización específica o permanecen bloqueados: inferencia real, proveedores reales, gasto, credenciales/secretos, workers o servicios persistentes, emisión de grants nuevos, cambios de Constitución/mandatos, operaciones de producción y ejecución de código no confiable fuera de aislamiento OS demostrado.
+
+Estado al corte de esta actualización: PR #34–#38 integradas; CHX-015 continúa en PR #39; corrección de JSDoc en PR #40; reconciliación documental en PR #41. CHX-016 Mission Economy debe comenzar en rama nueva desde el SHA exacto de `main` solo después de integrar CHX-015. Cada fase mantiene rama, PR, criterios de salida y evidencia propios.
 
 ## 10. Referencias de baseline
 
 - PR #30: https://github.com/FIREmica/cherubim-xii/pull/30
-- HEAD auditado: https://github.com/FIREmica/cherubim-xii/commit/085df3bd9139876edfe69f5a175dedecf685128f
+- HEAD histórico del baseline inicial (17/12): https://github.com/FIREmica/cherubim-xii/commit/085df3bd9139876edfe69f5a175dedecf685128f; estado actual: `736d7008467ce090105bbb0cf99f157efd4c2ab5`.
 - EDEN native integration: `docs/EDEN_NATIVE_INTEGRATION.md`
 - Project assessment (histórico, 2026-12-12): `docs/PROJECT_ASSESSMENT_2026-12-12.md`
 - Constitución: `CONSTITUTION.md`
