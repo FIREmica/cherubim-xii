@@ -119,8 +119,8 @@ export function isEdenDeliveryReceipt(value: unknown): value is EdenDeliveryRece
 }
 
 /**
- * Creates a content-addressed delivery bundle from an already verified local result.
- * It does not execute a mission, persist an artifact, issue a grant, or sign acceptance.
+ * Crea un paquete de entrega direccionado por contenido a partir de un resultado local ya verificado.
+ * No ejecuta misiones, persiste artefactos, emite concesiones ni firma aceptaciones.
  */
 export function buildEdenDelivery(
   profile: EdenOrganizationProfile,
