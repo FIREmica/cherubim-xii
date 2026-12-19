@@ -1,12 +1,19 @@
-# Estado actual verificado — CHX-013 / CHERUBIM-XII, 17 de diciembre de 2026
+# Estado actual verificado — CHX-013 / CHERUBIM-XII, 19 de diciembre de 2026
 
-`main` está en `70948f9fc6e8cc12236cd145402e2d183d8a44a6`. PR #30 integró CHX-012 Fase 2H en `085df3bd9139876edfe69f5a175dedecf685128f`; PR #31 aprobó e integró el plan de expansión CHX-013/EDEN. La continuidad vigente, la precedencia documental y los límites están en [CHX-013 baseline continuity](docs/CHX013_BASELINE_CONTINUITY.md).
+`main` está en `736d7008467ce090105bbb0cf99f157efd4c2ab5`, commit firmado y verificado por GitHub. Desde el corte documental del 17 de diciembre se integraron:
+- PR #34 — contratos supervisados de producto EDEN (merge `fdaa1b04a32abdcaef7c61411a76b7b8f1cc6589`).
+- PR #35 — conexión de misiones aprobadas con entregas verificables (merge `c1b68e5537532daf6b09cd7c99fb2895a19b2278`).
+- PR #36 — entrega EDEN (merge `5dd5dd15a9ef4ae73bdc7674ac2deb46156a5db7`).
+- PR #37 — consola supervisora EDEN (merge `eb068eb6b8a036b107fc7ac181954ed58ef040cd`).
+- PR #38 — evaluación colectiva determinista CHX-014 (merge `736d7008467ce090105bbb0cf99f157efd4c2ab5`).
 
-CHX-012 incluye una muestra puntual y explícita de CPU acumulada/RSS del proceso Node. No es porcentaje de CPU, coste por misión, telemetría continua ni snapshot multifuente. La confianza sigue siendo `structural-only`; integridad de esa muestra `unverified`. `OperationQueue.snapshot()`, Conscience y `ConsoleOperation.view()` permanecen excluidos y `unknown`.
+Solo permanece abierta la PR #39 como entrega funcional: CHX-015 provider routing. Está basada en el antiguo main `c1b68e5537532daf6b09cd7c99fb2895a19b2278`; GitHub la compara como divergente, 4 commits por delante y 25 por detrás del main actual. Su hallazgo P2 sobre el rango IPv4 loopback `127.0.0.0/8` sigue sin corregirse. La PR #40 propone traducir al español el JSDoc público de entrega heredado de #36; su CI está en ejecución. Esta actualización documental se prepara en una PR independiente.
 
-La evidencia de PR #30 informa `npm run verify`: 318 pruebas, 308 aprobadas, 10 omitidas por requerir PostgreSQL aislado y 0 fallidas. GitHub Actions ejecutó el workflow CHX-012 con éxito sobre el head de PR #30 `5c9bb999110b4ab0d4265e0ebb6ec05b55d2d58d`. No se repitió la suite en el nuevo HEAD documental. Ver [informe Fase 2H](docs/CHX012_PHASE2H_RESOURCE_REPORT.md).
+Los workflows de las PR fusionadas terminaron correctamente en sus respectivos heads revisados. Esto no equivale a una nueva ejecución de toda la suite sobre el SHA actual de `main`; no se atribuyen a este SHA cifras de pruebas que no se hayan ejecutado aquí. `package.json` requiere Node `>=24.15.0 <25`.
 
-EDEN continúa como producto local-first sobre el core existente. No se activaron EDEN-0001, workers persistentes, PostgreSQL ni inferencia. La expansión CHX-013 está autorizada por entregas independientes; proveedores reales, gasto de inferencia, secretos, servicios persistentes y producción mantienen sus controles específicos. `DEVELOPMENT_CHECKPOINT.json` permanece congelado.
+La hoja de ruta sigue local-first y determinista. CHX-015 no activa adaptadores, proveedores, llamadas HTTP ni inferencia. CHX-016 Mission Economy solo comenzará en una rama nueva después de integrar CHX-015, usando recibos existentes válidos y distinguiendo estimaciones, reservas, consumo medido y desconocido. CHX-017 y Hybrid Readiness siguen pendientes. `DEVELOPMENT_CHECKPOINT.json` permanece congelado.
+
+La continuidad anterior y los documentos de fase conservan su valor histórico; la precedencia y el estado vigente se detallan en [CHX-013 baseline continuity](docs/CHX013_BASELINE_CONTINUITY.md).
 
 # Antecedente histórico — COLLOQUIUM-0006
 
