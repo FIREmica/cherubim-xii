@@ -297,6 +297,12 @@
         "phase": "Corrección documental JSDoc EDEN",
         "head": "68a34bc4db35f66e0bf4fec0eb1258d25c7d4eec",
         "status": "draft; CI en ejecución"
+      },
+      {
+        "number": 41,
+        "phase": "Reconciliación documental de continuidad CHX-013",
+        "head": "7a8c82644c766b155723b19db7d8a2a3af151dc1",
+        "status": "draft; pendiente revisión Codex y CI"
       }
     ],
     "nextPhase": "CHX-016 Mission Economy",
