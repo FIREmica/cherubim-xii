@@ -37,8 +37,6 @@ Los resultados históricos de pruebas se atribuyen exclusivamente a sus commits 
 
 ---
 
----
-
 # CHX-006 — Consola local
 
 Manifestación implementada en rama. Parche de alias específico autorizado incorporado.
