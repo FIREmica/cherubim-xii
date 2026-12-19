@@ -142,3 +142,19 @@ test('local provider endpoints continue to allow IPv4 loopback addresses across 
     assert.equal(decision.status, 'selected', endpoint);
   }
 });
+
+test('remote endpoints reject absolute localhost hostnames with a trailing root dot', () => {
+  const remotePolicy = { ...enabled, allowRemote: true, preferredProviderIds: ['remote-openai'] };
+  for (const endpoint of ['https://localhost.', 'https://LOCALHOST.']) {
+    assert.throws(() => resolveCollectiveProviderRoute(remotePolicy, [
+      { ...remote, endpoint },
+    ]), endpoint);
+  }
+});
+
+test('local providers accept absolute localhost hostnames with a trailing root dot', () => {
+  const decision = resolveCollectiveProviderRoute(enabled, [
+    { ...local, endpoint: 'http://localhost.:11435' },
+  ]);
+  assert.equal(decision.status, 'selected');
+});
