@@ -13,7 +13,7 @@ El SHA real de `main` y la colección de PR de GitHub determinan el estado vivo.
 
 - PR #42 se fusionó en `158e9f6b689e7d34d8dd22e49a51bf818cf7d4e8`.
 - PR #43 se fusionó en `09054e25125b93f7ab96c2494403cfedf4051b9f`.
-- PR #44 se fusionó en `08ee42079bb543a339138be05994c4a09a91921d`.
+- PR #44 se fusionó en `63ff1440a2ab90520891b188125534c1c65d5eef`.
 - PR #45 se fusionó en `08ee42079bb543a339138be05994c4a09a91921d`.
 - CHX-015 queda endurecida: rango IPv4 loopback y normalización de hostname absoluto localhost, incluido punto DNS final.
 - Al corte de este snapshot no había PR abiertas tras la fusión #45; consultar GitHub para el estado actual.
