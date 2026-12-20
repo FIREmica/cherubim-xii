@@ -1,6 +1,6 @@
 # CHX-013 — Programa integrado CHERUBIM-XII / EDEN
 
-**Corte de auditoría:** 19/12/2026 sobre `main` `222af37b6db9ec14f99eadf3d661bc07f050014e`.
+**Corte de auditoría:** 20/12/2026 sobre `main` `222af37b6db9ec14f99eadf3d661bc07f050014e`.
 **Estado:** PR #42–#46 integradas; CHX-015 está endurecida. CHX-016 Mission Economy está en curso en la PR #47, todavía en borrador y pendiente de implementación funcional.
 **Continuidad:** [docs/CHX013_BASELINE_CONTINUITY.md](docs/CHX013_BASELINE_CONTINUITY.md) y [docs/CONTINUITY_CURRENT.json](docs/CONTINUITY_CURRENT.json).
 **Naturaleza del registro:** snapshot fechado; GitHub `main` y la colección de PR abiertas son la autoridad para el estado vivo. Revalidar SHA antes de cada integración.
