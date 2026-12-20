@@ -335,9 +335,9 @@
         "number": 47,
         "phase": "CHX-016 Mission Economy",
         "branch": "feat/chx016-mission-economy",
-        "head": "ef211e6684ca4c9f753a7470a01c943d6263a2c8",
+        "head": "Read live from GitHub PR #47; this timestamped snapshot does not claim a self-referential current head.",
         "base": "222af37b6db9ec14f99eadf3d661bc07f050014e",
-        "status": "draft; documentation-only kickoff; implementation and tests not yet delivered"
+        "status": "draft; documentation kickoff and continuity refresh delivered; functional implementation and exact-head review pending"
       }
     ],
     "findings": {
