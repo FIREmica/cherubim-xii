@@ -1,7 +1,7 @@
 # CHX-013 — Programa integrado CHERUBIM-XII / EDEN
 
-**Corte de auditoría:** 20/12/2026 sobre `main` `222af37b6db9ec14f99eadf3d661bc07f050014e`.
-**Estado:** PR #42–#46 integradas; CHX-015 está endurecida. CHX-016 Mission Economy está en curso en la PR #47, todavía en borrador y pendiente de implementación funcional.
+**Corte de auditoría:** 21/12/2026 sobre `main` `2936ce7cfc90ecc8a86cfa24c408f0416d7a205a`.
+**Estado:** PR #42–#47 integradas; PR #47 incorporó únicamente el brief y la reconciliación documental de CHX-016. La implementación funcional continúa en la PR #48, en borrador, pendiente de código, pruebas y revisión exacta.
 **Continuidad:** [docs/CHX013_BASELINE_CONTINUITY.md](docs/CHX013_BASELINE_CONTINUITY.md) y [docs/CONTINUITY_CURRENT.json](docs/CONTINUITY_CURRENT.json).
 **Naturaleza del registro:** snapshot fechado; GitHub `main` y la colección de PR abiertas son la autoridad para el estado vivo. Revalidar SHA antes de cada integración.
 
@@ -14,7 +14,7 @@
 5. **Fase 4 — product console:** PR #37 fusionada.
 6. **Fase 5 — collective intelligence evaluation:** PR #38 fusionada. Benchmark determinista/offline; no demuestra superioridad colectiva general ni autoriza inferencia.
 7. **Fase 6 — provider routing:** PR #39 integró el router; #42 cubrió IPv4 loopback y #44 normalizó hostnames absolutos `localhost` (incluido punto DNS final), con rechazo remoto y permiso local probado. Integrada.
-8. **Fase 7 — mission economy:** en curso en la PR #47 (`feat/chx016-mission-economy`), creada desde `main` `222af37b6db9ec14f99eadf3d661bc07f050014e`. El head actual contiene solo el brief documental; implementación funcional, pruebas y revisión exacta siguen pendientes. Reutilizar ledger y recibos existentes; distinguir estimación, reserva, consumo medido y desconocido; no crear presupuesto operativo.
+8. **Fase 7 — mission economy:** PR #47 integrada en `2936ce7cfc90ecc8a86cfa24c408f0416d7a205a` con alcance exclusivamente documental (brief y reconciliación). La implementación funcional continúa en la PR #48 (`feat/chx016-mission-economy-implementation`), creada desde ese `main`; código, pruebas deterministas y revisión independiente siguen pendientes. Reutilizar ledger y recibos existentes; distinguir estimación, reserva, consumo medido y desconocido; no crear presupuesto operativo.
 9. **Fase 8 — supervised self-development:** pendiente; sin autoaplicación, auto-merge ni ejecución de código no confiable en el host.
 10. **Fase 9 — hybrid readiness:** pendiente; diseño y pruebas de aislamiento antes de cualquier cloud runtime.
 
@@ -24,6 +24,8 @@
 - **#43:** integrada; autoridad normativa y continuidad.
 - **#44:** integrada; normalización de `localhost` absoluto y regresiones.
 - **#45:** integrada; reconciliación de continuidad y roadmap posterior a #44.
+- **#46:** integrada; reconciliación del snapshot posterior a #45.
+- **#47:** integrada; brief y reconciliación documental de CHX-016, sin cambios de runtime ni implementación funcional.
 
 La lista anterior es histórica al corte de este documento; consultar GitHub para PR abiertas actuales.
 

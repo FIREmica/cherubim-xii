@@ -1,50 +1,51 @@
-# CHX-016 — Mission Economy & metering
+# CHX-016 — Economía de misiones y medición
 
-**Baseline:** `main` at `222af37b6db9ec14f99eadf3d661bc07f050014e` (post-PR #46).
-**Status:** implementation brief; no runtime or accounting behavior changed by this document.
+**Base:** `main` en `2936ce7cfc90ecc8a86cfa24c408f0416d7a205a` (posterior a la PR #47).
+**Estado:** contrato de implementación y aceptación; este documento no modifica por sí mismo el comportamiento de ejecución ni la contabilidad.
 
-## Objective
+## Objetivo
 
-Deliver deterministic, auditable mission-level accounting by reusing the existing CHERUBIM ledger and receipt model. Keep four concepts distinct:
+Entregar contabilidad determinista y auditable por misión reutilizando el ledger y el modelo de recibos existentes de CHERUBIM. Mantener separados cuatro conceptos:
 
-1. **Estimate** — a planning value only; never counted as actual usage or spend.
-2. **Reservation** — a bounded hold recorded before a potentially billable attempt, using the existing reservation protocol.
-3. **Measured consumption** — only usage supported by a valid, correctly bound receipt and the existing verification rules.
-4. **Unknown consumption** — durable attempt without sufficient terminal evidence, timeout, interruption, malformed/missing receipt, or unreconciled legacy state. Unknown must never be coerced to zero.
+1. **Estimación:** valor de planificación; nunca se contabiliza como uso real ni gasto.
+2. **Reserva:** retención acotada registrada antes de un intento potencialmente facturable, mediante el protocolo de reservas existente.
+3. **Consumo medido:** solo uso respaldado por un recibo válido, correctamente vinculado y aceptado por las verificaciones existentes.
+4. **Consumo desconocido:** intento durable sin evidencia terminal suficiente, timeout, interrupción, recibo ausente o malformado, o estado histórico sin conciliar. El valor desconocido nunca se convierte en cero.
 
-## Required inspection before implementation
+## Inspección obligatoria antes de implementar
 
-- Read `docs/CHX009R_LEDGER.md`, `docs/TOKEN_ECONOMY.md`, `src/conscience` ledger/reservation/reconciliation paths, existing receipt types, and tests.
-- Map current types and state transitions before editing. Identify the single source of truth and reuse it; do not introduce a parallel ledger, counter, budget, or grant mechanism.
-- Confirm current main and open PRs before each material change.
+- Leer `docs/CHX009R_LEDGER.md`, `docs/TOKEN_ECONOMY.md`, las rutas de ledger/reserva/conciliación en `src/conscience`, los tipos de recibos existentes y sus pruebas.
+- Mapear los tipos actuales y las transiciones de estado antes de editar. Identificar la única fuente de verdad y reutilizarla; no introducir un ledger, contador, presupuesto ni mecanismo de grants paralelo.
+- Confirmar el `main` actual y todas las PR abiertas antes de cada cambio material.
 
-## Implementation boundaries
+## Límites de implementación
 
-- Add mission/agent attribution only where it can be bound to existing verified identities, mission IDs, request hashes, receipts, and journal events.
-- Preserve append-only/hash-chain semantics, idempotency, nonce and resource binding, fencing, and human-signed reconciliation.
-- A durable attempt without a valid receipt remains unknown and suspended/blocked according to existing policy. No inference of zero from missing evidence.
-- Reconciliation may replace uncertainty only with evidence accepted by existing signature and correspondence checks; it must not un-suspend, reauthorize, or issue a grant.
-- Expose read-only projections for estimate, reserved, measured, unknown, and rejected/invalid evidence. Report unknown separately; never show it as available balance.
-- Keep units explicit. Do not convert bytes, CPU, milliseconds, or synthetic counters into tokens or currency without a verified versioned measurement source.
-- Prefer pure deterministic functions and offline fixtures. Do not call providers or models.
+- Añadir atribución a misión/agente solo cuando pueda vincularse con identidades verificadas, IDs de misión, hashes de solicitud, recibos y eventos de journal existentes.
+- Preservar semántica append-only y cadena de hashes, idempotencia, nonce y vinculación de recursos, fencing y conciliación firmada por una persona.
+- Un intento durable sin recibo válido permanece desconocido y suspendido/bloqueado según la política vigente. No inferir consumo cero.
+- La conciliación solo puede sustituir la incertidumbre con evidencia aceptada por las verificaciones existentes de firma y correspondencia; no puede quitar suspensiones, reautorizar ni emitir grants.
+- Exponer proyecciones de solo lectura para estimado, reservado, medido, desconocido y evidencia rechazada/inválida. Informar lo desconocido por separado; nunca mostrarlo como saldo disponible.
+- Mantener unidades explícitas. No convertir bytes, CPU, milisegundos ni contadores sintéticos en tokens o moneda sin una fuente de medición versionada y verificada.
+- Preferir funciones puras deterministas y fixtures offline. No llamar a proveedores ni modelos.
 
-## Tests and acceptance evidence
+## Pruebas y evidencia de aceptación
 
-Cover at least:
-- Valid receipt bound to the correct mission, agent, request, model/provider identity where already represented, and reservation.
-- Missing, malformed, mismatched, duplicate, replayed, and over-reservation receipts.
-- Durable attempt followed by timeout/interruption or process restart: usage remains unknown, not zero.
-- No durable attempt: zero usage only when existing journal semantics prove the generator could not have started.
-- Reservation accounting, release/retention behavior, signed reconciliation, and no implicit reauthorization.
-- Mission/agent aggregation with cross-mission isolation and deterministic replay.
-- Read-only reporting never mutates ledger, SQL, grants, or authorization state.
+Cubrir como mínimo:
 
-Run focused tests, then the repository's required verification workflow. Report exact commands, commit SHA, counts, skipped tests and reasons. Do not claim `npm audit` unless executed.
+- Recibo válido vinculado a la misión, agente, solicitud, identidad de modelo/proveedor cuando ya esté representada y reserva correctas.
+- Recibos ausentes, malformados, no coincidentes, duplicados, reproducidos y superiores a la reserva.
+- Intento durable seguido de timeout, interrupción o reinicio de proceso: el uso permanece desconocido, nunca cero.
+- Ausencia de intento durable: consumo cero solo cuando la semántica existente del journal demuestra que el generador no pudo iniciarse.
+- Contabilidad de reservas, reglas de liberación/retención, conciliación firmada y ausencia de reautorización implícita.
+- Agregación por misión/agente con aislamiento entre misiones y reproducción determinista.
+- Los informes de solo lectura nunca mutan ledger, SQL, grants ni estado de autorización.
 
-## Prohibited in this phase
+Ejecutar pruebas focalizadas y luego el workflow de verificación requerido por el repositorio. Informar comandos exactos, SHA del commit, cantidades, pruebas omitidas y sus motivos. No afirmar que se ejecutó `npm audit` si no se ejecutó.
 
-No new operational budget or spending authority; no new or modified grants; no live inference/provider calls; no credentials or secrets; no workers or persistent services; no production changes or manual deployments; no changes to `DEVELOPMENT_CHECKPOINT.json`; no new runtime dependencies unless separately justified and approved. Preserve existing security and governance invariants.
+## Prohibiciones de esta fase
 
-## Delivery
+No crear presupuesto operativo ni autoridad de gasto; no crear ni modificar grants; no realizar llamadas reales a proveedores/inferencia; no usar credenciales ni secretos; no activar workers ni servicios persistentes; no modificar producción ni realizar despliegues manuales; no modificar `DEVELOPMENT_CHECKPOINT.json`; no añadir dependencias runtime sin justificación y aprobación separadas. Preservar todas las garantías de seguridad y gobernanza existentes.
 
-Implement only CHX-016 on this branch. Keep the PR draft until the complete diff and evidence are ready. Request independent Codex review of the exact final head. Resolve every blocking finding, rerun CI on that exact SHA, and do not merge automatically.
+## Entrega
+
+Implementar únicamente CHX-016 en esta rama/PR. Mantener la PR en borrador hasta que el diff completo y la evidencia estén listos. Solicitar revisión independiente de Codex sobre el SHA final exacto. Resolver todos los hallazgos bloqueantes y volver a ejecutar CI sobre ese mismo SHA. No fusionar automáticamente.
