@@ -79,3 +79,20 @@ test('ledger histórico schema 1 se conserva verificable pero no se migra ni ope
   await assert.rejects(f.engine.infer(f.request),/Ledger histórico sin atribución/);
  }finally{await f.close();}
 });
+
+
+test('ledger histórico schema 1 rechaza cancelación, finalización y recuperación sin mutar estado',async()=>{
+ const f=await setup({id:'llama-cpp',endpoint:'http://127.0.0.1:11435',async generate(){throw new Error('must remain blocked');}});
+ try{
+  await f.store.transact<State,void>('ai',row=>{const s=row!.state;s.accounting!.schema=1;seal(s,'legacy-ledger-fixture','historical attribution unavailable');return{state:s,result:undefined};});
+  const before=(await f.store.read<State>('ai'))!;
+  for(const kind of ['cancel','complete','recover'] as const){
+   await assert.rejects(f.engine.control(f.human.signed({kind,missionId:f.request.missionId,nonce:randomUUID()})),/Ledger histórico: controles operativos no disponibles/);
+  }
+  const after=(await f.store.read<State>('ai'))!;
+  assert.equal(after.revision,before.revision);
+  assert.deepEqual(after.state,before.state);
+  assert.equal(after.state.missions[f.request.missionId]?.status,'authorized');
+  assert.equal(after.state.suspended,false);
+ }finally{await f.close();}
+});
