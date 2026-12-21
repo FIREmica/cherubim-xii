@@ -23,10 +23,10 @@ export function verifyAccountingEvidence(proof:Signed<AIProof>,root:string,minim
  verifySigned(s.policy,root);if(fingerprint(p.authorityPublicKey)===fingerprint(root))fail('Autoridades no separadas');
  const{events:_events,stateHash,...projection}=s;if(stateHash!==digest(projection)||new Set(s.nonces).size!==s.nonces.length)fail('Estado alterado');
  let previous='ROOT',seq=0;for(const{hash,...e}of s.events){if(e.seq!==++seq||e.previous!==previous||hash!==digest(e))fail('Auditoría alterada');previous=hash;}
- const ledger=s.accounting;if(!ledger||ledger.schema!==1||ledger.entries.length>256)fail('Ledger contable obligatorio');
+ const ledger=s.accounting;if(!ledger||ledger.schema!==2||ledger.entries.length>256)fail('Ledger CHX-016 con atribución obligatoria');
  const calls=new Map<string,{reservation:number;requestHash:string;attempted:boolean;usage:State['calls'][string]['usage']}>();previous='ROOT';seq=0;
  for(const{hash,...e}of ledger!.entries){
-  if(e.seq!==++seq||e.previous!==previous||hash!==digest(e))fail('Historial alterado, reordenado o duplicado');previous=hash;
+  const linked=s.calls[e.callId];if(e.seq!==++seq||e.previous!==previous||hash!==digest(e)||!linked||e.missionId!==linked.missionId||e.agentId!==linked.agentId)fail('Historial alterado, reordenado, duplicado o atribución incompatible');previous=hash;
   if(e.kind==='reservation'){if(calls.has(e.callId)||!Number.isSafeInteger(e.reservedTokens)||e.reservedTokens<1||e.usage)fail('Reserva duplicada o inválida');calls.set(e.callId,{reservation:e.reservedTokens,requestHash:e.requestHash,attempted:false,usage:null});continue;}
   const c=calls.get(e.callId);if(!c||c.requestHash!==e.requestHash||c.reservation!==e.reservedTokens||c.usage)fail('Transición sin reserva o posterior al recibo');
   if(e.kind==='attempt'){if(c!.attempted||e.usage)fail('Intento repetido');c!.attempted=true;}
