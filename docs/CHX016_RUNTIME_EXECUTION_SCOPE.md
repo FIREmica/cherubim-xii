@@ -62,6 +62,6 @@ The implementation branch now contains the following code changes (candidate onl
 - Prepared, missing, changed, quarantined, or unsupported integrity snapshots fail closed. Recovery is a separately signed control transition, not a report side effect.
 - Added regression tests for mission/agent binding, altered attribution, no-write report/evidence, explicit recovery after process interruption, and restore-quarantine refusal.
 
-**Validation evidence so far:** npm ci completed with 0 reported vulnerabilities; the focused build and four-test-file run passed (18/18). A full npm run verify run after the quarantine-test adjustment passed 339 tests, failed 0, skipped 10; however, that run preceded the final schema-2/legacy-compatibility hardening. It must be rerun on the final candidate SHA before this PR can be considered ready. PostgreSQL integration tests remain skipped when the isolated local PostgreSQL service is unavailable.
+**Validation evidence:** npm ci completed with 0 reported vulnerabilities; focused build/tests passed (34/34); the final schema-2 candidate completed npm run verify with exit code 0; git diff --check passed. PostgreSQL integration tests requiring the isolated local PostgreSQL service are skipped when that service is unavailable. GitHub CI and independent review remain pending on the PR head SHA.
 
-**Remaining gate:** rerun focused and full verification after the final schema-2 changes, inspect the complete diff, run git diff --check, push the candidate, and obtain GitHub CI plus independent review on the exact head SHA. Keep the PR draft; no merge or deployment.
+**Remaining gate:** obtain green GitHub CI and completed independent code/security review on the exact current head SHA. Keep the PR draft; no merge or deployment.
