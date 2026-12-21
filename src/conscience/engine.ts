@@ -43,7 +43,7 @@ export class Conscience {
  }
  async control(input:Signed<Control>):Promise<void>{
   const command=structuredClone(input);
-  await this.change(s=>{verifySigned(command,s.policy.payload.authorityPublicKey);const c=command.payload,m=s.missions[c.missionId];
+  await this.change(s=>{if(s.accounting?.schema!==2)throw new Error('Ledger histórico: controles operativos no disponibles');verifySigned(command,s.policy.payload.authorityPublicKey);const c=command.payload,m=s.missions[c.missionId];
    if(!m||!['cancel','complete','recover'].includes(c.kind)||m.status!=='authorized'||s.nonces.includes(c.nonce)||!/^[A-Za-z0-9-]{1,80}$/.test(c.nonce))throw new Error('Control IA denegado');
    s.nonces.push(c.nonce);m.status=c.kind==='complete'?'completed':'cancelled';if(c.kind==='recover')for(const receipt of Object.values(s.calls))if(receipt.missionId===c.missionId&&receipt.status==='reserved'){receipt.status='indeterminate';s.suspended=true;account(s,'interruption',receipt.id,'human-recovery');}
   });
