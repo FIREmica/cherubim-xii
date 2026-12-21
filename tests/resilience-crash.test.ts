@@ -25,7 +25,8 @@ test('terminación abrupta antes/después de intento y antes de recibo conserva 
    for(let n=0;n<200&&!existsSync(join(dir,'crash-ready.json'));n++){if(child.exitCode!==null)break;await pause(20);}
    assert.equal(existsSync(join(dir,'crash-ready.json')),true);child.kill('SIGKILL');await done;
    raw=new SQLiteStore(join(dir,'state.sqlite'));store=new IntegrityStore(raw,join(dir,'reference'),fingerprint(root.pem));const recovered=new Conscience(store,'ai',root.pem,mock);
-   assert.equal((await recovered.report(missionId)).heldTokens,40);await recovered.control(human.signed({kind:'recover',missionId,nonce:randomUUID()}));assert.equal((await recovered.report(missionId)).heldTokens,40);
+   // Recovery is an explicit signed state transition; reports must not repair prepared references.
+   await recovered.control(human.signed({kind:'recover',missionId,nonce:randomUUID()}));assert.equal((await recovered.report(missionId)).heldTokens,40);
    const proof=await recovered.evidence(root.signed),minimum=await store.reference('ai');assert.equal(verifyAccountingEvidence(proof,root.pem,minimum).unknownCalls,1);
    assert.equal((await recovered.infer(request)).status,'indeterminate');await assert.rejects(recovered.infer({...request,id:'other'}));
   }finally{child?.kill();try{await raw.close();}catch{}rmSync(dir,{recursive:true,force:true});}

@@ -1,14 +1,16 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtempSync,rmSync} from 'node:fs';
+import {mkdtempSync,rmSync,readFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {generateKeyPairSync,sign,randomUUID} from 'node:crypto';
 import {SQLiteStore,type DocumentStore,type Versioned} from '../src/persistence/store.js';
 import {Conscience,type Policy,type Provider} from '../src/conscience/engine.js';
-import {canonical,digest,type Signed} from '../src/genesis/model.js';
+import {canonical,digest,fingerprint,type Signed} from '../src/genesis/model.js';
+import {IntegrityStore} from '../src/persistence/integrity.js';
 import type {State} from '../src/conscience/types.js';
 import {verifyAccounting,type Reconciliation} from '../src/conscience/accounting.js';
+import {seal} from '../src/conscience/rules.js';
 function key(){const k=generateKeyPairSync('ed25519');return{pem:k.publicKey.export({type:'spki',format:'pem'}).toString(),signed:<T>(payload:T):Signed<T>=>({payload,signature:sign(null,Buffer.from(canonical(payload)),k.privateKey).toString('base64')})};}
 async function setup(provider:Provider,override?:(s:DocumentStore)=>DocumentStore){
  const directory=mkdtempSync(join(tmpdir(),'chx-accounting-')),store=new SQLiteStore(join(directory,'state.sqlite')),root=key(),human=key(),agent=key();
@@ -21,13 +23,13 @@ async function setup(provider:Provider,override?:(s:DocumentStore)=>DocumentStor
 test('reserva e intento durables preceden al adaptador; recibo e idempotencia conservan el ledger',async()=>{
  let f:Awaited<ReturnType<typeof setup>>,calls=0;
  const provider:Provider={id:'llama-cpp',endpoint:'http://127.0.0.1:11435',async generate(r){calls++;const s=(await f.store.read<State>('ai'))!.state;assert.deepEqual(s.accounting!.entries.map(e=>e.kind),['reservation','attempt']);assert.equal(s.calls[r.id]!.attempted,true);return{model:r.model,text:JSON.stringify({agentId:r.agentId,label:'routine',summary:'test',evidenceIds:[r.evidence.id]}),inputTokens:10,outputTokens:2,finishReason:'stop'};}};
- f=await setup(provider);try{await f.engine.infer(f.request);await f.engine.infer(f.request);assert.equal(calls,1);const s=(await f.store.read<State>('ai'))!.state;assert.deepEqual(s.accounting!.entries.map(e=>e.kind),['reservation','attempt','receipt']);assert.equal(verifyAccounting(s),true);assert.ok(!JSON.stringify(s.accounting).includes(f.request.evidence.text));}finally{await f.close();}
+ f=await setup(provider);try{await f.engine.infer(f.request);await f.engine.infer(f.request);assert.equal(calls,1);const s=(await f.store.read<State>('ai'))!.state;assert.deepEqual(s.accounting!.entries.map(e=>e.kind),['reservation','attempt','receipt']);assert.ok(s.accounting!.entries.every(e=>e.missionId===f.request.missionId&&e.agentId===f.request.agentId));assert.equal(verifyAccounting(s),true);const altered=structuredClone(s);altered.accounting!.entries[0]!.missionId='CONSCIENCIA-OTHER';assert.equal(verifyAccounting(altered),false);assert.ok(!JSON.stringify(s.accounting).includes(f.request.evidence.text));}finally{await f.close();}
 });
 test('timeout retiene reserva y bloquea nuevas llamadas; conciliación exige evidencia humana y no permite cero artificial',async()=>{
  let calls=0;const f=await setup({id:'llama-cpp',endpoint:'http://127.0.0.1:11435',async generate(){calls++;return new Promise(()=>{});}});
  try{
   await f.engine.infer(f.request);assert.equal((await f.engine.report(f.request.missionId)).heldTokens,40);await assert.rejects(f.engine.infer({...f.request,id:'call-2'}));assert.equal(calls,1);
-  const s=(await f.store.read<State>('ai'))!.state;assert.equal(s.accounting!.entries.at(-1)?.kind,'timeout');
+  const s=(await f.store.read<State>('ai'))!.state;assert.equal(s.accounting!.entries.at(-1)?.kind,'timeout');assert.equal(s.accounting!.entries.at(-1)?.missionId,f.request.missionId);assert.equal(s.accounting!.entries.at(-1)?.agentId,f.request.agentId);
   const evidence={kind:'usage-evidence' as const,callId:f.request.id,requestHash:digest(f.request),model:f.p.model,type:'receipt' as const,usage:{inputTokens:10,outputTokens:2},receiptHash:digest('simulated-provider-receipt')};
   const command:Reconciliation={kind:'reconcile',callId:f.request.id,evidence:f.human.signed(evidence),justificationHash:digest('test-reconciliation'),nonce:randomUUID()};
   await assert.rejects(f.engine.reconcile(f.agent.signed(command)));
@@ -51,4 +53,29 @@ test('reservas concurrentes no exceden el presupuesto ni duplican la llamada',as
  let release:()=>void=()=>{},entered:()=>void=()=>{},calls=0;const ready=new Promise<void>(r=>{entered=r;}),wait=new Promise<void>(r=>{release=r;});
  const f=await setup({id:'llama-cpp',endpoint:'http://127.0.0.1:11435',async generate(r){calls++;entered();await wait;return{model:r.model,text:'invalid mock output',inputTokens:10,outputTokens:2,finishReason:'stop'};}});
  try{const first=f.engine.infer(f.request);await ready;await assert.rejects(f.engine.infer(f.request));const second=f.engine.infer({...f.request,id:'call-2'});await assert.rejects(f.engine.infer({...f.request,id:'call-3'}));release();await Promise.all([first,second]);assert.ok(calls<=2);assert.ok((await f.engine.report(f.request.missionId)).knownTokens<=80);}finally{release();await f.close();}
+});
+
+test('report y exportación de evidencia no mutan referencias de IntegrityStore',async()=>{
+ const directory=mkdtempSync(join(tmpdir(),'chx-accounting-readonly-')),base=new SQLiteStore(join(directory,'state.sqlite')),root=key(),human=key(),refs=join(directory,'refs');
+ const store=new IntegrityStore(base,refs,fingerprint(root.pem));
+ const provider:Provider={id:'llama-cpp',endpoint:'http://127.0.0.1:11435',async generate(){throw new Error('no inference');}};
+ const p:Policy={kind:'ai-policy',version:1,ledgerId:'ai',provider:'llama-cpp',endpoint:provider.endpoint,model:'test-only',authorityPublicKey:human.pem,maxInputTokens:32,maxOutputTokens:8,globalTokens:80,missionTokens:80,agentTokens:80,maxCalls:2,timeoutMs:30,expiresAt:Date.now()+60000};
+ const engine=new Conscience(store,'ai',root.pem,provider),missionId='CONSCIENCIA-READONLY';
+ try{
+  await engine.initialize(root.signed(p));await engine.authorize(human.signed({kind:'ai-grant',missionId,policyHash:digest(p),agents:['CHX-11'],tokenLimit:80,perAgentLimit:80,expiresAt:p.expiresAt-1,nonce:randomUUID()}));
+  const referencePath=join(refs,digest('ai')+'.json'),before=readFileSync(referencePath,'utf8'),revision=(await base.read<State>('ai'))!.revision;
+  assert.equal((await engine.report(missionId)).knownTokens,0);
+  const proof=await engine.evidence(root.signed);assert.equal(engine.verifyEvidence(proof),true);
+  assert.equal(readFileSync(referencePath,'utf8'),before);assert.equal((await base.read<State>('ai'))!.revision,revision);
+ }finally{await base.close();rmSync(directory,{recursive:true,force:true});}
+});
+
+test('ledger histórico schema 1 se conserva verificable pero no se migra ni opera automáticamente',async()=>{
+ const f=await setup({id:'llama-cpp',endpoint:'http://127.0.0.1:11435',async generate(){throw new Error('must remain blocked');}});
+ try{
+  await f.store.transact<State,void>('ai',row=>{const s=row!.state;s.accounting!.schema=1;seal(s,'legacy-ledger-fixture','historical attribution unavailable');return{state:s,result:undefined};});
+  const legacy=(await f.store.read<State>('ai'))!.state;assert.equal(verifyAccounting(legacy),true);
+  await assert.rejects(f.engine.report(f.request.missionId),/Ledger o estado inválido/);
+  await assert.rejects(f.engine.infer(f.request),/Ledger histórico sin atribución/);
+ }finally{await f.close();}
 });

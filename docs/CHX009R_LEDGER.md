@@ -90,3 +90,11 @@ primitivas Ed25519/SHA-256 y autoridad raíz con el generador: independencia de 
 y lectura, **no independencia absoluta de implementación o confianza**. Las claves
 públicas del repositorio son fixtures de auditoría; confirmar su huella por otro canal
 es responsabilidad del auditor cuando se use este patrón con datos operativos.
+
+## CHX-016 — atribución de misión/agente (schema 2)
+
+Los ledgers nuevos de Conscience usan schema 2. Cada evento encadena missionId y agentId tomados del recibo persistido de la llamada; el verificador compara ambos campos en cada transición y el verificador independiente exige schema 2. Un evento con atribución cruzada, ausente o alterada no es evidencia válida.
+
+Los ledgers schema 1 se conservan únicamente para verificación histórica/offline. No se reconstruye atribución retrospectiva, no se migran automáticamente y no pueden autorizar misiones nuevas, inferencia, conciliación, informes ni exportación de evidencia de Conscience. Deben permanecer en cuarentena hasta disponer de un procedimiento de migración explícito, revisado y autorizado.
+
+Los informes y la exportación de evidencia de Conscience sobre IntegrityStore usan la capacidad registrada de inspección no mutante. Requieren estado consistente y validan firma raíz, hash de estado y schema 2. La inspección local sigue declarada structural-only/unverified; una firma posterior no eleva por sí sola la confianza de la referencia. Las referencias preparadas, ausentes, alteradas, concurrentes o en cuarentena producen bloqueo/unknown. La recuperación requiere un control humano firmado separado.

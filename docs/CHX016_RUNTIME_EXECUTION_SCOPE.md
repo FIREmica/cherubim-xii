@@ -51,3 +51,17 @@
 ## Criterio de cierre
 
 CHX-016 solo se puede marcar funcional cuando el código, pruebas, verificador independiente y CI demuestren atribución y proyección correcta, y cuando las rutas denominadas de solo lectura no tengan efectos laterales. Un documento, una PR fusionada o una revisión de código sin ejecución de pruebas no constituye cierre.
+## Implementation candidate — local validation update
+
+The implementation branch now contains the following code changes (candidate only; not merged):
+
+- New Conscience ledgers use accounting schema 2. Every accounting event binds missionId and agentId from the persisted receipt; the hash chain covers both fields.
+- verifyAccounting checks those fields against the receipt. The independent verifyAccountingEvidence verifier requires schema 2 and rejects missing or cross-linked attribution.
+- Legacy schema-1 accounting remains verifiable for historical/offline compatibility, but Conscience does not authorize new missions, reconcile, infer, report, or export evidence from an unattributed legacy ledger. No automatic migration or fabricated historical attribution is performed.
+- Conscience report/evidence use the registered non-mutating IntegrityStore inspection capability, require a consistent structural snapshot, then independently validate the root-signed state and schema-2 accounting. structural-only/unverified remains explicitly unverified; proof signing does not upgrade the local reference trust boundary.
+- Prepared, missing, changed, quarantined, or unsupported integrity snapshots fail closed. Recovery is a separately signed control transition, not a report side effect.
+- Added regression tests for mission/agent binding, altered attribution, no-write report/evidence, explicit recovery after process interruption, and restore-quarantine refusal.
+
+**Validation evidence so far:** npm ci completed with 0 reported vulnerabilities; the focused build and four-test-file run passed (18/18). A full npm run verify run after the quarantine-test adjustment passed 339 tests, failed 0, skipped 10; however, that run preceded the final schema-2/legacy-compatibility hardening. It must be rerun on the final candidate SHA before this PR can be considered ready. PostgreSQL integration tests remain skipped when the isolated local PostgreSQL service is unavailable.
+
+**Remaining gate:** rerun focused and full verification after the final schema-2 changes, inspect the complete diff, run git diff --check, push the candidate, and obtain GitHub CI plus independent review on the exact head SHA. Keep the PR draft; no merge or deployment.
