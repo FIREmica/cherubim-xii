@@ -1,7 +1,7 @@
 # CHX-013 — Programa integrado CHERUBIM-XII / EDEN
 
-**Corte de auditoría:** 19/12/2026 sobre `main` `08ee42079bb543a339138be05994c4a09a91921d`.
-**Estado:** PR #42, #43, #44 y #45 integradas; CHX-015 está endurecida. CHX-016 Mission Economy es la siguiente fase aprobada.
+**Corte de auditoría:** 20/12/2026 sobre `main` `222af37b6db9ec14f99eadf3d661bc07f050014e`.
+**Estado:** PR #42–#46 integradas; CHX-015 está endurecida. CHX-016 Mission Economy está en curso en la PR #47, todavía en borrador y pendiente de implementación funcional.
 **Continuidad:** [docs/CHX013_BASELINE_CONTINUITY.md](docs/CHX013_BASELINE_CONTINUITY.md) y [docs/CONTINUITY_CURRENT.json](docs/CONTINUITY_CURRENT.json).
 **Naturaleza del registro:** snapshot fechado; GitHub `main` y la colección de PR abiertas son la autoridad para el estado vivo. Revalidar SHA antes de cada integración.
 
@@ -14,7 +14,7 @@
 5. **Fase 4 — product console:** PR #37 fusionada.
 6. **Fase 5 — collective intelligence evaluation:** PR #38 fusionada. Benchmark determinista/offline; no demuestra superioridad colectiva general ni autoriza inferencia.
 7. **Fase 6 — provider routing:** PR #39 integró el router; #42 cubrió IPv4 loopback y #44 normalizó hostnames absolutos `localhost` (incluido punto DNS final), con rechazo remoto y permiso local probado. Integrada.
-8. **Fase 7 — mission economy:** siguiente. Iniciar en rama independiente desde el SHA exacto de `main` después de integrar esta reconciliación posterior a #45. Reutilizar ledger y recibos existentes; distinguir estimación, reserva, consumo medido y desconocido; no crear presupuesto operativo.
+8. **Fase 7 — mission economy:** en curso en la PR #47 (`feat/chx016-mission-economy`), creada desde `main` `222af37b6db9ec14f99eadf3d661bc07f050014e`. El head actual contiene solo el brief documental; implementación funcional, pruebas y revisión exacta siguen pendientes. Reutilizar ledger y recibos existentes; distinguir estimación, reserva, consumo medido y desconocido; no crear presupuesto operativo.
 9. **Fase 8 — supervised self-development:** pendiente; sin autoaplicación, auto-merge ni ejecución de código no confiable en el host.
 10. **Fase 9 — hybrid readiness:** pendiente; diseño y pruebas de aislamiento antes de cualquier cloud runtime.
 
