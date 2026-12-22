@@ -18,33 +18,6 @@
   ],
   "draft": true,
   "main": "ff2d0932db77dded92ea70ee335d2b3aa1ea100a",
-  "currentChange": {
-    "base": "085df3bd9139876edfe69f5a175dedecf685128f",
-    "implementationCommit": "f5f047ba9b7b0b61a8a75a249cb9f712ad89a044",
-    "pullRequest": "https://github.com/FIREmica/cherubim-xii/pull/32",
-    "reviewStatus": "draft",
-    "report": "docs/CHX012_PHASE2I_CONSOLE_RESOURCE_REPORT.md",
-    "npmVerify": {
-      "total": 319,
-      "passed": 309,
-      "skipped": 10,
-      "failed": 0,
-      "skippedReason": "PostgreSQL aislado no iniciado"
-    },
-    "focusedPlaywright": {
-      "total": 1,
-      "passed": 1,
-      "failed": 0,
-      "spec": "tests/ui/observability.spec.mjs"
-    },
-    "latestRemoteCi": {
-      "runId": 49969615600,
-      "result": "success",
-      "testedSha": "e9b304b93fe8ae970d0f095e4790870eed3b486d",
-      "note": "Passó tras añadir rutas de consola; esta actualización documental activa una nueva corrida"
-    },
-    "vercelPreview": "READY; creado automáticamente por PR #32, sin despliegue manual"
-  },
   "phase2H": {
     "pullRequest": "https://github.com/FIREmica/cherubim-xii/pull/30",
     "mergeCommit": "085df3bd9139876edfe69f5a175dedecf685128f",
@@ -365,5 +338,34 @@
     "chx017": "PR #49 merged documentation-only: CHX-017 remains a general design proposal. CHX-017A is implemented in PR #57 and hardened in PR #58; see docs/CHX017A_CYCLE_CONTRACT.md. This distinction does not authorize phases 8/9 or runtime activation."
   },
   "status": "SNAPSHOT — corte 2026-12-22 sobre main ff2d0932db77dded92ea70ee335d2b3aa1ea100a; GitHub sigue siendo autoridad viva.",
-  "supersededBy": "live GitHub main ref and pull-request collection"
+  "supersededBy": "live GitHub main ref and pull-request collection",
+  "historicalChange": {
+    "base": "085df3bd9139876edfe69f5a175dedecf685128f",
+    "implementationCommit": "f5f047ba9b7b0b61a8a75a249cb9f712ad89a044",
+    "pullRequest": "https://github.com/FIREmica/cherubim-xii/pull/32",
+    "reviewStatus": "draft",
+    "report": "docs/CHX012_PHASE2I_CONSOLE_RESOURCE_REPORT.md",
+    "npmVerify": {
+      "total": 319,
+      "passed": 309,
+      "skipped": 10,
+      "failed": 0,
+      "skippedReason": "PostgreSQL aislado no iniciado"
+    },
+    "focusedPlaywright": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "spec": "tests/ui/observability.spec.mjs"
+    },
+    "latestRemoteCi": {
+      "runId": 49969615600,
+      "result": "success",
+      "testedSha": "e9b304b93fe8ae970d0f095e4790870eed3b486d",
+      "note": "Passó tras añadir rutas de consola; esta actualización documental activa una nueva corrida"
+    },
+    "vercelPreview": "READY; creado automáticamente por PR #32, sin despliegue manual",
+    "recordStatus": "historical",
+    "historicalReason": "Legacy CHX-012 Phase 2I snapshot; superseded by later CHX-013 continuity and live GitHub main."
+  }
 }
