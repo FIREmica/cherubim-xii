@@ -353,7 +353,7 @@
       "chx017a": "Implementada en #57 y endurecida en #58. Contrato determinista firmado en src/operation/cycle.ts; no activa workers, scheduler, persistencia ni proveedores.",
       "chx018": "PR #59–#61 integradas. Login requiere admisión HTTPS distribuida fail-closed; cookie compartida SESSION_COOKIE_NAME usada por login/session/snapshot. El servicio de rate limit externo no está configurado. CI observado para el head PR 1cd32fe6e926494b1029aea820e9056807a2a695; no se encontró workflow push para merge commit 51cf179a2ea028eb291069610d52f1c9623df849."
     },
-    "nextPhase": "Completar Security Review independiente de CHX-016 (#48 y #52), obtener CI sobre main 51cf179a2ea028eb291069610d52f1c9623df849, auditar CHX-017A/#57–#58 y CHX-018/#59–#61, luego diseñar Fase 8 en PR independiente. Fase 9 requiere pruebas de aislamiento previas.",
+    "nextPhase": "Completar Security Review independiente de CHX-016 (#48 y #52); verificar CI post-merge sobre main 78997b4a35a9615826573858f554f8fc34cd0868; auditar CHX-017A/#57–#58 y CHX-018/#59–#61; luego diseñar Fase 8 en PR independiente. Fase 9 requiere pruebas de aislamiento previas.",
     "frozenCheckpoint": "DEVELOPMENT_CHECKPOINT.json unchanged",
     "reviewedPullRequestHeads": {
       "42": "550c812d3686a080bdc4cb67c40b34e829c3bdf9",
@@ -364,6 +364,6 @@
     "status": "SNAPSHOT - reconciliado después de PR #57, #58, #59, #60 y #61; revisar CI post-merge y Security Review CHX-016 pendiente.",
     "chx017": "PR #49 merged documentation-only: CHX-017 remains a general design proposal. CHX-017A is implemented in PR #57 and hardened in PR #58; see docs/CHX017A_CYCLE_CONTRACT.md. This distinction does not authorize phases 8/9 or runtime activation."
   },
-  "status": "SNAPSHOT — corte 2026-12-22 sobre main 51cf179a2ea028eb291069610d52f1c9623df849; GitHub sigue siendo autoridad viva.",
+  "status": "SNAPSHOT — corte 2026-12-22 sobre main 78997b4a35a9615826573858f554f8fc34cd0868; GitHub sigue siendo autoridad viva.",
   "supersededBy": "live GitHub main ref and pull-request collection"
 }
