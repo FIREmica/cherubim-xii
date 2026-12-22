@@ -1,5 +1,27 @@
 import {createHmac,randomBytes,scryptSync,timingSafeEqual} from 'node:crypto';
+import {createHash} from 'node:crypto';
 
+
+// Best-effort per-isolate admission control. This is deliberately not represented
+// as a distributed rate limiter; deployments must still put a shared edge limit
+// in front of the public endpoint.
+const loginAttempts=new Map<string,{count:number;windowStart:number;blockedUntil:number}>();
+const LOGIN_WINDOW_MS=60_000;
+const LOGIN_MAX_ATTEMPTS=5;
+const LOGIN_BLOCK_MS=60_000;
+const LOGIN_MAX_KEYS=2048;
+export type LoginAdmission={allowed:boolean;retryAfterSeconds:number};
+export function admitLoginAttempt(identity:string,now=Date.now()):LoginAdmission{
+ const key=createHash('sha256').update(identity).digest('hex');
+ for(const [candidate,state] of loginAttempts){if(now-state.windowStart>LOGIN_WINDOW_MS&&now>=state.blockedUntil)loginAttempts.delete(candidate);}
+ let state=loginAttempts.get(key);
+ if(!state){if(loginAttempts.size>=LOGIN_MAX_KEYS){const oldest=loginAttempts.keys().next().value;if(oldest)loginAttempts.delete(oldest);}state={count:0,windowStart:now,blockedUntil:0};loginAttempts.set(key,state);}
+ if(now<state.blockedUntil)return{allowed:false,retryAfterSeconds:Math.max(1,Math.ceil((state.blockedUntil-now)/1000))};
+ if(now-state.windowStart>=LOGIN_WINDOW_MS){state.count=0;state.windowStart=now;}
+ state.count++;
+ if(state.count>LOGIN_MAX_ATTEMPTS){state.blockedUntil=now+LOGIN_BLOCK_MS;return{allowed:false,retryAfterSeconds:LOGIN_BLOCK_MS/1000};}
+ return{allowed:true,retryAfterSeconds:0};
+}
 export type PlatformRole='observer'|'supervisor';
 export interface SessionClaims {sub:string;role:PlatformRole;iat:number;exp:number;csrf:string}
 const b64=(value:Buffer|string)=>Buffer.from(value).toString('base64url');
