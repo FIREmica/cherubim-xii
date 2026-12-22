@@ -337,7 +337,12 @@
       "52": "a70d83f6e56ffdcc0107b21085cff68d41b855bc",
       "53": "9c41b9fd1983ff7a6cf82e8d1d2687fb8cef1a89",
       "54": "379f527420078e5e147ed8d3eba6f6176b249de9",
-      "55": "cd0058af7b55dd340e0f37feb610ad6dea787a63"
+      "55": "cd0058af7b55dd340e0f37feb610ad6dea787a63",
+      "57": "d2e46569478fc3136da456296ab30f76c155bbe2",
+      "58": "12f71e5a03b9be6b4f91e3b8dbb3881fefd27545",
+      "59": "2e02be0ef5ab5d759b3fa691962b380a3818c731",
+      "60": "2f868ceb486d08957380b84ccbea60ec518cce93",
+      "61": "51cf179a2ea028eb291069610d52f1c9623df849"
     },
     "openPullRequests": [],
     "findings": {
@@ -356,7 +361,7 @@
     "snapshotAtMain": "51cf179a2ea028eb291069610d52f1c9623df849",
     "authority": "Timestamped audit snapshot only; live main and open PR state must be read from GitHub before decisions.",
     "status": "SNAPSHOT - reconciliado después de PR #57, #58, #59, #60 y #61; revisar CI post-merge y Security Review CHX-016 pendiente.",
-    "chx017": "PR #49 merged documentation-only. CHX-017 remains a design proposal; CHX-017A is not implemented."
+    "chx017": "PR #49 merged documentation-only: CHX-017 remains a general design proposal. CHX-017A is implemented in PR #57 and hardened in PR #58; see docs/CHX017A_CYCLE_CONTRACT.md. This distinction does not authorize phases 8/9 or runtime activation."
   },
   "status": "SNAPSHOT — corte 2026-12-22 sobre main 51cf179a2ea028eb291069610d52f1c9623df849; GitHub sigue siendo autoridad viva.",
   "supersededBy": "live GitHub main ref and pull-request collection"
