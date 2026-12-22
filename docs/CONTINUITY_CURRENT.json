@@ -17,7 +17,7 @@
     "https://github.com/FIREmica/cherubim-xii/pull/32"
   ],
   "draft": true,
-  "main": "51cf179a2ea028eb291069610d52f1c9623df849",
+  "main": "78997b4a35a9615826573858f554f8fc34cd0868",
   "currentChange": {
     "base": "085df3bd9139876edfe69f5a175dedecf685128f",
     "implementationCommit": "f5f047ba9b7b0b61a8a75a249cb9f712ad89a044",
@@ -319,7 +319,7 @@
   },
   "latestDeliveryStatus": {
     "checkedDate": "2026-12-22",
-    "main": "51cf179a2ea028eb291069610d52f1c9623df849",
+    "main": "78997b4a35a9615826573858f554f8fc34cd0868",
     "mergedPullRequests": {
       "39": "64902ae505991a2ef7b673a91b4b5faab33b2a3f",
       "40": "3c7a4cdb532c5d13e373ef4f98b153d25bf91da8",
@@ -359,7 +359,7 @@
       "42": "550c812d3686a080bdc4cb67c40b34e829c3bdf9",
       "43": "1b25122515157077f43faf09dbdf1b0d721a632a"
     },
-    "snapshotAtMain": "51cf179a2ea028eb291069610d52f1c9623df849",
+    "snapshotAtMain": "78997b4a35a9615826573858f554f8fc34cd0868",
     "authority": "Timestamped audit snapshot only; live main and open PR state must be read from GitHub before decisions.",
     "status": "SNAPSHOT - reconciliado después de PR #57, #58, #59, #60 y #61; revisar CI post-merge y Security Review CHX-016 pendiente.",
     "chx017": "PR #49 merged documentation-only: CHX-017 remains a general design proposal. CHX-017A is implemented in PR #57 and hardened in PR #58; see docs/CHX017A_CYCLE_CONTRACT.md. This distinction does not authorize phases 8/9 or runtime activation."
