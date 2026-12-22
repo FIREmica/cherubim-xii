@@ -1,7 +1,7 @@
 # CHX-013 — Programa integrado CHERUBIM-XII / EDEN
 
-**Corte de auditoría:** 22/12/2026 sobre `main` `cd0058af7b55dd340e0f37feb610ad6dea787a63`.
-**Estado:** PR #48 (CHX-016 funcional), #49 (documentación CHX-017), #52 (hardening del ledger histórico), #53/#54/#55 (continuidad y verificación) están integradas. CHX-016 está implementada; cada PR tuvo CI sobre su SHA exacto, sin una corrida separada de push sobre el merge commit. Codex Code Review de #52 y #54 no encontró hallazgos; la Security Review de #48 y #52 fue solicitada y permanece pendiente de confirmación.
+**Corte de auditoría:** 22/12/2026 sobre `main` `51cf179a2ea028eb291069610d52f1c9623df849`.
+**Estado:** PR #48–#61 están integradas. CHX-016 está implementada; CHX-017A tiene contrato determinista implementado en #57 y endurecimiento de recuperación en #58. CHX-018 incorpora límite distribuido de login y flujo de sesión en #59–#61. El CI de PR #61 pasó en el head previo `1cd32fe6e926494b1029aea820e9056807a2a695`; no se encontró workflow `push` para el merge commit `51cf179a2ea028eb291069610d52f1c9623df849`. CHX-016 está implementada; cada PR tuvo CI sobre su SHA exacto, sin una corrida separada de push sobre el merge commit. Codex Code Review de #52 y #54 no encontró hallazgos; la Security Review de #48 y #52 fue solicitada y permanece pendiente de confirmación.
 **Continuidad:** [docs/CHX013_BASELINE_CONTINUITY.md](docs/CHX013_BASELINE_CONTINUITY.md) y [docs/CONTINUITY_CURRENT.json](docs/CONTINUITY_CURRENT.json).
 **Naturaleza del registro:** snapshot fechado; GitHub `main` y la colección de PR abiertas son la autoridad para el estado vivo. Revalidar SHA antes de cada integración.
 
@@ -17,6 +17,9 @@
 8. **Fase 7 — mission economy (CHX-016):** PR #47 aportó el brief documental; PR #48 integró la implementación funcional (`38a672dc6ac41887facc850e97916f03d764753b`); PR #52 añadió hardening para bloquear `cancel`, `complete` y `recover` en ledgers schema-1 sin mutación (`a70d83f6e56ffdcc0107b21085cff68d41b855bc`). PR #53, #54 y #55 reconciliaron continuidad y tolerancia del test bajo contención, con merges `9c41b9f`, `379f527` y `cd0058a`. Cada workflow pasó sobre el head de su PR; no confundirlo con una corrida separada de push sobre el merge commit. Security Review de #48/#52 pendiente.
 9. **Fase 8 — supervised self-development:** pendiente; sin autoaplicación, auto-merge ni ejecución de código no confiable en el host.
 10. **Fase 9 — hybrid readiness:** pendiente; diseño y pruebas de aislamiento antes de cualquier cloud runtime.
+
+11. **CHX-017A — supervised operating cycle:** implementada en #57 y endurecida en #58. `src/operation/cycle.ts` define transiciones firmadas, nonces, expiración, referencias hash, cadena verificable y suspensión/recuperación. No activa worker, scheduler, proveedor, presupuesto ni persistencia.
+12. **CHX-018 — plataforma/auth boundary:** #59–#61 integradas. Login requiere admisión HTTPS distribuida y falla cerrado si no está configurada; la cookie usa `SESSION_COOKIE_NAME` compartida por login/session/snapshot. La integración del limitador externo sigue sin configurarse ni declararse operativa.
 
 ## Entregas integradas al corte
 
