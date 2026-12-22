@@ -25,6 +25,7 @@ export function admitLoginAttempt(identity:string,now=Date.now()):LoginAdmission
 }
 
 export type PlatformRole='observer'|'supervisor';
+export const SESSION_COOKIE_NAME='chx018_session';
 export interface SessionClaims {sub:string;role:PlatformRole;iat:number;exp:number;csrf:string}
 const b64=(value:Buffer|string)=>Buffer.from(value).toString('base64url');
 const decode=(value:string)=>Buffer.from(value,'base64url').toString('utf8');
