@@ -11,8 +11,9 @@ const LOGIN_MAX_ATTEMPTS=5;
 const LOGIN_BLOCK_MS=60_000;
 const LOGIN_MAX_KEYS=2048;
 export type LoginAdmission={allowed:boolean;retryAfterSeconds:number};
+export function identityHash(identity:string):string{return createHash('sha256').update(identity).digest('hex');}
 export function admitLoginAttempt(identity:string,now=Date.now()):LoginAdmission{
- const key=createHash('sha256').update(identity).digest('hex');
+ const key=identityHash(identity);
  for(const [candidate,state] of loginAttempts){if(now-state.windowStart>LOGIN_WINDOW_MS&&now>=state.blockedUntil)loginAttempts.delete(candidate);}
  let state=loginAttempts.get(key);
  if(!state){if(loginAttempts.size>=LOGIN_MAX_KEYS){const oldest=loginAttempts.keys().next().value;if(oldest)loginAttempts.delete(oldest);}state={count:0,windowStart:now,blockedUntil:0};loginAttempts.set(key,state);}
