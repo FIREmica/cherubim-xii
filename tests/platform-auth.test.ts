@@ -1,0 +1,3 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';
+import {createSession,passwordHash,readSession,verifyPassword} from '../src/platform/auth.js';
+test('CHX-018 password hashes and sessions are bounded and signed',()=>{const hash=passwordHash('una-clave-supervisada');assert.equal(verifyPassword('una-clave-supervisada',hash),true);assert.equal(verifyPassword('incorrecta',hash),false);const old=process.env.CHX018_SESSION_SECRET;process.env.CHX018_SESSION_SECRET='x'.repeat(32);const session=createSession('admin','supervisor',1000);assert.equal(readSession(session.token,1001)?.role,'supervisor');assert.equal(readSession(session.token,session.claims.exp+1),null);process.env.CHX018_SESSION_SECRET=old;});
