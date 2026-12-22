@@ -1,8 +1,8 @@
 # CHX-017 — Evolución 2027: Ciclo de Inteligencia, Valor y Automejora Supervisada
 
 **Estado:** propuesta técnica / diseño; no implementa comportamiento runtime ni concede permisos.
-**Dependencia:** CHX-016 (economía de misiones y medición), actualmente en desarrollo en la PR #48.
-**Base prevista:** integrar CHX-016 primero y revalidar el `main` antes de iniciar implementación funcional de CHX-017.
+**Dependencia:** CHX-016 (economía de misiones y medición) integrada mediante PR #48 (`38a672dc6ac41887facc850e97916f03d764753b`) y endurecida mediante PR #52 (`a70d83f6e56ffdcc0107b21085cff68d41b855bc`).
+**Base prevista:** CHX-016 ya está integrada. Antes de implementar 017A, completar la revisión de seguridad independiente de #48 y #52, verificar CI sobre el `main` actual y revalidar contratos/invariantes.
 **Objetivo:** convertir CHERUBIM-XII en un sistema de operación y mejora continua supervisada que coordine sus doce identidades canónicas, mida resultados verificables, detecte desviaciones y prepare mejoras aisladas sin autoaprobarlas ni aplicarlas por sí mismo.
 
 ## 1. Resultado buscado
@@ -162,13 +162,13 @@ CHX-017 no se declara completa hasta demostrar, como mínimo:
 
 ## 10. Orden de ejecución
 
-1. Terminar y auditar CHX-016 en la PR #48. No asumir que su implementación está completa por existir la PR.
-2. Integrar CHX-016 únicamente tras resolver hallazgos, obtener CI verde sobre el head exacto y completar revisión independiente y autorización humana.
-3. Revalidar `main`, PR abiertas y checkpoint; actualizar el plan sin sobrescribir historia.
-4. Implementar CHX-017A y validar invariantes.
-5. Continuar con 017B–017E en PR separadas, reutilizando componentes existentes.
-6. Diseñar 017F sin activar infraestructura híbrida.
-7. Evaluar resultados reales y decidir con evidencia qué capacidades pueden ampliarse.
+1. CHX-016 está integrada por PR #48 y endurecida por PR #52. El workflow #53 pasó sobre el head `14c920452ce74c602511803e4601813c5c4dbdf0`; no se declara CI post-merge sobre `main`.
+2. Completar y registrar las revisiones de seguridad independientes de #48 y #52; el estado previo no las mostraba completadas.
+3. Revalidar `main`, PR abiertas, CI y checkpoint; mantener `DEVELOPMENT_CHECKPOINT.json` intacto.
+4. Auditar contratos, tipos y transiciones existentes y definir CHX-017A sin duplicar autoridad, ledger ni ejecución.
+5. Implementar únicamente CHX-017A en una rama y PR independiente, con pruebas deterministas y adversariales.
+6. No iniciar 017B–017F hasta que 017A pase revisión independiente, CI exacto y aceptación humana.
+7. Mantener fuera de alcance inferencia, proveedores, workers, schedulers, servicios persistentes, producción, grants, secretos y cambios de presupuesto.
 
 ## 11. Definición de éxito para 2027
 
