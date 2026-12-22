@@ -1,24 +1,24 @@
 import {digest,verifySigned,type Signed} from '../genesis/model.js';
 import type {State,Usage,Receipt} from './types.js';
 export type AccountingKind='reservation'|'attempt'|'receipt'|'error'|'timeout'|'interruption'|'reconciliation';
-export interface AccountingEntry {seq:number;kind:AccountingKind;callId:string;requestHash:string;reservedTokens:number;usage:Usage|null;evidenceHash:string|null;reason:string;previous:string;hash:string}
-export interface Accounting {schema:1;entries:AccountingEntry[]}
+export interface AccountingEntry {seq:number;kind:AccountingKind;callId:string;missionId:string|null;agentId:string|null;requestHash:string;reservedTokens:number;usage:Usage|null;evidenceHash:string|null;reason:string;previous:string;hash:string}
+export interface Accounting {schema:1|2;entries:AccountingEntry[]}
 export interface UsageEvidence {kind:'usage-evidence';callId:string;requestHash:string;model:string;type:'receipt'|'not-started';usage:Usage;receiptHash:string}
 export interface Reconciliation {kind:'reconcile';callId:string;evidence:Signed<UsageEvidence>;justificationHash:string;nonce:string}
-export type AccountingState={accounting?:Accounting;calls:Record<string,Pick<Receipt,"requestHash"|"reservedTokens"|"attempted"|"usage">>};
+export type AccountingState={accounting?:Accounting;calls:Record<string,Pick<Receipt,"requestHash"|"reservedTokens"|"attempted"|"usage"> & Partial<Pick<Receipt,"missionId"|"agentId">>>};
 export function account(s:AccountingState,kind:AccountingKind,callId:string,reason:string,usage:Usage|null=null,evidenceHash:string|null=null){
  if(!s.accounting||s.accounting.entries.length>=256)throw new Error('Ledger contable ausente o completo');
  const c=s.calls[callId];if(!c)throw new Error('Reserva desconocida');
- const event={seq:s.accounting.entries.length+1,kind,callId,requestHash:c.requestHash,reservedTokens:c.reservedTokens,usage,evidenceHash,reason,previous:s.accounting.entries.at(-1)?.hash??'ROOT'};
+ const event={seq:s.accounting.entries.length+1,kind,callId,missionId:c.missionId??null,agentId:c.agentId??null,requestHash:c.requestHash,reservedTokens:c.reservedTokens,usage,evidenceHash,reason,previous:s.accounting.entries.at(-1)?.hash??'ROOT'};
  s.accounting.entries.push({...event,hash:digest(event)});
 }
 export function verifyAccounting(s:AccountingState):boolean {
  try{
   if(!s.accounting)return true; // Verificación histórica; no habilita ejecución nueva.
-  if(s.accounting.schema!==1||s.accounting.entries.length>256)return false;
+  if(![1,2].includes(s.accounting.schema)||s.accounting.entries.length>256)return false;
   let previous='ROOT',seq=0;const reserved=new Set<string>(),attempted=new Set<string>(),terminal=new Set<string>();
   for(const {hash,...e} of s.accounting.entries){
-   const c=s.calls[e.callId];if(!c||e.seq!==++seq||e.previous!==previous||hash!==digest(e)||e.requestHash!==c.requestHash||e.reservedTokens!==c.reservedTokens)return false;previous=hash;
+   const c=s.calls[e.callId];if(!c||e.seq!==++seq||e.previous!==previous||hash!==digest(e)||(s.accounting.schema===2&&(e.missionId!==(c.missionId??null)||e.agentId!==(c.agentId??null)))||e.requestHash!==c.requestHash||e.reservedTokens!==c.reservedTokens)return false;previous=hash;
    if(e.usage&&[e.usage.inputTokens,e.usage.outputTokens].some(n=>!Number.isSafeInteger(n)||n<0))return false;
    if(e.kind==='reservation'){if(reserved.has(e.callId)||e.usage!==null)return false;reserved.add(e.callId);}
    else if(!reserved.has(e.callId))return false;

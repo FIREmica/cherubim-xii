@@ -1,30 +1,23 @@
-# Estado actual verificado — CHX-012, 12 de diciembre de 2026
+# Estado de continuidad — CHX-013 / CHERUBIM-XII
 
-`main` está en `dbc071e32fc3fbec0820ed6c4dbf3c5af5d47638`; PR #26 sincronizó
-continuidad y evaluación. PR #23 integró eventos GÉNESIS de solo lectura; #24
-incorporó auditoría MANDATUM y #25 endureció su lector
-para evitar despacho dinámico a `this.load()`. Los lectores usan `projectSnapshot()`
-y mantienen `trustBoundary: structural-only`; no hay snapshot multifuente ni
-verificación criptográfica con ancla independiente.
+**Corte de auditoría:** 19/12/2026, sobre `main` `08ee42079bb543a339138be05994c4a09a91921d`.
+**PR #42, #43, #44 y #45:** integradas. PR #45 se fusionó en `08ee42079bb543a339138be05994c4a09a91921d`; CHX-015 (provider routing y endurecimiento loopback/localhost) está integrada.
+**Siguiente fase aprobada:** CHX-016 Mission Economy, en una rama independiente desde el `main` vigente, después de integrar esta reconciliación del snapshot posterior a #45.
+**Estado GitHub:** este bloque es una instantánea de auditoría, no un estado vivo. Antes de decidir, consultar la referencia `main` y la colección de PR abiertas directamente en GitHub.
+**Restricciones:** no inferencia ni proveedores reales; no workers ni servicios persistentes; no grants nuevos; no secretos ni cambios de producción; no despliegues manuales. `DEVELOPMENT_CHECKPOINT.json` permanece congelado.
 
-`npm run build` pasó. `npm run verify`: 313 pruebas, 303 aprobadas, 10 omitidas por
-requerir PostgreSQL aislado y 0 fallidas. Las pruebas focalizadas MANDATUM/auditoría
-pasaron 13/13. `npm audit`: cero vulnerabilidades conocidas; `git diff --check` pasó.
-La evidencia está en [el informe Fase 2D](docs/CHX012_PHASE2D_REPORT.md). El
-checkpoint raíz `DEVELOPMENT_CHECKPOINT.json` permanece congelado.
+Entregas integradas relevantes:
+- PR #39 — CHX-015 provider routing: `64902ae505991a2ef7b673a91b4b5faab33b2a3f`.
+- PR #40 — JSDoc público: `3c7a4cdb532c5d13e373ef4f98b153d25bf91da8`.
+- PR #41 — continuidad: `ecadc9534be137f92d8cc7d6bbe036c85b1ff20c`.
+- PR #42 — protección IPv4 loopback: merge `158e9f6b689e7d34d8dd22e49a51bf818cf7d4e8`.
+- PR #43 — gobernanza y autoridad: merge `09054e25125b93f7ab96c2494403cfedf4051b9f`.
+- PR #44 — normalización de localhost absoluto: merge `63ff1440a2ab90520891b188125534c1c65d5eef`.
+- PR #45 — reconciliación documental posterior a #44: merge `08ee42079bb543a339138be05994c4a09a91921d`.
 
-Vercel creó automáticamente un deployment `production` `READY` tras la fusión de
-#25; no se inició un despliegue manual. No se iniciaron workers, PostgreSQL,
-EDEN-0001 ni inferencia. La [evaluación técnica del proyecto](docs/PROJECT_ASSESSMENT_2026-12-12.md)
-resume estado, riesgos y dirección recomendada.
+La ejecución CI `50514274981` verificó el head de PR #45 `9cb137002cf902613d48a54a954fe66d43b63726`: build y suite completa finalizaron correctamente. No se atribuye esa ejecución a commits posteriores. La PR #45 no modificó dependencias ni código ejecutable; no se afirma que `npm audit` se haya ejecutado.
 
-Vercel también generó automáticamente un Preview `READY` al abrir la PR #26; no se
-inició manualmente ni se promovió a producción.
-
-**Siguiente línea recomendada:** evaluar otra fuente CHX-012 solo después de demostrar
-una ruta no mutante. `OperationQueue.snapshot()` permanece fuera porque su ruta puede
-recuperar o escribir; pasar una cola al adaptador debe permanecer `unknown`. Esta
-recomendación no autoriza integración operativa.
+CHX-016 debe reutilizar recibos válidos y el ledger existente, separando estimación, reserva, consumo medido y desconocido. No crear presupuesto operativo ni emitir grants.
 
 # Antecedente histórico — COLLOQUIUM-0006
 

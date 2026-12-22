@@ -1,19 +1,39 @@
-name: CHX-012 SQLite and observability validation
+name: CHX-012 SQLite, observability and EDEN validation
 
 on:
   pull_request:
     branches: [main]
     paths:
+      # CHX-016 y las regresiones del ledger/recibos deben activar la verificación completa.
+      - 'src/**'
+      - 'tests/**'
+      - 'docs/CHX016*'
+      - 'docs/CHX009R_LEDGER.md'
+      - 'docs/TOKEN_ECONOMY.md'
       - 'src/persistence/store.ts'
       - 'src/persistence/integrity.ts'
       - 'src/genesis/engine.ts'
       - 'src/mandatum/engine.ts'
       - 'src/observability/**'
+      - 'src/console/server.ts'
+      - 'src/console/observability-client.ts'
+      - 'src/console/web/index.html'
+      - 'src/console/web/style.css'
+      - 'src/console/web/observability.html'
+      - 'docs/CONTINUITY_CURRENT.json'
+      - 'docs/CHX012_PHASE2I_CONSOLE_RESOURCE_REPORT.md'
       - 'tests/sqlite-lifecycle-concurrency.test.ts'
+      - 'tests/console.test.ts'
       - 'tests/genesis.test.ts'
       - 'tests/mandatum.test.ts'
       - 'tests/integrity-store*.test.ts'
       - 'tests/observability-*.test.ts'
+      - 'src/eden/product-contract.ts'
+      - 'tests/eden-product-contract.test.ts'
+      - 'src/eden/delivery.ts'
+      - 'tests/eden-delivery.test.ts'
+      - 'src/collective/provider-router.ts'
+      - 'tests/collective-provider-router.test.ts'
       - 'package.json'
       - 'package-lock.json'
       - '.github/workflows/chx012-sqlite-close.yml'
@@ -44,5 +64,11 @@ jobs:
         run: node --test dist/tests/observability-genesis-audit-adapter.test.js
       - name: MANDATUM audit read-only adapter tests
         run: node --test dist/tests/observability-mandatum-audit-adapter.test.js dist/tests/mandatum.test.js
+      - name: EDEN product contract tests
+        run: node --test dist/tests/eden-product-contract.test.js
+      - name: EDEN mission delivery tests
+        run: node --test dist/tests/eden-delivery.test.js
+      - name: CHX-015 provider routing tests
+        run: node --test dist/tests/collective-provider-router.test.js
       - name: Full verification suite
         run: npm run verify

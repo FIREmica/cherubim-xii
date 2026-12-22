@@ -33,7 +33,8 @@ test('respaldo AES-GCM restaura estado/memoria/ledger en aislamiento sin autoriz
    assert.deepEqual(await isolated.read('chx008-inference'),before);
    const c=(await new Council(isolated,'console-council',keys.root.publicKey).snapshot()).payload.cycles['ALBEDRIO-RESTORE-CONTROL']!;assert.deepEqual(evaluateCycle(c.id,c.observations,c.createdAt,c.strategy,c.priorKeys),c);
    const restoredMemory=new Memory(isolated,'console-memory',keys.human.publicKey);assert.ok((await restoredMemory.snapshot()).revoked.includes(digest(signedLease)));
-   assert.equal((await new Conscience(isolated,'chx008-inference',keys.root.publicKey,mock).report(missionId)).heldTokens,40);await assert.rejects(isolated.transact('console-memory',row=>({state:row!.state,result:undefined})),/cuarentena/);
+   // Reports must not bypass restore quarantine or reconcile its prepared references.
+   await assert.rejects(new Conscience(isolated,'chx008-inference',keys.root.publicKey,mock).report(missionId),/Inspección no mutante/);await assert.rejects(isolated.transact('console-memory',row=>({state:row!.state,result:undefined})),/cuarentena/);
   }finally{await isolated.close();}
   const restoredConsole=new ConsoleService(target);try{assert.throws(()=>restoredConsole.unlock(phrase));}finally{await restoredConsole.close();}
   await store.transact('checkpoint-test',()=>({state:{revoked:true,budgetBlocked:true},result:undefined}));const latest=await encryptedBackup(store,configuration,phrase,p=>keys.root.signed(p),keys.root.publicKey);await assert.rejects(isolatedRestore(backup.encrypted,phrase,join(parent,'old-backup'),keys.root.publicKey,latest.checkpoint));

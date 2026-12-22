@@ -22,6 +22,7 @@ export function admitLoginAttempt(identity:string,now=Date.now()):LoginAdmission
  if(state.count>LOGIN_MAX_ATTEMPTS){state.blockedUntil=now+LOGIN_BLOCK_MS;return{allowed:false,retryAfterSeconds:LOGIN_BLOCK_MS/1000};}
  return{allowed:true,retryAfterSeconds:0};
 }
+
 export type PlatformRole='observer'|'supervisor';
 export interface SessionClaims {sub:string;role:PlatformRole;iat:number;exp:number;csrf:string}
 const b64=(value:Buffer|string)=>Buffer.from(value).toString('base64url');
