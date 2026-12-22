@@ -50,14 +50,25 @@ export function transitionCycle(input:OperatingCycle,command:Signed<CycleCommand
  if(p.kind==='measure'&&(!p.evidenceRefs||p.evidenceRefs.length===0))throw new Error('Medición sin evidencia');
  if(p.kind==='recover'&&cycle.suspendedFrom===null)throw new Error('Recuperación sin suspensión');
  const from=cycle.state;cycle.state=to==='UNKNOWN'?(cycle.suspendedFrom??'UNKNOWN'):to;if(p.kind==='suspend')cycle.suspendedFrom=from;else if(p.kind==='recover')cycle.suspendedFrom=null;
- if(p.evidenceRefs)cycle.evidenceRefs=[...new Set([...cycle.evidenceRefs,...p.evidenceRefs])];append(cycle,command,from,cycle.state);cycle.stateHash=digest(projection(cycle));return cycle;
+ if(p.evidenceRefs){const merged=[...new Set([...cycle.evidenceRefs,...p.evidenceRefs])];if(merged.length>32)throw new Error('Límite de evidencias del ciclo');cycle.evidenceRefs=merged;}
+ append(cycle,command,from,cycle.state);cycle.stateHash=digest(projection(cycle));return cycle;
 }
 export function verifyCycle(cycle:OperatingCycle):boolean{
  try{
   if(cycle.kind!=='supervised-operating-cycle'||!id(cycle.id)||!hash(cycle.objectiveHash)||!Number.isSafeInteger(cycle.planVersion)||cycle.planVersion<1||!refs(cycle.evidenceRefs)||!cycle.evidenceRefs.length||!Number.isSafeInteger(cycle.createdAt)||!Number.isSafeInteger(cycle.expiresAt)||cycle.expiresAt<=cycle.createdAt||cycle.authorityFingerprint!==fingerprint(cycle.authorityPublicKey)||cycle.stateHash!==digest(projection(cycle))||cycle.nonces.length!==new Set(cycle.nonces).size||cycle.events.length!==cycle.nonces.length)return false;
-  let previous='ROOT';let state:CycleState|null=null;let suspendedResume:CycleState|null=null;
-  for(const event of cycle.events){if(event.seq!==1+cycle.events.indexOf(event)||event.previous!==previous||event.hash!==digest({seq:event.seq,kind:event.kind,from:event.from,to:event.to,command:event.command,previous:event.previous})||event.command.payload.nonce!==cycle.nonces[event.seq-1]||!nonce(event.command.payload.nonce)||event.command.payload.cycleId!==cycle.id) return false;verifySigned(event.command,cycle.authorityPublicKey);if(event.seq===1){if(event.kind!=='open'||event.from!==null||event.to!=='DRAFT')return false;state='DRAFT';}else{if(event.from!==state|| (event.kind==='recover' ? event.from!=='SUSPENDED'||event.to!==suspendedResume : transition(state!,event.kind)!==event.to))return false;if(event.kind==='suspend')suspendedResume=event.from;else if(event.kind==='recover')suspendedResume=null;state=event.to;}previous=event.hash;}
-  if(state!==cycle.state)return false;
+  let previous='ROOT';let state:CycleState|null=null;let suspendedResume:CycleState|null=null;let expectedEvidence:string[]=[];
+  for(const event of cycle.events){
+   if(event.seq!==1+cycle.events.indexOf(event)||event.previous!==previous||event.kind!==event.command.payload.kind||event.hash!==digest({seq:event.seq,kind:event.kind,from:event.from,to:event.to,command:event.command,previous:event.previous})||event.command.payload.nonce!==cycle.nonces[event.seq-1]||!nonce(event.command.payload.nonce)||event.command.payload.cycleId!==cycle.id) return false;
+   verifySigned(event.command,cycle.authorityPublicKey);
+   if(event.seq===1){
+    const p=event.command.payload;
+    if(event.kind!=='open'||event.from!==null||event.to!=='DRAFT'||p.objectiveHash!==cycle.objectiveHash||p.planVersion!==cycle.planVersion||!refs(p.evidenceRefs)||p.evidenceRefs.length===0||p.createdAt!==cycle.createdAt||p.expiresAt!==cycle.expiresAt||p.humanAuthority!==cycle.authorityFingerprint)return false;
+    expectedEvidence=[...p.evidenceRefs];
+    state='DRAFT';
+   }else{if(event.from!==state|| (event.kind==='recover' ? event.from!=='SUSPENDED'||event.to!==suspendedResume : transition(state!,event.kind)!==event.to))return false;if(event.command.payload.evidenceRefs){const merged=[...new Set([...expectedEvidence,...event.command.payload.evidenceRefs])];if(merged.length>32)return false;expectedEvidence=merged;}if(event.kind==='suspend')suspendedResume=event.from;else if(event.kind==='recover')suspendedResume=null;state=event.to;}
+   previous=event.hash;
+  }
+  if(state!==cycle.state||JSON.stringify(expectedEvidence)!==JSON.stringify(cycle.evidenceRefs))return false;
   if(cycle.state==='SUSPENDED')return cycle.suspendedFrom!==null;
   return cycle.suspendedFrom===null;
  }catch{return false;}
