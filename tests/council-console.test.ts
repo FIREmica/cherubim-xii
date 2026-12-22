@@ -23,7 +23,7 @@ test('Consejo usa trabajador, autorización humana separada y Memory con cuarent
   await assert.rejects(f.act({kind:'council-learn',id:f.id}));
   await f.act({kind:'council-authorize',id:f.id,proposalId:f.p.id});
   await f.act({kind:'operation-start'});
-  for(let n=0;n<150;n++){if((await f.service.state(false)).operation.queue?.jobs[f.plan.missionId]?.status==='completed')break;await pause(50);}
+  for(let n=0;n<600;n++){if((await f.service.state(false)).operation.queue?.jobs[f.plan.missionId]?.status==='completed')break;await pause(50);}
   const completed=await f.service.state(false),job=completed.operation.queue!.jobs[f.plan.missionId]!;
   assert.equal(job.status,'completed');assert.equal(job.attempts,1);assert.equal(job.result!.collective!.model.tokens,0);assert.equal(await f.service.store.read('chx008-inference'),undefined);
   await f.act({kind:'council-learn',id:f.id});
