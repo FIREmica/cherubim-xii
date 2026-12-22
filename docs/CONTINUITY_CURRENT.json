@@ -1,7 +1,7 @@
 {
   "schema": "CHERUBIM-CURRENT-CONTINUITY-1",
-  "date": "2026-12-21",
-  "phase": "PR #47 merged at 2936ce7cfc90ecc8a86cfa24c408f0416d7a205a; its scope was documentation-only. CHX-016 functional implementation is in progress in open draft PR #48.",
+  "date": "2026-12-22",
+  "phase": "CHX-016 funcional integrado mediante PR #48 y endurecido mediante PR #52; main actual a70d83f6e56ffdcc0107b21085cff68d41b855bc. CHX-017 sigue siendo propuesta documental; 017A no implementada.",
   "repository": "FIREmica/cherubim-xii",
   "branch": "main",
   "pullRequests": [
@@ -17,7 +17,7 @@
     "https://github.com/FIREmica/cherubim-xii/pull/32"
   ],
   "draft": true,
-  "main": "2936ce7cfc90ecc8a86cfa24c408f0416d7a205a",
+  "main": "a70d83f6e56ffdcc0107b21085cff68d41b855bc",
   "currentChange": {
     "base": "085df3bd9139876edfe69f5a175dedecf685128f",
     "implementationCommit": "f5f047ba9b7b0b61a8a75a249cb9f712ad89a044",
@@ -318,8 +318,8 @@
     "supersededBy": "latestDeliveryStatus"
   },
   "latestDeliveryStatus": {
-    "checkedDate": "2026-12-21",
-    "main": "2936ce7cfc90ecc8a86cfa24c408f0416d7a205a",
+    "checkedDate": "2026-12-22",
+    "main": "a70d83f6e56ffdcc0107b21085cff68d41b855bc",
     "mergedPullRequests": {
       "39": "64902ae505991a2ef7b673a91b4b5faab33b2a3f",
       "40": "3c7a4cdb532c5d13e373ef4f98b153d25bf91da8",
@@ -329,32 +329,27 @@
       "44": "63ff1440a2ab90520891b188125534c1c65d5eef",
       "45": "08ee42079bb543a339138be05994c4a09a91921d",
       "46": "222af37b6db9ec14f99eadf3d661bc07f050014e",
-      "47": "2936ce7cfc90ecc8a86cfa24c408f0416d7a205a"
+      "47": "2936ce7cfc90ecc8a86cfa24c408f0416d7a205a",
+      "48": "38a672dc6ac41887facc850e97916f03d764753b",
+      "49": "d363edd40c90282b32c73aaef2cb4ba657fe72d9",
+      "52": "a70d83f6e56ffdcc0107b21085cff68d41b855bc"
     },
-    "openPullRequests": [
-      {
-        "number": 48,
-        "phase": "CHX-016 Mission Economy — functional implementation",
-        "branch": "feat/chx016-mission-economy-implementation",
-        "head": "Read live from GitHub PR #48; this snapshot does not claim a self-referential current head.",
-        "base": "2936ce7cfc90ecc8a86cfa24c408f0416d7a205a",
-        "status": "draft; implementation, deterministic tests, exact-head CI and independent review pending"
-      }
-    ],
+    "openPullRequests": [],
     "findings": {
       "chx015": "Resolved: PR #42 covers IPv4 loopback and PR #44 normalizes absolute localhost hostnames including a trailing DNS dot.",
       "governance": "PR #43 and PR #45 merged; authority and post-PR #44 roadmap/continuity reconciliation are integrated.",
-      "chx016": "PR #47 merged documentation-only. PR #48 is the implementation delivery; preserve the existing ledger, receipts, signatures, hash chain, idempotency, nonce/resource binding, fencing and supervised reconciliation."
+      "chx016": "PR #48 functional implementation merged; PR #52 hardens schema-1 legacy ledgers by rejecting cancel/complete/recover before mutation. CI #53 succeeded on PR head 14c920452ce74c602511803e4601813c5c4dbdf0; no post-merge main run verified. Codex Code Review completed with no findings on #52; security reviews for #48 and #52 requested, completion pending."
     },
-    "nextPhase": "CHX-016 Mission Economy implementation continues in draft PR #48; functional code, deterministic tests, exact-head CI and independent review are pending.",
+    "nextPhase": "Complete independent security reviews of CHX-016 (#48 and #52), revalidate main and CI, then audit and implement only CHX-017A in a separate PR. Do not start 017B–017F before 017A acceptance.",
     "frozenCheckpoint": "DEVELOPMENT_CHECKPOINT.json unchanged",
     "reviewedPullRequestHeads": {
       "42": "550c812d3686a080bdc4cb67c40b34e829c3bdf9",
       "43": "1b25122515157077f43faf09dbdf1b0d721a632a"
     },
-    "snapshotAtMain": "2936ce7cfc90ecc8a86cfa24c408f0416d7a205a",
+    "snapshotAtMain": "a70d83f6e56ffdcc0107b21085cff68d41b855bc",
     "authority": "Timestamped audit snapshot only; live main and open PR state must be read from GitHub before decisions.",
-    "status": "SNAPSHOT — updated after the verified documentation-only merge of PR #47 and creation of the CHX-016 implementation PR #48; not a live GitHub status source."
+    "status": "SNAPSHOT — reconciled after merged PRs #48, #49 and #52; security review completion and post-merge main CI remain pending verification.",
+    "chx017": "PR #49 merged documentation-only. CHX-017 remains a design proposal; CHX-017A is not implemented."
   },
   "status": "SNAPSHOT — historical point-in-time record; not a live GitHub status source.",
   "supersededBy": "live GitHub main ref and pull-request collection"
