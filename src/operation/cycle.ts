@@ -69,7 +69,7 @@ export function verifyCycle(cycle:OperatingCycle):boolean{
    previous=event.hash;
   }
   if(state!==cycle.state||JSON.stringify(expectedEvidence)!==JSON.stringify(cycle.evidenceRefs))return false;
-  if(cycle.state==='SUSPENDED')return cycle.suspendedFrom!==null;
-  return cycle.suspendedFrom===null;
+  if(cycle.state==='SUSPENDED')return suspendedResume!==null&&cycle.suspendedFrom===suspendedResume;
+  return suspendedResume===null&&cycle.suspendedFrom===null;
  }catch{return false;}
 }
