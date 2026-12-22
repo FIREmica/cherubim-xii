@@ -1,7 +1,7 @@
 # CHX-013 — Programa integrado CHERUBIM-XII / EDEN
 
-**Corte de auditoría:** 21/12/2026 sobre `main` `2936ce7cfc90ecc8a86cfa24c408f0416d7a205a`.
-**Estado:** PR #42–#47 integradas; PR #47 incorporó únicamente el brief y la reconciliación documental de CHX-016. La implementación funcional continúa en la PR #48, en borrador, pendiente de código, pruebas y revisión exacta.
+**Corte de auditoría:** 22/12/2026 sobre `main` `a70d83f6e56ffdcc0107b21085cff68d41b855bc`.
+**Estado:** PR #48 (CHX-016 funcional), #49 (documentación CHX-017) y #52 (hardening del ledger histórico) integradas. CHX-016 está implementada; el CI #53 pasó sobre el head de PR #52 (`14c9204`), no se ha verificado una nueva corrida post-merge sobre `main`. Codex Code Review de #52 completada sin hallazgos; la Security Review de #48 y #52 fue solicitada y permanece pendiente de confirmación.
 **Continuidad:** [docs/CHX013_BASELINE_CONTINUITY.md](docs/CHX013_BASELINE_CONTINUITY.md) y [docs/CONTINUITY_CURRENT.json](docs/CONTINUITY_CURRENT.json).
 **Naturaleza del registro:** snapshot fechado; GitHub `main` y la colección de PR abiertas son la autoridad para el estado vivo. Revalidar SHA antes de cada integración.
 
@@ -14,7 +14,7 @@
 5. **Fase 4 — product console:** PR #37 fusionada.
 6. **Fase 5 — collective intelligence evaluation:** PR #38 fusionada. Benchmark determinista/offline; no demuestra superioridad colectiva general ni autoriza inferencia.
 7. **Fase 6 — provider routing:** PR #39 integró el router; #42 cubrió IPv4 loopback y #44 normalizó hostnames absolutos `localhost` (incluido punto DNS final), con rechazo remoto y permiso local probado. Integrada.
-8. **Fase 7 — mission economy:** PR #47 integrada en `2936ce7cfc90ecc8a86cfa24c408f0416d7a205a` con alcance exclusivamente documental (brief y reconciliación). La implementación funcional continúa en la PR #48 (`feat/chx016-mission-economy-implementation`), creada desde ese `main`; código, pruebas deterministas y revisión independiente siguen pendientes. Reutilizar ledger y recibos existentes; distinguir estimación, reserva, consumo medido y desconocido; no crear presupuesto operativo.
+8. **Fase 7 — mission economy (CHX-016):** PR #47 aportó el brief documental; PR #48 integró la implementación funcional (`38a672dc6ac41887facc850e97916f03d764753b`); PR #52 añadió hardening para bloquear `cancel`, `complete` y `recover` en ledgers schema-1 sin mutación (`a70d83f6e56ffdcc0107b21085cff68d41b855bc`). CI #53 fue exitoso sobre el head `14c9204`; no confundirlo con CI post-merge. Code Review de #52 sin hallazgos; Security Review de #48/#52 pendiente.
 9. **Fase 8 — supervised self-development:** pendiente; sin autoaplicación, auto-merge ni ejecución de código no confiable en el host.
 10. **Fase 9 — hybrid readiness:** pendiente; diseño y pruebas de aislamiento antes de cualquier cloud runtime.
 
@@ -25,7 +25,10 @@
 - **#44:** integrada; normalización de `localhost` absoluto y regresiones.
 - **#45:** integrada; reconciliación de continuidad y roadmap posterior a #44.
 - **#46:** integrada; reconciliación del snapshot posterior a #45.
-- **#47:** integrada; brief y reconciliación documental de CHX-016, sin cambios de runtime ni implementación funcional.
+- **#47:** integrada; brief documental de CHX-016.
+- **#48:** integrada; implementación funcional de CHX-016. Merge `38a672dc6ac41887facc850e97916f03d764753b`.
+- **#49:** integrada; documentación inicial CHX-017. Merge `d363edd40c90282b32c73aaef2cb4ba657fe72d9`.
+- **#52:** integrada; controles de ledger histórico bloqueados antes de mutación. Merge `a70d83f6e56ffdcc0107b21085cff68d41b855bc`. CI #53 pasó sobre el head de PR; Code Review completada sin hallazgos. Security Review solicitada, no confirmada.
 
 La lista anterior es histórica al corte de este documento; consultar GitHub para PR abiertas actuales.
 
