@@ -28,7 +28,10 @@
 - **#47:** integrada; brief documental de CHX-016.
 - **#48:** integrada; implementación funcional de CHX-016. Merge `38a672dc6ac41887facc850e97916f03d764753b`.
 - **#49:** integrada; documentación inicial CHX-017. Merge `d363edd40c90282b32c73aaef2cb4ba657fe72d9`.
+- **#50:** integrada; alcance/documentación de ejecución CHX-016. Merge `28c1b47aa088dffe3dabbc6d47ad822478a70bc9`.
+- **#51:** integrada; atribución misión/agente y lectura no mutante para CHX-016 (schema 2). Merge `51e71bc77df2b10a2d738403f27858e01e24fe84`.
 - **#52:** integrada; controles de ledger histórico bloqueados antes de mutación. Merge `a70d83f6e56ffdcc0107b21085cff68d41b855bc`. CI #53 pasó sobre el head de PR; Code Review completada sin hallazgos. Security Review solicitada, no confirmada.
+- **#54:** abierta; aumenta el límite de espera del test del trabajador de Consejo para tolerar contención de la suite. CI/revisión pendientes.
 
 La lista anterior es histórica al corte de este documento; consultar GitHub para PR abiertas actuales.
 

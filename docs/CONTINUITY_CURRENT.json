@@ -17,7 +17,7 @@
     "https://github.com/FIREmica/cherubim-xii/pull/32"
   ],
   "draft": true,
-  "main": "a70d83f6e56ffdcc0107b21085cff68d41b855bc",
+  "main": "9c41b9fd1983ff7a6cf82e8d1d2687fb8cef1a89",
   "currentChange": {
     "base": "085df3bd9139876edfe69f5a175dedecf685128f",
     "implementationCommit": "f5f047ba9b7b0b61a8a75a249cb9f712ad89a044",
@@ -319,7 +319,7 @@
   },
   "latestDeliveryStatus": {
     "checkedDate": "2026-12-22",
-    "main": "a70d83f6e56ffdcc0107b21085cff68d41b855bc",
+    "main": "9c41b9fd1983ff7a6cf82e8d1d2687fb8cef1a89",
     "mergedPullRequests": {
       "39": "64902ae505991a2ef7b673a91b4b5faab33b2a3f",
       "40": "3c7a4cdb532c5d13e373ef4f98b153d25bf91da8",
@@ -332,13 +332,15 @@
       "47": "2936ce7cfc90ecc8a86cfa24c408f0416d7a205a",
       "48": "38a672dc6ac41887facc850e97916f03d764753b",
       "49": "d363edd40c90282b32c73aaef2cb4ba657fe72d9",
+      "50": "28c1b47aa088dffe3dabbc6d47ad822478a70bc9",
+      "51": "51e71bc77df2b10a2d738403f27858e01e24fe84",
       "52": "a70d83f6e56ffdcc0107b21085cff68d41b855bc"
     },
-    "openPullRequests": [],
+    "openPullRequests": [`n      {`n        "number": 54,`n        "phase": "Council worker test timeout under full-suite contention",`n        "branch": "fix/council-worker-test-timeout",`n        "head": "ddfe93fc3d6778e6150182c72999f68af407d34b",`n        "base": "9c41b9fd1983ff7a6cf82e8d1d2687fb8cef1a89",`n        "status": "open; local verification passed; exact-head GitHub CI and review pending"`n      }`n    ],
     "findings": {
       "chx015": "Resolved: PR #42 covers IPv4 loopback and PR #44 normalizes absolute localhost hostnames including a trailing DNS dot.",
       "governance": "PR #43 and PR #45 merged; authority and post-PR #44 roadmap/continuity reconciliation are integrated.",
-      "chx016": "PR #48 functional implementation merged; PR #52 hardens schema-1 legacy ledgers by rejecting cancel/complete/recover before mutation. CI #53 succeeded on PR head 14c920452ce74c602511803e4601813c5c4dbdf0; no post-merge main run verified. Codex Code Review completed with no findings on #52; security reviews for #48 and #52 requested, completion pending."
+      "chx016": "PR #48 implemented the mission-economy runtime; PR #50 recorded the implementation scope; PR #51 added schema-2 mission/agent attribution and non-mutating evidence inspection; PR #52 quarantines schema-1 control transitions before mutation. Codex code reviews on #48 and #52 found no major issues. Security review requests for #48 and #52 are recorded, but no completed security-review result is present."
     },
     "nextPhase": "Complete independent security reviews of CHX-016 (#48 and #52), revalidate main and CI, then audit and implement only CHX-017A in a separate PR. Do not start 017B–017F before 017A acceptance.",
     "frozenCheckpoint": "DEVELOPMENT_CHECKPOINT.json unchanged",
@@ -346,7 +348,7 @@
       "42": "550c812d3686a080bdc4cb67c40b34e829c3bdf9",
       "43": "1b25122515157077f43faf09dbdf1b0d721a632a"
     },
-    "snapshotAtMain": "a70d83f6e56ffdcc0107b21085cff68d41b855bc",
+    "snapshotAtMain": "9c41b9fd1983ff7a6cf82e8d1d2687fb8cef1a89",
     "authority": "Timestamped audit snapshot only; live main and open PR state must be read from GitHub before decisions.",
     "status": "SNAPSHOT — reconciled after merged PRs #48, #49 and #52; security review completion and post-merge main CI remain pending verification.",
     "chx017": "PR #49 merged documentation-only. CHX-017 remains a design proposal; CHX-017A is not implemented."
