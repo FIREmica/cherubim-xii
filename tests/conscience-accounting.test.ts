@@ -9,7 +9,7 @@ import {Conscience,type Policy,type Provider} from '../src/conscience/engine.js'
 import {canonical,digest,fingerprint,type Signed} from '../src/genesis/model.js';
 import {IntegrityStore} from '../src/persistence/integrity.js';
 import type {State} from '../src/conscience/types.js';
-import {verifyAccounting,type Reconciliation} from '../src/conscience/accounting.js';
+import {account,verifyAccounting,type Reconciliation} from '../src/conscience/accounting.js';
 import {seal} from '../src/conscience/rules.js';
 function key(){const k=generateKeyPairSync('ed25519');return{pem:k.publicKey.export({type:'spki',format:'pem'}).toString(),signed:<T>(payload:T):Signed<T>=>({payload,signature:sign(null,Buffer.from(canonical(payload)),k.privateKey).toString('base64')})};}
 async function setup(provider:Provider,override?:(s:DocumentStore)=>DocumentStore){
@@ -80,19 +80,32 @@ test('ledger histórico schema 1 se conserva verificable pero no se migra ni ope
  }finally{await f.close();}
 });
 
-
-test('ledger histórico schema 1 rechaza cancelación, finalización y recuperación sin mutar estado',async()=>{
+test('ledger schema 1 rejects cancel, complete and recover without mutating a reserved receipt',async()=>{
  const f=await setup({id:'llama-cpp',endpoint:'http://127.0.0.1:11435',async generate(){throw new Error('must remain blocked');}});
  try{
-  await f.store.transact<State,void>('ai',row=>{const s=row!.state;s.accounting!.schema=1;seal(s,'legacy-ledger-fixture','historical attribution unavailable');return{state:s,result:undefined};});
+  await f.store.transact<State,void>('ai',row=>{
+   const s=row!.state;s.accounting!.schema=1;
+   s.calls[f.request.id]={id:f.request.id,missionId:f.request.missionId,agentId:f.request.agentId,requestHash:digest(f.request),status:'reserved',reservedTokens:40,usage:null,output:null,outputDigest:null,model:f.p.model,attempted:true};
+   account(s,'reservation',f.request.id,'legacy-reserved-call');
+   account(s,'attempt',f.request.id,'legacy-attempt-recorded');
+   seal(s,'legacy-ledger-fixture','historical schema-1 ledger with a reserved call');
+   return{state:s,result:undefined};
+  });
   const before=(await f.store.read<State>('ai'))!;
+  const reservedBefore=structuredClone(before.state.calls[f.request.id]);
+  assert.ok(reservedBefore);assert.equal(reservedBefore.status,'reserved');assert.equal(reservedBefore.attempted,true);
   for(const kind of ['cancel','complete','recover'] as const){
-   await assert.rejects(f.engine.control(f.human.signed({kind,missionId:f.request.missionId,nonce:randomUUID()})),/Ledger histórico: controles operativos no disponibles/);
+   await assert.rejects(f.engine.control(f.human.signed({kind,missionId:f.request.missionId,nonce:randomUUID()})),/Ledger hist.rico: controles operativos no disponibles/);
   }
   const after=(await f.store.read<State>('ai'))!;
   assert.equal(after.revision,before.revision);
   assert.deepEqual(after.state,before.state);
-  assert.equal(after.state.missions[f.request.missionId]?.status,'authorized');
+  assert.deepEqual(after.state.calls[f.request.id],reservedBefore);
+  assert.equal(after.state.calls[f.request.id]?.status,'reserved');
+  assert.equal(after.state.calls[f.request.id]?.attempted,true);
   assert.equal(after.state.suspended,false);
+  assert.deepEqual(after.state.accounting,before.state.accounting);
+  assert.deepEqual(after.state.nonces,before.state.nonces);
+  assert.deepEqual(after.state.events,before.state.events);
  }finally{await f.close();}
 });
