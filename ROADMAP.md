@@ -1,6 +1,6 @@
 # CHX-013 — Programa integrado CHERUBIM-XII / EDEN
 
-**Corte de auditoría:** 22/12/2026 sobre `main` `585ee19980943b3bd97d26f17a053fedcc284a60`.
+**Corte de auditoría:** 22/12/2026 sobre `main` `ff2d0932db77dded92ea70ee335d2b3aa1ea100a`.
 **Estado:** PR #48–#61 están integradas. CHX-016 está implementada; CHX-017A tiene contrato determinista implementado en #57 y endurecimiento de recuperación en #58. CHX-018 incorpora límite distribuido de login y flujo de sesión en #59–#61. El CI de PR #61 pasó en el head previo `1cd32fe6e926494b1029aea820e9056807a2a695`; no se encontró workflow `push` para el merge commit `51cf179a2ea028eb291069610d52f1c9623df849`. CHX-016 está implementada; cada PR tuvo CI sobre su SHA exacto, sin una corrida separada de push sobre el merge commit. Codex Code Review de #52 y #54 no encontró hallazgos; la Security Review de #48 y #52 fue solicitada y permanece pendiente de confirmación.
 **Continuidad:** [docs/CHX013_BASELINE_CONTINUITY.md](docs/CHX013_BASELINE_CONTINUITY.md) y [docs/CONTINUITY_CURRENT.json](docs/CONTINUITY_CURRENT.json).
 **Naturaleza del registro:** snapshot fechado; GitHub `main` y la colección de PR abiertas son la autoridad para el estado vivo. Revalidar SHA antes de cada integración.

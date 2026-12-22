@@ -17,34 +17,7 @@
     "https://github.com/FIREmica/cherubim-xii/pull/32"
   ],
   "draft": true,
-  "main": "585ee19980943b3bd97d26f17a053fedcc284a60",
-  "currentChange": {
-    "base": "085df3bd9139876edfe69f5a175dedecf685128f",
-    "implementationCommit": "f5f047ba9b7b0b61a8a75a249cb9f712ad89a044",
-    "pullRequest": "https://github.com/FIREmica/cherubim-xii/pull/32",
-    "reviewStatus": "draft",
-    "report": "docs/CHX012_PHASE2I_CONSOLE_RESOURCE_REPORT.md",
-    "npmVerify": {
-      "total": 319,
-      "passed": 309,
-      "skipped": 10,
-      "failed": 0,
-      "skippedReason": "PostgreSQL aislado no iniciado"
-    },
-    "focusedPlaywright": {
-      "total": 1,
-      "passed": 1,
-      "failed": 0,
-      "spec": "tests/ui/observability.spec.mjs"
-    },
-    "latestRemoteCi": {
-      "runId": 49969615600,
-      "result": "success",
-      "testedSha": "e9b304b93fe8ae970d0f095e4790870eed3b486d",
-      "note": "Passó tras añadir rutas de consola; esta actualización documental activa una nueva corrida"
-    },
-    "vercelPreview": "READY; creado automáticamente por PR #32, sin despliegue manual"
-  },
+  "main": "ff2d0932db77dded92ea70ee335d2b3aa1ea100a",
   "phase2H": {
     "pullRequest": "https://github.com/FIREmica/cherubim-xii/pull/30",
     "mergeCommit": "085df3bd9139876edfe69f5a175dedecf685128f",
@@ -319,7 +292,7 @@
   },
   "latestDeliveryStatus": {
     "checkedDate": "2026-12-22",
-    "main": "585ee19980943b3bd97d26f17a053fedcc284a60",
+    "main": "ff2d0932db77dded92ea70ee335d2b3aa1ea100a",
     "mergedPullRequests": {
       "39": "64902ae505991a2ef7b673a91b4b5faab33b2a3f",
       "40": "3c7a4cdb532c5d13e373ef4f98b153d25bf91da8",
@@ -353,17 +326,46 @@
       "chx017a": "Implementada en #57 y endurecida en #58. Contrato determinista firmado en src/operation/cycle.ts; no activa workers, scheduler, persistencia ni proveedores.",
       "chx018": "PR #59–#61 integradas. Login requiere admisión HTTPS distribuida fail-closed; cookie compartida SESSION_COOKIE_NAME usada por login/session/snapshot. El servicio de rate limit externo no está configurado. CI observado para el head PR 1cd32fe6e926494b1029aea820e9056807a2a695; no se encontró workflow push para merge commit 51cf179a2ea028eb291069610d52f1c9623df849."
     },
-    "nextPhase": "Completar Security Review independiente de CHX-016 (#48 y #52); verificar CI post-merge sobre main 585ee19980943b3bd97d26f17a053fedcc284a60; auditar CHX-017A/#57–#58 y CHX-018/#59–#61; luego diseñar Fase 8 en PR independiente. Fase 9 requiere pruebas de aislamiento previas.",
+    "nextPhase": "Completar Security Review independiente de CHX-016 (#48 y #52); verificar CI post-merge sobre main ff2d0932db77dded92ea70ee335d2b3aa1ea100a; auditar CHX-017A/#57–#58 y CHX-018/#59–#61; luego diseñar Fase 8 en PR independiente. Fase 9 requiere pruebas de aislamiento previas.",
     "frozenCheckpoint": "DEVELOPMENT_CHECKPOINT.json unchanged",
     "reviewedPullRequestHeads": {
       "42": "550c812d3686a080bdc4cb67c40b34e829c3bdf9",
       "43": "1b25122515157077f43faf09dbdf1b0d721a632a"
     },
-    "snapshotAtMain": "585ee19980943b3bd97d26f17a053fedcc284a60",
+    "snapshotAtMain": "ff2d0932db77dded92ea70ee335d2b3aa1ea100a",
     "authority": "Timestamped audit snapshot only; live main and open PR state must be read from GitHub before decisions.",
     "status": "SNAPSHOT - reconciliado después de PR #57, #58, #59, #60 y #61; revisar CI post-merge y Security Review CHX-016 pendiente.",
     "chx017": "PR #49 merged documentation-only: CHX-017 remains a general design proposal. CHX-017A is implemented in PR #57 and hardened in PR #58; see docs/CHX017A_CYCLE_CONTRACT.md. This distinction does not authorize phases 8/9 or runtime activation."
   },
-  "status": "SNAPSHOT — corte 2026-12-22 sobre main 585ee19980943b3bd97d26f17a053fedcc284a60; GitHub sigue siendo autoridad viva.",
-  "supersededBy": "live GitHub main ref and pull-request collection"
+  "status": "SNAPSHOT — corte 2026-12-22 sobre main ff2d0932db77dded92ea70ee335d2b3aa1ea100a; GitHub sigue siendo autoridad viva.",
+  "supersededBy": "live GitHub main ref and pull-request collection",
+  "historicalChange": {
+    "base": "085df3bd9139876edfe69f5a175dedecf685128f",
+    "implementationCommit": "f5f047ba9b7b0b61a8a75a249cb9f712ad89a044",
+    "pullRequest": "https://github.com/FIREmica/cherubim-xii/pull/32",
+    "reviewStatus": "draft",
+    "report": "docs/CHX012_PHASE2I_CONSOLE_RESOURCE_REPORT.md",
+    "npmVerify": {
+      "total": 319,
+      "passed": 309,
+      "skipped": 10,
+      "failed": 0,
+      "skippedReason": "PostgreSQL aislado no iniciado"
+    },
+    "focusedPlaywright": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "spec": "tests/ui/observability.spec.mjs"
+    },
+    "latestRemoteCi": {
+      "runId": 49969615600,
+      "result": "success",
+      "testedSha": "e9b304b93fe8ae970d0f095e4790870eed3b486d",
+      "note": "Passó tras añadir rutas de consola; esta actualización documental activa una nueva corrida"
+    },
+    "vercelPreview": "READY; creado automáticamente por PR #32, sin despliegue manual",
+    "recordStatus": "historical",
+    "historicalReason": "Legacy CHX-012 Phase 2I snapshot; superseded by later CHX-013 continuity and live GitHub main."
+  }
 }
