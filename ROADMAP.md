@@ -1,7 +1,7 @@
 # CHX-013 — Programa integrado CHERUBIM-XII / EDEN
 
-**Corte de auditoría:** 22/12/2026 sobre `main` `a70d83f6e56ffdcc0107b21085cff68d41b855bc`.
-**Estado:** PR #48 (CHX-016 funcional), #49 (documentación CHX-017) y #52 (hardening del ledger histórico) integradas. CHX-016 está implementada; el CI #53 pasó sobre el head de PR #52 (`14c9204`), no se ha verificado una nueva corrida post-merge sobre `main`. Codex Code Review de #52 completada sin hallazgos; la Security Review de #48 y #52 fue solicitada y permanece pendiente de confirmación.
+**Corte de auditoría:** 22/12/2026 sobre `main` `cd0058af7b55dd340e0f37feb610ad6dea787a63`.
+**Estado:** PR #48 (CHX-016 funcional), #49 (documentación CHX-017), #52 (hardening del ledger histórico), #53/#54/#55 (continuidad y verificación) están integradas. CHX-016 está implementada; cada PR tuvo CI sobre su SHA exacto, sin una corrida separada de push sobre el merge commit. Codex Code Review de #52 y #54 no encontró hallazgos; la Security Review de #48 y #52 fue solicitada y permanece pendiente de confirmación.
 **Continuidad:** [docs/CHX013_BASELINE_CONTINUITY.md](docs/CHX013_BASELINE_CONTINUITY.md) y [docs/CONTINUITY_CURRENT.json](docs/CONTINUITY_CURRENT.json).
 **Naturaleza del registro:** snapshot fechado; GitHub `main` y la colección de PR abiertas son la autoridad para el estado vivo. Revalidar SHA antes de cada integración.
 
@@ -14,7 +14,7 @@
 5. **Fase 4 — product console:** PR #37 fusionada.
 6. **Fase 5 — collective intelligence evaluation:** PR #38 fusionada. Benchmark determinista/offline; no demuestra superioridad colectiva general ni autoriza inferencia.
 7. **Fase 6 — provider routing:** PR #39 integró el router; #42 cubrió IPv4 loopback y #44 normalizó hostnames absolutos `localhost` (incluido punto DNS final), con rechazo remoto y permiso local probado. Integrada.
-8. **Fase 7 — mission economy (CHX-016):** PR #47 aportó el brief documental; PR #48 integró la implementación funcional (`38a672dc6ac41887facc850e97916f03d764753b`); PR #52 añadió hardening para bloquear `cancel`, `complete` y `recover` en ledgers schema-1 sin mutación (`a70d83f6e56ffdcc0107b21085cff68d41b855bc`). CI #53 fue exitoso sobre el head `14c9204`; no confundirlo con CI post-merge. Code Review de #52 sin hallazgos; Security Review de #48/#52 pendiente.
+8. **Fase 7 — mission economy (CHX-016):** PR #47 aportó el brief documental; PR #48 integró la implementación funcional (`38a672dc6ac41887facc850e97916f03d764753b`); PR #52 añadió hardening para bloquear `cancel`, `complete` y `recover` en ledgers schema-1 sin mutación (`a70d83f6e56ffdcc0107b21085cff68d41b855bc`). PR #53, #54 y #55 reconciliaron continuidad y tolerancia del test bajo contención, con merges `9c41b9f`, `379f527` y `cd0058a`. Cada workflow pasó sobre el head de su PR; no confundirlo con una corrida separada de push sobre el merge commit. Security Review de #48/#52 pendiente.
 9. **Fase 8 — supervised self-development:** pendiente; sin autoaplicación, auto-merge ni ejecución de código no confiable en el host.
 10. **Fase 9 — hybrid readiness:** pendiente; diseño y pruebas de aislamiento antes de cualquier cloud runtime.
 
@@ -31,7 +31,9 @@
 - **#50:** integrada; alcance/documentación de ejecución CHX-016. Merge `28c1b47aa088dffe3dabbc6d47ad822478a70bc9`.
 - **#51:** integrada; atribución misión/agente y lectura no mutante para CHX-016 (schema 2). Merge `51e71bc77df2b10a2d738403f27858e01e24fe84`.
 - **#52:** integrada; controles de ledger histórico bloqueados antes de mutación. Merge `a70d83f6e56ffdcc0107b21085cff68d41b855bc`. CI #53 pasó sobre el head de PR; Code Review completada sin hallazgos. Security Review solicitada, no confirmada.
-- **#54:** abierta; aumenta el límite de espera del test del trabajador de Consejo para tolerar contención de la suite. CI/revisión pendientes.
+- **#53:** integrada; continuidad de CHX-016/017 y gates de CHX-017A. Merge `9c41b9fd1983ff7a6cf82e8d1d2687fb8cef1a89`.
+- **#54:** integrada; aumenta el límite de espera del test del trabajador de Consejo para tolerar contención de la suite. Merge `379f527420078e5e147ed8d3eba6f6176b249de9`.
+- **#55:** integrada; registra los merges de CHX-016 y actualiza continuidad. Merge `cd0058af7b55dd340e0f37feb610ad6dea787a63`.
 
 La lista anterior es histórica al corte de este documento; consultar GitHub para PR abiertas actuales.
 

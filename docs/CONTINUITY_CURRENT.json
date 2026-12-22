@@ -1,7 +1,7 @@
 {
   "schema": "CHERUBIM-CURRENT-CONTINUITY-1",
   "date": "2026-12-22",
-  "phase": "CHX-016 funcional integrado mediante PR #48 y endurecido mediante PR #52; main actual a70d83f6e56ffdcc0107b21085cff68d41b855bc. CHX-017 sigue siendo propuesta documental; 017A no implementada.",
+  "phase": "CHX-016 funcional integrado mediante PR #48 y endurecido mediante PR #52; PR #53, #54 y #55 también están integradas y main actual es cd0058af7b55dd340e0f37feb610ad6dea787a63. CHX-017 sigue siendo propuesta documental; 017A no implementada.",
   "repository": "FIREmica/cherubim-xii",
   "branch": "main",
   "pullRequests": [
@@ -17,7 +17,7 @@
     "https://github.com/FIREmica/cherubim-xii/pull/32"
   ],
   "draft": true,
-  "main": "9c41b9fd1983ff7a6cf82e8d1d2687fb8cef1a89",
+  "main": "cd0058af7b55dd340e0f37feb610ad6dea787a63",
   "currentChange": {
     "base": "085df3bd9139876edfe69f5a175dedecf685128f",
     "implementationCommit": "f5f047ba9b7b0b61a8a75a249cb9f712ad89a044",
@@ -319,7 +319,7 @@
   },
   "latestDeliveryStatus": {
     "checkedDate": "2026-12-22",
-    "main": "9c41b9fd1983ff7a6cf82e8d1d2687fb8cef1a89",
+    "main": "cd0058af7b55dd340e0f37feb610ad6dea787a63",
     "mergedPullRequests": {
       "39": "64902ae505991a2ef7b673a91b4b5faab33b2a3f",
       "40": "3c7a4cdb532c5d13e373ef4f98b153d25bf91da8",
@@ -334,9 +334,12 @@
       "49": "d363edd40c90282b32c73aaef2cb4ba657fe72d9",
       "50": "28c1b47aa088dffe3dabbc6d47ad822478a70bc9",
       "51": "51e71bc77df2b10a2d738403f27858e01e24fe84",
-      "52": "a70d83f6e56ffdcc0107b21085cff68d41b855bc"
+      "52": "a70d83f6e56ffdcc0107b21085cff68d41b855bc",
+      "53": "9c41b9fd1983ff7a6cf82e8d1d2687fb8cef1a89",
+      "54": "379f527420078e5e147ed8d3eba6f6176b249de9",
+      "55": "cd0058af7b55dd340e0f37feb610ad6dea787a63"
     },
-    "openPullRequests": [{"number":54,"phase":"Council worker test timeout under full-suite contention","branch":"fix/council-worker-test-timeout","head":"ddfe93fc3d6778e6150182c72999f68af407d34b","base":"9c41b9fd1983ff7a6cf82e8d1d2687fb8cef1a89","status":"open; local verification passed; exact-head GitHub CI and review pending"}],
+    "openPullRequests": [],
     "findings": {
       "chx015": "Resolved: PR #42 covers IPv4 loopback and PR #44 normalizes absolute localhost hostnames including a trailing DNS dot.",
       "governance": "PR #43 and PR #45 merged; authority and post-PR #44 roadmap/continuity reconciliation are integrated.",
@@ -348,9 +351,9 @@
       "42": "550c812d3686a080bdc4cb67c40b34e829c3bdf9",
       "43": "1b25122515157077f43faf09dbdf1b0d721a632a"
     },
-    "snapshotAtMain": "9c41b9fd1983ff7a6cf82e8d1d2687fb8cef1a89",
+    "snapshotAtMain": "cd0058af7b55dd340e0f37feb610ad6dea787a63",
     "authority": "Timestamped audit snapshot only; live main and open PR state must be read from GitHub before decisions.",
-    "status": "SNAPSHOT - reconciled after merged PRs #48, #49, #50, #51, #52 and #53; security reviews #48/#52 remain unconfirmed and PR #54 has local verification only.",
+    "status": "SNAPSHOT - reconciled after merged PRs #48, #49, #50, #51, #52, #53, #54 and #55; security reviews #48/#52 remain unconfirmed.",
     "chx017": "PR #49 merged documentation-only. CHX-017 remains a design proposal; CHX-017A is not implemented."
   },
   "status": "SNAPSHOT — historical point-in-time record; not a live GitHub status source.",
