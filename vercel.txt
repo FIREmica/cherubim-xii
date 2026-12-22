@@ -1,4 +1,4 @@
-asdasdasd{
+{
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "outputDirectory": "public",
   "git": {
