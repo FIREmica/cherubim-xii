@@ -336,7 +336,7 @@
       "51": "51e71bc77df2b10a2d738403f27858e01e24fe84",
       "52": "a70d83f6e56ffdcc0107b21085cff68d41b855bc"
     },
-    "openPullRequests": [`n      {`n        "number": 54,`n        "phase": "Council worker test timeout under full-suite contention",`n        "branch": "fix/council-worker-test-timeout",`n        "head": "ddfe93fc3d6778e6150182c72999f68af407d34b",`n        "base": "9c41b9fd1983ff7a6cf82e8d1d2687fb8cef1a89",`n        "status": "open; local verification passed; exact-head GitHub CI and review pending"`n      }`n    ],
+    "openPullRequests": [{"number":54,"phase":"Council worker test timeout under full-suite contention","branch":"fix/council-worker-test-timeout","head":"ddfe93fc3d6778e6150182c72999f68af407d34b","base":"9c41b9fd1983ff7a6cf82e8d1d2687fb8cef1a89","status":"open; local verification passed; exact-head GitHub CI and review pending"}],
     "findings": {
       "chx015": "Resolved: PR #42 covers IPv4 loopback and PR #44 normalizes absolute localhost hostnames including a trailing DNS dot.",
       "governance": "PR #43 and PR #45 merged; authority and post-PR #44 roadmap/continuity reconciliation are integrated.",
