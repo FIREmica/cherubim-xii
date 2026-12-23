@@ -326,7 +326,7 @@
       "chx017a": "Implementada en #57 y endurecida en #58. Contrato determinista firmado en src/operation/cycle.ts; no activa workers, scheduler, persistencia ni proveedores.",
       "chx018": "PR #59–#61 integradas. Login requiere admisión HTTPS distribuida fail-closed; cookie compartida SESSION_COOKIE_NAME usada por login/session/snapshot. El servicio de rate limit externo no está configurado. CI observado para el head PR 1cd32fe6e926494b1029aea820e9056807a2a695; no se encontró workflow push para merge commit 51cf179a2ea028eb291069610d52f1c9623df849."
     },
-    "nextPhase": "CI post-merge #98 sobre main 46e08792a87c773f60e3a00c2eebc932fc8671fc en curso al corte; completar Security Review independiente de CHX-016 sobre el código runtime y pruebas; resolver los P1 de PR #48/#52; auditar CHX-017A/#57–#58 y CHX-018/#59–#61; luego diseñar Fase 8 en PR independiente. Fase 9 requiere pruebas de aislamiento previas.",
+    "nextPhase": "CI post-merge #98 sobre main 46e08792a87c773f60e3a00c2eebc932fc8671fc completado correctamente (13 pasos); completar Security Review independiente de CHX-016 sobre el código runtime y pruebas; resolver los P1 de PR #48/#52; auditar CHX-017A/#57–#58 y CHX-018/#59–#61; luego diseñar Fase 8 en PR independiente. Fase 9 requiere pruebas de aislamiento previas.",
     "frozenCheckpoint": "DEVELOPMENT_CHECKPOINT.json unchanged",
     "reviewedPullRequestHeads": {
       "42": "550c812d3686a080bdc4cb67c40b34e829c3bdf9",
@@ -342,12 +342,12 @@
       },
       "reason": "Account deployment blocked; provider target reports account-block guidance.",
       "manualDeployment": false,
-      "note": "Los dos contextos Vercel siguen en failure en este main por bloqueo de cuenta. La ejecución GitHub Actions push #98 sobre este merge commit estaba en curso al capturar el snapshot. No se realizó despliegue manual."
+      "note": "Los dos contextos Vercel siguen en failure en este main por bloqueo de cuenta. La ejecución GitHub Actions push #98 sobre este merge commit terminó success con 13 pasos. No se realizó despliegue manual."
     },
-    "status": "SNAPSHOT — actualizado después de PR #75; main 46e08792a87c773f60e3a00c2eebc932fc8671fc; CI push #98 en curso; CI anterior #89 success; PR #72 CI #92 success; Security Review CHX-016 pendiente.",
+    "status": "SNAPSHOT — actualizado después de PR #75; main 46e08792a87c773f60e3a00c2eebc932fc8671fc; CI push #98 success; CI anterior #89 success; PR #72 CI #92 success; Security Review CHX-016 pendiente.",
     "chx017": "PR #49 merged documentation-only: CHX-017 remains a general design proposal. CHX-017A is implemented in PR #57 and hardened in PR #58; see docs/CHX017A_CYCLE_CONTRACT.md. This distinction does not authorize phases 8/9 or runtime activation."
   },
-  "status": "SNAPSHOT — corte 2026-12-23 sobre main 46e08792a87c773f60e3a00c2eebc932fc8671fc, posterior a PR #75; CI push #98 en curso; CI anterior #89 success; PR #72 CI #92 success; Security Review CHX-016 pendiente; GitHub sigue siendo autoridad viva.",
+  "status": "SNAPSHOT — corte 2026-12-23 sobre main 46e08792a87c773f60e3a00c2eebc932fc8671fc, posterior a PR #75; CI push #98 success; CI anterior #89 success; PR #72 CI #92 success; Security Review CHX-016 pendiente; GitHub sigue siendo autoridad viva.",
   "supersededBy": "live GitHub main ref and pull-request collection",
   "historicalChange": {
     "base": "085df3bd9139876edfe69f5a175dedecf685128f",
