@@ -1,6 +1,8 @@
 name: CHX-012 SQLite, observability and EDEN validation
 
 on:
+  push:
+    branches: [main]
   pull_request:
     branches: [main]
     paths:
