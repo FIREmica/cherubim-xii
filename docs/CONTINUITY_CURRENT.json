@@ -334,7 +334,7 @@
     },
     "snapshotAtMain": "5ff959af3cf8a602df9bf14aec53ac2f0ed455a7",
     "authority": "Timestamped audit snapshot only; live main and open PR state must be read from GitHub before decisions.",
-    "status": "SNAPSHOT — actualizado después de PR #68; CI push post-merge #82 completado correctamente; Security Review CHX-016 pendiente.",
+    "status": "SNAPSHOT — actualizado después de PR #69; main 5ff959af3cf8a602df9bf14aec53ac2f0ed455a7; CI push #85 success; Security Review CHX-016 pendiente.",
     "chx017": "PR #49 merged documentation-only: CHX-017 remains a general design proposal. CHX-017A is implemented in PR #57 and hardened in PR #58; see docs/CHX017A_CYCLE_CONTRACT.md. This distinction does not authorize phases 8/9 or runtime activation."
   },
   "status": "SNAPSHOT — corte 2026-12-23 sobre main 5ff959af3cf8a602df9bf14aec53ac2f0ed455a7, posterior a PR #69; CI push #85 success; Security Review CHX-016 pendiente; GitHub sigue siendo autoridad viva.",
