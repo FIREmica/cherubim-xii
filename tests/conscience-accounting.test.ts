@@ -109,3 +109,13 @@ test('ledger schema 1 rejects cancel, complete and recover without mutating a re
   assert.deepEqual(after.state.events,before.state.events);
  }finally{await f.close();}
 });
+
+
+test('provider usage above reservation fails closed, retains hold and suspends further inference',async()=>{
+ let calls=0;const f=await setup({id:'llama-cpp',endpoint:'http://127.0.0.1:11435',async generate(r){calls++;return{model:r.model,text:JSON.stringify({agentId:r.agentId,label:'routine',summary:'test',evidenceIds:[r.evidence.id]}),inputTokens:39,outputTokens:2,finishReason:'stop'};}});
+ try{
+  const result=await f.engine.infer(f.request);assert.equal(calls,1);assert.equal(result.status,'indeterminate');assert.equal(result.usage,null);
+  const state=(await f.store.read<State>('ai'))!.state;assert.equal(state.suspended,true);assert.equal(state.calls[f.request.id]?.status,'indeterminate');assert.equal(state.accounting!.entries.at(-1)?.kind,'error');assert.equal(state.accounting!.entries.at(-1)?.reason,'provider-usage-exceeded-reservation');assert.equal(verifyAccounting(state),true);
+  assert.equal((await f.engine.report(f.request.missionId)).heldTokens,40);await assert.rejects(f.engine.infer({...f.request,id:'call-2'}),/Presupuesto IA agotado|Inferencia sin autorizacion vigente/);assert.equal(calls,1);
+ }finally{await f.close();}
+});
