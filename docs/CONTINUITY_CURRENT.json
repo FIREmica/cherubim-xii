@@ -334,6 +334,16 @@
     },
     "snapshotAtMain": "1321062369451b08ec764ddb031c216a4f8ca56d",
     "authority": "Timestamped audit snapshot only; live main and open PR state must be read from GitHub before decisions.",
+    "vercelChecks": {
+      "checkedAgainst": "main 1321062369451b08ec764ddb031c216a4f8ca56d and PR #72 head 087a0cdda32e50cc75e6472c9f1bc8ddfaa037cd",
+      "contexts": {
+        "Vercel – cherubim-xii": "failure",
+        "Vercel – cherubim-xii-z6lc": "failure"
+      },
+      "reason": "Account deployment blocked; provider target reports account-block guidance.",
+      "manualDeployment": false,
+      "note": "GitHub Actions CI #89 and #90 succeeded; Vercel failures are separate deployment-provider statuses."
+    },
     "status": "SNAPSHOT — actualizado después de PR #71; main 1321062369451b08ec764ddb031c216a4f8ca56d; CI push #89 success; Security Review CHX-016 pendiente.",
     "chx017": "PR #49 merged documentation-only: CHX-017 remains a general design proposal. CHX-017A is implemented in PR #57 and hardened in PR #58; see docs/CHX017A_CYCLE_CONTRACT.md. This distinction does not authorize phases 8/9 or runtime activation."
   },
