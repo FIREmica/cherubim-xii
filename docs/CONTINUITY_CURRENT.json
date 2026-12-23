@@ -17,7 +17,7 @@
     "https://github.com/FIREmica/cherubim-xii/pull/32"
   ],
   "draft": true,
-  "main": "e2ea3cd5c99cfd3137e46e72d1741fcef4e7a6e3",
+  "main": "fd82f517ea31b2de2bbbfb82f7ff4d6e2387b380",
   "phase2H": {
     "pullRequest": "https://github.com/FIREmica/cherubim-xii/pull/30",
     "mergeCommit": "085df3bd9139876edfe69f5a175dedecf685128f",
@@ -291,8 +291,8 @@
     "supersededBy": "latestDeliveryStatus"
   },
   "latestDeliveryStatus": {
-    "checkedDate": "2026-12-22",
-    "main": "e2ea3cd5c99cfd3137e46e72d1741fcef4e7a6e3",
+    "checkedDate": "2026-12-23",
+    "main": "fd82f517ea31b2de2bbbfb82f7ff4d6e2387b380",
     "mergedPullRequests": {
       "39": "64902ae505991a2ef7b673a91b4b5faab33b2a3f",
       "40": "3c7a4cdb532c5d13e373ef4f98b153d25bf91da8",
@@ -332,12 +332,12 @@
       "42": "550c812d3686a080bdc4cb67c40b34e829c3bdf9",
       "43": "1b25122515157077f43faf09dbdf1b0d721a632a"
     },
-    "snapshotAtMain": "e2ea3cd5c99cfd3137e46e72d1741fcef4e7a6e3",
+    "snapshotAtMain": "fd82f517ea31b2de2bbbfb82f7ff4d6e2387b380",
     "authority": "Timestamped audit snapshot only; live main and open PR state must be read from GitHub before decisions.",
-    "status": "SNAPSHOT — actualizado después de PR #66; CI push post-merge ausente y Security Review CHX-016 pendiente.",
+    "status": "SNAPSHOT — actualizado después de PR #66; PR #68 integrada; CI push post-merge #82 pendiente al corte; Security Review CHX-016 pendiente.",
     "chx017": "PR #49 merged documentation-only: CHX-017 remains a general design proposal. CHX-017A is implemented in PR #57 and hardened in PR #58; see docs/CHX017A_CYCLE_CONTRACT.md. This distinction does not authorize phases 8/9 or runtime activation."
   },
-  "status": "SNAPSHOT — corte 2026-12-22 sobre main e2ea3cd5c99cfd3137e46e72d1741fcef4e7a6e3; GitHub sigue siendo autoridad viva.",
+  "status": "SNAPSHOT — corte 2026-12-22 sobre main fd82f517ea31b2de2bbbfb82f7ff4d6e2387b380; GitHub sigue siendo autoridad viva.",
   "supersededBy": "live GitHub main ref and pull-request collection",
   "historicalChange": {
     "base": "085df3bd9139876edfe69f5a175dedecf685128f",
