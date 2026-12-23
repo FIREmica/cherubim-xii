@@ -19,7 +19,7 @@
 10. **Fase 9 — hybrid readiness:** pendiente; diseño y pruebas de aislamiento antes de cualquier cloud runtime.
 
 11. **CHX-017A — supervised operating cycle:** implementada en #57 y endurecida en #58. `src/operation/cycle.ts` define transiciones firmadas, nonces, expiración, referencias hash, cadena verificable y suspensión/recuperación. No activa worker, scheduler, proveedor, presupuesto ni persistencia.
-12. **CHX-018 — plataforma/auth boundary:** #59–#61 integradas. Login requiere admisión HTTPS distribuida y falla cerrado si no está configurada; la cookie usa `SESSION_COOKIE_NAME` compartida por login/session/snapshot. La integración del limitador externo sigue sin configurarse ni declararse operativa.
+12. **CHX-018 — plataforma/auth boundary:** #59–#61 integradas. Login requiere admisión HTTPS distribuida y falla cerrado si no está configurada; la cookie usa `SESSION_COOKIE_NAME` compartida por login/session/snapshot. La integración del limitador externo sigue sin configurarse ni declararse operativa. Los contextos GitHub actuales de ambos proyectos Vercel (`Vercel – cherubim-xii` y `Vercel – cherubim-xii-z6lc`) están en `failure` por bloqueo de despliegue de la cuenta. CI de GitHub Actions #89 (main) y #90 (HEAD anterior de esta PR) terminó correctamente; no se realizó despliegue manual.
 
 ## Entregas integradas al corte
 
