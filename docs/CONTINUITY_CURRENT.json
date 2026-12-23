@@ -326,7 +326,7 @@
       "chx017a": "Implementada en #57 y endurecida en #58. Contrato determinista firmado en src/operation/cycle.ts; no activa workers, scheduler, persistencia ni proveedores.",
       "chx018": "PR #59–#61 integradas. Login requiere admisión HTTPS distribuida fail-closed; cookie compartida SESSION_COOKIE_NAME usada por login/session/snapshot. El servicio de rate limit externo no está configurado. CI observado para el head PR 1cd32fe6e926494b1029aea820e9056807a2a695; no se encontró workflow push para merge commit 51cf179a2ea028eb291069610d52f1c9623df849."
     },
-    "nextPhase": "CI post-merge #98 sobre main 46e08792a87c773f60e3a00c2eebc932fc8671fc completado correctamente (13 pasos); completar Security Review independiente de CHX-016 sobre el código runtime y pruebas; resolver los P1 de PR #48/#52; auditar CHX-017A/#57–#58 y CHX-018/#59–#61; luego diseñar Fase 8 en PR independiente. Fase 9 requiere pruebas de aislamiento previas.",
+    "nextPhase": "CI post-merge #98 sobre el merge commit de PR #76 `a19e925c81c33f11ec030ce4f0ce56efceac8d0e` completado correctamente (13 pasos); completar Security Review independiente de CHX-016 sobre el código runtime y pruebas; resolver los P1 de PR #48/#52; auditar CHX-017A/#57–#58 y CHX-018/#59–#61; luego diseñar Fase 8 en PR independiente. Fase 9 requiere pruebas de aislamiento previas.",
     "frozenCheckpoint": "DEVELOPMENT_CHECKPOINT.json unchanged",
     "reviewedPullRequestHeads": {
       "42": "550c812d3686a080bdc4cb67c40b34e829c3bdf9",
