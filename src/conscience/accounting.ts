@@ -24,8 +24,8 @@ export function verifyAccounting(s:AccountingState):boolean {
    else if(!reserved.has(e.callId))return false;
    else if(terminal.has(e.callId))return false;
    else if(e.kind==='attempt'){if(attempted.has(e.callId)||e.usage!==null)return false;attempted.add(e.callId);}
-   else if(e.kind==='receipt'){if(terminal.has(e.callId)||!e.usage||!attempted.has(e.callId))return false;terminal.add(e.callId);}
-   else if(e.kind==='reconciliation'){if(!e.evidenceHash||!e.usage||terminal.has(e.callId))return false;terminal.add(e.callId);}
+   else if(e.kind==='receipt'){if(terminal.has(e.callId)||!e.usage||!attempted.has(e.callId)||e.usage.inputTokens+e.usage.outputTokens>e.reservedTokens)return false;terminal.add(e.callId);}
+   else if(e.kind==='reconciliation'){if(!e.evidenceHash||!e.usage||terminal.has(e.callId)||e.usage.inputTokens+e.usage.outputTokens>e.reservedTokens)return false;terminal.add(e.callId);}
    else if(!['error','timeout','interruption'].includes(e.kind))return false;
    else if(e.kind==='error'&&e.reason==='proven-not-started'){if(attempted.has(e.callId)||!e.usage||e.usage.inputTokens+e.usage.outputTokens!==0)return false;terminal.add(e.callId);}
    else if(e.usage!==null)return false;
@@ -34,7 +34,7 @@ export function verifyAccounting(s:AccountingState):boolean {
    if(!reserved.has(id)||!!c.attempted!==attempted.has(id))return false;
    if(c.usage&&c.usage.inputTokens+c.usage.outputTokens===0&&attempted.has(id))return false;
    const last=s.accounting.entries.filter(e=>e.callId===id).at(-1);
-   if(c.usage&&digest(c.usage)!==digest(last?.usage))return false;
+   if(!last||digest(c.usage)!==digest(last.usage))return false;
   }
   return true;
  }catch{return false;}
