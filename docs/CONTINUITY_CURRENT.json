@@ -17,7 +17,7 @@
     "https://github.com/FIREmica/cherubim-xii/pull/32"
   ],
   "draft": true,
-  "main": "46e08792a87c773f60e3a00c2eebc932fc8671fc",
+  "main": "a19e925c81c33f11ec030ce4f0ce56efceac8d0e",
   "phase2H": {
     "pullRequest": "https://github.com/FIREmica/cherubim-xii/pull/30",
     "mergeCommit": "085df3bd9139876edfe69f5a175dedecf685128f",
@@ -292,7 +292,7 @@
   },
   "latestDeliveryStatus": {
     "checkedDate": "2026-12-23",
-    "main": "46e08792a87c773f60e3a00c2eebc932fc8671fc",
+    "main": "a19e925c81c33f11ec030ce4f0ce56efceac8d0e",
     "mergedPullRequests": {
       "39": "64902ae505991a2ef7b673a91b4b5faab33b2a3f",
       "40": "3c7a4cdb532c5d13e373ef4f98b153d25bf91da8",
@@ -332,22 +332,22 @@
       "42": "550c812d3686a080bdc4cb67c40b34e829c3bdf9",
       "43": "1b25122515157077f43faf09dbdf1b0d721a632a"
     },
-    "snapshotAtMain": "46e08792a87c773f60e3a00c2eebc932fc8671fc",
+    "snapshotAtMain": "a19e925c81c33f11ec030ce4f0ce56efceac8d0e",
     "authority": "Timestamped audit snapshot only; live main and open PR state must be read from GitHub before decisions.",
     "vercelChecks": {
-      "checkedAgainst": "main 46e08792a87c773f60e3a00c2eebc932fc8671fc",
+      "checkedAgainst": "main a19e925c81c33f11ec030ce4f0ce56efceac8d0e",
       "contexts": {
         "Vercel – cherubim-xii": "failure",
         "Vercel – cherubim-xii-z6lc": "failure"
       },
       "reason": "Account deployment blocked; provider target reports account-block guidance.",
       "manualDeployment": false,
-      "note": "Los dos contextos Vercel siguen en failure en este main por bloqueo de cuenta. La ejecución GitHub Actions push #98 sobre este merge commit terminó success con 13 pasos. No se realizó despliegue manual."
+      "note": "Los dos contextos Vercel permanecen en failure por bloqueo de cuenta. GitHub Actions push #98 sobre el merge commit de PR #76 terminó success con 13 pasos. No se realizó despliegue manual."
     },
-    "status": "SNAPSHOT — actualizado después de PR #75; main 46e08792a87c773f60e3a00c2eebc932fc8671fc; CI push #98 success; CI anterior #89 success; PR #72 CI #92 success; Security Review CHX-016 pendiente.",
+    "status": "SNAPSHOT — actualizado después de PR #76; main a19e925c81c33f11ec030ce4f0ce56efceac8d0e; CI push #98 success; Security Review CHX-016 pendiente.",
     "chx017": "PR #49 merged documentation-only: CHX-017 remains a general design proposal. CHX-017A is implemented in PR #57 and hardened in PR #58; see docs/CHX017A_CYCLE_CONTRACT.md. This distinction does not authorize phases 8/9 or runtime activation."
   },
-  "status": "SNAPSHOT — corte 2026-12-23 sobre main 46e08792a87c773f60e3a00c2eebc932fc8671fc, posterior a PR #75; CI push #98 success; CI anterior #89 success; PR #72 CI #92 success; Security Review CHX-016 pendiente; GitHub sigue siendo autoridad viva.",
+  "status": "SNAPSHOT — corte 2026-12-23 sobre main a19e925c81c33f11ec030ce4f0ce56efceac8d0e, posterior a PR #76; CI push #98 success; Security Review CHX-016 pendiente; GitHub sigue siendo autoridad viva.",
   "supersededBy": "live GitHub main ref and pull-request collection",
   "historicalChange": {
     "base": "085df3bd9139876edfe69f5a175dedecf685128f",
