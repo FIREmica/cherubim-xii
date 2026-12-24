@@ -1,39 +1,53 @@
 # Estado vivo de auditoría — 24/12/2026
 
 **Repositorio:** `FIREmica/cherubim-xii`
-**Main verificado:** `1f4f686596ae52c69fab52660f61ba72db3dc8fa` (merge de PR #92).
-**Autoridad del estado vivo:** refs de GitHub; este bloque sustituye los snapshots anteriores de #83 y #86. El detalle histórico debajo se conserva como archivo, no como descripción del estado actual.
+**Main verificado:** `68df404509360dc5e2ca880c285962aaf4a66e2a` (merge de PR #95).
+**Autoridad del estado vivo:** refs de GitHub. Todo lo que sigue bajo CHX-013 y snapshots anteriores se conserva como archivo histórico, no como estado operativo actual.
 
-## Integraciones posteriores al snapshot anterior
+## Integraciones recientes
 
-- **#84** continuidad pública/Vercel integrada: `e64341036dd988012d043b59b64ba825428cb2c5`.
-- **#85** pseudónimos HMAC para CHX-018 integrada: `4485394c9dd75908c2690e97a85290754fe656fa`.
-- **#86** desactivación de despliegue Git automático desde `main` y Preview Deployments, según el registro de la PR: `b2f95e14ba7434445ffa4dd95218417afa591ec2`.
-- **#92** validación de parches de mejora: `1f4f686596ae52c69fab52660f61ba72db3dc8fa`.
+- **#84:** continuidad pública/Vercel integrada, merge `e64341036dd988012d043b59b64ba825428cb2c5`.
+- **#85:** HMAC para pseudónimos CHX-018, merge `4485394c9dd75908c2690e97a85290754fe656fa`.
+- **#86:** despliegue Git automático desde `main` y Preview Deployments desactivados según la configuración registrada, merge `b2f95e14ba7434445ffa4dd95218417afa591ec2`.
+- **#92:** validación de parches de mejora, merge `1f4f686596ae52c69fab52660f61ba72db3dc8fa`.
+- **#93:** endurecimiento inicial del verificador de contabilidad y conciliación, merge `814bbad7c45e13c883069ffd34a7c8e4ee4649d7`, integrado desde el head `7a60c032888916457eebf08202b6ba043a247a03`.
+- **#94:** cobertura CI de `vercel.json`, merge `20d42ea4782aab14b176560f35e9559c9ba2ccec`.
+- **#95:** snapshot documental, merge `68df404509360dc5e2ca880c285962aaf4a66e2a`. Su contenido ya está supersedido por este bloque y PR #96.
 
-## Estado de PR e issues
+GitHub registra a FIREmica como fusionador de #93, #94 y #95. La suite post-merge actual de main es Actions #154 (`success`).
 
-- **#93 — CHX-016 verifier hardening:** borrador, head `7a60c032888916457eebf08202b6ba043a247a03`, GitHub Actions #150 `success`. `npm run verify`: 384 tests, 374 pass, 0 fail, 10 skips (PostgreSQL aislado no iniciado); pruebas focalizadas `resilience-verifier` 5/5 y `conscience-accounting` 13/13; `npm audit` 0 vulnerabilidades. Corrige límites de misión/agente, nonces, conciliación, salidas fuera de contrato, falsos `proven-not-started`, recibos con contadores cero y conciliación de consumo positivo sin intento durable. Revisión independiente pendiente; la cuota de Codex impidió completar la revisión solicitada.
-- **#94 — CI de configuración Vercel:** borrador, head `f942e3e74dd5d95ee0413d9aa7a029d6adb9631b`, GitHub Actions #148 `success`. `vercel.json` ahora está en el filtro de PR y el workflow valida que sea un objeto JSON. La modificación de configuración es solo espaciado; `git.deploymentEnabled.main=false` permanece igual. Sin pasos de despliegue.
-- **Issue #87** sigue abierto como registro de continuidad y gates.
-- **No fusionar #93 ni #94** hasta revisión independiente, diff exacto actualizado y CI verde en el head definitivo.
+## PR e issues abiertos
 
-## Seguridad, Vercel y gobernanza
+- **#96 — CHX-016 conciliación firmada:** draft sobre main `68df4045`, head `3c76a5b19a81cf83dfafe2053b89576b39153bfc`; Actions #157 `success` sobre ese SHA. Localmente: 385 tests, 375 pass, 0 fail, 10 skips por PostgreSQL aislado no iniciado; `conscience-accounting` 14/14, `resilience-verifier` 5/5, `npm audit` 0 vulnerabilidades. Corrige que `verifyState()` no revalidaba firmas, eventos, uso y salida de la historia de conciliación antes de permitir `report()`/`evidence()`, incluyendo digest huérfano sin salida. Revisión independiente pendiente; Codex informó cuota de uso agotada.
+- **#97 — continuidad documental:** draft. Última revisión auditada: head `97b5b9bd241331418ff8da8ac0bfd0b6f090aabc`, Actions #160 (run `51521967768`) `success`; revisión independiente pendiente. El dato identifica la revisión auditada, no el commit posterior que contiene esta actualización.
+- **Issue #87** sigue abierto como registro de continuidad, gobernanza y gates.
+- No hay otras PR abiertas aparte de #96 y esta PR documental #97.
 
-- **CHX-016:** los P1 históricos de #48/#52 no se consideran cerrados. CI exitoso o Code Review genérica no sustituyen una Security Review sobre el árbol runtime exacto. #93 corrige un defecto concreto encontrado, pero no certifica todo CHX-016.
-- **CI de configuración:** el run de #86 fue posterior al merge; no existió CI sobre el head de esa PR porque el filtro anterior omitía `vercel.json`. #94 corrige la cobertura.
-- **Vercel:** #86 registra `git.deploymentEnabled.main=false` y Preview Deployments desactivados en ambos proyectos. La disponibilidad de despliegues manuales/API no quedó verificada. No se hizo ningún despliegue ni cambio de settings durante esta auditoría.
-- **Protección de main:** el issue #87 documentó previamente `protected=false`, checks requeridos desactivados y ausencia de CODEOWNERS. La consulta actual de branch protection devolvió HTTP 403 (`Resource not accessible by integration`); el estado vivo de protección no pudo revalidarse. No configurar reglas sin conocer los contexts obligatorios y el alcance de bypass.
+## CHX-016: seguridad y conciliación
 
-## Siguientes gates
+- Los P1 históricos de #48/#52 siguen abiertos. Las revisiones automatizadas genéricas y los workflows verdes no equivalen a una Security Review independiente.
+- #93 se fusionó con CI #150 verde, pero su head fue `7a60c03`; el commit posterior `cec5cc1` no entró en ese merge. La corrección restante se aisló en #96, sin duplicar #93.
+- No cerrar los P1 ni habilitar inferencia hasta revisar el árbol runtime exacto, validar firmas/conciliaciones y demostrar las invariantes en CI y pruebas adversariales.
 
-1. Revisión de seguridad independiente de CHX-016 en el main efectivo y el head final de #93; resolver hallazgos #48/#52 con evidencia, no con declaraciones.
-2. Revisión independiente de #94 y verificación del workflow #148 sobre el SHA definitivo.
-3. Mantener el sandbox de sistema operativo como gate obligatorio antes de ejecutar candidatos CHX-011; sin sandbox, la fase permanece bloqueada.
-4. Mantener Phase 9 como diseño únicamente hasta implementar y probar identidad/aislamiento por tenant, RLS, custodia de claves, workers aislados, backup/restore e incident response.
-5. Preparar propuesta de ruleset para main, pero no mutar protección hasta poder confirmar bypass, contexts requeridos y permisos.
+## CI, Vercel y despliegues
 
-**Restricciones vigentes:** no inferencia ni proveedores; no servicios/workers persistentes; no grants; no producción; no despliegues manuales; `DEVELOPMENT_CHECKPOINT.json` permanece congelado (`doNotEdit=true`). La inferencia local sigue bajo CHX-008-R hasta que la conciliación histórica sea aceptada formalmente.
+- #86 no tuvo CI pre-merge porque su workflow omitía `vercel.json`. #94 añadió ese archivo al filtro y validación JSON; Actions #148 pasó sobre su head. Actions #151 pasó sobre el head documental #95.
+- #86 registra `git.deploymentEnabled.main=false` y Preview Deployments desactivados en ambos proyectos. #94 no añade pasos de despliegue. No se hizo despliegue manual ni cambio de configuración Vercel durante esta auditoría; la disponibilidad de la vía manual/API no fue verificada.
+- El push posterior al merge de #95 disparó Actions #154 en el main exacto `68df4045`, con resultado `success`.
+
+## Gobernanza de main
+
+La consulta directa de `GET /branches/main` devuelve `protected=false`, `protection.enabled=false` y `required_status_checks.enforcement_level=off`, sin contexts obligatorios. No se encontró `.github/CODEOWNERS` en la auditoría previa. Por lo tanto, GitHub no está imponiendo CI ni revisión independiente como condiciones de merge. Esta es una brecha material: no fusionar nuevas PR hasta preparar y activar un ruleset con PR obligatoria, aprobación independiente, checks exactos y bypass mínimo. No cambiar reglas sin confirmar los contexts requeridos y el alcance de bypass.
+
+## Próximos gates
+
+1. Completar revisión independiente de #96 en su SHA exacto y resolver los P1 de #48/#52 con evidencia.
+2. Revisar y fusionar únicamente cuando CI final y revisión independiente estén verdes y el ruleset requerido esté activo.
+3. Mantener CHX-011 fail-closed hasta disponer de sandbox OS real, probado adversarialmente y revisado.
+4. Mantener Phase 9 como diseño solamente hasta implementar identidad/aislamiento por tenant, RLS, custodia de claves, workers aislados, backup/restore e incident response.
+5. Mantener CHX-008-R: conciliación histórica y custodia siguen siendo requisitos previos para inferencia local.
+
+**Restricciones vigentes:** no inferencia ni proveedores; no servicios/workers persistentes; no grants; no producción; no despliegues manuales; `DEVELOPMENT_CHECKPOINT.json` permanece congelado (`doNotEdit=true`). SHA-256 esperado: `c4a9fd4d59eebadfb151345fb2f320cc1c0d8b504906b2444b4655702d181f0b`.
 
 ---
 
