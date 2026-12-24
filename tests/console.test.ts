@@ -7,6 +7,14 @@ import { request } from 'node:http';
 import { startConsole } from '../src/console/server.js';
 async function fixture(){const folder=mkdtempSync(join(tmpdir(),'chx-console-'));const app=await startConsole({directory:folder,port:0});return{...app,folder,cleanup:async()=>{await app.close();rmSync(folder,{recursive:true,force:true});}};}
 const password='synthetic-console-test-passphrase-only';
+test('tema holográfico se sirve desde el servidor con tipo MIME correcto',async()=>{
+ const f=await fixture();try{
+  const response=await fetch(f.origin+'/holographic.css');
+  assert.equal(response.status,200);
+  assert.match(response.headers.get('content-type')??'',/^text\/css; charset=utf-8$/);
+  const css=await response.text();assert.match(css,/\.constellation-node-ring/);assert.match(css,/\.constellation-core/);
+ }finally{await f.cleanup();}
+});
 test('vista puntual de recursos usa sesión observadora sin consultar el estado operativo',async()=>{
  const f=await fixture();try{
   const post=async(path:string,body:unknown,cookie='',csrf='')=>fetch(f.origin+path,{method:'POST',headers:{Origin:f.origin,'Content-Type':'application/json',Cookie:cookie,'X-CSRF-Token':csrf},body:JSON.stringify(body)});
