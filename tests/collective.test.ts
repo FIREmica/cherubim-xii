@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { existsSync, unlinkSync } from 'node:fs';
 import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
@@ -76,6 +77,7 @@ test('all three mission pipelines use real tools, bounded collaboration and veri
     const missionId = `CHX008-TEST-${randomUUID().replaceAll('-', '').slice(0, 12).toUpperCase()}`;
     const plan = planObjective(objective, missionId);
     const reportPath = join(root, 'var', 'console', 'reports', `${missionId}.md`);
+    let proposalPath: string | undefined;
     try {
       assert.equal(plan.kind, kind);
       const result = await executeCollectiveMission(plan, root);
@@ -89,9 +91,21 @@ test('all three mission pipelines use real tools, bounded collaboration and veri
         assert.ok(result.tasks.some(task => task.tools.some(tool => tool.id === 'propose-improvement')));
         assert.ok(result.tasks.some(task => task.tools.some(tool => tool.id === 'validate-results' && !!tool.output && typeof tool.output === 'object' && 'tests' in tool.output)));
         const proposal = result.tasks.flatMap(task => task.tools).find(tool => tool.id === 'propose-improvement')?.output as {patch?:{path:string}};
-        if (proposal?.patch?.path && existsSync(join(root, proposal.patch.path))) unlinkSync(join(root, proposal.patch.path));
+        assert.ok(proposal?.patch?.path);
+        const patchPath = join(root, proposal.patch.path);
+        proposalPath = patchPath;
+        const patchText = readFileSync(patchPath, 'utf8');
+        assert.match(patchText, /^diff --git a\/src\/operation\/runtime\.ts b\/src\/operation\/runtime\.ts/m);
+        assert.match(patchText, /worker-stderr/);
+        assert.match(patchText, /get exitCode\(\)/);
+        assert.match(patchText, /get signalCode\(\)/);
+        const applyCheck = spawnSync('git', ['apply', '--check', '--', proposal.patch.path], { cwd: root, encoding: 'utf8' });
+        assert.equal(applyCheck.status, 0, applyCheck.stderr || 'Generated patch is not applicable');
+        const sourceStatus = spawnSync('git', ['status', '--porcelain', '--', 'src/operation/runtime.ts'], { cwd: root, encoding: 'utf8' });
+        assert.equal(sourceStatus.stdout.trim(), '', 'Proposal must not modify the source worktree');
       }
     } finally {
+      if (proposalPath && existsSync(proposalPath)) unlinkSync(proposalPath);
       if (existsSync(reportPath)) unlinkSync(reportPath);
     }
   }
