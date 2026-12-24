@@ -46,6 +46,6 @@ export function validateReconciliation(s:State,c:Reconciliation){
  if(e.kind!=='usage-evidence'||e.callId!==call.id||e.requestHash!==call.requestHash||e.model!==call.model||!/^[a-f0-9]{64}$/.test(e.receiptHash)||[e.usage.inputTokens,e.usage.outputTokens].some(n=>!Number.isSafeInteger(n)||n<0))throw new Error('Evidencia de conciliación inválida');
  const amount=e.usage.inputTokens+e.usage.outputTokens;
  if(e.type==='not-started'){if(call.attempted||amount!==0)throw new Error('No se puede demostrar que no inició');}
- else if(e.type!=='receipt'||amount===0||amount>call.reservedTokens)throw new Error('No liberar consumo desconocido sin recibo válido');
+ else if(e.type!=='receipt'||!call.attempted||e.usage.inputTokens<1||e.usage.outputTokens<1||amount>call.reservedTokens)throw new Error('Recibo de conciliación sin intento durable o fuera de límites');
  return call;
 }

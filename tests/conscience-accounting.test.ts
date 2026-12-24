@@ -37,6 +37,29 @@ test('timeout retiene reserva y bloquea nuevas llamadas; conciliación exige evi
   await f.engine.reconcile(f.human.signed(command));const report=await f.engine.report(f.request.missionId);assert.equal(report.knownTokens,12);assert.equal(report.heldTokens,0);await assert.rejects(f.engine.reconcile(f.human.signed(command)));assert.equal((await f.store.read<State>('ai'))!.state.suspended,true);
  }finally{await f.close();}
 });
+test('reconciliación no puede registrar consumo positivo si nunca existió un intento durable',async()=>{
+ const f=await setup({id:'llama-cpp',endpoint:'http://127.0.0.1:11435',async generate(){throw new Error('provider must not be contacted');}});
+ try{
+  await f.store.transact<State,void>('ai',row=>{
+   const s=row!.state;
+   s.calls[f.request.id]={id:f.request.id,missionId:f.request.missionId,agentId:f.request.agentId,requestHash:digest(f.request),status:'reserved',reservedTokens:40,usage:null,output:null,outputDigest:null,model:f.p.model,attempted:false};
+   account(s,'reservation',f.request.id,'synthetic-reservation-without-attempt');
+   seal(s,'reconciliation-boundary-fixture','unattempted durable reservation');
+   return{state:s,result:undefined};
+  });
+  const before=await f.store.read<State>('ai');
+  const evidence={kind:'usage-evidence' as const,callId:f.request.id,requestHash:digest(f.request),model:f.p.model,type:'receipt' as const,usage:{inputTokens:10,outputTokens:2},receiptHash:digest('synthetic-external-receipt')};
+  const command:Reconciliation={kind:'reconcile',callId:f.request.id,evidence:f.human.signed(evidence),justificationHash:digest('synthetic justification'),nonce:randomUUID()};
+  await assert.rejects(f.engine.reconcile(f.human.signed(command)),/intent|inici|reconciliación/i);
+  const after=await f.store.read<State>('ai');
+  assert.equal(after!.revision,before!.revision);
+  assert.deepEqual(after!.state,before!.state);
+  assert.equal(after!.state.calls[f.request.id]!.attempted,false);
+  assert.equal(after!.state.calls[f.request.id]!.usage,null);
+  assert.equal(after!.state.accounting!.entries.at(-1)!.kind,'reservation');
+ }finally{await f.close();}
+});
+
 test('fallo de persistencia de intento impide contacto; fallo después de intento conserva incertidumbre',async()=>{
  let calls=0;const provider:Provider={id:'llama-cpp',endpoint:'http://127.0.0.1:11435',async generate(){calls++;throw new Error('simulated lost receipt');}};
  const f=await setup(provider,s=>({read:id=>s.read(id),close:()=>s.close(),transact:<T,R>(id:string,change:(row:Versioned<T>|undefined)=>{state:T;result:R}|Promise<{state:T;result:R}>)=>s.transact<T,R>(id,async row=>{const next=await change(row);const state=next.state as State;if(state.accounting?.entries.at(-1)?.kind==='attempt')throw new Error('simulated disk failure');return next;})}));
