@@ -78,23 +78,28 @@ test('rechaza rutas fuera de src y tests', () => {
     }), /Ruta/);
   } finally { f.cleanup(); }
 });
-test('ejecuta pruebas fijas en copia temporal y conserva intacto el original', () => {
+test('bloquea la ejecucion de candidatos mientras no exista sandbox OS verificado', () => {
   const f = fixture();
   try {
-    const candidate = 'const value = 1;';
+    const candidate = "throw new Error('candidate-code-must-not-run');";
+    writeFileSync(join(f.root, 'src', 'sample.js'), 'eval(value);');
+    writeFileSync(join(f.root, 'package.json'), '{"scripts":{"verify":"node src/sample.js"}}');
+    const originalJs = readFileSync(join(f.root, 'src', 'sample.js'), 'utf8');
     const result = runRepairTrial({
       repositoryRoot: f.root,
-      candidate: { path: 'src/sample.ts', expectedSha256: hash(f.original), replacement: candidate },
-      language: 'typescript',
+      candidate: { path: 'src/sample.js', expectedSha256: hash(originalJs), replacement: candidate },
+      language: 'javascript',
       humanApproval: { approved: true, candidateSha256: hash(candidate) },
       timeoutMs: 30_000,
     });
-    assert.equal(result.status, 'aprobado_en_pruebas');
-    assert.equal(result.installExitCode, 0);
-    assert.equal(result.verifyExitCode, 0);
+    assert.equal(result.plan.improved, true);
+    assert.equal(result.status, 'error');
+    assert.equal(result.installExitCode, null);
+    assert.equal(result.verifyExitCode, null);
+    assert.match(result.output, /sandbox de sistema operativo verificado/);
     assert.equal(result.originalPreserved, true);
     assert.equal(result.temporaryWorkspaceRemoved, true);
     assert.equal(result.appliedToOriginal, false);
-    assert.equal(readFileSync(join(f.root, 'src', 'sample.ts'), 'utf8'), f.original);
+    assert.equal(readFileSync(join(f.root, 'src', 'sample.js'), 'utf8'), originalJs);
   } finally { f.cleanup(); }
 });
