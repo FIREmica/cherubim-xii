@@ -1,7 +1,7 @@
 # CHX-013 — Programa integrado CHERUBIM-XII / EDEN
 
 **Corte de auditoria:** 24/12/2026 sobre `main` `bca7cdfb8ac17566a6419edc9f2fa4ac9a1fc009` (merge de PR #83).
-**Estado:** PR #78 (CHX-016), #79 (continuidad), #80 (guard CHX-011), #81 (Phase 9 threat model), #82 (CHX-018 admission tests) y #83 (auditoria CHX-017A/018) estan integradas. CI post-merge #111/#114/#118/#119/#122/#124 terminaron `success`; run #124 sobre main `bca7cdf` tambien paso. No habia PR abiertas al corte. El repositorio es publico por decision del propietario. La revision independiente CHX-016 y el P1 de autorizacion Vercel permanecen pendientes.
+**Estado:** PR #78 (CHX-016), #79 (continuidad), #80 (guard CHX-011), #81 (Phase 9 threat model), #82 (CHX-018 admission tests) y #83 (auditoria CHX-017A/018) estan integradas. PR #84 (continuidad/Vercel) y #85 (HMAC CHX-018) siguen abiertas en draft, ambas con CI #125/#127 `success`; la revision Codex de #85 fue bloqueada por cuota. El repositorio es publico por decision del propietario. Main bca7cdf no esta desplegado en Vercel; dos proyectos siguen READY sobre SHA antiguo 0066bc7. La revision independiente CHX-016 y el P1 de autorizacion Vercel permanecen pendientes.
 **Continuidad:** [docs/CHX013_BASELINE_CONTINUITY.md](docs/CHX013_BASELINE_CONTINUITY.md) y [docs/CONTINUITY_CURRENT.json](docs/CONTINUITY_CURRENT.json).
 **Naturaleza del registro:** snapshot fechado; GitHub `main` y la colección de PR abiertas son la autoridad para el estado vivo. Revalidar SHA antes de cada integración.
 
@@ -19,7 +19,7 @@
 10. **Fase 9 - hybrid readiness:** PR #81 integra `docs/PHASE9_HYBRID_READINESS.md` con threat model y gates de aceptación. Es diseño solamente; no hay tenant identity/RLS, tenant key custody, isolated cloud workers ni cloud runtime.
 
 11. **CHX-017A — supervised operating cycle:** implementada en #57 y endurecida en #58. `src/operation/cycle.ts` define transiciones firmadas, nonces, expiración, referencias hash, cadena verificable y suspensión/recuperación. No activa worker, scheduler, proveedor, presupuesto ni persistencia.
-12. **CHX-018 - plataforma/auth boundary:** #59-#61 integradas; PR #82 agrega seis regresiones de admision distribuida y esta integrada (`70ebb8b`, CI #120/#122 success). Login requiere endpoint HTTPS compartido y token; si falta configuracion responde 503 antes de verificar contrasena, y una denegacion compartida responde 429. La cookie `chx018_session` usa `SESSION_COOKIE_NAME` compartida por login/session/snapshot. El proveedor de rate limit sigue sin configurarse. Los fallos Vercel de `a19e925` son historicos; no hay Vercel status context en main `bca7cdf` y no se infiere estado de despliegue. El P1 de autorizacion de `vercel.json` permanece abierto; no se realizo despliegue manual.
+12. **CHX-018 - plataforma/auth boundary:** #59-#61 y #82 integradas; PR #85 endurece los pseudonimos del limitador con HMAC-SHA-256 usando `CHX018_RATE_LIMIT_HASH_SECRET` (minimo 32 bytes), valida URL HTTPS, rechaza userinfo/fragmentos y bloquea redirecciones. PR #85 sigue en draft; CI #127 success, 378 tests locales (368 pass, 0 fail, 10 skip), revision Codex bloqueada por cuota. Login usa admision HTTPS distribuida y responde 503 si faltan URL/token/secreto; no hay proveedor configurado. Vercel read-only confirma dos proyectos production READY sobre SHA antiguo `0066bc7` (23/12/2026); main `bca7cdf` no esta desplegado. Faltan variables CHX018 limiter/session/admin/motor en ambos proyectos; login y motor permanecen cerrados. P1 de autorizacion de `vercel.json` sigue abierto; el propietario debe decidir si conservar auto-deploy serverless o deshabilitarlo.
 
 ## Entregas integradas al corte
 
@@ -63,7 +63,7 @@ Cada entrega conserva rama y PR independientes desde el último main aprobado. N
 - CHX-017A: eventos ligados a comandos firmados, recovery ligado a la suspension reproducida, y limite de 32 evidencias; regresiones pasan.
 - CHX-018: login requiere admision HTTPS distribuida y falla cerrado si no hay configuracion; contrato de cookie comun. PR #82 agrega regresiones, pero no configura proveedor real: el login responde 503 hasta configurar endpoint/token.
 - CHX-016: fail-closed ante sobreconsumo esta integrado (#78), pero la revision independiente de seguridad no esta completada; P1 historicos de PR #48/#52 siguen abiertos.
-- PR #59 mantiene P1 de autorizacion de `vercel.json`; no se ejecuto despliegue. Los fallos Vercel en `a19e925` son historicos; main `bca7cdf` no tiene Vercel status context.
+- PR #59 mantiene P1 de autorizacion de `vercel.json`. Vercel read-only API confirma dos proyectos de produccion `READY` sobre SHA antiguo `0066bc7` (23/12/2026); el historial incluye #59 (`2e02be0`) y #61 (`51cf179`) en READY, #60 (`2f868ce`) ERROR. Son despliegues automaticos del pipeline Git, no despliegues manuales del asistente. Main `bca7cdf` no esta desplegado y no tiene Vercel status context. No se cambiaron deployments ni env vars.
 - El repositorio es publico por decision del propietario. Escaneo local de 1.206 blobs alcanzables encontro siete coincidencias de patrones; todas eran fixtures sinteticos de pruebas de seguridad. Unico path historico tipo env/key: `.env.example`; no se identificaron credenciales operativas. No es una certificacion externa.
 - `main` continua sin proteccion: `protected=false`, required checks `off`, sin CODEOWNERS. `DEVELOPMENT_CHECKPOINT.json` permanece congelado.
 - Fase 8 bloqueada hasta sandbox OS real. Fase 9 es solo diseno; no habilitar cloud ni tenant data.
@@ -133,6 +133,14 @@ CHX-003 — CONSCIENCIA queda propuesta y requiere nueva orden; no fue iniciada.
 
 - CHX-017A: verificación de `event.kind` contra comando firmado, replay de `suspendedFrom` y límite de 32 evidencias; P1 de PR #57 resueltos con pruebas en `tests/operation-cycle.test.ts`.
 - CHX-018: login público usa admisión distribuida HTTPS+token y falla cerrado si no está configurada; cookie `chx018_session` compartida por login/session/motor. P1 de PR #60 y #61 y medios de PR #59 resueltos. PR #82 agrega seis regresiones, draft CI #120 success.
-- PR #59 conserva un P1 de autorización de `vercel.json`: no se desplegó ni se activó ningún servicio; la decisión de conservar o retirar esa capacidad queda pendiente.
-- No hay Vercel status context en main `df34e8b`; los fallos de Vercel citados en snapshots anteriores corresponden al SHA `a19e925` y son históricos.
+- PR #59 conserva un P1 de autorizacion de `vercel.json`: Vercel confirma despliegues automaticos Git-linked y dos proyectos production READY sobre SHA antiguo `0066bc7`; el propietario debe decidir si conservar o deshabilitar futuros auto-deploys/API serverless.
+- No hay Vercel status context en main `bca7cdf`; los despliegues visibles son antiguos y no representan el codigo de main vigente.
 - `main` sigue sin protección: `protected=false`, required checks `off`, sin CODEOWNERS.
+
+## Estado Vercel y PR #85 - 24/12/2026
+
+- Vercel API (solo lectura) confirma dos proyectos Git-linked (`cherubim-xii` y `cherubim-xii-z6lc`), ambos con production `READY` en SHA `0066bc784b55620a2c6233e73f576c4ddbcd8973` del 23/12/2026. El historial incluye despliegues automaticos de PR #59 y #61; #60 figura ERROR. No fueron despliegues manuales iniciados por el asistente.
+- El `main` actual `bca7cdf` no esta desplegado en dichos proyectos. No se cambiaron proyectos, settings, env vars ni deployments.
+- Metadatos Vercel consultados con `decrypt=false`: ambos proyectos contienen nombres de variables sensibles Supabase/Postgres; no se recuperaron valores. Faltan CHX018_RATE_LIMIT_URL/TOKEN/HASH_SECRET, SESSION_SECRET, ADMIN_PASSWORD_HASH y MOTOR_URL; login fail-closed y motor no configurado.
+- PR #85, head `b51a50ac1766b2488b8700e137445ce13afbd980`: reemplaza SHA-256(IP) por HMAC-SHA-256, valida HTTPS/userinfo/fragmentos y `redirect:error`. CI #127 success; suite local 378 (368 pass, 0 fail, 10 skip), 11/11 pruebas especificas. Codex review/security review no completadas por limite de uso; PR sigue draft.
+- PR #84, head `a1a49d64fa208b6231e988b10d0a166b371d78ed`: reconciliacion documental de visibilidad publica/Vercel; CI #125 success; draft.

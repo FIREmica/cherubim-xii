@@ -1,7 +1,7 @@
 {
   "schema": "CHERUBIM-CURRENT-CONTINUITY-1",
   "date": "2026-12-24",
-  "phase": "CHX-016/#78, CHX-018 tests/#82, CHX-017A/#57-58, CHX-011 fail-closed guard/#80 and Phase 9 threat model/#81 are integrated. PR #83 updated the security audit. All PRs #82/#83 are merged and post-merge CI #122/#124 succeeded. Repository visibility is public by owner decision. Independent CHX-016 security review, Vercel deployment authorization P1, branch protection, OS sandbox implementation and Phase 9 runtime gates remain outstanding.",
+  "phase": "CHX-016/#78, CHX-018 tests/#82, CHX-017A/#57-58, CHX-011 fail-closed guard/#80 and Phase 9 threat model/#81 are integrated. PR #83 updated the security audit. PR #84 updates public-main/Vercel continuity (draft, CI #125 success). PR #85 hardens CHX-018 identity pseudonyms with HMAC (draft, CI #127 success; Codex review blocked by quota). Repository visibility is public by owner decision. Independent CHX-016 security review, PR #59 deployment authorization, main branch protection, OS sandbox implementation and Phase 9 runtime gates remain outstanding.",
   "repository": "FIREmica/cherubim-xii",
   "branch": "main",
   "pullRequests": [
@@ -158,7 +158,8 @@
   },
   "next": [
     "Complete independent security review of CHX-016 against exact current main and resolve P1 threads on PR #48/#52.",
-    "Decide explicitly whether to retain or remove vercel.json; no deployment without authorization.",
+    "Decidir el alcance de los dos proyectos Vercel: mantener auto-deploy de API serverless con configuracion y aprobacion seguras, o deshabilitar futuros despliegues/retirar funciones. No modificar sin autorizacion explicita.",
+    "Revisar PR #84 (auditoria de despliegues Vercel) y PR #85 (HMAC para pseudonimos del limitador). Ambas siguen en draft con CI verde; PR #85 sin revision Codex por cuota.",
     "Configure a main ruleset requiring PR, independent approval, exact CI checks and CODEOWNERS; current branch is unprotected.",
     "Keep repair trials blocked until a real OS sandbox is implemented and independently reviewed.",
     "Keep cloud runtime disabled until tenant isolation, key custody, RLS, backup/restore, observability, incident response and adversarial tests pass.",
@@ -200,7 +201,9 @@
     "Repository is public by owner decision; high-confidence local scan of 1,206 reachable blobs found only synthetic security-test fixtures.",
     "PR #82 merged: distributed login admission regression tests; shared limiter endpoint/token remain unconfigured and login is fail-closed with 503.",
     "PR #83 merged: current CHX-017A/CHX-018 audit and continuity snapshot.",
-    "Repository public by owner choice; local scan of 1,206 reachable blobs found only synthetic credential fixtures; no operational credential identified."
+    "Repository public by owner choice; local scan of 1,206 reachable blobs found only synthetic credential fixtures; no operational credential identified.",
+    "Vercel: two production projects remain READY on stale main 0066bc7; current main bca7cdf is not deployed. CHX018 env keys absent, so public login remains fail-closed. Owner decision required for future auto-deploys.",
+    "PR #85 draft: HMAC-SHA-256 para identificadores del rate limiter; CI #127 success, revision independiente bloqueada por cuota Codex. No hay secretos/proveedor configurados."
   ],
   "developmentBase": "32c8e2b5b5cd08c340ba8e1d2cb002333c991476",
   "pilot0007": {
@@ -348,7 +351,10 @@
       "82": "70ebb8b84f8d7c4cca6000ec3bdb7f0d0e468fb8",
       "83": "bca7cdfb8ac17566a6419edc9f2fa4ac9a1fc009"
     },
-    "openPullRequests": [],
+    "openPullRequests": [
+      "#84 docs: reconcile public main audit (draft; CI #125 success)",
+      "#85 fix(chx018): use keyed pseudonyms for distributed login (draft; CI #127 success; independent review blocked by Codex quota)"
+    ],
     "findings": {
       "chx015": "Resolved: PR #42 covers IPv4 loopback and PR #44 normalizes absolute localhost hostnames including a trailing DNS dot.",
       "governance": "PR #43 and PR #45 merged; authority and post-PR #44 roadmap/continuity reconciliation are integrated.",
@@ -367,19 +373,71 @@
     "authority": "Timestamped audit snapshot only; live main and open PR state must be read from GitHub before decisions.",
     "vercelChecks": {
       "checkedAgainst": "main bca7cdfb8ac17566a6419edc9f2fa4ac9a1fc009",
-      "currentStatus": "No Vercel status contexts are present on current main; actual deployment state is not inferred.",
-      "contexts": {},
-      "historicalContexts": {
-        "main a19e925c81c33f11ec030ce4f0ce56efceac8d0e": {
-          "Vercel - cherubim-xii": "failure",
-          "Vercel - cherubim-xii-z6lc": "failure",
-          "reason": "Historical account deployment block only."
+      "githubStatusContexts": {},
+      "projects": [
+        {
+          "name": "cherubim-xii-z6lc",
+          "id": "prj_niZQ154eWfQBfwHjcnDzUi6lCuPq",
+          "deploymentId": "dpl_CjM9c38P5vTj1mcTmRHYz3G1wGzg",
+          "state": "READY",
+          "sha": "0066bc784b55620a2c6233e73f576c4ddbcd8973",
+          "createdAt": "2026-12-23T02:58:51.415Z",
+          "url": "https://cherubim-xii-z6lc-ey587vtq6-akuma4244241s-projects.vercel.app",
+          "environmentVariables": {
+            "decrypted": false,
+            "sensitiveSupabasePostgresKeysPresent": true,
+            "CHX018_RATE_LIMIT_URL": false,
+            "CHX018_RATE_LIMIT_TOKEN": false,
+            "CHX018_RATE_LIMIT_HASH_SECRET": false,
+            "CHX018_ADMIN_PASSWORD_HASH": false,
+            "CHX018_SESSION_SECRET": false,
+            "CHX018_MOTOR_URL": false
+          }
+        },
+        {
+          "name": "cherubim-xii",
+          "id": "prj_iivqfuVqmtIzunUG9E8glGEBDfax",
+          "deploymentId": "dpl_2RPg9pfVR3detZgUNT3p9fisrc9S",
+          "state": "READY",
+          "sha": "0066bc784b55620a2c6233e73f576c4ddbcd8973",
+          "createdAt": "2026-12-23T02:58:51.422Z",
+          "url": "https://cherubim-2g7kp6ds9-akuma4244241s-projects.vercel.app",
+          "environmentVariables": {
+            "decrypted": false,
+            "sensitiveSupabasePostgresKeysPresent": true,
+            "CHX018_RATE_LIMIT_URL": false,
+            "CHX018_RATE_LIMIT_TOKEN": false,
+            "CHX018_RATE_LIMIT_HASH_SECRET": false,
+            "CHX018_ADMIN_PASSWORD_HASH": false,
+            "CHX018_SESSION_SECRET": false,
+            "CHX018_MOTOR_URL": false
+          }
         }
-      },
-      "manualDeployment": false,
-      "note": "No deployment was performed. vercel.json remains and defines serverless functions; PR #59 deployment-authorization P1 remains open."
+      ],
+      "historicalDeployments": [
+        {
+          "pr": "#59",
+          "sha": "2e02be0ef5ab5d759b3fa691962b380a3818c731",
+          "state": "READY"
+        },
+        {
+          "pr": "#60",
+          "sha": "2f868ceb486d08957380b84ccbea60ec518cce93",
+          "state": "ERROR"
+        },
+        {
+          "pr": "#61",
+          "sha": "51cf179a2ea028eb291069610d52f1c9623df849",
+          "state": "READY"
+        }
+      ],
+      "latestProductionIsStale": true,
+      "mainBehindProductionDeploy": true,
+      "manualDeploymentByAssistant": false,
+      "configurationChanged": false,
+      "note": "Vercel API read-only inspection confirms two linked production projects. Automatic production deployments occurred on main up to commit 0066bc7 on 2026-12-23. The current GitHub main bca7cdf has no Vercel status context and is not represented by the latest production deployment. Environment variable metadata was read without decrypting values: both projects have sensitive Supabase/Postgres keys; CHX018 limiter/session/admin/motor variables are absent. Login therefore remains fail-closed (503); no deployment or environment change was made."
     },
-    "status": "SNAPSHOT 2026-12-24: main bca7cdf; PR #78/#79/#80/#81/#82/#83 integrated; post-merge CI #111/#114/#118/#119/#122/#124 success; current main verify #124 success; zero open PRs at check time. Public visibility is owner-selected. CHX-016 independent security review and PR #59 deployment P1 remain open; Phase 8/9 not runtime-ready.",
+    "status": "SNAPSHOT 2026-12-24: main bca7cdf; PR #78-#83 integrated; post-merge CI #111/#114/#118/#119/#122/#124 success; PR #84 and #85 open draft with CI #125/#127 success. Public visibility is owner-selected. Vercel has two READY production projects on stale SHA 0066bc7; current main is not deployed. CHX018 auth/rate-limit env variables absent so login remains 503. CHX-016 independent security review, PR #59 deployment decision and main ruleset pending; Fases 8/9 not runtime-ready.",
     "chx017": "PR #49 merged documentation-only: CHX-017 remains a general design proposal. CHX-017A is implemented in PR #57 and hardened in PR #58; see docs/CHX017A_CYCLE_CONTRACT.md. This distinction does not authorize phases 8/9 or runtime activation.",
     "postMergeVerification": {
       "pr78": {
@@ -495,9 +553,40 @@
         ".env.example"
       ],
       "caveat": "Pattern scan only; not a certified external secret scan. Re-run provider-side secret scanning after public exposure."
+    },
+    "deploymentGovernance": {
+      "status": "open-risk",
+      "reason": "PR #59 added vercel.json and Vercel auto-deployed serverless endpoints; two production projects are READY on older commit 0066bc7. This was automatic Git integration, not a manual deployment initiated by the assistant.",
+      "nextGate": "Owner decision required: retain the public serverless/API deployment capability with a documented scope and approved secrets, or disable future automatic deployments/remove the Vercel function surface. No action has been taken."
+    },
+    "pr85Verification": {
+      "head": "b51a50ac1766b2488b8700e137445ce13afbd980",
+      "codeTestedSha": "1276eb287fb372a3c3b5a7c44a20fcaa0f9e5054",
+      "pullRequestRun": 127,
+      "pullRequestResult": "success",
+      "local": {
+        "node": "v24.15.0",
+        "command": "npm run verify",
+        "totalTests": 378,
+        "passed": 368,
+        "failed": 0,
+        "skipped": 10,
+        "focusedSuite": "platform-rate-limit",
+        "focusedTests": 11,
+        "focusedPassed": 11
+      },
+      "reviews": {
+        "codeReview": "Not completed: Codex usage limit",
+        "securityReview": "Not completed: Codex usage limit"
+      }
+    },
+    "pr84Verification": {
+      "head": "a1a49d64fa208b6231e988b10d0a166b371d78ed",
+      "pullRequestRun": 125,
+      "result": "success"
     }
   },
-  "status": "SNAPSHOT - 24/12/2026 sobre main bca7cdfb8ac17566a6419edc9f2fa4ac9a1fc009; PR #78-#83 integradas; CI post-merge #111/#114/#118/#119/#122/#124 success; repo publico por decision del propietario; auditoria de patrones historicos sin credenciales operativas; revision independiente CHX-016 y P1 de despliegue Vercel pendientes; Fases 8/9 sin runtime.",
+  "status": "SNAPSHOT - 24/12/2026 sobre main bca7cdfb8ac17566a6419edc9f2fa4ac9a1fc009; PR #78-#83 integradas; PR #84/#85 abiertas en draft, CI #125/#127 success. Repo publico por decision del propietario. Dos proyectos Vercel READY sobre SHA obsoleto 0066bc7; main actual no esta desplegado. Variables CHX018 ausentes, login fail-closed. Revision CHX-016, decision PR #59 y branch ruleset pendientes; Fases 8/9 sin runtime.",
   "supersededBy": "live GitHub main ref and pull-request collection",
   "historicalChange": {
     "base": "085df3bd9139876edfe69f5a175dedecf685128f",
