@@ -71,6 +71,7 @@ export function verifyAccountingEvidence(proof:Signed<AIProof>,root:string,minim
   if((r.status==='completed'||r.status==='rejected')&&!c.usage)fail('Terminal status requires measured receipt usage');
   if(r.output===null){if(r.outputDigest!==null||r.status==='completed')fail('Output digest/status is incompatible');}
   else if(!r.output||r.status!=='completed'||r.outputDigest!==digest(r.output)||Object.keys(r.output).sort().join(',')!=='agentId,evidenceIds,label,summary'||r.output.agentId!==r.agentId||!['urgent','routine'].includes(r.output.label)||typeof r.output.summary!=='string'||r.output.summary.length>240||!Array.isArray(r.output.evidenceIds)||r.output.evidenceIds.length!==1||typeof r.output.evidenceIds[0]!=='string')fail('Model output is incompatible with its receipt');
+  if(verifiedReconciliations.has(id)&&(r.status!=='cancelled'||r.output!==null||r.outputDigest!==null))fail('Reconciled call must remain cancelled without accepted output');
   const g=m.grant.payload;if(g.missionId!==r.missionId||g.policyHash!==digest(p))fail('Mission attribution is incompatible');
   if(r.reservedTokens>p.maxInputTokens+p.maxOutputTokens||(c.usage&&(c.usage.inputTokens>p.maxInputTokens||c.usage.outputTokens>p.maxOutputTokens||c.usage.inputTokens+c.usage.outputTokens>r.reservedTokens)))fail('Receipt exceeds signed limits');
   const amount=c.usage?c.usage.inputTokens+c.usage.outputTokens:c.reservation;
