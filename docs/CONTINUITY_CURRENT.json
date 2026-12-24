@@ -367,7 +367,7 @@
       "95": "68df404509360dc5e2ca880c285962aaf4a66e2a"
     },
     "openPullRequests": [
-      "#96 fix(conscience): verify signed reconciliation history (draft; base main 68df404; head 3c76a5b; Actions #157 queued; independent review pending)"
+      "#96 fix(conscience): verify signed reconciliation history (draft; base main 68df404; head 3c76a5b; Actions #157 success; independent review pending)"
     ],
     "findings": {
       "chx015": "Resolved: PR #42 covers IPv4 loopback and PR #44 normalizes absolute localhost hostnames including a trailing DNS dot.",
@@ -470,7 +470,7 @@
         "result": "no deployment records returned"
       }
     },
-    "status": "SNAPSHOT 24/12/2026: main 68df404; PR #93/#94/#95 merged by FIREmica. Main post-merge Actions #154 success. PR #96 is the only open implementation PR, draft at 3c76a5b; Actions #157 queued; local 385/375/0/10, focused 14/14 and 5/5; audit zero; independent review pending (Codex limit reached). PR #97 documentation is draft at b4f7755, Actions #156 success. Main remains unprotected and required checks enforcement off. PR #86 records Git main and previews disabled; no manual deployment. Phase 8 blocked, Phase 9 design-only; CHX-008-R remains active; no inference, services, grants, production changes or deployments.",
+    "status": "SNAPSHOT 24/12/2026: main 68df404; PR #93/#94/#95 merged by FIREmica. Main post-merge Actions #154 success. PR #96 is the only open implementation PR, draft at 3c76a5b; Actions #157 success; local 385/375/0/10, focused 14/14 and 5/5; audit zero; independent review pending (Codex limit reached). PR #97 documentation is draft; current revision CI is running (#158). Main remains unprotected and required checks enforcement off. PR #86 records Git main and previews disabled; no manual deployment. Phase 8 blocked, Phase 9 design-only; CHX-008-R remains active; no inference, services, grants, production changes or deployments.",
     "chx017": "PR #49 merged documentation-only: CHX-017 remains a general design proposal. CHX-017A is implemented in PR #57 and hardened in PR #58; see docs/CHX017A_CYCLE_CONTRACT.md. This distinction does not authorize phases 8/9 or runtime activation.",
     "postMergeVerification": {
       "pr78": {
@@ -659,7 +659,7 @@
       "base": "68df404509360dc5e2ca880c285962aaf4a66e2a",
       "head": "3c76a5b19a81cf83dfafe2053b89576b39153bfc",
       "pullRequestRun": 157,
-      "result": "queued",
+      "result": "success",
       "local": {
         "node": "v24.15.0",
         "npm": "11.12.1",
@@ -672,9 +672,17 @@
         "focusedVerifierTests": "5/5",
         "npmAudit": "0 vulnerabilities"
       }
+    },
+    "documentationPR": {
+      "number": 97,
+      "status": "draft",
+      "purpose": "this ROADMAP and CONTINUITY_CURRENT refresh",
+      "ciRun": 158,
+      "ci": "in_progress",
+      "review": "pending; Codex usage limit reached"
     }
   },
-  "status": "SNAPSHOT 24/12/2026: main 68df404; PR #93/#94/#95 merged by FIREmica. Main post-merge Actions #154 success. PR #96 is the only open implementation PR, draft at 3c76a5b; Actions #157 queued; local 385/375/0/10, focused 14/14 and 5/5; audit zero; independent review pending (Codex limit reached). PR #97 documentation is draft at b4f7755, Actions #156 success. Main remains unprotected and required checks enforcement off. PR #86 records Git main and previews disabled; no manual deployment. Phase 8 blocked, Phase 9 design-only; CHX-008-R remains active; no inference, services, grants, production changes or deployments.",
+  "status": "SNAPSHOT 24/12/2026: main 68df404; PR #93/#94/#95 merged by FIREmica. Main post-merge Actions #154 success. PR #96 is the only open implementation PR, draft at 3c76a5b; Actions #157 success; local 385/375/0/10, focused 14/14 and 5/5; audit zero; independent review pending (Codex limit reached). PR #97 documentation is draft; current revision CI is running (#158). Main remains unprotected and required checks enforcement off. PR #86 records Git main and previews disabled; no manual deployment. Phase 8 blocked, Phase 9 design-only; CHX-008-R remains active; no inference, services, grants, production changes or deployments.",
   "supersededBy": "live GitHub main ref and pull-request collection",
   "historicalChange": {
     "base": "085df3bd9139876edfe69f5a175dedecf685128f",
@@ -729,7 +737,7 @@
         "head": "3c76a5b19a81cf83dfafe2053b89576b39153bfc",
         "status": "draft",
         "ciRun": 157,
-        "ci": "queued",
+        "ci": "success",
         "independentReview": "pending",
         "review": "independent security review pending; Codex review action returned usage-limit response"
       }
@@ -759,7 +767,7 @@
       },
       "ci": {
         "run": 157,
-        "result": "queued"
+        "result": "success"
       },
       "independentReview": "pending; historical P1 threads on #48/#52 remain open"
     },
