@@ -312,12 +312,23 @@ export function createToolRegistry(): ToolRegistry {
       const findingId = String(input['findingId']);
       const originalPath = assertSafeFile(context.repository, 'src/operation/runtime.ts', sourceFiles);
       const original = readFileSync(originalPath, 'utf8');
-      if (!original.includes("let buffer='',failed=false;") || !original.includes("child.stderr.on('data',()=>{failed=true;});") || !original.includes("get failed(){return failed;},")) throw new Error('Deficiencia ya no coincide');
-      const patched = original
-        .replace("let buffer='',failed=false;", "let buffer='',failed=false,errorCategory:string|null=null;")
-        .replace("child.stderr.on('data',()=>{failed=true;});", "child.stderr.on('data',()=>{failed=true;errorCategory='worker-stderr';});")
-        .replace("get failed(){return failed;},stop()", "get failed(){return failed;},get errorCategory(){return errorCategory;},stop()");
+      const replacements: readonly [string, string][] = [
+        ["let buffer='',failed=false;", "let buffer='',failed=false,errorCategory:string|null=null;"],
+        ["catch{failed=true;}", "catch{failed=true;errorCategory??='worker-output-invalid';}"],
+        ["child.stderr.on('data',()=>{failed=true;});", "child.stderr.on('data',()=>{failed=true;errorCategory??='worker-stderr';});"],
+        ["child.on('error',()=>{failed=true;resolve({code:1,signal:null});});child.on('exit',(code,signal)=>resolve({code,signal}));",
+          "child.on('error',()=>{failed=true;errorCategory??='worker-spawn-error';resolve({code:1,signal:null});});child.on('exit',(code,signal)=>{if(code!==0||signal!==null){failed=true;errorCategory??=signal?'worker-signal':'worker-exit';}resolve({code,signal});});"],
+        ["child.stdin.on('error',()=>{failed=true;});", "child.stdin.on('error',()=>{failed=true;errorCategory??='worker-stdin-error';});"],
+        ["get failed(){return failed;},stop()", "get failed(){return failed;},get errorCategory(){return errorCategory;},get exitCode(){return child.exitCode;},get signalCode(){return child.signalCode;},stop()"],
+      ];
+      let patched = original;
+      for (const [before, after] of replacements) {
+        if (patched.split(before).length !== 2) throw new Error('Deficiencia no coincide exactamente; propuesta denegada');
+        patched = patched.replace(before, after);
+      }
       const isolated = mkdtempSync(join(tmpdir(), 'chx008-isolated-'));
+      let path = '';
+      let patch = '';
       try {
         writeFileSync(join(isolated, 'runtime.ts'), patched, { mode: 0o600 });
         // Reutilizar el contrato compilado: no mantener un stub que omita límites nuevos.
@@ -336,25 +347,43 @@ export function createToolRegistry(): ToolRegistry {
           join(isolated, 'worker.d.ts'),
         ], { cwd: context.repository, timeout: 30000, maxBuffer: 16384, windowsHide: true });
         if (tsc.status !== 0 || tsc.error) throw new Error('Propuesta aislada no supera validación sintáctica');
+
+        const beforeDirectory = join(isolated, 'before', 'src', 'operation');
+        const afterDirectory = join(isolated, 'after', 'src', 'operation');
+        mkdirSync(beforeDirectory, { recursive: true });
+        mkdirSync(afterDirectory, { recursive: true });
+        writeFileSync(join(beforeDirectory, 'runtime.ts'), original, { mode: 0o600 });
+        writeFileSync(join(afterDirectory, 'runtime.ts'), patched, { mode: 0o600 });
+        const diff = spawnSync('git', ['diff', '--no-index', '--no-prefix', '--', 'before/src/operation/runtime.ts', 'after/src/operation/runtime.ts'], {
+          cwd: isolated, encoding: 'utf8', timeout: 10000, maxBuffer: 65536, windowsHide: true,
+        });
+        if (diff.status !== 1 || diff.error) throw new Error('No se pudo generar el diff unificado');
+        const diffLines = String(diff.stdout).split(/\r?\n/);
+        const hunkIndex = diffLines.findIndex(line => line.startsWith('@@'));
+        if (hunkIndex < 0) throw new Error('Diff sin hunk aplicable');
+        patch = [
+          'diff --git a/src/operation/runtime.ts b/src/operation/runtime.ts',
+          '--- a/src/operation/runtime.ts',
+          '+++ b/src/operation/runtime.ts',
+          ...diffLines.slice(hunkIndex),
+        ].join('\n').replace(/\n+$/, '\n');
+        const directory = resolve(realpathSync(context.repository), 'var', 'console', 'proposals');
+        mkdirSync(directory, { recursive: true });
+        if (lstatSync(directory).isSymbolicLink()) throw new Error('Directorio de propuestas inseguro');
+        path = join(directory, context.missionId + '-' + findingId + '.patch');
+        writeFileSync(path, patch, { encoding: 'utf8', flag: 'wx', mode: 0o600 });
+        const applyCheck = spawnSync('git', ['apply', '--check', '--', path], {
+          cwd: context.repository, encoding: 'utf8', timeout: 10000, maxBuffer: 16384, windowsHide: true,
+        });
+        if (applyCheck.status !== 0 || applyCheck.error) {
+          rmSync(path, { force: true });
+          path = '';
+          throw new Error('Diff generado no supera git apply --check');
+        }
       } finally {
         rmSync(isolated, { recursive: true, force: true });
       }
-      const patch = [
-        '--- a/src/operation/runtime.ts',
-        '+++ b/src/operation/runtime.ts',
-        '@@',
-        "-let buffer='',failed=false;",
-        "+let buffer='',failed=false,errorCategory:string|null=null;",
-        "- child.stderr.on('data',()=>{failed=true;});",
-        "+ child.stderr.on('data',()=>{failed=true;errorCategory='worker-stderr';});",
-        "-get failed(){return failed;},stop(){",
-        "+get failed(){return failed;},get errorCategory(){return errorCategory;},stop(){",
-      ].join('\n') + '\n';
-      const directory = resolve(realpathSync(context.repository), 'var', 'console', 'proposals');
-      mkdirSync(directory, { recursive: true });
-      if (lstatSync(directory).isSymbolicLink()) throw new Error('Directorio de propuestas inseguro');
-      const path = join(directory, context.missionId + '-' + findingId + '.patch');
-      writeFileSync(path, patch, { encoding: 'utf8', flag: 'wx', mode: 0o600 });
+      if (!path) throw new Error('No se generó un candidato verificable');
       return {
         status: 'review-required',
         findingId,
