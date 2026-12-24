@@ -676,10 +676,11 @@
     "documentationPR": {
       "number": 97,
       "status": "draft",
+      "head": "34095b192458e582ce9d582f9fb384b4ee045881",
       "purpose": "this ROADMAP and CONTINUITY_CURRENT refresh",
-      "ciRun": 158,
-      "ci": "in_progress",
-      "review": "pending; Codex usage limit reached"
+      "ciRun": 159,
+      "ci": "success",
+      "review": "pending; no independent review recorded; Codex usage limit reached"
     }
   },
   "status": "SNAPSHOT 24/12/2026: main 68df404; PR #93/#94/#95 merged by FIREmica. Main post-merge Actions #154 success. PR #96 is the only open implementation PR, draft at 3c76a5b; Actions #157 success; local 385/375/0/10, focused 14/14 and 5/5; audit zero; independent review pending (Codex limit reached). PR #97 documentation is draft; current revision CI is running (#158). Main remains unprotected and required checks enforcement off. PR #86 records Git main and previews disabled; no manual deployment. Phase 8 blocked, Phase 9 design-only; CHX-008-R remains active; no inference, services, grants, production changes or deployments.",
