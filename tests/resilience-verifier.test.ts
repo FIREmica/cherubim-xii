@@ -7,7 +7,9 @@ import {join,resolve,sep} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {SQLiteStore} from '../src/persistence/store.js';
 import {IntegrityStore} from '../src/persistence/integrity.js';
+import type {IntegrityPoint} from '../src/persistence/integrity.js';
 import {Conscience,type Policy} from '../src/conscience/engine.js';
+import type {SignedAIProof,State} from '../src/conscience/types.js';
 import {canonical,digest,fingerprint,type Signed} from '../src/genesis/model.js';
 import {verifyAccountingEvidence} from '../src/resilience/verify.js';
 import type {UsageEvidence} from '../src/conscience/accounting.js';
@@ -105,5 +107,79 @@ test('el verificador independiente valida tipo, modelo y nonce de la evidencia d
   assert.throws(()=>verifyAccountingEvidence(wrongModel.proof,root.pem,wrongModel.point),'must reject a receipt for a different model');
   const missingNonce=forge(evidence,{nonce:'missing-from-state'});
   assert.throws(()=>verifyAccountingEvidence(missingNonce.proof,root.pem,missingNonce.point),'must reject reconciliation whose nonce is not in the state');
+  const reusedGrantNonce=forge(evidence,{nonce:grant.nonce});
+  assert.throws(()=>verifyAccountingEvidence(reusedGrantNonce.proof,root.pem,reusedGrantNonce.point),'must reject nonce reuse between a grant and reconciliation');
+ }finally{await store.close();rmSync(dir,{recursive:true,force:true});}
+});
+
+test('el verificador independiente rechaza salidas firmadas con campos fuera del contrato',async()=>{
+ const dir=mkdtempSync(join(tmpdir(),'chx-verifier-output-')),root=key(),human=key(),raw=new SQLiteStore(join(dir,'state.sqlite')),store=new IntegrityStore(raw,join(dir,'references'),fingerprint(root.pem));
+ try{
+  const policy:Policy={kind:'ai-policy',version:1,ledgerId:'output-boundary',provider:'llama-cpp',endpoint:'http://127.0.0.1:11435',model:'simulated-only',authorityPublicKey:human.pem,maxInputTokens:32,maxOutputTokens:8,globalTokens:40,missionTokens:40,agentTokens:40,maxCalls:1,timeoutMs:1000,expiresAt:Date.now()+60000};
+  const engine=new Conscience(store,'output-boundary',root.pem,{id:'llama-cpp',endpoint:policy.endpoint,async generate(request){return{model:request.model,text:JSON.stringify({agentId:request.agentId,label:'routine',summary:'synthetic',evidenceIds:[request.evidence.id]}),inputTokens:10,outputTokens:1,finishReason:'stop'};}});
+  await engine.initialize(root.signed(policy));
+  const grant={kind:'ai-grant' as const,missionId:'CONSCIENCIA-OUTPUT',policyHash:digest(policy),agents:['CHX-11'],tokenLimit:40,perAgentLimit:40,expiresAt:policy.expiresAt-1,nonce:randomUUID()};
+  await engine.authorize(human.signed(grant));
+  await engine.infer({id:'output-call',missionId:grant.missionId,agentId:'CHX-11',evidence:{id:'FIX-OUTPUT',text:'mock only'}});
+  const original=await engine.evidence(root.signed),minimum=await store.reference('output-boundary');
+  assert.equal(verifyAccountingEvidence(original,root.pem,minimum).knownTokens,11);
+  const forged=structuredClone(original.payload),state=forged.state,receipt=state.calls['output-call']!;
+  receipt.output={...receipt.output!,tools:['shell']} as NonNullable<typeof receipt.output>;
+  receipt.outputDigest=digest(receipt.output);
+  const{events:_events,stateHash:_stateHash,...projection}=state;
+  state.stateHash=digest(projection);
+  const point={...minimum,stateHash:digest(state)};
+  forged.integrity=point;
+  assert.throws(()=>verifyAccountingEvidence(root.signed(forged),root.pem,point),'must reject additional output capability fields');
+ }finally{await store.close();rmSync(dir,{recursive:true,force:true});}
+});
+test('el verificador independiente rechaza falso no-iniciado y recibos con componentes cero',async()=>{
+ const dir=mkdtempSync(join(tmpdir(),'chx-verifier-usage-boundary-')),root=key(),human=key(),raw=new SQLiteStore(join(dir,'state.sqlite')),store=new IntegrityStore(raw,join(dir,'references'),fingerprint(root.pem));
+ const makePolicy=(ledgerId:string):Policy=>({kind:'ai-policy',version:1,ledgerId,provider:'llama-cpp',endpoint:'http://127.0.0.1:11435',model:'simulated-only',authorityPublicKey:human.pem,maxInputTokens:32,maxOutputTokens:8,globalTokens:40,missionTokens:40,agentTokens:40,maxCalls:1,timeoutMs:1000,expiresAt:Date.now()+60000});
+ const forge=(proof:SignedAIProof,minimum:IntegrityPoint,mutate:(state:State)=>void)=>{
+  const payload=structuredClone(proof.payload),state=payload.state;
+  mutate(state);
+  let previous='ROOT';
+  for(let i=0;i<state.accounting!.entries.length;i++){
+   const entry=state.accounting!.entries[i]!;
+   entry.seq=i+1;entry.previous=previous;
+   const{hash:_hash,...body}=entry;
+   entry.hash=digest(body);previous=entry.hash;
+  }
+  const{events:_events,stateHash:_stateHash,...projection}=state;
+  state.stateHash=digest(projection);
+  const point={...minimum,stateHash:digest(state)};
+  payload.integrity=point;
+  return{proof:root.signed(payload),point};
+ };
+ try{
+  const holdPolicy=makePolicy('false-not-started');
+  const holdEngine=new Conscience(store,holdPolicy.ledgerId,root.pem,{id:'llama-cpp',endpoint:holdPolicy.endpoint,async generate(){throw new Error('simulated lost receipt');}});
+  await holdEngine.initialize(root.signed(holdPolicy));
+  const holdGrant={kind:'ai-grant' as const,missionId:'CONSCIENCIA-FALSE-START',policyHash:digest(holdPolicy),agents:['CHX-11'],tokenLimit:40,perAgentLimit:40,expiresAt:holdPolicy.expiresAt-1,nonce:randomUUID()};
+  await holdEngine.authorize(human.signed(holdGrant));
+  await holdEngine.infer({id:'false-start-call',missionId:holdGrant.missionId,agentId:'CHX-11',evidence:{id:'FIX-FALSE-START',text:'mock only'}});
+  const holdProof=await holdEngine.evidence(root.signed),holdMinimum=await store.reference(holdPolicy.ledgerId);
+  const falseNotStarted=forge(holdProof,holdMinimum,state=>{
+   state.accounting!.entries.splice(1,1);
+   const entry=state.accounting!.entries.at(-1)!;
+   entry.kind='error';entry.reason='proven-not-started';entry.usage={inputTokens:10,outputTokens:1};
+   const call=state.calls['false-start-call']!;call.attempted=false;call.status='cancelled';call.usage={inputTokens:10,outputTokens:1};
+  });
+  assert.throws(()=>verifyAccountingEvidence(falseNotStarted.proof,root.pem,falseNotStarted.point),'must reject positive usage recorded as proven-not-started');
+
+  const receiptPolicy=makePolicy('zero-component-receipt');
+  const receiptEngine=new Conscience(store,receiptPolicy.ledgerId,root.pem,{id:'llama-cpp',endpoint:receiptPolicy.endpoint,async generate(request){return{model:request.model,text:JSON.stringify({agentId:request.agentId,label:'routine',summary:'synthetic',evidenceIds:[request.evidence.id]}),inputTokens:10,outputTokens:1,finishReason:'stop'};}});
+  await receiptEngine.initialize(root.signed(receiptPolicy));
+  const receiptGrant={kind:'ai-grant' as const,missionId:'CONSCIENCIA-ZERO-COMPONENT',policyHash:digest(receiptPolicy),agents:['CHX-11'],tokenLimit:40,perAgentLimit:40,expiresAt:receiptPolicy.expiresAt-1,nonce:randomUUID()};
+  await receiptEngine.authorize(human.signed(receiptGrant));
+  await receiptEngine.infer({id:'zero-component-call',missionId:receiptGrant.missionId,agentId:'CHX-11',evidence:{id:'FIX-ZERO-COMPONENT',text:'mock only'}});
+  const receiptProof=await receiptEngine.evidence(root.signed),receiptMinimum=await store.reference(receiptPolicy.ledgerId);
+  const zeroComponent=forge(receiptProof,receiptMinimum,state=>{
+   const usage={inputTokens:0,outputTokens:1};
+   state.accounting!.entries.at(-1)!.usage=usage;
+   state.calls['zero-component-call']!.usage=usage;
+  });
+  assert.throws(()=>verifyAccountingEvidence(zeroComponent.proof,root.pem,zeroComponent.point),'must reject zero input tokens in a provider receipt');
  }finally{await store.close();rmSync(dir,{recursive:true,force:true});}
 });
