@@ -19,7 +19,7 @@ GitHub registra a FIREmica como fusionador de #93, #94 y #95. La suite post-merg
 ## PR e issues abiertos
 
 - **#96 — CHX-016 conciliación firmada:** draft sobre main `68df4045`, head `3c76a5b19a81cf83dfafe2053b89576b39153bfc`; Actions #157 `success` sobre ese SHA. Localmente: 385 tests, 375 pass, 0 fail, 10 skips por PostgreSQL aislado no iniciado; `conscience-accounting` 14/14, `resilience-verifier` 5/5, `npm audit` 0 vulnerabilidades. Corrige que `verifyState()` no revalidaba firmas, eventos, uso y salida de la historia de conciliación antes de permitir `report()`/`evidence()`, incluyendo digest huérfano sin salida. Revisión independiente pendiente; Codex informó cuota de uso agotada.
-- **#97 — continuidad documental:** draft que contiene este snapshot; Actions #159 success sobre el head 34095b1; revisión independiente pendiente.
+- **#97 — continuidad documental:** draft. Última revisión auditada: head `97b5b9bd241331418ff8da8ac0bfd0b6f090aabc`, Actions #160 (run `51521967768`) `success`; revisión independiente pendiente. El dato identifica la revisión auditada, no el commit posterior que contiene esta actualización.
 - **Issue #87** sigue abierto como registro de continuidad, gobernanza y gates.
 - No hay otras PR abiertas aparte de #96 y esta PR documental #97.
 
