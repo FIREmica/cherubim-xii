@@ -53,6 +53,13 @@ GitHub has no Vercel status context on current main `bca7cdf`, but Vercel API re
 4. Keep CHX-011 trial execution blocked until a real OS sandbox is implemented and independently reviewed.
 5. Keep Phase 9 design-only until tenant identity, RLS, key custody, isolated workers, backup/restore and adversarial tests are implemented.
 
+## CHX-018 identity pseudonym hardening (PR in progress)
+
+The original distributed limiter key used an unkeyed SHA-256 of the caller address. Although the address was not sent in clear text, IPv4 candidates can be enumerated against a plain digest; this is pseudonymization, not anonymization. The hardening branch changes the external key to HMAC-SHA-256 with a dedicated application-only `CHX018_RATE_LIMIT_HASH_SECRET` (minimum 32 UTF-8 bytes). The secret is not sent to the limiter; the provider receives only the 64-character keyed digest. Secret rotation changes the external identifier and therefore resets the provider-side bucket unless the provider supports an explicit migration.
+
+The request uses HTTPS-only URL validation, rejects URL userinfo/fragments, and sets `redirect: error` to avoid forwarding the bearer token across redirects. Missing/short secret continues to fail closed with HTTP 503 at public login. The shared provider remains unconfigured; no secret or provider has been activated.
+
+Regression tests check HMAC derivation, absence of the raw address in the request body, key rotation, minimum secret length, input bounds, HTTPS, and redirect policy. The branch is not merged until the exact-head CI and security review complete.
 ## Public repository scan - 24/12/2026
 
 Repository visibility is `public` by the owner's explicit decision. A local pattern scan of 1,206 blobs across all reachable references found seven high-confidence pattern matches; all were synthetic fixtures in security tests, including a deliberately fake private-key block. The only historical environment/key-like path was `.env.example`. No operational credential was identified. This was a high-confidence pattern scan, not a certified external secret scan; provider-side secret scanning should be rerun after public exposure.
