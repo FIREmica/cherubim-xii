@@ -38,6 +38,7 @@ on:
       - 'tests/collective-provider-router.test.ts'
       - 'package.json'
       - 'package-lock.json'
+      - 'vercel.json'
       - '.github/workflows/chx012-sqlite-close.yml'
 
 permissions:
@@ -54,6 +55,8 @@ jobs:
         with:
           node-version: 24.15.0
           cache: npm
+      - name: Validate Vercel configuration JSON (no deployment)
+        run: node -e "const fs=require('node:fs'); const value=JSON.parse(fs.readFileSync('vercel.json','utf8')); if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('vercel.json must contain a JSON object');"
       - name: Install locked dependencies
         run: npm ci
       - name: Build
