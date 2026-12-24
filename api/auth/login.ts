@@ -5,7 +5,8 @@ import {jsonBody} from '../../src/platform/http.js';
 export default async function handler(req:PlatformRequest,res:PlatformResponse){
  if(req.method!=='POST'){res.status(405).json({error:'Método no permitido'});return;}
  try{
-  const identity=String(req.headers['x-vercel-forwarded-for']??req.headers['x-real-ip']??'unknown').split(',')[0].trim().slice(0,128)||'unknown';
+  const forwarded=String(req.headers['x-vercel-forwarded-for']??req.headers['x-real-ip']??'unknown').split(',')[0]??'unknown';
+  const identity=forwarded.trim().slice(0,128)||'unknown';
   const admission=await admitDistributedLoginAttempt(identity);
   if(!admission.allowed){res.setHeader('Retry-After',String(admission.retryAfterSeconds));res.status(429).json({error:'Demasiados intentos. Inténtalo más tarde.'});return;}
   const body=jsonBody(req),password=body.password;
