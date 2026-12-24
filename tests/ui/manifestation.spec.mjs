@@ -72,3 +72,20 @@ test('móvil inglés, observador sin escritura y sin desbordamiento horizontal',
 test('suspensión y recuperación explícita desde diagnóstico',async({page})=>{
  await login(page);await page.locator('[data-module="diagnostics"]').click();await page.getByRole('button',{name:'Suspender consola'}).click();await expect(page.getByText('Suspensión humana activa',{exact:true})).toBeVisible();await page.getByRole('button',{name:'Verificar y recuperar'}).click();await expect(page.getByText('Suspensión humana activa',{exact:true})).toHaveCount(0);
 });
+
+test('constelación holográfica usa los doce agentes del estado y permite abrir su ficha',async({page})=>{
+ await login(page);
+ const css=await page.request.get('/holographic.css');expect(css.status()).toBe(200);expect(css.headers()['content-type']).toContain('text/css');
+ const state=await(await page.request.get('/api/state')).json();
+ expect(state.agents).toHaveLength(12);
+ const nodes=page.locator('.constellation-node');await expect(nodes).toHaveCount(12);
+ for(let i=0;i<state.agents.length;i++){
+  await expect(nodes.nth(i)).toHaveAttribute('data-agent-id',state.agents[i].id);
+ }
+ await nodes.nth(0).click();
+ await expect(page.locator('[data-agent-id="'+state.agents[0].id+'"].agent')).toBeVisible();
+ await expect(page.locator('.constellation-node')).toHaveCount(12);
+ await page.setViewportSize({width:390,height:844});
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
+ await expect(page.locator('.constellation-stage')).toBeVisible();
+});
