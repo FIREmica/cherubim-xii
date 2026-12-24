@@ -47,3 +47,8 @@ Las 12 pruebas focalizadas de `tests/conscience-accounting.test.ts` pasaron, inc
 - PR #79 actualiza ROADMAP y CONTINUITY_CURRENT; está en draft, CI #112 success.
 - PR #80 (`91fc0a756969b08bf840175510af63b53126a449`) bloquea `runRepairTrial` antes de crear workspace o ejecutar comandos cuando no hay sandbox OS verificado; CI #113 success y verificación local 367/357/0/10. Sigue en draft hasta revisión.
 - Entorno local: Docker y Windows Sandbox no disponibles; WSL Ubuntu registrado pero no iniciado. No se activó ningún runtime de sandbox.
+
+## Fase 9 - diseño de preparación híbrida
+
+- PR #81 agrega `docs/PHASE9_HYBRID_READINESS.md`: estado actual, fronteras de confianza, 11 amenazas, controles y programa de pruebas adversariales. Está en draft; no habilita runtime ni tenant onboarding.
+- PR #79 de continuidad quedó integrada en `e5d695c`; CI #112 y post-merge #114 success.
