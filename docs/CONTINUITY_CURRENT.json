@@ -202,8 +202,8 @@
     "PR #82 merged: distributed login admission regression tests; shared limiter endpoint/token remain unconfigured and login is fail-closed with 503.",
     "PR #83 merged: current CHX-017A/CHX-018 audit and continuity snapshot.",
     "Repository public by owner choice; local scan of 1,206 reachable blobs found only synthetic credential fixtures; no operational credential identified.",
-    "Vercel: two production projects remain READY on stale main 0066bc7; current main bca7cdf is not deployed. CHX018 env keys absent, so public login remains fail-closed. Owner decision required for future auto-deploys.",
-    "PR #85 draft: HMAC-SHA-256 para identificadores del rate limiter; CI #127 success, revision independiente bloqueada por cuota Codex. No hay secretos/proveedor configurados."
+    "PR #85 draft: HMAC-SHA-256 para identificadores del rate limiter; CI #127 success, revision independiente bloqueada por cuota Codex. No hay secretos/proveedor configurados.",
+    "Vercel: two production projects READY on stale commit 0066bc7. Project-scoped CHX018 variables absent, but team-shared variables were not enumerable; effective runtime config/login state is not asserted. No preview records for PR84/85 branches in either linked project."
   ],
   "developmentBase": "32c8e2b5b5cd08c340ba8e1d2cb002333c991476",
   "pilot0007": {
@@ -391,7 +391,10 @@
             "CHX018_RATE_LIMIT_HASH_SECRET": false,
             "CHX018_ADMIN_PASSWORD_HASH": false,
             "CHX018_SESSION_SECRET": false,
-            "CHX018_MOTOR_URL": false
+            "CHX018_MOTOR_URL": false,
+            "scope": "project-scoped only",
+            "sharedEnvironmentVariablesEnumerated": false,
+            "effectiveRuntimeConfiguration": "not independently verified; shared team variables could not be enumerated"
           }
         },
         {
@@ -410,7 +413,10 @@
             "CHX018_RATE_LIMIT_HASH_SECRET": false,
             "CHX018_ADMIN_PASSWORD_HASH": false,
             "CHX018_SESSION_SECRET": false,
-            "CHX018_MOTOR_URL": false
+            "CHX018_MOTOR_URL": false,
+            "scope": "project-scoped only",
+            "sharedEnvironmentVariablesEnumerated": false,
+            "effectiveRuntimeConfiguration": "not independently verified; shared team variables could not be enumerated"
           }
         }
       ],
@@ -435,9 +441,21 @@
       "mainBehindProductionDeploy": true,
       "manualDeploymentByAssistant": false,
       "configurationChanged": false,
-      "note": "Vercel API read-only inspection confirms two linked production projects. Automatic production deployments occurred on main up to commit 0066bc7 on 2026-12-23. The current GitHub main bca7cdf has no Vercel status context and is not represented by the latest production deployment. Environment variable metadata was read without decrypting values: both projects have sensitive Supabase/Postgres keys; CHX018 limiter/session/admin/motor variables are absent. Login therefore remains fail-closed (503); no deployment or environment change was made."
+      "note": "Vercel API read-only inspection confirms two linked production projects, both READY on stale commit 0066bc7 (2026-12-23). Current GitHub main bca7cdf is not represented by latest production deployment. Project-scoped env metadata was inspected with decrypt=false: Supabase/Postgres key names exist; CHX018 limiter/session/admin/motor keys do not appear as project-scoped variables. Team-shared env variables could not be enumerated, so effective runtime configuration and login behavior are not asserted. No values were decrypted; no project/env/deployment settings were changed.",
+      "previewBranchChecks": {
+        "branches": [
+          "docs/public-main-continuity-20261224",
+          "fix/chx018-rate-limit-ip-pseudonym-20261224"
+        ],
+        "projectsChecked": [
+          "cherubim-xii",
+          "cherubim-xii-z6lc"
+        ],
+        "target": "preview",
+        "result": "no deployment records returned"
+      }
     },
-    "status": "SNAPSHOT 2026-12-24: main bca7cdf; PR #78-#83 integrated; post-merge CI #111/#114/#118/#119/#122/#124 success; PR #84 and #85 open draft with CI #125/#127 success. Public visibility is owner-selected. Vercel has two READY production projects on stale SHA 0066bc7; current main is not deployed. CHX018 auth/rate-limit env variables absent so login remains 503. CHX-016 independent security review, PR #59 deployment decision and main ruleset pending; Fases 8/9 not runtime-ready.",
+    "status": "SNAPSHOT 2026-12-24: main bca7cdf; PR #78-#83 integrated; PR #84/#85 open draft, CI #125/#127 success. Public visibility is owner-selected. Two Vercel production projects READY on stale SHA 0066bc7; current main not deployed. Project-scoped CHX018 env keys absent; shared env scope not enumerated, so effective runtime config not asserted. PR #59 deployment decision, CHX-016 independent security review, main protection pending; Fases 8/9 not runtime-ready.",
     "chx017": "PR #49 merged documentation-only: CHX-017 remains a general design proposal. CHX-017A is implemented in PR #57 and hardened in PR #58; see docs/CHX017A_CYCLE_CONTRACT.md. This distinction does not authorize phases 8/9 or runtime activation.",
     "postMergeVerification": {
       "pr78": {
@@ -586,7 +604,7 @@
       "result": "success"
     }
   },
-  "status": "SNAPSHOT - 24/12/2026 sobre main bca7cdfb8ac17566a6419edc9f2fa4ac9a1fc009; PR #78-#83 integradas; PR #84/#85 abiertas en draft, CI #125/#127 success. Repo publico por decision del propietario. Dos proyectos Vercel READY sobre SHA obsoleto 0066bc7; main actual no esta desplegado. Variables CHX018 ausentes, login fail-closed. Revision CHX-016, decision PR #59 y branch ruleset pendientes; Fases 8/9 sin runtime.",
+  "status": "SNAPSHOT - 24/12/2026 sobre main bca7cdfb8ac17566a6419edc9f2fa4ac9a1fc009; PR #78-#83 integradas; PR #84/#85 abiertas en draft, CI #125/#127 success. Repo publico por decision del propietario. Dos proyectos Vercel READY sobre SHA obsoleto 0066bc7; main actual no desplegado. Variables CHX018 project-scoped ausentes; shared env no enumerado, runtime efectivo sin confirmar. Decision PR #59, revision CHX-016 y branch ruleset pendientes; Fases 8/9 sin runtime.",
   "supersededBy": "live GitHub main ref and pull-request collection",
   "historicalChange": {
     "base": "085df3bd9139876edfe69f5a175dedecf685128f",
