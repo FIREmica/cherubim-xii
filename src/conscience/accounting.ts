@@ -40,6 +40,33 @@ export function verifyAccounting(s:AccountingState):boolean {
   return true;
  }catch{return false;}
 }
+export function verifyReconciliationHistory(s:State):boolean {
+ try{
+  const commands=s.reconciliations??[],events=(s.accounting?.entries??[]).filter(e=>e.kind==='reconciliation');
+  if(!Array.isArray(commands)||commands.length!==events.length||commands.length>256)return false;
+  const seenCalls=new Set<string>(),usedNonces=new Set<string>();
+  for(const mission of Object.values(s.missions)){
+   const nonce=mission.grant.payload.nonce;
+   if(!/^[-a-zA-Z0-9]{1,80}$/.test(nonce)||!s.nonces.includes(nonce)||usedNonces.has(nonce))return false;
+   usedNonces.add(nonce);
+  }
+  for(const command of commands){
+   verifySigned(command,s.policy.payload.authorityPublicKey);
+   const c=command.payload,call=s.calls[c.callId];
+   if(c.kind!=='reconcile'||!call||seenCalls.has(c.callId)||call.id!==c.callId||call.status!=='cancelled'||!call.usage||call.output!==null||!/^[-a-zA-Z0-9]{1,80}$/.test(c.nonce)||!s.nonces.includes(c.nonce)||usedNonces.has(c.nonce)||!/^[a-f0-9]{64}$/.test(c.justificationHash))return false;
+   verifySigned(c.evidence,s.policy.payload.authorityPublicKey);
+   const e=c.evidence.payload,usage=e.usage,amount=usage.inputTokens+usage.outputTokens;
+   if(e.kind!=='usage-evidence'||e.callId!==call.id||e.requestHash!==call.requestHash||e.model!==call.model||!/^[a-f0-9]{64}$/.test(e.receiptHash)||!['receipt','not-started'].includes(e.type)||[usage.inputTokens,usage.outputTokens].some(n=>!Number.isSafeInteger(n)||n<0)||digest(call.usage)!==digest(usage))return false;
+   const matching=events.filter(event=>event.callId===c.callId&&event.reason==='human-evidence-no-reauthorization'&&event.evidenceHash===digest([c.evidence,c.justificationHash])&&digest(event.usage)===digest(usage));
+   if(matching.length!==1)return false;
+   if(e.type==='not-started'){
+    if(call.attempted||amount!==0||usage.inputTokens!==0||usage.outputTokens!==0)return false;
+   }else if(!call.attempted||usage.inputTokens<1||usage.outputTokens<1||amount>call.reservedTokens||usage.inputTokens>s.policy.payload.maxInputTokens||usage.outputTokens>s.policy.payload.maxOutputTokens)return false;
+   usedNonces.add(c.nonce);seenCalls.add(c.callId);
+  }
+  return true;
+ }catch{return false;}
+}
 export function validateReconciliation(s:State,c:Reconciliation){
  const call=s.calls[c.callId];if(!call||call.usage||!['reserved','indeterminate','cancelled'].includes(call.status)||!/^[-a-zA-Z0-9]{1,80}$/.test(c.nonce)||s.nonces.includes(c.nonce)||!/^[a-f0-9]{64}$/.test(c.justificationHash))throw new Error('Conciliación no vigente');
  verifySigned(c.evidence,s.policy.payload.authorityPublicKey);const e=c.evidence.payload;

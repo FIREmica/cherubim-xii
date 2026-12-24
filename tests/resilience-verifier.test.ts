@@ -109,6 +109,13 @@ test('el verificador independiente valida tipo, modelo y nonce de la evidencia d
   assert.throws(()=>verifyAccountingEvidence(missingNonce.proof,root.pem,missingNonce.point),'must reject reconciliation whose nonce is not in the state');
   const reusedGrantNonce=forge(evidence,{nonce:grant.nonce});
   assert.throws(()=>verifyAccountingEvidence(reusedGrantNonce.proof,root.pem,reusedGrantNonce.point),'must reject nonce reuse between a grant and reconciliation');
+  const wrongTerminal=structuredClone(original.payload),terminalState=wrongTerminal.state;
+  terminalState.calls[request.id]!.status='indeterminate';
+  const{events:_events,stateHash:_stateHash,...terminalProjection}=terminalState;
+  terminalState.stateHash=digest(terminalProjection);
+  const terminalPoint={...minimum,stateHash:digest(terminalState)};
+  wrongTerminal.integrity=terminalPoint;
+  assert.throws(()=>verifyAccountingEvidence(root.signed(wrongTerminal),root.pem,terminalPoint),'must reject a reconciled call left indeterminate');
  }finally{await store.close();rmSync(dir,{recursive:true,force:true});}
 });
 
