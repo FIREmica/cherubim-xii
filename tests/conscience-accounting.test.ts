@@ -37,6 +37,26 @@ test('timeout retiene reserva y bloquea nuevas llamadas; conciliación exige evi
   await f.engine.reconcile(f.human.signed(command));const report=await f.engine.report(f.request.missionId);assert.equal(report.knownTokens,12);assert.equal(report.heldTokens,0);await assert.rejects(f.engine.reconcile(f.human.signed(command)));assert.equal((await f.store.read<State>('ai'))!.state.suspended,true);
  }finally{await f.close();}
 });
+test('report y la evidencia rechazan una conciliación cuya firma fue alterada',async()=>{
+ const f=await setup({id:'llama-cpp',endpoint:'http://127.0.0.1:11435',async generate(){return new Promise(()=>{});}});
+ try{
+  await f.engine.infer(f.request);
+  const evidence={kind:'usage-evidence' as const,callId:f.request.id,requestHash:digest(f.request),model:f.p.model,type:'receipt' as const,usage:{inputTokens:10,outputTokens:2},receiptHash:digest('synthetic-provider-receipt')};
+  const command:Reconciliation={kind:'reconcile',callId:f.request.id,evidence:f.human.signed(evidence),justificationHash:digest('human justification'),nonce:randomUUID()};
+  await f.engine.reconcile(f.human.signed(command));
+  assert.equal((await f.engine.report(f.request.missionId)).knownTokens,12);
+  await f.store.transact<State,void>('ai',row=>{
+   const s=row!.state;
+   assert.equal(s.reconciliations?.length,1);
+   s.reconciliations![0]!.signature='invalid-signature';
+   seal(s,'tampered-reconciliation-fixture','invalid human reconciliation signature');
+   return{state:s,result:undefined};
+  });
+  await assert.rejects(f.engine.report(f.request.missionId),/estado|integridad|conciliaci|inválid/i);
+  await assert.rejects(f.engine.evidence(p=>f.root.signed(p)),/estado|integridad|conciliaci|inválid/i);
+ }finally{await f.close();}
+});
+
 test('reconciliación no puede registrar consumo positivo si nunca existió un intento durable',async()=>{
  const f=await setup({id:'llama-cpp',endpoint:'http://127.0.0.1:11435',async generate(){throw new Error('provider must not be contacted');}});
  try{
