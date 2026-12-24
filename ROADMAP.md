@@ -1,7 +1,7 @@
 # CHX-013 — Programa integrado CHERUBIM-XII / EDEN
 
-**Corte de auditoría:** 24/12/2026 sobre `main` `df34e8bad78cbd7c87ae44bfeb561848ba869cdf` (merge de PR #81).
-**Estado:** PR #78 (CHX-016), #79 (continuidad), #80 (guard CHX-011) y #81 (threat model Phase 9) están integradas. GitHub Actions #111, #114, #118 y #119 terminaron `success`; el check `verify` de main `df34e8b` también terminó success. PR #82 (tests de admisión distribuida) sigue en draft con CI #120 success y 373 tests locales (363 pass, 0 fail, 10 skip). La revisión de seguridad independiente de CHX-016 y el P1 de capacidad de despliegue Vercel siguen pendientes.
+**Corte de auditoria:** 24/12/2026 sobre `main` `bca7cdfb8ac17566a6419edc9f2fa4ac9a1fc009` (merge de PR #83).
+**Estado:** PR #78 (CHX-016), #79 (continuidad), #80 (guard CHX-011), #81 (Phase 9 threat model), #82 (CHX-018 admission tests) y #83 (auditoria CHX-017A/018) estan integradas. CI post-merge #111/#114/#118/#119/#122/#124 terminaron `success`; run #124 sobre main `bca7cdf` tambien paso. No habia PR abiertas al corte. El repositorio es publico por decision del propietario. La revision independiente CHX-016 y el P1 de autorizacion Vercel permanecen pendientes.
 **Continuidad:** [docs/CHX013_BASELINE_CONTINUITY.md](docs/CHX013_BASELINE_CONTINUITY.md) y [docs/CONTINUITY_CURRENT.json](docs/CONTINUITY_CURRENT.json).
 **Naturaleza del registro:** snapshot fechado; GitHub `main` y la colección de PR abiertas son la autoridad para el estado vivo. Revalidar SHA antes de cada integración.
 
@@ -19,7 +19,7 @@
 10. **Fase 9 - hybrid readiness:** PR #81 integra `docs/PHASE9_HYBRID_READINESS.md` con threat model y gates de aceptación. Es diseño solamente; no hay tenant identity/RLS, tenant key custody, isolated cloud workers ni cloud runtime.
 
 11. **CHX-017A — supervised operating cycle:** implementada en #57 y endurecida en #58. `src/operation/cycle.ts` define transiciones firmadas, nonces, expiración, referencias hash, cadena verificable y suspensión/recuperación. No activa worker, scheduler, proveedor, presupuesto ni persistencia.
-12. **CHX-018 - plataforma/auth boundary:** #59-#61 integradas. Login requiere admisión HTTPS distribuida y falla cerrado si no está configurada; la cookie `chx018_session` usa `SESSION_COOKIE_NAME` compartida por login/session/snapshot. El proveedor de rate limit sigue sin configurarse, por lo que el login público responde 503. Los fallos Vercel documentados corresponden al SHA histórico `a19e925`; no hay Vercel status context en main `df34e8b` y no se infiere estado de despliegue. El P1 de autorización de `vercel.json` permanece abierto; no se realizó despliegue manual.
+12. **CHX-018 - plataforma/auth boundary:** #59-#61 integradas; PR #82 agrega seis regresiones de admision distribuida y esta integrada (`70ebb8b`, CI #120/#122 success). Login requiere endpoint HTTPS compartido y token; si falta configuracion responde 503 antes de verificar contrasena, y una denegacion compartida responde 429. La cookie `chx018_session` usa `SESSION_COOKIE_NAME` compartida por login/session/snapshot. El proveedor de rate limit sigue sin configurarse. Los fallos Vercel de `a19e925` son historicos; no hay Vercel status context en main `bca7cdf` y no se infiere estado de despliegue. El P1 de autorizacion de `vercel.json` permanece abierto; no se realizo despliegue manual.
 
 ## Entregas integradas al corte
 
@@ -47,24 +47,26 @@
 - **#78:** integrada; fail-closed ante sobreconsumo y cuarentena de intentos no resueltos. Merge `72b621ad1580d14cf7344805188482d2797264ce`; CI PR #110 y post-merge #111 success.
 - **#80:** integrada; `runRepairTrial` falla cerrado sin sandbox OS verificado. Merge `91344c40edf3e291b9bd3a23854c37e71ba620d3`; CI PR #116 y post-merge #118 success.
 - **#81:** integrada; threat model y acceptance gates de Phase 9, sin runtime. Merge `df34e8bad78cbd7c87ae44bfeb561848ba869cdf`; post-merge CI #119 success.
-- **#82:** draft; tests para limitador de login distribuido fail-closed. CI #120 success; no proveedor real configurado.
+- **#82:** integrada; seis pruebas para admision distribuida fail-closed. Merge `70ebb8b84f8d7c4cca6000ec3bdb7f0d0e468fb8`; CI PR #120 y post-merge #122 success.
+- **#83:** integrada; auditoria CHX-017A/018 y continuidad actualizada. Merge `bca7cdfb8ac17566a6419edc9f2fa4ac9a1fc009`; CI PR #121 y post-merge #124 success.
 
 La lista anterior es histórica al corte de este documento; consultar GitHub para PR abiertas actuales.
 
 Cada entrega conserva rama y PR independientes desde el último main aprobado. No escribir directamente en main. La fusión requiere diff completo actualizado, CI requerido verde sobre el head exacto y revisiones bloqueantes resueltas. Los despliegues automáticos autorizados derivados de fusiones aprobadas pueden ocurrir; no realizar despliegues manuales. No activar inferencia/proveedores, workers o servicios persistentes, presupuesto/gastos, grants ni secretos. `DEVELOPMENT_CHECKPOINT.json` permanece congelado.
 
 
-## Auditoría posterior a PR #78 - 24/12/2026
+## Auditoria consolidada - 24/12/2026
 
-- `main` confirmado: `72b621ad1580d14cf7344805188482d2797264ce`; PR #78 cerrada y fusionada.
-- Validación local: `npm run verify`, Node v24.15.0, 367 tests (357 pass, 0 fail, 10 skipped por PostgreSQL aislado no iniciado).
-- GitHub Actions #110: success sobre el head `eb142c66e659f1d0fc3ded42364b0b088a685398`; #111: success sobre el merge commit `72b621ad1580d14cf7344805188482d2797264ce`.
-- Codex no completó la revisión de PR #78 por límite de uso. No existe aprobación independiente de seguridad; los P1 de revisión en PR #48/#52 siguen abiertos.
-- `DEVELOPMENT_CHECKPOINT.json` permanece intacto (SHA-256 `c4a9fd4d59eebadfb151345fb2f320cc1c0d8b504906b2444b4655702d181f0b`).
-- Fase 8 no puede ejecutar candidatos no confiables: el trial actual ofrece aislamiento de proceso, no sandbox OS. Fase 9 no habilita cloud: faltan aislamiento multi-tenant y controles de seguridad.
-- PR #80 draft, head `91fc0a756969b08bf840175510af63b53126a449`: bloquea `runRepairTrial` antes de crear workspace o lanzar procesos si no hay sandbox OS verificado; CI #113 success y suite local 367/357/0/10.
-- Entorno revisado sin mutaciones: `docker.exe` y `WindowsSandbox.exe` ausentes; `wsl.exe` registra Ubuntu, pero la distro no se inició. No hay adaptador OS sandbox disponible.
-- PR #79 documental en draft; CI #112 success.
+- `main` confirmado: `bca7cdfb8ac17566a6419edc9f2fa4ac9a1fc009`; PR #82 (`70ebb8b`) y #83 (`bca7cdf`) cerradas y fusionadas.
+- CI post-merge: #111 (PR #78), #114 (PR #79), #118 (PR #80), #119 (PR #81), #122 (PR #82) y #124 (PR #83) terminaron `success`. #124 es el check actual de main al corte.
+- `npm run verify` local sobre el head de PR #82 (`54630f48`): 373 tests, 363 pass, 0 fail, 10 skipped (PostgreSQL aislado no iniciado). PR #83 es documental; JSON valido y `git diff --check` correcto.
+- CHX-017A: eventos ligados a comandos firmados, recovery ligado a la suspension reproducida, y limite de 32 evidencias; regresiones pasan.
+- CHX-018: login requiere admision HTTPS distribuida y falla cerrado si no hay configuracion; contrato de cookie comun. PR #82 agrega regresiones, pero no configura proveedor real: el login responde 503 hasta configurar endpoint/token.
+- CHX-016: fail-closed ante sobreconsumo esta integrado (#78), pero la revision independiente de seguridad no esta completada; P1 historicos de PR #48/#52 siguen abiertos.
+- PR #59 mantiene P1 de autorizacion de `vercel.json`; no se ejecuto despliegue. Los fallos Vercel en `a19e925` son historicos; main `bca7cdf` no tiene Vercel status context.
+- El repositorio es publico por decision del propietario. Escaneo local de 1.206 blobs alcanzables encontro siete coincidencias de patrones; todas eran fixtures sinteticos de pruebas de seguridad. Unico path historico tipo env/key: `.env.example`; no se identificaron credenciales operativas. No es una certificacion externa.
+- `main` continua sin proteccion: `protected=false`, required checks `off`, sin CODEOWNERS. `DEVELOPMENT_CHECKPOINT.json` permanece congelado.
+- Fase 8 bloqueada hasta sandbox OS real. Fase 9 es solo diseno; no habilitar cloud ni tenant data.
 
 ## Baseline y garantías
 
