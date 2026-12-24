@@ -155,3 +155,23 @@ summary{cursor:pointer;font-size:11px;color:#6fdef3}
  .row{flex-wrap:wrap}#metrics{grid-template-columns:1fr;gap:4px}#metrics dd{margin-bottom:10px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Functional constellation: SVG nodes are keyboard-operable and sourced from state.agents. */
+.constellation-panel{overflow:hidden}
+.constellation-stage{width:100%;min-width:0;overflow-x:auto;border:1px solid rgba(85,220,255,.16);border-radius:12px;background:radial-gradient(ellipse at center,rgba(18,73,112,.28),rgba(3,12,27,.86) 68%)}
+.constellation-stage svg{display:block;width:100%;min-width:620px;height:auto;max-height:590px}
+.constellation-link{fill:none;stroke:rgba(85,220,255,.36);stroke-width:1.5;stroke-dasharray:5 7}
+.constellation-core{fill:rgba(17,75,111,.24);stroke:#55dcff;stroke-width:2;filter:url(#chx-glow)}
+.constellation-core-inner{fill:rgba(7,25,48,.96);stroke:rgba(193,139,255,.8);stroke-width:1.5}
+.constellation-core-title{fill:#e8fbff;font:700 19px Inter,"Segoe UI",sans-serif;letter-spacing:2px}
+.constellation-core-sub{fill:#7deaff;font:600 11px Inter,"Segoe UI",sans-serif;letter-spacing:2px}
+.constellation-node{cursor:pointer;outline:none}
+.constellation-node-ring{fill:rgba(7,27,49,.94);stroke:rgba(85,220,255,.8);stroke-width:2;transition:fill .18s,stroke .18s}
+.constellation-node:hover .constellation-node-ring,.constellation-node:focus .constellation-node-ring{fill:rgba(22,83,113,.9);stroke:#ffc978;stroke-width:3}
+.constellation-node-id{fill:#c8f6ff;font:700 13px ui-monospace,monospace}
+.constellation-node-status{fill:#8eb7ca;font:9px Inter,"Segoe UI",sans-serif}
+.constellation-legend{display:flex;gap:18px;flex-wrap:wrap;padding:12px 2px 0;color:#85a9be;font-size:10px}
+.constellation-legend span:before{content:"";display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:#54f2c2;box-shadow:0 0 8px #54f2c2}
+.constellation-legend span+span:before{background:#55dcff;box-shadow:none}
+.agent.selected{border-color:var(--gold);box-shadow:0 0 20px rgba(255,201,120,.16),inset 0 0 18px rgba(255,201,120,.04)}
+@media(max-width:700px){.constellation-stage svg{min-width:620px}.constellation-panel{padding:13px}}
