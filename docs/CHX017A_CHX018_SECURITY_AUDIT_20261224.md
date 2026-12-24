@@ -33,8 +33,8 @@ One deployment-policy P1 remains open on PR #59: `vercel.json` enables serverles
 | Login admission tests PR #82 | `54630f48...` / `70ebb8b...` | #120 / #122 | success / success |
 | Documentation audit PR #83 | `33372454...` / `bca7cdf...` | #121 / #124 | success / success |
 | Current main at PR #83 merge | `bca7cdfb8ac17566a6419edc9f2fa4ac9a1fc009` | #124 | success |
-| PR #84 public-main/Vercel documentation | `a1a49d64...` | #125 | success; draft |
-| PR #85 CHX-018 HMAC pseudonym hardening | `b51a50ac...` | #127 | success; draft; Codex review blocked by quota |
+| PR #84 public-main/Vercel documentation | `b302d004...` | #129 | success; draft |
+| PR #85 CHX-018 HMAC pseudonym hardening | `f4a968e5...` | #130 | success; draft; Codex review blocked by quota |
 
 GitHub has no Vercel status context on current main `bca7cdf`, but Vercel API read-only inspection shows both linked production projects `READY` on older commit `0066bc7`; current main is not the deployed SHA. Environment variable metadata was inspected with decryption disabled: both projects contain sensitive Supabase/Postgres project-scoped variable names, while the CHX018 limiter/session/admin/motor variable names do not appear in the project-scoped lists. Team-shared variables could not be enumerated with the available read-only listing, so effective runtime configuration and login/motor state are not asserted. No values were retrieved. The application code fails closed if required configuration is absent. No deployment, environment or project setting was changed by the assistant. Read-only preview queries for the PR #84 and #85 branches returned no deployment records in either linked project.
 
@@ -63,5 +63,5 @@ PR #83 merged this audit into `main` at `bca7cdfb8ac17566a6419edc9f2fa4ac9a1fc00
 
 - The old limiter key was an unkeyed SHA-256 of the source address, which permits candidate enumeration. PR #85 changes it to HMAC-SHA-256 with an application-only `CHX018_RATE_LIMIT_HASH_SECRET` (minimum 32 UTF-8 bytes); the secret is not sent to the provider.
 - Requires a valid HTTPS endpoint without userinfo/fragments and uses `redirect: error` to prevent Bearer forwarding. Missing/short key still returns HTTP 503 before password verification.
-- Local verification on code SHA `1276eb287fb372a3c3b5a7c44a20fcaa0f9e5054`: 378 tests, 368 pass, 0 fail, 10 skipped; focused suite 11/11. GitHub Actions #127 on current PR head `b51a50ac1766b2488b8700e137445ce13afbd980` completed `success`.
+- Local verification on exact PR head `f4a968e5e896e6d7bf7bb255a5f876910dfc0273`: 378 tests, 368 pass, 0 fail, 10 skipped; focused suite 11/11. GitHub Actions #127 on current PR head `f4a968e5e896e6d7bf7bb255a5f876910dfc0273` completed `success`.
 - Codex code/security review was requested but blocked by its usage limit. PR #85 remains draft; no independent approval and no merge.

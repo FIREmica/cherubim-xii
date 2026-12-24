@@ -1,7 +1,7 @@
 {
   "schema": "CHERUBIM-CURRENT-CONTINUITY-1",
   "date": "2026-12-24",
-  "phase": "CHX-016/#78, CHX-018 tests/#82, CHX-017A/#57-58, CHX-011 fail-closed guard/#80 and Phase 9 threat model/#81 are integrated. PR #83 updated the security audit. PR #84 updates public-main/Vercel continuity (draft, CI #125 success). PR #85 hardens CHX-018 identity pseudonyms with HMAC (draft, CI #127 success; Codex review blocked by quota). Repository visibility is public by owner decision. Independent CHX-016 security review, PR #59 deployment authorization, main branch protection, OS sandbox implementation and Phase 9 runtime gates remain outstanding.",
+  "phase": "CHX-016/#78, CHX-018 tests/#82, CHX-017A/#57-58, CHX-011 fail-closed guard/#80 and Phase 9 threat model/#81 are integrated. PR #83 updated the security audit. PR #84 updates public-main/Vercel continuity (draft, CI #129 success). PR #85 hardens CHX-018 identity pseudonyms with HMAC (draft, CI #130 success; Codex review blocked by quota). Repository visibility is public by owner decision. Independent CHX-016 security review, PR #59 deployment authorization, main branch protection, OS sandbox implementation and Phase 9 runtime gates remain outstanding.",
   "repository": "FIREmica/cherubim-xii",
   "branch": "main",
   "pullRequests": [
@@ -202,7 +202,7 @@
     "PR #82 merged: distributed login admission regression tests; shared limiter endpoint/token remain unconfigured and login is fail-closed with 503.",
     "PR #83 merged: current CHX-017A/CHX-018 audit and continuity snapshot.",
     "Repository public by owner choice; local scan of 1,206 reachable blobs found only synthetic credential fixtures; no operational credential identified.",
-    "PR #85 draft: HMAC-SHA-256 para identificadores del rate limiter; CI #127 success, revision independiente bloqueada por cuota Codex. No hay secretos/proveedor configurados.",
+    "PR #85 draft: HMAC-SHA-256 para identificadores del rate limiter; CI #130 success, revision independiente bloqueada por cuota Codex. No hay secretos/proveedor configurados.",
     "Vercel: two production projects READY on stale commit 0066bc7. Project-scoped CHX018 variables absent, but team-shared variables were not enumerable; effective runtime config/login state is not asserted. No preview records for PR84/85 branches in either linked project."
   ],
   "developmentBase": "32c8e2b5b5cd08c340ba8e1d2cb002333c991476",
@@ -352,8 +352,8 @@
       "83": "bca7cdfb8ac17566a6419edc9f2fa4ac9a1fc009"
     },
     "openPullRequests": [
-      "#84 docs: reconcile public main audit (draft; CI #125 success)",
-      "#85 fix(chx018): use keyed pseudonyms for distributed login (draft; CI #127 success; independent review blocked by Codex quota)"
+      "#84 docs: reconcile public main audit (draft; CI #129 success at head b302d00; newer doc commit will rerun CI)",
+      "#85 fix(chx018): HMAC pseudonyms for distributed login (draft; CI #130 success at head f4a968e)"
     ],
     "findings": {
       "chx015": "Resolved: PR #42 covers IPv4 loopback and PR #44 normalizes absolute localhost hostnames including a trailing DNS dot.",
@@ -455,7 +455,7 @@
         "result": "no deployment records returned"
       }
     },
-    "status": "SNAPSHOT 2026-12-24: main bca7cdf; PR #78-#83 integrated; PR #84/#85 open draft, CI #125/#127 success. Public visibility is owner-selected. Two Vercel production projects READY on stale SHA 0066bc7; current main not deployed. Project-scoped CHX018 env keys absent; shared env scope not enumerated, so effective runtime config not asserted. PR #59 deployment decision, CHX-016 independent security review, main protection pending; Fases 8/9 not runtime-ready.",
+    "status": "SNAPSHOT 2026-12-24: main bca7cdf; PR #78-#83 integrated; PR #84/#85 open draft, CI #129/#130 success. Public visibility is owner-selected. Two Vercel production projects READY on stale SHA 0066bc7; current main not deployed. Project-scoped CHX018 env keys absent; shared env scope not enumerated, so effective runtime config not asserted. PR #59 deployment decision, CHX-016 independent security review, main protection pending; Fases 8/9 not runtime-ready.",
     "chx017": "PR #49 merged documentation-only: CHX-017 remains a general design proposal. CHX-017A is implemented in PR #57 and hardened in PR #58; see docs/CHX017A_CYCLE_CONTRACT.md. This distinction does not authorize phases 8/9 or runtime activation.",
     "postMergeVerification": {
       "pr78": {
@@ -578,9 +578,9 @@
       "nextGate": "Owner decision required: retain the public serverless/API deployment capability with a documented scope and approved secrets, or disable future automatic deployments/remove the Vercel function surface. No action has been taken."
     },
     "pr85Verification": {
-      "head": "b51a50ac1766b2488b8700e137445ce13afbd980",
-      "codeTestedSha": "1276eb287fb372a3c3b5a7c44a20fcaa0f9e5054",
-      "pullRequestRun": 127,
+      "head": "f4a968e5e896e6d7bf7bb255a5f876910dfc0273",
+      "codeTestedSha": "f4a968e5e896e6d7bf7bb255a5f876910dfc0273",
+      "pullRequestRun": 130,
       "pullRequestResult": "success",
       "local": {
         "node": "v24.15.0",
@@ -591,7 +591,8 @@
         "skipped": 10,
         "focusedSuite": "platform-rate-limit",
         "focusedTests": 11,
-        "focusedPassed": 11
+        "focusedPassed": 11,
+        "additionalPrivacyAssertion": "HMAC secret and raw caller identity absent from request body and headers"
       },
       "reviews": {
         "codeReview": "Not completed: Codex usage limit",
@@ -599,12 +600,13 @@
       }
     },
     "pr84Verification": {
-      "head": "a1a49d64fa208b6231e988b10d0a166b371d78ed",
-      "pullRequestRun": 125,
-      "result": "success"
+      "head": "b302d004d100451b917af4a5f316e0bedde3541f",
+      "pullRequestRun": 129,
+      "result": "success",
+      "note": "This was the pre-current-documentation revision; the subsequent snapshot commit triggers a fresh PR workflow."
     }
   },
-  "status": "SNAPSHOT - 24/12/2026 sobre main bca7cdfb8ac17566a6419edc9f2fa4ac9a1fc009; PR #78-#83 integradas; PR #84/#85 abiertas en draft, CI #125/#127 success. Repo publico por decision del propietario. Dos proyectos Vercel READY sobre SHA obsoleto 0066bc7; main actual no desplegado. Variables CHX018 project-scoped ausentes; shared env no enumerado, runtime efectivo sin confirmar. Decision PR #59, revision CHX-016 y branch ruleset pendientes; Fases 8/9 sin runtime.",
+  "status": "SNAPSHOT - 24/12/2026 sobre main bca7cdfb8ac17566a6419edc9f2fa4ac9a1fc009; PR #78-#83 integradas; PR #84/#85 abiertas en draft, CI #129/#130 success. Repo publico por decision del propietario. Dos proyectos Vercel READY sobre SHA obsoleto 0066bc7; main actual no desplegado. Variables CHX018 project-scoped ausentes; shared env no enumerado, runtime efectivo sin confirmar. Decision PR #59, revision CHX-016 y branch ruleset pendientes; Fases 8/9 sin runtime.",
   "supersededBy": "live GitHub main ref and pull-request collection",
   "historicalChange": {
     "base": "085df3bd9139876edfe69f5a175dedecf685128f",
