@@ -53,7 +53,7 @@ export function verifyReconciliationHistory(s:State):boolean {
   for(const command of commands){
    verifySigned(command,s.policy.payload.authorityPublicKey);
    const c=command.payload,call=s.calls[c.callId];
-   if(c.kind!=='reconcile'||!call||seenCalls.has(c.callId)||call.id!==c.callId||call.status!=='cancelled'||!call.usage||call.output!==null||!/^[-a-zA-Z0-9]{1,80}$/.test(c.nonce)||!s.nonces.includes(c.nonce)||usedNonces.has(c.nonce)||!/^[a-f0-9]{64}$/.test(c.justificationHash))return false;
+   if(c.kind!=='reconcile'||!call||seenCalls.has(c.callId)||call.id!==c.callId||call.status!=='cancelled'||!call.usage||call.output!==null||call.outputDigest!==null||!/^[-a-zA-Z0-9]{1,80}$/.test(c.nonce)||!s.nonces.includes(c.nonce)||usedNonces.has(c.nonce)||!/^[a-f0-9]{64}$/.test(c.justificationHash))return false;
    verifySigned(c.evidence,s.policy.payload.authorityPublicKey);
    const e=c.evidence.payload,usage=e.usage,amount=usage.inputTokens+usage.outputTokens;
    if(e.kind!=='usage-evidence'||e.callId!==call.id||e.requestHash!==call.requestHash||e.model!==call.model||!/^[a-f0-9]{64}$/.test(e.receiptHash)||!['receipt','not-started'].includes(e.type)||[usage.inputTokens,usage.outputTokens].some(n=>!Number.isSafeInteger(n)||n<0)||digest(call.usage)!==digest(usage))return false;

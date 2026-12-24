@@ -54,6 +54,15 @@ test('report y la evidencia rechazan una conciliación cuya firma fue alterada',
   });
   await assert.rejects(f.engine.report(f.request.missionId),/estado|integridad|conciliaci|inválid/i);
   await assert.rejects(f.engine.evidence(p=>f.root.signed(p)),/estado|integridad|conciliaci|inválid/i);
+  await f.store.transact<State,void>('ai',row=>{
+   const s=row!.state;
+   s.reconciliations![0]=f.human.signed(command);
+   s.calls[f.request.id]!.outputDigest=digest('orphaned-output');
+   seal(s,'orphaned-output-digest-fixture','reconciliation cannot retain an output digest');
+   return{state:s,result:undefined};
+  });
+  await assert.rejects(f.engine.report(f.request.missionId),/estado|integridad|conciliaci|inválid/i);
+  await assert.rejects(f.engine.evidence(p=>f.root.signed(p)),/estado|integridad|conciliaci|inválid/i);
  }finally{await f.close();}
 });
 
