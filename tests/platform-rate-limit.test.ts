@@ -42,7 +42,11 @@ test('distributed limiter receives a keyed pseudonym, never the raw caller ident
   const rawIdentity='203.0.113.17';const payload=JSON.parse(String(calledInit?.body)) as {key:string};
   assert.equal(payload.key,createHmac('sha256',hashSecret).update(rawIdentity,'utf8').digest('hex'));
   assert.equal(payload.key,distributedIdentityKey(rawIdentity,hashSecret));assert.notEqual(payload.key,identityHash(rawIdentity));
-  assert.match(payload.key,/^[a-f0-9]{64}$/);assert.equal(String(calledInit?.body).includes(rawIdentity),false);assert.equal(calledInit?.redirect,'error');
+  assert.match(payload.key,/^[a-f0-9]{64}$/);
+  const requestBody=String(calledInit?.body),requestHeaders=JSON.stringify(calledInit?.headers);
+  assert.equal(requestBody.includes(rawIdentity),false);assert.equal(requestBody.includes(hashSecret),false);
+  assert.equal(requestHeaders.includes(rawIdentity),false);assert.equal(requestHeaders.includes(hashSecret),false);
+  assert.equal(calledInit?.redirect,'error');
  }finally{restoreFetch();restoreEnv();}
 });
 
