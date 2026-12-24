@@ -1,7 +1,7 @@
 # CHX-013 — Programa integrado CHERUBIM-XII / EDEN
 
-**Corte de auditoría:** 23/12/2026 sobre `main` `a19e925c81c33f11ec030ce4f0ce56efceac8d0e` (posterior a la fusión de PR #76).
-**Estado:** PR #48–#61 están integradas. CHX-016 está implementada; CHX-017A tiene contrato determinista implementado en #57 y endurecimiento de recuperación en #58. CHX-018 incorpora límite distribuido de login y flujo de sesión en #59–#61. El CI de PR #61 pasó en el head previo `1cd32fe6e926494b1029aea820e9056807a2a695`; no se encontró workflow `push` para el merge commit `51cf179a2ea028eb291069610d52f1c9623df849`. Se añadió el trigger `push` sobre `main` mediante PR #68. La ejecución post-merge #82 sobre el merge de PR #68 terminó correctamente. Tras PR #71, la ejecución `push` #89 sobre `1321062369451b08ec764ddb031c216a4f8ca56d` terminó correctamente (`success`, 13 pasos completados). Tras PR #76, la ejecución `push` #98 sobre `a19e925c81c33f11ec030ce4f0ce56efceac8d0e` terminó correctamente (`success`, 13 pasos completados). Para este HEAD de PR #72 (`885b81656962f811108734a81beed85dad8198b4`), la ejecución GitHub Actions #92 también terminó correctamente (`success`, 13 pasos completados). Los dos contextos Vercel permanecen en `failure` también sobre el main posterior a PR #75 por bloqueo de despliegue de la cuenta; no se realizó despliegue manual. La ejecución post-merge #98 sobre este main (merge de PR #76) terminó correctamente (`success`, 13 pasos completados). CHX-016 está implementada; cada PR tuvo CI sobre su SHA exacto, sin una corrida separada de push sobre el merge commit. Codex Code Review de #52 y #54 no encontró hallazgos; la Security Review de #48 y #52 fue solicitada y permanece pendiente de confirmación; los hilos P1 de #48 siguen abiertos. La revisión automática más reciente de #48 continúa examinando `38a672dc...`, no el código runtime.
+**Corte de auditoría:** 24/12/2026 sobre `main` `72b621ad1580d14cf7344805188482d2797264ce` (merge de PR #78).
+**Estado:** PR #48-#61 y PR #78 están integradas. PR #78 incorporó a `main` la protección contra sobreconsumo y fallos de persistencia en CHX-016. GitHub Actions #110 sobre el head exacto de PR #78 y #111 sobre el merge commit `72b621ad1580d14cf7344805188482d2797264ce` terminaron `success` (13 pasos cada una). `npm run verify` local sobre el mismo árbol: 367 pruebas, 357 aprobadas, 0 fallidas y 10 omitidas porque PostgreSQL aislado no se inició. La revisión Codex de PR #78 no pudo completarse por límite de uso; no se considera aprobación. Los hilos P1 de revisión de seguridad de PR #48/#52 permanecen abiertos hasta completar una revisión independiente del SHA efectivo de `main`.
 **Continuidad:** [docs/CHX013_BASELINE_CONTINUITY.md](docs/CHX013_BASELINE_CONTINUITY.md) y [docs/CONTINUITY_CURRENT.json](docs/CONTINUITY_CURRENT.json).
 **Naturaleza del registro:** snapshot fechado; GitHub `main` y la colección de PR abiertas son la autoridad para el estado vivo. Revalidar SHA antes de cada integración.
 
@@ -14,9 +14,9 @@
 5. **Fase 4 — product console:** PR #37 fusionada.
 6. **Fase 5 — collective intelligence evaluation:** PR #38 fusionada. Benchmark determinista/offline; no demuestra superioridad colectiva general ni autoriza inferencia.
 7. **Fase 6 — provider routing:** PR #39 integró el router; #42 cubrió IPv4 loopback y #44 normalizó hostnames absolutos `localhost` (incluido punto DNS final), con rechazo remoto y permiso local probado. Integrada.
-8. **Fase 7 — mission economy (CHX-016):** PR #47 aportó el brief documental; PR #48 integró la implementación funcional (`38a672dc6ac41887facc850e97916f03d764753b`); PR #52 añadió hardening para bloquear `cancel`, `complete` y `recover` en ledgers schema-1 sin mutación (`a70d83f6e56ffdcc0107b21085cff68d41b855bc`). PR #53, #54 y #55 reconciliaron continuidad y tolerancia del test bajo contención, con merges `9c41b9f`, `379f527` y `cd0058a`. Cada workflow pasó sobre el head de su PR; no confundirlo con una corrida separada de push sobre el merge commit. Security Review de #48/#52 pendiente.
-9. **Fase 8 — supervised self-development:** pendiente; sin autoaplicación, auto-merge ni ejecución de código no confiable en el host.
-10. **Fase 9 — hybrid readiness:** pendiente; diseño y pruebas de aislamiento antes de cualquier cloud runtime.
+8. **Fase 7 - mission economy (CHX-016):** PR #47-#52 integraron la implementación, atribución y hardening histórico. PR #73 corrigió coherencia de contabilidad; PR #74 fue fusionada en una rama de corrección, no en `main`. PR #78 portó la protección de sobreconsumo a `main` y añadió cuarentena ante fallo de persistencia y reservas intentadas huérfanas. Merge `72b621ad1580d14cf7344805188482d2797264ce`. CI #110 (head de PR) y #111 (push post-merge) terminaron success. Revisión independiente de seguridad de CHX-016 aún pendiente; los hilos P1 de #48/#52 no se declaran resueltos.
+9. **Fase 8 - supervised self-development:** pendiente y bloqueada para ejecución de candidatos. `src/selfrepair/trial.ts` copia el repositorio a un workspace temporal y limita el proceso, pero declara expresamente que no es un sandbox OS. No ejecutar código candidato no confiable hasta disponer de aislamiento OS real y revisión adversarial.
+10. **Fase 9 - hybrid readiness:** pendiente; EDEN sigue siendo single-supervisor local. Faltan threat model completo, aislamiento multi-tenant, identidad, custodia de claves, topología, backup/restore, observabilidad, respuesta a incidentes y pruebas adversariales antes de cualquier cloud runtime.
 
 11. **CHX-017A — supervised operating cycle:** implementada en #57 y endurecida en #58. `src/operation/cycle.ts` define transiciones firmadas, nonces, expiración, referencias hash, cadena verificable y suspensión/recuperación. No activa worker, scheduler, proveedor, presupuesto ni persistencia.
 12. **CHX-018 — plataforma/auth boundary:** #59–#61 integradas. Login requiere admisión HTTPS distribuida y falla cerrado si no está configurada; la cookie usa `SESSION_COOKIE_NAME` compartida por login/session/snapshot. La integración del limitador externo sigue sin configurarse ni declararse operativa. Los contextos GitHub actuales de ambos proyectos Vercel (`Vercel – cherubim-xii` y `Vercel – cherubim-xii-z6lc`) están en `failure` por bloqueo de despliegue de la cuenta. CI de GitHub Actions #89 (main anterior) y #92 (HEAD exacto de PR #72) terminó correctamente; no se realizó despliegue manual.
@@ -43,10 +43,22 @@
 - **#59:** integrada; CHX-018. Merge `2e02be0ef5ab5d759b3fa691962b380a3818c731`.
 - **#60:** integrada; CHX-018. Merge `2f868ceb486d08957380b84ccbea60ec518cce93`.
 - **#61:** integrada; admisión distribuida de login y contrato común de cookie CHX-018. Merge `51cf179a2ea028eb291069610d52f1c9623df849`.
+- **#73:** integrada; coherencia de contabilidad CHX-016. Merge `8d3c1a8aa198cda685d1a8099910fbff16dac65a`.
+- **#78:** integrada; fail-closed ante sobreconsumo y cuarentena de intentos no resueltos. Merge `72b621ad1580d14cf7344805188482d2797264ce`; CI PR #110 y post-merge #111 success.
 
 La lista anterior es histórica al corte de este documento; consultar GitHub para PR abiertas actuales.
 
 Cada entrega conserva rama y PR independientes desde el último main aprobado. No escribir directamente en main. La fusión requiere diff completo actualizado, CI requerido verde sobre el head exacto y revisiones bloqueantes resueltas. Los despliegues automáticos autorizados derivados de fusiones aprobadas pueden ocurrir; no realizar despliegues manuales. No activar inferencia/proveedores, workers o servicios persistentes, presupuesto/gastos, grants ni secretos. `DEVELOPMENT_CHECKPOINT.json` permanece congelado.
+
+
+## Auditoría posterior a PR #78 - 24/12/2026
+
+- `main` confirmado: `72b621ad1580d14cf7344805188482d2797264ce`; PR #78 cerrada y fusionada.
+- Validación local: `npm run verify`, Node v24.15.0, 367 tests (357 pass, 0 fail, 10 skipped por PostgreSQL aislado no iniciado).
+- GitHub Actions #110: success sobre el head `eb142c66e659f1d0fc3ded42364b0b088a685398`; #111: success sobre el merge commit `72b621ad1580d14cf7344805188482d2797264ce`.
+- Codex no completó la revisión de PR #78 por límite de uso. No existe aprobación independiente de seguridad; los P1 de revisión en PR #48/#52 siguen abiertos.
+- `DEVELOPMENT_CHECKPOINT.json` permanece intacto (SHA-256 `c4a9fd4d59eebadfb151345fb2f320cc1c0d8b504906b2444b4655702d181f0b`).
+- Fase 8 no puede ejecutar candidatos no confiables: el trial actual ofrece aislamiento de proceso, no sandbox OS. Fase 9 no habilita cloud: faltan aislamiento multi-tenant y controles de seguridad.
 
 ## Baseline y garantías
 
