@@ -96,8 +96,11 @@ export class Conscience {
    if(!response){if(!c.attempted){c.status='cancelled';c.usage={inputTokens:0,outputTokens:0};if(m.status==='authorized')m.status='cancelled';account(s,'error',c.id,'proven-not-started',c.usage);}else{c.status=m.status==='cancelled'?'cancelled':'indeterminate';s.suspended=true;account(s,failure,c.id,'usage-unknown');}return c;}
    const validUsage=[response.inputTokens,response.outputTokens].every(n=>Number.isSafeInteger(n)&&n>0);
    if(!validUsage){c.status='indeterminate';s.suspended=true;account(s,'error',c.id,'invalid-usage-unknown');return c;}
+   // Never commit a receipt that violates the durable reservation: rollback would
+   // otherwise erase the suspension and leave an attempted call eligible to retry.
+   const totalUsage=response.inputTokens+response.outputTokens;
+   if(response.model!==p.model||response.inputTokens>p.maxInputTokens||response.outputTokens>p.maxOutputTokens||totalUsage>c.reservedTokens){c.status='indeterminate';s.suspended=true;account(s,'error',c.id,'provider-usage-exceeded-reservation');return c;}
    c.usage={inputTokens:response.inputTokens,outputTokens:response.outputTokens};account(s,'receipt',c.id,'provider-receipt',c.usage);
-   if(response.model!==p.model||response.inputTokens>p.maxInputTokens||response.outputTokens>p.maxOutputTokens){c.status='rejected';s.suspended=true;return c;}
    if(m.status!=='authorized'||m.grant.payload.expiresAt<=Date.now()||p.expiresAt<=Date.now()){c.status='cancelled';if(m.status==='authorized')m.status='cancelled';return c;}
    try{if(response.finishReason!=='stop')throw new Error('Truncado');c.output=parseReply(response.text,request);c.outputDigest=digest(c.output);c.status='completed';}catch{c.status='rejected';}
    return c;
