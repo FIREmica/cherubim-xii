@@ -1,7 +1,7 @@
 {
   "schema": "CHERUBIM-CURRENT-CONTINUITY-1",
   "date": "2026-12-24",
-  "phase": "CHX-016/#78, CHX-018 tests/#82, CHX-017A/#57-58, CHX-011 fail-closed guard/#80 and Phase 9 threat model/#81 are integrated. PR #83 updated the security audit. PR #84 updates public-main/Vercel continuity (draft, CI #129 success). PR #85 hardens CHX-018 identity pseudonyms with HMAC (draft, CI #130 success; Codex review blocked by quota). Repository visibility is public by owner decision. Independent CHX-016 security review, PR #59 deployment authorization, main branch protection, OS sandbox implementation and Phase 9 runtime gates remain outstanding.",
+  "phase": "Current main audit after PR #92; PR #93 CHX-016 verifier hardening and PR #94 Vercel CI coverage are open drafts with successful CI; independent reviews and governance verification remain pending.",
   "repository": "FIREmica/cherubim-xii",
   "branch": "main",
   "pullRequests": [
@@ -21,10 +21,16 @@
     "https://github.com/FIREmica/cherubim-xii/pull/80",
     "https://github.com/FIREmica/cherubim-xii/pull/81",
     "https://github.com/FIREmica/cherubim-xii/pull/82",
-    "https://github.com/FIREmica/cherubim-xii/pull/83"
+    "https://github.com/FIREmica/cherubim-xii/pull/83",
+    "https://github.com/FIREmica/cherubim-xii/pull/84",
+    "https://github.com/FIREmica/cherubim-xii/pull/85",
+    "https://github.com/FIREmica/cherubim-xii/pull/86",
+    "https://github.com/FIREmica/cherubim-xii/pull/92",
+    "https://github.com/FIREmica/cherubim-xii/pull/93",
+    "https://github.com/FIREmica/cherubim-xii/pull/94"
   ],
   "draft": true,
-  "main": "bca7cdfb8ac17566a6419edc9f2fa4ac9a1fc009",
+  "main": "1f4f686596ae52c69fab52660f61ba72db3dc8fa",
   "phase2H": {
     "pullRequest": "https://github.com/FIREmica/cherubim-xii/pull/30",
     "mergeCommit": "085df3bd9139876edfe69f5a175dedecf685128f",
@@ -318,7 +324,7 @@
   },
   "latestDeliveryStatus": {
     "checkedDate": "2026-12-24",
-    "main": "bca7cdfb8ac17566a6419edc9f2fa4ac9a1fc009",
+    "main": "1f4f686596ae52c69fab52660f61ba72db3dc8fa",
     "mergedPullRequests": {
       "39": "64902ae505991a2ef7b673a91b4b5faab33b2a3f",
       "40": "3c7a4cdb532c5d13e373ef4f98b153d25bf91da8",
@@ -343,33 +349,38 @@
       "59": "2e02be0ef5ab5d759b3fa691962b380a3818c731",
       "60": "2f868ceb486d08957380b84ccbea60ec518cce93",
       "61": "51cf179a2ea028eb291069610d52f1c9623df849",
-      "78": "72b621ad1580d14cf7344805188482d2797264ce",
       "73": "8d3c1a8aa198cda685d1a8099910fbff16dac65a",
+      "78": "72b621ad1580d14cf7344805188482d2797264ce",
       "79": "e5d695c9620b19cfb77cdb162f596611b4381ee7",
       "80": "91344c40edf3e291b9bd3a23854c37e71ba620d3",
       "81": "df34e8bad78cbd7c87ae44bfeb561848ba869cdf",
       "82": "70ebb8b84f8d7c4cca6000ec3bdb7f0d0e468fb8",
-      "83": "bca7cdfb8ac17566a6419edc9f2fa4ac9a1fc009"
+      "83": "bca7cdfb8ac17566a6419edc9f2fa4ac9a1fc009",
+      "84": "e64341036dd988012d043b59b64ba825428cb2c5",
+      "85": "4485394c9dd75908c2690e97a85290754fe656fa",
+      "86": "b2f95e14ba7434445ffa4dd95218417afa591ec2",
+      "92": "1f4f686596ae52c69fab52660f61ba72db3dc8fa"
     },
     "openPullRequests": [
-      "#84 docs: reconcile public main audit (draft; CI #129 success at head b302d00; newer doc commit will rerun CI)",
-      "#85 fix(chx018): HMAC pseudonyms for distributed login (draft; CI #130 success at head f4a968e)"
+      "#93 fix(resilience): enforce signed accounting grant limits (draft; head 7a60c03; CI #150 success; independent review pending)",
+      "#94 fix(ci): validate vercel config changes (draft; CI #148 success; independent review pending)"
     ],
     "findings": {
       "chx015": "Resolved: PR #42 covers IPv4 loopback and PR #44 normalizes absolute localhost hostnames including a trailing DNS dot.",
-      "governance": "PR #43 and PR #45 merged; authority and post-PR #44 roadmap/continuity reconciliation are integrated.",
-      "chx016": "PR #73 accounting consistency and PR #78 overbudget fail-closed handling are integrated. The provider response is rejected before invalid receipt persistence; reservation is retained and ledger suspended. PR #73 P1 review thread resolved after PR #78; CI #110/#111 success.",
+      "governance": "Issue #87 records main unprotected/required checks off/no CODEOWNERS at b2f95e14. Current branch-protection API read returned 403, so current enforcement is unverified. Prepare a ruleset proposal only after required contexts and bypass scope are confirmed.",
+      "chx016": "Adversarial review found gaps in signed grant budgets, reconciliation evidence/type/model/nonce, zero components, false proven-not-started, output schema, and accepting receipt reconciliation without a durable attempt. PR #93 head 7a60c03 adds fixes and regressions. Local npm run verify: 384 tests, 374 pass, 0 fail, 10 skipped; verifier tests 5/5; conscience-accounting tests 13/13; npm audit 0 vulnerabilities. Actions #150 success. Independent security review is pending; Codex review action is at usage limit; do not close #48/#52 P1 threads.",
       "chx017a": "Signed event kind is bound to signed command payload; recovery state is replay-derived and checked against suspendedFrom; evidence growth over 32 is rejected. PR #57 P1 threads resolved after verification of tests in tests/operation-cycle.test.ts.",
       "chx018": "PR #82 merged (commit 70ebb8b) with 6 regression tests for distributed login admission; CI #120 PR head and #122 post-merge success. Shared rate limiter endpoint/token remain unconfigured, so public login fails closed with 503. Cookie contract remains shared. PR #59 deployment-config P1 remains open.",
-      "publicVisibility": "Repository visibility is public by owner decision. A 1,206-blob scan across reachable refs found only synthetic test fixtures matching high-confidence credential patterns; no operational credential identified. Re-run provider-side secret scanning and rotate any credential ever committed if a provider alert appears."
+      "publicVisibility": "Repository visibility is public by owner decision. A 1,206-blob scan across reachable refs found only synthetic test fixtures matching high-confidence credential patterns; no operational credential identified. Re-run provider-side secret scanning and rotate any credential ever committed if a provider alert appears.",
+      "ci": "PR #86 changed vercel.json without pre-merge CI because its path filter omitted that file. PR #94 adds vercel.json to the filter and read-only JSON validation; PR head f942e3e CI #148 success. No Vercel deployment or settings mutation occurred."
     },
-    "nextPhase": "Complete independent security review of CHX-016 on the exact current main tree and resolve PR #48/#52 P1s. Decide whether to retain or remove Vercel deployment capability; do not deploy without authorization. Configure branch ruleset. Keep repair trials blocked until a real OS sandbox exists and passes adversarial review. Keep Phase 9 design-only until tenant isolation, key custody, RLS, backup/restore and security gates pass.",
+    "nextPhase": "Complete independent security review of CHX-016 against exact current main and PR #93 head; retain #48/#52 P1 until review is completed. Independently review PR #94. Reconcile docs and roadmap. Verify branch ruleset through an authorized read path before proposing changes. Keep CHX-011 blocked without a real OS sandbox and Phase 9 design-only until tenant isolation, key custody, RLS, backup/restore and security gates pass.",
     "frozenCheckpoint": "DEVELOPMENT_CHECKPOINT.json unchanged",
     "reviewedPullRequestHeads": {
       "42": "550c812d3686a080bdc4cb67c40b34e829c3bdf9",
       "43": "1b25122515157077f43faf09dbdf1b0d721a632a"
     },
-    "snapshotAtMain": "bca7cdfb8ac17566a6419edc9f2fa4ac9a1fc009",
+    "snapshotAtMain": "1f4f686596ae52c69fab52660f61ba72db3dc8fa",
     "authority": "Timestamped audit snapshot only; live main and open PR state must be read from GitHub before decisions.",
     "vercelChecks": {
       "checkedAgainst": "main bca7cdfb8ac17566a6419edc9f2fa4ac9a1fc009",
@@ -455,7 +466,7 @@
         "result": "no deployment records returned"
       }
     },
-    "status": "SNAPSHOT 2026-12-24: main bca7cdf; PR #78-#83 integrated; PR #84/#85 open draft, CI #129/#130 success. Public visibility is owner-selected. Two Vercel production projects READY on stale SHA 0066bc7; current main not deployed. Project-scoped CHX018 env keys absent; shared env scope not enumerated, so effective runtime config not asserted. PR #59 deployment decision, CHX-016 independent security review, main protection pending; Fases 8/9 not runtime-ready.",
+    "status": "SNAPSHOT 24/12/2026: main 1f4f686; PR #84/#85/#86/#92 merged. PR #93 open draft at 7a60c03, Actions #150 success, local 384/374/0/10, focused 5/5 and 13/13; independent review pending because Codex review limit was reached. PR #94 open draft at f942e3e, Actions #148 success, independent review pending. CHX-016 security gate remains open and #48/#52 P1 threads are not closed. Branch protection API read unavailable (403), so current enforcement unverified. PR #86 records main Git auto-deploy and previews disabled; manual/API deployment not independently verified. Phase 8 blocked, Phase 9 design-only; no inference, services, grants, production changes or deployments.",
     "chx017": "PR #49 merged documentation-only: CHX-017 remains a general design proposal. CHX-017A is implemented in PR #57 and hardened in PR #58; see docs/CHX017A_CYCLE_CONTRACT.md. This distinction does not authorize phases 8/9 or runtime activation.",
     "postMergeVerification": {
       "pr78": {
@@ -479,19 +490,21 @@
         "result": "success"
       },
       "currentMain": {
-        "sha": "df34e8bad78cbd7c87ae44bfeb561848ba869cdf",
-        "checkRunId": 159118219550,
-        "check": "verify",
+        "sha": "1f4f686596ae52c69fab52660f61ba72db3dc8fa",
+        "workflow": "CHX-012 SQLite, observability and EDEN validation",
+        "run": 51512175656,
+        "runNumber": 146,
         "result": "success"
       }
     },
     "reviewStatus": {
       "codeReview": "PR #78 Codex review did not complete due usage limit. PR #82 and #83 merged by owner after CI success; no independent security approval was recorded.",
-      "securityReview": "Pending independent review of current CHX-016 runtime tree. PR #48/#52 P1 threads remain unresolved.",
+      "securityReview": "Pending independent security review of exact current CHX-016 runtime. PR #93 is draft and CI #147 success; historical P1 threads #48/#52 remain unresolved.",
       "unresolvedP1Threads": [
         "PR #48 and #52: independent CHX-016 security review not completed against exact runtime tree.",
         "PR #59: serverless deployment capability in vercel.json remains present without a recorded deployment authorization."
-      ]
+      ],
+      "ciConfig": "PR #94 draft; CI #148 success on exact head; independent review pending."
     },
     "phase8Readiness": {
       "status": "blocked",
@@ -519,7 +532,8 @@
       "codeownersFileFound": false,
       "checkedDate": "2026-12-24",
       "risk": "GitHub does not enforce independent review or CI checks for main.",
-      "nextGate": "Configure ruleset requiring PR, independent approval, exact CI contexts and CODEOWNERS; block force-push and deletion."
+      "nextGate": "Configure ruleset requiring PR, independent approval, exact CI contexts and CODEOWNERS; block force-push and deletion.",
+      "currentRead": "Branch-protection endpoint returned 403 Resource not accessible by integration; current ruleset/protection could not be independently confirmed."
     },
     "pr82Verification": {
       "head": "54630f48125e54d4b34978e5c54d22059661e347",
@@ -548,9 +562,10 @@
       "scope": "Documentation only; JSON parsed and git diff --check passed."
     },
     "currentMainVerification": {
-      "sha": "bca7cdfb8ac17566a6419edc9f2fa4ac9a1fc009",
+      "sha": "1f4f686596ae52c69fab52660f61ba72db3dc8fa",
       "workflow": "CHX-012 SQLite, observability and EDEN validation",
-      "run": 124,
+      "run": 51512175656,
+      "runNumber": 146,
       "result": "success"
     },
     "repositoryVisibility": {
@@ -573,9 +588,9 @@
       "caveat": "Pattern scan only; not a certified external secret scan. Re-run provider-side secret scanning after public exposure."
     },
     "deploymentGovernance": {
-      "status": "open-risk",
-      "reason": "PR #59 added vercel.json and Vercel auto-deployed serverless endpoints; two production projects are READY on older commit 0066bc7. This was automatic Git integration, not a manual deployment initiated by the assistant.",
-      "nextGate": "Owner decision required: retain the public serverless/API deployment capability with a documented scope and approved secrets, or disable future automatic deployments/remove the Vercel function surface. No action has been taken."
+      "status": "restricted-git-auto-deploy-only",
+      "reason": "PR #86 merged with main Git deployment disabled and Preview Deployments recorded disabled in both projects; manual/API deployment surface not independently verified.",
+      "nextGate": "Do not deploy or change Vercel. If future deployment capability is needed, require a separate explicit owner decision."
     },
     "pr85Verification": {
       "head": "f4a968e5e896e6d7bf7bb255a5f876910dfc0273",
@@ -604,9 +619,33 @@
       "pullRequestRun": 129,
       "result": "success",
       "note": "This was the pre-current-documentation revision; the subsequent snapshot commit triggers a fresh PR workflow."
+    },
+    "pr93Verification": {
+      "head": "7a60c032888916457eebf08202b6ba043a247a03",
+      "pullRequestRun": 150,
+      "result": "success",
+      "local": {
+        "node": "v24.15.0",
+        "npm": "11.12.1",
+        "install": "npm ci --include=prod --include=dev",
+        "tests": 384,
+        "passed": 374,
+        "failed": 0,
+        "skipped": 10,
+        "skipReason": "isolated PostgreSQL integration not started",
+        "focusedVerifierTests": "5/5",
+        "focusedAccountingTests": "13/13",
+        "npmAudit": "0 vulnerabilities"
+      }
+    },
+    "pr94Verification": {
+      "head": "f942e3e74dd5d95ee0413d9aa7a029d6adb9631b",
+      "pullRequestRun": 148,
+      "result": "success",
+      "scope": "vercel.json path filter and JSON syntax/object validation; no deployment step"
     }
   },
-  "status": "SNAPSHOT - 24/12/2026 sobre main bca7cdfb8ac17566a6419edc9f2fa4ac9a1fc009; PR #78-#83 integradas; PR #84/#85 abiertas en draft, CI #129/#130 success. Repo publico por decision del propietario. Dos proyectos Vercel READY sobre SHA obsoleto 0066bc7; main actual no desplegado. Variables CHX018 project-scoped ausentes; shared env no enumerado, runtime efectivo sin confirmar. Decision PR #59, revision CHX-016 y branch ruleset pendientes; Fases 8/9 sin runtime.",
+  "status": "SNAPSHOT 24/12/2026: main 1f4f686; PR #84/#85/#86/#92 merged. PR #93 open draft at 7a60c03, Actions #150 success, local 384/374/0/10, focused 5/5 and 13/13; independent review pending because Codex review limit was reached. PR #94 open draft at f942e3e, Actions #148 success, independent review pending. CHX-016 security gate remains open and #48/#52 P1 threads are not closed. Branch protection API read unavailable (403), so current enforcement unverified. PR #86 records main Git auto-deploy and previews disabled; manual/API deployment not independently verified. Phase 8 blocked, Phase 9 design-only; no inference, services, grants, production changes or deployments.",
   "supersededBy": "live GitHub main ref and pull-request collection",
   "historicalChange": {
     "base": "085df3bd9139876edfe69f5a175dedecf685128f",
@@ -636,5 +675,98 @@
     "vercelPreview": "READY; creado automáticamente por PR #32, sin despliegue manual",
     "recordStatus": "historical",
     "historicalReason": "Legacy CHX-012 Phase 2I snapshot; superseded by later CHX-013 continuity and live GitHub main."
+  },
+  "currentAudit": {
+    "checkedAt": "2026-12-24",
+    "main": "1f4f686596ae52c69fab52660f61ba72db3dc8fa",
+    "mergedPullRequests": {
+      "84": "e64341036dd988012d043b59b64ba825428cb2c5",
+      "85": "4485394c9dd75908c2690e97a85290754fe656fa",
+      "86": "b2f95e14ba7434445ffa4dd95218417afa591ec2",
+      "92": "1f4f686596ae52c69fab52660f61ba72db3dc8fa"
+    },
+    "openPullRequests": [
+      {
+        "number": 93,
+        "title": "fix(resilience): enforce signed accounting grant limits",
+        "head": "7a60c032888916457eebf08202b6ba043a247a03",
+        "status": "draft",
+        "ciRun": 150,
+        "ci": "success",
+        "independentReview": "pending"
+      },
+      {
+        "number": 94,
+        "title": "fix(ci): validate vercel config changes",
+        "head": "f942e3e74dd5d95ee0413d9aa7a029d6adb9631b",
+        "status": "draft",
+        "ciRun": 148,
+        "ci": "success",
+        "independentReview": "pending"
+      }
+    ],
+    "openIssues": [
+      87
+    ],
+    "chx016": {
+      "finding": "The independent accounting verifier accepted signed proofs exceeding mission/agent grants, inconsistent reconciliation evidence, false proven-not-started events, zero token components and unexpected output fields. Separately, Conscience.validateReconciliation accepted positive receipt evidence for a reserved call with attempted=false. PR #93 now fixes these paths and tests non-mutation.",
+      "fixPR": 93,
+      "fixHead": "7a60c032888916457eebf08202b6ba043a247a03",
+      "local": {
+        "command": "npm run verify",
+        "tests": 384,
+        "passed": 374,
+        "failed": 0,
+        "skipped": 10,
+        "skipReason": "isolated PostgreSQL integration not started",
+        "focused": "5/5 resilience-verifier and 13/13 conscience-accounting tests",
+        "npmAudit": "0 vulnerabilities"
+      },
+      "ci": {
+        "run": 150,
+        "result": "success"
+      },
+      "review": "independent code/security review pending: Codex returned usage-limit/unavailable response; no review records exist for current head. Historical P1 threads on #48/#52 remain open."
+    },
+    "ciConfig": {
+      "finding": "PR #86 changed vercel.json but the previous pull_request.paths filter omitted that file, so the PR head received no pre-merge CI.",
+      "fixPR": 94,
+      "fixHead": "f942e3e74dd5d95ee0413d9aa7a029d6adb9631b",
+      "change": "vercel.json added to the path filter and read-only JSON validation added; no deployment command or Vercel API call.",
+      "validation": "vercel.json differs only in JSON whitespace; git.deploymentEnabled.main remains false.",
+      "ci": {
+        "run": 148,
+        "result": "success"
+      }
+    },
+    "vercel": {
+      "pr86Merged": true,
+      "recordedSettings": "PR #86 records git.deploymentEnabled.main=false and Preview Deployments disabled for both linked projects.",
+      "manualOrApiDeployment": "not independently verified; no deployment action taken"
+    },
+    "repositoryGovernance": {
+      "previousAuditAtIssue87": "main unprotected, required checks enforcement off, CODEOWNERS absent (checked against b2f95e14)",
+      "currentRead": "branch-protection endpoint returned HTTP 403 Resource not accessible by integration",
+      "status": "current enforcement not independently verified; do not configure a ruleset until bypass scope and exact required contexts are confirmed"
+    },
+    "phase8": {
+      "status": "blocked",
+      "reason": "runRepairTrial remains fail-closed without a verified OS sandbox"
+    },
+    "phase9": {
+      "status": "design-only",
+      "reason": "tenant isolation, key custody, RLS, isolated cloud workers and operational backup/restore are not ready"
+    },
+    "frozenCheckpoint": {
+      "path": "DEVELOPMENT_CHECKPOINT.json",
+      "status": "not modified"
+    },
+    "currentMainVerification": {
+      "sha": "1f4f686596ae52c69fab52660f61ba72db3dc8fa",
+      "workflow": "CHX-012 SQLite, observability and EDEN validation",
+      "run": 51512175656,
+      "runNumber": 146,
+      "result": "success"
+    }
   }
 }

@@ -1,3 +1,42 @@
+# Estado vivo de auditoría — 24/12/2026
+
+**Repositorio:** `FIREmica/cherubim-xii`
+**Main verificado:** `1f4f686596ae52c69fab52660f61ba72db3dc8fa` (merge de PR #92).
+**Autoridad del estado vivo:** refs de GitHub; este bloque sustituye los snapshots anteriores de #83 y #86. El detalle histórico debajo se conserva como archivo, no como descripción del estado actual.
+
+## Integraciones posteriores al snapshot anterior
+
+- **#84** continuidad pública/Vercel integrada: `e64341036dd988012d043b59b64ba825428cb2c5`.
+- **#85** pseudónimos HMAC para CHX-018 integrada: `4485394c9dd75908c2690e97a85290754fe656fa`.
+- **#86** desactivación de despliegue Git automático desde `main` y Preview Deployments, según el registro de la PR: `b2f95e14ba7434445ffa4dd95218417afa591ec2`.
+- **#92** validación de parches de mejora: `1f4f686596ae52c69fab52660f61ba72db3dc8fa`.
+
+## Estado de PR e issues
+
+- **#93 — CHX-016 verifier hardening:** borrador, head `7a60c032888916457eebf08202b6ba043a247a03`, GitHub Actions #150 `success`. `npm run verify`: 384 tests, 374 pass, 0 fail, 10 skips (PostgreSQL aislado no iniciado); pruebas focalizadas `resilience-verifier` 5/5 y `conscience-accounting` 13/13; `npm audit` 0 vulnerabilidades. Corrige límites de misión/agente, nonces, conciliación, salidas fuera de contrato, falsos `proven-not-started`, recibos con contadores cero y conciliación de consumo positivo sin intento durable. Revisión independiente pendiente; la cuota de Codex impidió completar la revisión solicitada.
+- **#94 — CI de configuración Vercel:** borrador, head `f942e3e74dd5d95ee0413d9aa7a029d6adb9631b`, GitHub Actions #148 `success`. `vercel.json` ahora está en el filtro de PR y el workflow valida que sea un objeto JSON. La modificación de configuración es solo espaciado; `git.deploymentEnabled.main=false` permanece igual. Sin pasos de despliegue.
+- **Issue #87** sigue abierto como registro de continuidad y gates.
+- **No fusionar #93 ni #94** hasta revisión independiente, diff exacto actualizado y CI verde en el head definitivo.
+
+## Seguridad, Vercel y gobernanza
+
+- **CHX-016:** los P1 históricos de #48/#52 no se consideran cerrados. CI exitoso o Code Review genérica no sustituyen una Security Review sobre el árbol runtime exacto. #93 corrige un defecto concreto encontrado, pero no certifica todo CHX-016.
+- **CI de configuración:** el run de #86 fue posterior al merge; no existió CI sobre el head de esa PR porque el filtro anterior omitía `vercel.json`. #94 corrige la cobertura.
+- **Vercel:** #86 registra `git.deploymentEnabled.main=false` y Preview Deployments desactivados en ambos proyectos. La disponibilidad de despliegues manuales/API no quedó verificada. No se hizo ningún despliegue ni cambio de settings durante esta auditoría.
+- **Protección de main:** el issue #87 documentó previamente `protected=false`, checks requeridos desactivados y ausencia de CODEOWNERS. La consulta actual de branch protection devolvió HTTP 403 (`Resource not accessible by integration`); el estado vivo de protección no pudo revalidarse. No configurar reglas sin conocer los contexts obligatorios y el alcance de bypass.
+
+## Siguientes gates
+
+1. Revisión de seguridad independiente de CHX-016 en el main efectivo y el head final de #93; resolver hallazgos #48/#52 con evidencia, no con declaraciones.
+2. Revisión independiente de #94 y verificación del workflow #148 sobre el SHA definitivo.
+3. Mantener el sandbox de sistema operativo como gate obligatorio antes de ejecutar candidatos CHX-011; sin sandbox, la fase permanece bloqueada.
+4. Mantener Phase 9 como diseño únicamente hasta implementar y probar identidad/aislamiento por tenant, RLS, custodia de claves, workers aislados, backup/restore e incident response.
+5. Preparar propuesta de ruleset para main, pero no mutar protección hasta poder confirmar bypass, contexts requeridos y permisos.
+
+**Restricciones vigentes:** no inferencia ni proveedores; no servicios/workers persistentes; no grants; no producción; no despliegues manuales; `DEVELOPMENT_CHECKPOINT.json` permanece congelado (`doNotEdit=true`). La inferencia local sigue bajo CHX-008-R hasta que la conciliación histórica sea aceptada formalmente.
+
+---
+
 # CHX-013 — Programa integrado CHERUBIM-XII / EDEN
 
 **Corte de auditoria:** 24/12/2026 sobre `main` `bca7cdfb8ac17566a6419edc9f2fa4ac9a1fc009` (merge de PR #83).
