@@ -52,3 +52,7 @@ Las 12 pruebas focalizadas de `tests/conscience-accounting.test.ts` pasaron, inc
 
 - PR #81 agrega `docs/PHASE9_HYBRID_READINESS.md`: estado actual, fronteras de confianza, 11 amenazas, controles y programa de pruebas adversariales. Está en draft; no habilita runtime ni tenant onboarding.
 - PR #79 de continuidad quedó integrada en `e5d695c`; CI #112 y post-merge #114 success.
+
+## Gobierno de merges
+
+La metadata de GitHub para `main` indica `protected=false`, `protection.enabled=false` y `required_status_checks.enforcement_level=off`, sin contexts obligatorios. No se encontró `.github/CODEOWNERS`. Por tanto, GitHub no impone revisión independiente ni CI requerido; los merges dependen de disciplina del operador. Esto debe corregirse mediante ruleset antes de cualquier cloud runtime. No se cambió la configuración del repositorio.

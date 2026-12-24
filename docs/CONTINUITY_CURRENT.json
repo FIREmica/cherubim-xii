@@ -190,7 +190,8 @@
     "CHX-017 Fase 8: el trial actual ofrece aislamiento de proceso, no sandbox OS; no ejecutar código candidato no confiable.",
     "Fase 9: tenant isolation, custodia externa de claves y cloud runtime no implementados ni habilitados.",
     "CHX-011: runRepairTrial en main no tiene sandbox OS; PR #80 draft lo bloquea fail-closed.",
-    "Phase 9: threat model en PR #81 draft; tenant isolation, key custody y cloud runtime no implementados."
+    "Phase 9: threat model en PR #81 draft; tenant isolation, key custody y cloud runtime no implementados.",
+    "Governance: main está sin protección; required status checks enforcement off y no se encontró CODEOWNERS. Configurar ruleset antes de cloud runtime."
   ],
   "developmentBase": "32c8e2b5b5cd08c340ba8e1d2cb002333c991476",
   "pilot0007": {
@@ -415,6 +416,16 @@
       "postMergeRun": 114,
       "pullRequestResult": "success",
       "postMergeResult": "success"
+    },
+    "repositoryGovernance": {
+      "mainProtected": false,
+      "protectionEnabled": false,
+      "requiredStatusChecksEnforcement": "off",
+      "requiredContexts": [],
+      "codeownersFileFound": false,
+      "checkedDate": "2026-12-24",
+      "risk": "GitHub no impone revisión independiente ni CI requerido; merges dependen de disciplina del operador.",
+      "nextGate": "Configurar ruleset de main con PR obligatoria, aprobación independiente, checks exactos, CODEOWNERS y bloqueo de force-push/deletion."
     }
   },
   "status": "SNAPSHOT - 24/12/2026 sobre main e5d695c9620b19cfb77cdb162f596611b4381ee7; PR #78/#79 integradas; CI #110/#111/#112/#114 success; PR #80 y #81 abiertas en draft; revisión de seguridad CHX-016 y P1 históricos pendientes; Fases 8/9 bloqueadas.",

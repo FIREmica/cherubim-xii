@@ -25,6 +25,13 @@ EDEN is a local-first, single-supervisor system. Its current organization and me
 
 These are source/document observations, not a cloud penetration test or external certification.
 
+
+## 2.1 Repository merge governance
+
+The GitHub branch metadata for `main` was checked on 24/12/2026. It reports `protected=false`, `protection.enabled=false`, and `required_status_checks.enforcement_level=off` with no required contexts. No `.github/CODEOWNERS` file was found. Therefore GitHub does not enforce independent review or required CI at the repository level; those gates currently depend on operator discipline. A green workflow run is evidence, but it is not a merge gate while branch protection remains disabled.
+
+Before any cloud runtime, configure a repository ruleset that requires pull requests, at least one independent approval, dismissal of stale approvals, the exact required CI contexts, CODEOWNERS review for security-sensitive paths, and prohibits force-push and branch deletion. Restrict bypass to a separately audited emergency role. This document does not change repository settings.
+
 ## 3. Assets and trust boundaries
 
 **Assets to protect:** tenant identity and membership; organization/mission data; memory and source material; signed grants and execution receipts; root/supervisor/tenant keys; token and monetary budgets; backups; audit records; worker artifacts; provider credentials; deliverables and acceptance records.
@@ -121,6 +128,7 @@ Each test must record the exact SHA, database role, environment, expected denial
 Phase 9 cannot be marked complete until all of the following are satisfied:
 
 - [ ] Threat model reviewed and signed by an independent security reviewer.
+- [ ] `main` protected by a ruleset requiring independent review, exact CI checks and CODEOWNERS for security-sensitive paths; force-push and deletion disabled.
 - [ ] Tenant identity and authorization contracts implemented; no tenant ID is trusted from unvalidated client input.
 - [ ] PostgreSQL RLS and composite tenant constraints verified with real PostgreSQL and a non-owner application role.
 - [ ] Cross-tenant tests pass for database, memory, cache, files, queues, audit and backups.

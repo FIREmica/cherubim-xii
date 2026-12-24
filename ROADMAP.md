@@ -122,3 +122,4 @@ CHX-003 — CONSCIENCIA queda propuesta y requiere nueva orden; no fue iniciada.
 - PR #79 documental integrada en `e5d695c`; CI #112/#114 success.
 - PR #80 draft, head `91fc0a756969b08bf840175510af63b53126a449`: bloquea `runRepairTrial` sin sandbox OS verificado; CI #113 success.
 - PR #81 draft: `docs/PHASE9_HYBRID_READINESS.md` define threat model, 11 amenazas y gates; diseño solamente, no cloud runtime.
+- Gobierno del repositorio: `main` aparece sin protección (`protected=false`), con required checks desactivados y sin `CODEOWNERS`; los gates de revisión/CI no están impuestos por GitHub.
