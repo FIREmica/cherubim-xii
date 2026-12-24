@@ -75,6 +75,8 @@ test('suspensión y recuperación explícita desde diagnóstico',async({page})=>
 
 test('constelación holográfica usa los doce agentes del estado y permite abrir su ficha',async({page})=>{
  await login(page);
+ const dashboardStage=page.locator('.constellation-stage');await expect(dashboardStage).toBeVisible();
+ expect(await dashboardStage.evaluate(element=>element.scrollWidth<=element.clientWidth+1)).toBe(true);
  const css=await page.request.get('/holographic.css');expect(css.status()).toBe(200);expect(css.headers()['content-type']).toContain('text/css');
  const state=await(await page.request.get('/api/state')).json();
  expect(state.agents).toHaveLength(12);
