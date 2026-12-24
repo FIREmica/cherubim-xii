@@ -11,6 +11,7 @@ export type { Policy, Grant, Provider, ProviderRequest } from './types.js';
 function charged(c:Receipt):number{return c.usage?c.usage.inputTokens+c.usage.outputTokens:c.reservedTokens;}
 export class Conscience {
  private readonly aborts=new Map<string,AbortController>();
+ private readonly quarantined=new Set<string>();
  constructor(private readonly store:DocumentStore,private readonly id:string,private readonly root:string,private readonly provider:Provider){}
  private async verifiedRead():Promise<{state:State;revision:number;integrity?:IntegrityPoint}>{
   if(isIntegrityStoreInstance(this.store)){
@@ -50,6 +51,7 @@ export class Conscience {
   for(const [id,controller]of this.aborts)if(id.startsWith(command.payload.missionId+':'))controller.abort();
  }
  async infer(input:Request):Promise<Receipt>{
+  if(this.quarantined.has(this.id))throw new Error('Ledger IA en cuarentena local tras fallo de persistencia');
   // Los proveedores simulados conservan las pruebas del motor sin generar tokens.
   if(this.provider instanceof LocalProvider)requireReconciledBudget();
   const request=structuredClone(input);validateRequest(request);const hash=digest(request);
@@ -57,6 +59,9 @@ export class Conscience {
    const p=s.policy.payload,m=s.missions[request.missionId];
    if(!s.accounting||s.accounting.schema!==2)throw new Error('Ledger histórico sin atribución CHX-016: solo lectura y cuarentena');
    const existing=s.calls[request.id];if(existing){if(existing.requestHash!==hash||existing.status==='reserved')throw new Error('Solicitud duplicada en vuelo o alterada');return{existing,p};}
+   // An attempted reservation without a live controller may be a process crash
+   // or a failed terminal write. Never let a later process spend around it.
+   if(Object.values(s.calls).some(c=>c.attempted&&c.status==='reserved'&&!this.aborts.has(c.missionId+':'+c.id))){this.quarantined.add(this.id);throw new Error('Ledger con intento indeterminado: requiere reconciliacion humana');}
    if(new URL(p.endpoint).origin!==new URL(this.provider.endpoint).origin||p.provider!==this.provider.id||s.suspended||!m||m.status!=='authorized'||m.grant.payload.expiresAt<=Date.now()||p.expiresAt<=Date.now()||!m.grant.payload.agents.includes(request.agentId))throw new Error('Inferencia sin autorizacion vigente');
    const all=Object.values(s.calls),missionCalls=all.filter(c=>c.missionId===request.missionId),agentCalls=all.filter(c=>c.agentId===request.agentId);
    const budget=p.maxInputTokens+p.maxOutputTokens;const total=(calls:Receipt[])=>calls.reduce((n,c)=>n+charged(c),0);
@@ -90,18 +95,23 @@ export class Conscience {
     }
    }
   }catch{failure=timedOut?'timeout':controller.signal.aborted?'interruption':'error';/* Conservar reserva si existe intento durable. */}
-  finally{clearTimeout(timer);this.aborts.delete(key);}
-  return this.change(s=>{
+  finally{clearTimeout(timer);}
+  try{return await this.change(s=>{
    const c=s.calls[request.id]!,m=s.missions[request.missionId]!;if(c.status!=='reserved')return c;
+   const unresolvedPeer=Object.values(s.calls).some(other=>other.id!==c.id&&other.attempted&&other.status==='reserved'&&!this.aborts.has(other.missionId+':'+other.id));
+   if(this.quarantined.has(this.id)||unresolvedPeer){s.suspended=true;if(c.attempted){c.status='indeterminate';account(s,'error',c.id,'peer-persistence-failure-unknown');}else{c.status='cancelled';c.usage={inputTokens:0,outputTokens:0};if(m.status==='authorized')m.status='cancelled';account(s,'error',c.id,'proven-not-started',c.usage);}return c;}
    if(!response){if(!c.attempted){c.status='cancelled';c.usage={inputTokens:0,outputTokens:0};if(m.status==='authorized')m.status='cancelled';account(s,'error',c.id,'proven-not-started',c.usage);}else{c.status=m.status==='cancelled'?'cancelled':'indeterminate';s.suspended=true;account(s,failure,c.id,'usage-unknown');}return c;}
    const validUsage=[response.inputTokens,response.outputTokens].every(n=>Number.isSafeInteger(n)&&n>0);
    if(!validUsage){c.status='indeterminate';s.suspended=true;account(s,'error',c.id,'invalid-usage-unknown');return c;}
+   // Never commit a receipt that violates the durable reservation: rollback would
+   // otherwise erase the suspension and leave an attempted call eligible to retry.
+   const totalUsage=response.inputTokens+response.outputTokens;
+   if(response.model!==p.model||response.inputTokens>p.maxInputTokens||response.outputTokens>p.maxOutputTokens||totalUsage>c.reservedTokens){c.status='indeterminate';s.suspended=true;account(s,'error',c.id,'provider-usage-exceeded-reservation');return c;}
    c.usage={inputTokens:response.inputTokens,outputTokens:response.outputTokens};account(s,'receipt',c.id,'provider-receipt',c.usage);
-   if(response.model!==p.model||response.inputTokens>p.maxInputTokens||response.outputTokens>p.maxOutputTokens){c.status='rejected';s.suspended=true;return c;}
    if(m.status!=='authorized'||m.grant.payload.expiresAt<=Date.now()||p.expiresAt<=Date.now()){c.status='cancelled';if(m.status==='authorized')m.status='cancelled';return c;}
    try{if(response.finishReason!=='stop')throw new Error('Truncado');c.output=parseReply(response.text,request);c.outputDigest=digest(c.output);c.status='completed';}catch{c.status='rejected';}
    return c;
-  });
+  });}catch(error){this.quarantined.add(this.id);for(const active of this.aborts.values())active.abort();throw error;}finally{this.aborts.delete(key);}
  }
  async reconcile(input:Signed<Reconciliation>):Promise<void>{
   const command=structuredClone(input);await this.change(s=>{

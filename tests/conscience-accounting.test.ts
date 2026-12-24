@@ -109,3 +109,46 @@ test('ledger schema 1 rejects cancel, complete and recover without mutating a re
   assert.deepEqual(after.state.events,before.state.events);
  }finally{await f.close();}
 });
+
+
+test('provider usage above reservation fails closed, retains hold and suspends further inference',async()=>{
+ let calls=0;const f=await setup({id:'llama-cpp',endpoint:'http://127.0.0.1:11435',async generate(r){calls++;return{model:r.model,text:JSON.stringify({agentId:r.agentId,label:'routine',summary:'test',evidenceIds:[r.evidence.id]}),inputTokens:39,outputTokens:2,finishReason:'stop'};}});
+ try{
+  const result=await f.engine.infer(f.request);assert.equal(calls,1);assert.equal(result.status,'indeterminate');assert.equal(result.usage,null);
+  const state=(await f.store.read<State>('ai'))!.state;assert.equal(state.suspended,true);assert.equal(state.calls[f.request.id]?.status,'indeterminate');assert.equal(state.accounting!.entries.at(-1)?.kind,'error');assert.equal(state.accounting!.entries.at(-1)?.reason,'provider-usage-exceeded-reservation');assert.equal(verifyAccounting(state),true);
+  assert.equal((await f.engine.report(f.request.missionId)).heldTokens,40);await assert.rejects(f.engine.infer({...f.request,id:'call-2'}),/Presupuesto IA agotado|Inferencia sin autorizacion vigente/);assert.equal(calls,1);
+ }finally{await f.close();}
+});
+
+
+test('provider output above its component limit and unexpected model fail closed without a receipt',async()=>{
+ for(const bad of [{model:'test-only',inputTokens:1,outputTokens:9},{model:'unexpected-model',inputTokens:10,outputTokens:2}]){
+  const f=await setup({id:'llama-cpp',endpoint:'http://127.0.0.1:11435',async generate(r){return{model:bad.model,text:JSON.stringify({agentId:r.agentId,label:'routine',summary:'test',evidenceIds:[r.evidence.id]}),inputTokens:bad.inputTokens,outputTokens:bad.outputTokens,finishReason:'stop'};}});
+  try{const result=await f.engine.infer(f.request);assert.equal(result.status,'indeterminate');assert.equal(result.usage,null);const state=(await f.store.read<State>('ai'))!.state;assert.equal(state.suspended,true);assert.equal(state.accounting!.entries.at(-1)?.kind,'error');assert.equal(verifyAccounting(state),true);assert.equal((await f.engine.report(f.request.missionId)).heldTokens,40);}finally{await f.close();}
+ }
+});
+
+test('failed terminal persistence quarantines the engine and restart blocks unresolved attempted reservations',async()=>{
+ let calls=0;const provider:Provider={id:'llama-cpp',endpoint:'http://127.0.0.1:11435',async generate(r){calls++;return{model:r.model,text:JSON.stringify({agentId:r.agentId,label:'routine',summary:'test',evidenceIds:[r.evidence.id]}),inputTokens:39,outputTokens:2,finishReason:'stop'};}};
+ const f=await setup(provider,s=>({read:id=>s.read(id),close:()=>s.close(),transact:<T,R>(id:string,change:(row:Versioned<T>|undefined)=>{state:T;result:R}|Promise<{state:T;result:R}>)=>s.transact<T,R>(id,async row=>{const next=await change(row);const state=next.state as State;if(state.calls['call-1']?.status==='indeterminate')throw new Error('simulated terminal write failure');return next;})}));
+ try{
+  await assert.rejects(f.engine.infer(f.request),/simulated terminal write failure/);assert.equal(calls,1);
+  const persisted=(await f.store.read<State>('ai'))!.state;assert.equal(persisted.calls['call-1']?.status,'reserved');assert.equal(persisted.calls['call-1']?.attempted,true);assert.equal(persisted.suspended,false);
+  await assert.rejects(f.engine.infer({...f.request,id:'call-2'}),/cuarentena local/);assert.equal(calls,1);
+  const restarted=new Conscience(f.store,'ai',f.root.pem,provider);await assert.rejects(restarted.infer({...f.request,id:'call-2'}),/intento indeterminado/);assert.equal(calls,1);
+ }finally{await f.close();}
+});
+
+
+test('peer persistence failure suspends other in-flight inference before it can accept a receipt',async()=>{
+ let calls=0,enterFirst:()=>void=()=>{},enterSecond:()=>void=()=>{},releaseFirst:()=>void=()=>{},releaseSecond:()=>void=()=>{};
+ const firstReady=new Promise<void>(r=>{enterFirst=r;}),secondReady=new Promise<void>(r=>{enterSecond=r;}),firstWait=new Promise<void>(r=>{releaseFirst=r;}),secondWait=new Promise<void>(r=>{releaseSecond=r;});
+ const provider:Provider={id:'llama-cpp',endpoint:'http://127.0.0.1:11435',async generate(r){calls++;if(r.id==='call-1'){enterFirst();await firstWait;return{model:r.model,text:'{}',inputTokens:39,outputTokens:2,finishReason:'stop'};}enterSecond();await secondWait;return{model:r.model,text:JSON.stringify({agentId:r.agentId,label:'routine',summary:'test',evidenceIds:[r.evidence.id]}),inputTokens:10,outputTokens:2,finishReason:'stop'};}};
+ const f=await setup(provider,s=>({read:id=>s.read(id),close:()=>s.close(),transact:<T,R>(id:string,change:(row:Versioned<T>|undefined)=>{state:T;result:R}|Promise<{state:T;result:R}>)=>s.transact<T,R>(id,async row=>{const next=await change(row);const state=next.state as State;if(state.calls['call-1']?.status==='indeterminate')throw new Error('simulated first terminal write failure');return next;})}));
+ try{
+  const first=f.engine.infer(f.request);await firstReady;const second=f.engine.infer({...f.request,id:'call-2'});await secondReady;
+  releaseFirst();await assert.rejects(first,/simulated first terminal write failure/);releaseSecond();
+  const result=await second;assert.equal(result.status,'indeterminate');assert.equal(result.usage,null);assert.equal(calls,2);
+  const state=(await f.store.read<State>('ai'))!.state;assert.equal(state.suspended,true);assert.equal(state.calls['call-2']?.status,'indeterminate');assert.equal(verifyAccounting(state),true);assert.equal((await f.engine.report(f.request.missionId)).heldTokens,80);
+ }finally{releaseFirst();releaseSecond();await f.close();}
+});
