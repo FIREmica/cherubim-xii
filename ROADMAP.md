@@ -1,7 +1,7 @@
 # CHX-013 — Programa integrado CHERUBIM-XII / EDEN
 
 **Corte de auditoría:** 24/12/2026 sobre `main` `72b621ad1580d14cf7344805188482d2797264ce` (merge de PR #78).
-**Estado:** PR #48-#61 y PR #78 están integradas. PR #78 incorporó a `main` la protección contra sobreconsumo y fallos de persistencia en CHX-016. GitHub Actions #110 sobre el head exacto de PR #78 y #111 sobre el merge commit `72b621ad1580d14cf7344805188482d2797264ce` terminaron `success` (13 pasos cada una). `npm run verify` local sobre el mismo árbol: 367 pruebas, 357 aprobadas, 0 fallidas y 10 omitidas porque PostgreSQL aislado no se inició. La revisión Codex de PR #78 no pudo completarse por límite de uso; no se considera aprobación. Los hilos P1 de revisión de seguridad de PR #48/#52 permanecen abiertos hasta completar una revisión independiente del SHA efectivo de `main`.
+**Estado:** PR #48-#61 y PR #78 están integradas. PR #78 incorporó a `main` la protección contra sobreconsumo y fallos de persistencia en CHX-016. GitHub Actions #110 sobre el head exacto de PR #78 y #111 sobre el merge commit `72b621ad1580d14cf7344805188482d2797264ce` terminaron `success` (13 pasos cada una). `npm run verify` local sobre el mismo árbol: 367 pruebas, 357 aprobadas, 0 fallidas y 10 omitidas porque PostgreSQL aislado no se inició. La revisión Codex de PR #78 no pudo completarse por límite de uso; no se considera aprobación. Los hilos P1 de revisión de seguridad de PR #48/#52 permanecen abiertos hasta completar una revisión independiente del SHA efectivo de `main`. PR #79 de continuidad documental está integrada en `e5d695c`; CI #112 (PR) y #114 (post-merge) success. PR #80 (guard fail-closed de CHX-011) está en draft; CI #113 success. PR #81 contiene el threat model de Fase 9 y está en draft.
 **Continuidad:** [docs/CHX013_BASELINE_CONTINUITY.md](docs/CHX013_BASELINE_CONTINUITY.md) y [docs/CONTINUITY_CURRENT.json](docs/CONTINUITY_CURRENT.json).
 **Naturaleza del registro:** snapshot fechado; GitHub `main` y la colección de PR abiertas son la autoridad para el estado vivo. Revalidar SHA antes de cada integración.
 
@@ -15,8 +15,8 @@
 6. **Fase 5 — collective intelligence evaluation:** PR #38 fusionada. Benchmark determinista/offline; no demuestra superioridad colectiva general ni autoriza inferencia.
 7. **Fase 6 — provider routing:** PR #39 integró el router; #42 cubrió IPv4 loopback y #44 normalizó hostnames absolutos `localhost` (incluido punto DNS final), con rechazo remoto y permiso local probado. Integrada.
 8. **Fase 7 - mission economy (CHX-016):** PR #47-#52 integraron la implementación, atribución y hardening histórico. PR #73 corrigió coherencia de contabilidad; PR #74 fue fusionada en una rama de corrección, no en `main`. PR #78 portó la protección de sobreconsumo a `main` y añadió cuarentena ante fallo de persistencia y reservas intentadas huérfanas. Merge `72b621ad1580d14cf7344805188482d2797264ce`. CI #110 (head de PR) y #111 (push post-merge) terminaron success. Revisión independiente de seguridad de CHX-016 aún pendiente; los hilos P1 de #48/#52 no se declaran resueltos.
-9. **Fase 8 - supervised self-development:** pendiente y bloqueada para ejecución de candidatos. `src/selfrepair/trial.ts` copia el repositorio a un workspace temporal y limita el proceso, pero declara expresamente que no es un sandbox OS. No ejecutar código candidato no confiable hasta disponer de aislamiento OS real y revisión adversarial.
-10. **Fase 9 - hybrid readiness:** pendiente; EDEN sigue siendo single-supervisor local. Faltan threat model completo, aislamiento multi-tenant, identidad, custodia de claves, topología, backup/restore, observabilidad, respuesta a incidentes y pruebas adversariales antes de cualquier cloud runtime.
+9. **Fase 8 - supervised self-development:** pendiente y bloqueada para ejecución de candidatos. `src/selfrepair/trial.ts` copia el repositorio a un workspace temporal y limita el proceso, pero declara expresamente que no es un sandbox OS. PR #80 agrega un guard fail-closed antes de cualquier `npm ci` o `npm run verify`; está en draft con CI #113 success. PR #80 agrega un guard fail-closed antes de cualquier `npm ci` o `npm run verify`; está en draft con CI #113 success. No ejecutar código candidato no confiable hasta disponer de aislamiento OS real y revisión adversarial.
+10. **Fase 9 - hybrid readiness:** pendiente; EDEN sigue siendo single-supervisor local. PR #81 propone el threat model y gates de aceptación (draft, sin runtime). Faltan implementación y pruebas de aislamiento multi-tenant, identidad, custodia de claves, topología, backup/restore, observabilidad, respuesta a incidentes y pruebas adversariales antes de cualquier cloud runtime.
 
 11. **CHX-017A — supervised operating cycle:** implementada en #57 y endurecida en #58. `src/operation/cycle.ts` define transiciones firmadas, nonces, expiración, referencias hash, cadena verificable y suspensión/recuperación. No activa worker, scheduler, proveedor, presupuesto ni persistencia.
 12. **CHX-018 — plataforma/auth boundary:** #59–#61 integradas. Login requiere admisión HTTPS distribuida y falla cerrado si no está configurada; la cookie usa `SESSION_COOKIE_NAME` compartida por login/session/snapshot. La integración del limitador externo sigue sin configurarse ni declararse operativa. Los contextos GitHub actuales de ambos proyectos Vercel (`Vercel – cherubim-xii` y `Vercel – cherubim-xii-z6lc`) están en `failure` por bloqueo de despliegue de la cuenta. CI de GitHub Actions #89 (main anterior) y #92 (HEAD exacto de PR #72) terminó correctamente; no se realizó despliegue manual.
@@ -59,6 +59,9 @@ Cada entrega conserva rama y PR independientes desde el último main aprobado. N
 - Codex no completó la revisión de PR #78 por límite de uso. No existe aprobación independiente de seguridad; los P1 de revisión en PR #48/#52 siguen abiertos.
 - `DEVELOPMENT_CHECKPOINT.json` permanece intacto (SHA-256 `c4a9fd4d59eebadfb151345fb2f320cc1c0d8b504906b2444b4655702d181f0b`).
 - Fase 8 no puede ejecutar candidatos no confiables: el trial actual ofrece aislamiento de proceso, no sandbox OS. Fase 9 no habilita cloud: faltan aislamiento multi-tenant y controles de seguridad.
+- PR #80 draft, head `91fc0a756969b08bf840175510af63b53126a449`: bloquea `runRepairTrial` antes de crear workspace o lanzar procesos si no hay sandbox OS verificado; CI #113 success y suite local 367/357/0/10.
+- Entorno revisado sin mutaciones: `docker.exe` y `WindowsSandbox.exe` ausentes; `wsl.exe` registra Ubuntu, pero la distro no se inició. No hay adaptador OS sandbox disponible.
+- PR #79 documental en draft; CI #112 success.
 
 ## Baseline y garantías
 
@@ -115,3 +118,8 @@ Las fases posteriores deberán justificar integración real, observabilidad y se
 con evidencias. CHX-002 — CUSTODIA fue autorizada y ejecutada en rama dependiente:
 ver docs/CUSTODIA_REPORT.md. CHX-POL-001 rige permanentemente desde esa fase.
 CHX-003 — CONSCIENCIA queda propuesta y requiere nueva orden; no fue iniciada.
+
+- PR #79 documental integrada en `e5d695c`; CI #112/#114 success.
+- PR #80 draft, head `91fc0a756969b08bf840175510af63b53126a449`: bloquea `runRepairTrial` sin sandbox OS verificado; CI #113 success.
+- PR #81 draft: `docs/PHASE9_HYBRID_READINESS.md` define threat model, 11 amenazas y gates; diseño solamente, no cloud runtime.
+- Gobierno del repositorio: `main` aparece sin protección (`protected=false`), con required checks desactivados y sin `CODEOWNERS`; los gates de revisión/CI no están impuestos por GitHub.

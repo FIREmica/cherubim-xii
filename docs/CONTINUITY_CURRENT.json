@@ -1,7 +1,7 @@
 {
   "schema": "CHERUBIM-CURRENT-CONTINUITY-1",
   "date": "2026-12-24",
-  "phase": "CHX-016: PR #78 integrada en main 72b621ad; contabilidad fail-closed y cuarentena de intentos no resueltos. CHX-017A (#57/#58) y CHX-018 (#59-#61) integradas. Fases 8 y 9 pendientes: no ejecutar código no confiable sin sandbox OS demostrado ni habilitar cloud sin aislamiento multi-tenant y revisión de seguridad.",
+  "phase": "CHX-016 PR #78 integrada; PR #79 de continuidad documental integrada en main e5d695c. PR #80 (guard fail-closed de CHX-011) y PR #81 (diseño Phase 9) siguen abiertas en draft. Fase 8 bloqueada sin sandbox OS verificado; Fase 9 es diseño, sin cloud runtime.",
   "repository": "FIREmica/cherubim-xii",
   "branch": "main",
   "pullRequests": [
@@ -16,10 +16,13 @@
     "https://github.com/FIREmica/cherubim-xii/pull/30",
     "https://github.com/FIREmica/cherubim-xii/pull/32",
     "https://github.com/FIREmica/cherubim-xii/pull/78",
-    "https://github.com/FIREmica/cherubim-xii/pull/73"
+    "https://github.com/FIREmica/cherubim-xii/pull/73",
+    "https://github.com/FIREmica/cherubim-xii/pull/79",
+    "https://github.com/FIREmica/cherubim-xii/pull/80",
+    "https://github.com/FIREmica/cherubim-xii/pull/81"
   ],
   "draft": true,
-  "main": "72b621ad1580d14cf7344805188482d2797264ce",
+  "main": "e5d695c9620b19cfb77cdb162f596611b4381ee7",
   "phase2H": {
     "pullRequest": "https://github.com/FIREmica/cherubim-xii/pull/30",
     "mergeCommit": "085df3bd9139876edfe69f5a175dedecf685128f",
@@ -152,9 +155,11 @@
     "sessionReceipt": ".git/colloquium-0007-session.json"
   },
   "next": [
-    "Completar una revisión de seguridad independiente sobre el árbol exacto de main 72b621ad y resolver los P1 históricos de PR #48/#52.",
-    "Fase 8: no habilitar runRepairTrial para código no confiable hasta demostrar sandbox OS real; preparar aislamiento y pruebas adversariales.",
-    "Fase 9: completar threat model e isolation tests para tenant, identidad, claves, backup/restore, observabilidad e incident response; sin cloud runtime.",
+    "Completar revisión de seguridad independiente sobre el SHA exacto de main y resolver P1 históricos de PR #48/#52.",
+    "Revisar PR #80, que bloquea runRepairTrial sin sandbox OS verificado.",
+    "Revisar PR #81, diseño de threat model y acceptance gates de Phase 9.",
+    "No habilitar ejecución de candidatos hasta implementar y verificar un sandbox OS real.",
+    "Completar pruebas reales de aislamiento multi-tenant antes de cualquier cloud runtime.",
     "Mantener inferencia real, proveedores, workers, servicios persistentes, grants nuevos y producción desactivados sin autorización específica."
   ],
   "colloquiumLimits": {
@@ -183,7 +188,10 @@
     "Resultado0006 rechazado; revisión técnica semántica completada, sin aceptación humana ni superioridad colectiva demostrada",
     "CHX-016: revisión independiente de seguridad no completada; hilos P1 de PR #48/#52 siguen sin resolver.",
     "CHX-017 Fase 8: el trial actual ofrece aislamiento de proceso, no sandbox OS; no ejecutar código candidato no confiable.",
-    "Fase 9: tenant isolation, custodia externa de claves y cloud runtime no implementados ni habilitados."
+    "Fase 9: tenant isolation, custodia externa de claves y cloud runtime no implementados ni habilitados.",
+    "CHX-011: runRepairTrial en main no tiene sandbox OS; PR #80 draft lo bloquea fail-closed.",
+    "Phase 9: threat model en PR #81 draft; tenant isolation, key custody y cloud runtime no implementados.",
+    "Governance: main está sin protección; required status checks enforcement off y no se encontró CODEOWNERS. Configurar ruleset antes de cloud runtime."
   ],
   "developmentBase": "32c8e2b5b5cd08c340ba8e1d2cb002333c991476",
   "pilot0007": {
@@ -298,7 +306,7 @@
   },
   "latestDeliveryStatus": {
     "checkedDate": "2026-12-24",
-    "main": "72b621ad1580d14cf7344805188482d2797264ce",
+    "main": "e5d695c9620b19cfb77cdb162f596611b4381ee7",
     "mergedPullRequests": {
       "39": "64902ae505991a2ef7b673a91b4b5faab33b2a3f",
       "40": "3c7a4cdb532c5d13e373ef4f98b153d25bf91da8",
@@ -324,23 +332,27 @@
       "60": "2f868ceb486d08957380b84ccbea60ec518cce93",
       "61": "51cf179a2ea028eb291069610d52f1c9623df849",
       "78": "72b621ad1580d14cf7344805188482d2797264ce",
-      "73": "8d3c1a8aa198cda685d1a8099910fbff16dac65a"
+      "73": "8d3c1a8aa198cda685d1a8099910fbff16dac65a",
+      "79": "e5d695c9620b19cfb77cdb162f596611b4381ee7"
     },
-    "openPullRequests": [],
+    "openPullRequests": [
+      "#80 fix(chx011): require verified OS sandbox (draft; CI #113 success)",
+      "#81 docs: Phase 9 hybrid readiness threat model (draft; CI pending)"
+    ],
     "findings": {
       "chx015": "Resolved: PR #42 covers IPv4 loopback and PR #44 normalizes absolute localhost hostnames including a trailing DNS dot.",
       "governance": "PR #43 and PR #45 merged; authority and post-PR #44 roadmap/continuity reconciliation are integrated.",
-      "chx016": "PR #73 integró coherencia de contabilidad. PR #74 fue fusionada solo en una rama de corrección; PR #78 portó su protección a main y añadió cuarentena local, aborto de llamadas hermanas y bloqueo de reservas intentadas huérfanas. Merge 72b621ad1580d14cf7344805188482d2797264ce. CI PR #110 sobre head eb142c66 y CI push #111 sobre el merge commit finalizaron success. npm run verify local: 367 tests, 357 passed, 0 failed, 10 skipped por PostgreSQL aislado no iniciado.",
+      "chx016": "PR #73 integró coherencia de contabilidad. PR #74 fue fusionada solo en una rama de corrección; PR #78 portó su protección a main 72b621ad. CI PR #110 y push #111 success; 367 tests local (357 pass, 0 fail, 10 skip). PR #79 actualizó continuidad y fue integrada en e5d695c; CI #112/#114 success.",
       "chx017a": "Implementada en #57 y endurecida en #58. Contrato determinista firmado en src/operation/cycle.ts; no activa workers, scheduler, persistencia ni proveedores.",
       "chx018": "PR #59–#61 integradas. Login requiere admisión HTTPS distribuida fail-closed; cookie compartida SESSION_COOKIE_NAME usada por login/session/snapshot. El servicio de rate limit externo no está configurado. CI observado para el head PR 1cd32fe6e926494b1029aea820e9056807a2a695; no se encontró workflow push para merge commit 51cf179a2ea028eb291069610d52f1c9623df849."
     },
-    "nextPhase": "Completar revisión de seguridad independiente de CHX-016 sobre main 72b621ad y resolver los hilos P1 no resueltos de PR #48/#52. Después, Fase 8 requiere sandbox OS real y verificable antes de ejecutar candidatos; Fase 9 requiere threat model, aislamiento multi-tenant, custodia de claves, backup/restore, observabilidad y pruebas adversariales antes de cualquier cloud runtime.",
+    "nextPhase": "Completar revisión de seguridad independiente de CHX-016 sobre main y resolver P1 de PR #48/#52. Revisar PR #80 fail-closed gate y PR #81 threat model. No habilitar Fase 8 sin sandbox OS real; no habilitar Fase 9/cloud sin tenant isolation, key custody, RLS, backup/restore, observabilidad y pruebas adversariales.",
     "frozenCheckpoint": "DEVELOPMENT_CHECKPOINT.json unchanged",
     "reviewedPullRequestHeads": {
       "42": "550c812d3686a080bdc4cb67c40b34e829c3bdf9",
       "43": "1b25122515157077f43faf09dbdf1b0d721a632a"
     },
-    "snapshotAtMain": "72b621ad1580d14cf7344805188482d2797264ce",
+    "snapshotAtMain": "e5d695c9620b19cfb77cdb162f596611b4381ee7",
     "authority": "Timestamped audit snapshot only; live main and open PR state must be read from GitHub before decisions.",
     "vercelChecks": {
       "checkedAgainst": "main a19e925c81c33f11ec030ce4f0ce56efceac8d0e",
@@ -352,7 +364,7 @@
       "manualDeployment": false,
       "note": "Los dos contextos Vercel permanecen en failure por bloqueo de cuenta. GitHub Actions push #98 sobre el merge commit de PR #76 terminó success con 13 pasos. No se realizó despliegue manual."
     },
-    "status": "SNAPSHOT 2026-12-24: main 72b621ad; PR #78 integrada; CI PR #110 y post-merge #111 success; 367 tests locales (357 pass, 10 skip). Revisión independiente de seguridad y P1 históricos pendientes. Fases 8/9 no habilitan ejecución no confiable ni cloud runtime.",
+    "status": "SNAPSHOT 2026-12-24: main e5d695c; PR #78 y #79 integradas; CI #110/#111 y #112/#114 success; PR #80 draft CI #113 success; PR #81 design draft; revisión independiente de seguridad y P1 históricos pendientes; Fases 8/9 bloqueadas.",
     "chx017": "PR #49 merged documentation-only: CHX-017 remains a general design proposal. CHX-017A is implemented in PR #57 and hardened in PR #58; see docs/CHX017A_CYCLE_CONTRACT.md. This distinction does not authorize phases 8/9 or runtime activation.",
     "postMergeVerification": {
       "pullRequest": 78,
@@ -388,16 +400,35 @@
     },
     "phase8Readiness": {
       "status": "blocked",
-      "reason": "src/selfrepair/trial.ts ejecuta pruebas en una copia temporal con aislamiento de proceso, no sandbox de seguridad a nivel de sistema operativo. No ejecutar candidatos no confiables en el host.",
-      "nextGate": "Diseñar, implementar y verificar aislamiento OS con límites de red, filesystem, identidad, CPU/memoria, timeout y terminación; revisión adversarial independiente."
+      "reason": "main aún contiene un trial con aislamiento de proceso, no sandbox OS. PR #80 (head 91fc0a756969b08bf840175510af63b53126a449) añade un guard fail-closed antes de crear workspace o ejecutar npm ci/npm run verify; está en draft con CI #113 success. No hay Docker ni WindowsSandbox; WSL Ubuntu está registrado pero no se inició.",
+      "nextGate": "Completar revisión y merge de PR #80; después diseñar, implementar y verificar aislamiento OS real con límites de red, filesystem, identidad, CPU/memoria, timeout y terminación."
     },
     "phase9Readiness": {
       "status": "design-pending",
-      "reason": "EDEN sigue siendo single-supervisor local; no hay aislamiento multi-tenant ni cloud runtime autorizado.",
-      "nextGate": "Threat model, identidad/tenant, custodia de claves, topología, backup/restore, observabilidad, incident response y pruebas adversariales de aislamiento."
+      "reason": "EDEN sigue siendo single-supervisor local; no hay aislamiento multi-tenant ni cloud runtime autorizado. PR #81 agrega threat model y gates de aceptación en draft; no implementa runtime.",
+      "nextGate": "Revisión independiente del threat model; implementar tenant identity, RLS/constraints, key custody, sandboxed workers, backup/restore y pruebas adversariales antes de cualquier cloud runtime."
+    },
+    "continuityDocsVerification": {
+      "pullRequest": 79,
+      "pullRequestHead": "c4abca87571927723bf53a4100a83f2b1e5cb890",
+      "mergeCommit": "e5d695c9620b19cfb77cdb162f596611b4381ee7",
+      "pullRequestRun": 112,
+      "postMergeRun": 114,
+      "pullRequestResult": "success",
+      "postMergeResult": "success"
+    },
+    "repositoryGovernance": {
+      "mainProtected": false,
+      "protectionEnabled": false,
+      "requiredStatusChecksEnforcement": "off",
+      "requiredContexts": [],
+      "codeownersFileFound": false,
+      "checkedDate": "2026-12-24",
+      "risk": "GitHub no impone revisión independiente ni CI requerido; merges dependen de disciplina del operador.",
+      "nextGate": "Configurar ruleset de main con PR obligatoria, aprobación independiente, checks exactos, CODEOWNERS y bloqueo de force-push/deletion."
     }
   },
-  "status": "SNAPSHOT - 24/12/2026 sobre main 72b621ad1580d14cf7344805188482d2797264ce; PR #78 integrada; CI PR #110 y push #111 success; revisión de seguridad CHX-016 y P1 históricos pendientes; Fases 8/9 pendientes.",
+  "status": "SNAPSHOT - 24/12/2026 sobre main e5d695c9620b19cfb77cdb162f596611b4381ee7; PR #78/#79 integradas; CI #110/#111/#112/#114 success; PR #80 y #81 abiertas en draft; revisión de seguridad CHX-016 y P1 históricos pendientes; Fases 8/9 bloqueadas.",
   "supersededBy": "live GitHub main ref and pull-request collection",
   "historicalChange": {
     "base": "085df3bd9139876edfe69f5a175dedecf685128f",
