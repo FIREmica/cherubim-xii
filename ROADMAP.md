@@ -19,7 +19,7 @@
 10. **Fase 9 - hybrid readiness:** PR #81 integra `docs/PHASE9_HYBRID_READINESS.md` con threat model y gates de aceptación. Es diseño solamente; no hay tenant identity/RLS, tenant key custody, isolated cloud workers ni cloud runtime.
 
 11. **CHX-017A — supervised operating cycle:** implementada en #57 y endurecida en #58. `src/operation/cycle.ts` define transiciones firmadas, nonces, expiración, referencias hash, cadena verificable y suspensión/recuperación. No activa worker, scheduler, proveedor, presupuesto ni persistencia.
-12. **CHX-018 — plataforma/auth boundary:** #59–#61 integradas. Login requiere admisión HTTPS distribuida y falla cerrado si no está configurada; la cookie usa `SESSION_COOKIE_NAME` compartida por login/session/snapshot. La integración del limitador externo sigue sin configurarse ni declararse operativa. Los contextos GitHub actuales de ambos proyectos Vercel (`Vercel – cherubim-xii` y `Vercel – cherubim-xii-z6lc`) están en `failure` por bloqueo de despliegue de la cuenta. CI de GitHub Actions #89 (main anterior) y #92 (HEAD exacto de PR #72) terminó correctamente; no se realizó despliegue manual.
+12. **CHX-018 - plataforma/auth boundary:** #59-#61 integradas. Login requiere admisión HTTPS distribuida y falla cerrado si no está configurada; la cookie `chx018_session` usa `SESSION_COOKIE_NAME` compartida por login/session/snapshot. El proveedor de rate limit sigue sin configurarse, por lo que el login público responde 503. Los fallos Vercel documentados corresponden al SHA histórico `a19e925`; no hay Vercel status context en main `df34e8b` y no se infiere estado de despliegue. El P1 de autorización de `vercel.json` permanece abierto; no se realizó despliegue manual.
 
 ## Entregas integradas al corte
 
