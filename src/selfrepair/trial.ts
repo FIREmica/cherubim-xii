@@ -31,6 +31,10 @@ export interface RepairTrialResult {
 const sha = (value: Uint8Array | string) => createHash('sha256').update(value).digest('hex');
 const MAX_TIMEOUT = 180_000;
 const MAX_OUTPUT = 24_000;
+function hasVerifiedOsSandbox(): boolean {
+  // No supported OS sandbox adapter is available in this build.
+  return false;
+}
 const EXCLUDED = new Set(['.git', 'node_modules', 'dist', '.next', 'coverage', 'var', 'data', '.cache']);
 function safeRelativePath(path: string): string {
   const segments = typeof path === 'string' ? path.split('/') : [];
@@ -100,6 +104,15 @@ export function runRepairTrial(input: RepairTrialInput): RepairTrialResult {
   if (!plan.improved || plan.status !== 'propuesta') {
     return { schema: 'CHX-011-TRIAL-1', status: 'sin_mejora', plan, installExitCode: null, verifyExitCode: null,
       timedOut: false, output: 'El candidato no supera la evaluación estática; no se ejecutó ninguna prueba.',
+      baselineSha256, candidateSha256, originalPreserved: true, temporaryWorkspaceRemoved: true,
+      appliedToOriginal: false, requiresHumanReview: true };
+  }
+  // A disposable directory and a restricted child-process environment are not
+  // an OS security boundary. Keep candidate execution disabled until a verified
+  // OS sandbox adapter is implemented and independently reviewed.
+  if (!hasVerifiedOsSandbox()) {
+    return { schema: 'CHX-011-TRIAL-1', status: 'error', plan, installExitCode: null, verifyExitCode: null,
+      timedOut: false, output: 'Ejecución bloqueada: no existe un sandbox de sistema operativo verificado.',
       baselineSha256, candidateSha256, originalPreserved: true, temporaryWorkspaceRemoved: true,
       appliedToOriginal: false, requiresHumanReview: true };
   }
