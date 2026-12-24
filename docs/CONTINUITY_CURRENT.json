@@ -28,7 +28,8 @@
     "https://github.com/FIREmica/cherubim-xii/pull/92",
     "https://github.com/FIREmica/cherubim-xii/pull/93",
     "https://github.com/FIREmica/cherubim-xii/pull/94",
-    "https://github.com/FIREmica/cherubim-xii/pull/96"
+    "https://github.com/FIREmica/cherubim-xii/pull/96",
+    "https://github.com/FIREmica/cherubim-xii/pull/97"
   ],
   "draft": true,
   "main": "68df404509360dc5e2ca880c285962aaf4a66e2a",
@@ -366,7 +367,7 @@
       "95": "68df404509360dc5e2ca880c285962aaf4a66e2a"
     },
     "openPullRequests": [
-      "#96 fix(conscience): verify signed reconciliation history (draft; base main 68df404; head a8111c5; Actions #155 queued; independent review pending)"
+      "#96 fix(conscience): verify signed reconciliation history (draft; base main 68df404; head 3c76a5b; Actions #157 queued; independent review pending)"
     ],
     "findings": {
       "chx015": "Resolved: PR #42 covers IPv4 loopback and PR #44 normalizes absolute localhost hostnames including a trailing DNS dot.",
@@ -469,7 +470,7 @@
         "result": "no deployment records returned"
       }
     },
-    "status": "SNAPSHOT 24/12/2026: main 68df404. #93/#94/#95 were merged by FIREmica; main push Actions #154 success. PR #93 merged head 7a60c03, while follow-on commit cec5cc1 is not included and is under PR #96 (head a8111c5, Actions #155 queued; local 385/375/0/10, focused 14/14 and 5/5; audit zero). No independent security approval exists; P1 #48/#52 remain open. main is unprotected and required checks enforcement is off. PR #86 records Git main and previews disabled; no deploy action was taken. Phase 8 blocked, Phase 9 design-only; no inference, providers, services, grants, production changes or manual deployments.",
+    "status": "SNAPSHOT 24/12/2026: main 68df404; PR #93/#94/#95 merged by FIREmica. Main post-merge Actions #154 success. PR #96 is the only open implementation PR, draft at 3c76a5b; Actions #157 queued; local 385/375/0/10, focused 14/14 and 5/5; audit zero; independent review pending (Codex limit reached). PR #97 documentation is draft at b4f7755, Actions #156 success. Main remains unprotected and required checks enforcement off. PR #86 records Git main and previews disabled; no manual deployment. Phase 8 blocked, Phase 9 design-only; CHX-008-R remains active; no inference, services, grants, production changes or deployments.",
     "chx017": "PR #49 merged documentation-only: CHX-017 remains a general design proposal. CHX-017A is implemented in PR #57 and hardened in PR #58; see docs/CHX017A_CYCLE_CONTRACT.md. This distinction does not authorize phases 8/9 or runtime activation.",
     "postMergeVerification": {
       "pr78": {
@@ -656,8 +657,8 @@
     },
     "pr96Verification": {
       "base": "68df404509360dc5e2ca880c285962aaf4a66e2a",
-      "head": "a8111c584943fff180a23dd824e9a8cebd4b186a",
-      "pullRequestRun": 155,
+      "head": "3c76a5b19a81cf83dfafe2053b89576b39153bfc",
+      "pullRequestRun": 157,
       "result": "queued",
       "local": {
         "node": "v24.15.0",
@@ -666,13 +667,14 @@
         "passed": 375,
         "failed": 0,
         "skipped": 10,
-        "focusedAccounting": "14/14",
-        "focusedVerifier": "5/5",
+        "skipReason": "isolated PostgreSQL integration not started",
+        "focusedAccountingTests": "14/14",
+        "focusedVerifierTests": "5/5",
         "npmAudit": "0 vulnerabilities"
       }
     }
   },
-  "status": "SNAPSHOT 24/12/2026: main 68df404. #93/#94/#95 were merged by FIREmica; main push Actions #154 success. PR #93 merged head 7a60c03, while follow-on commit cec5cc1 is not included and is under PR #96 (head a8111c5, Actions #155 queued; local 385/375/0/10, focused 14/14 and 5/5; audit zero). No independent security approval exists; P1 #48/#52 remain open. main is unprotected and required checks enforcement is off. PR #86 records Git main and previews disabled; no deploy action was taken. Phase 8 blocked, Phase 9 design-only; no inference, providers, services, grants, production changes or manual deployments.",
+  "status": "SNAPSHOT 24/12/2026: main 68df404; PR #93/#94/#95 merged by FIREmica. Main post-merge Actions #154 success. PR #96 is the only open implementation PR, draft at 3c76a5b; Actions #157 queued; local 385/375/0/10, focused 14/14 and 5/5; audit zero; independent review pending (Codex limit reached). PR #97 documentation is draft at b4f7755, Actions #156 success. Main remains unprotected and required checks enforcement off. PR #86 records Git main and previews disabled; no manual deployment. Phase 8 blocked, Phase 9 design-only; CHX-008-R remains active; no inference, services, grants, production changes or deployments.",
   "supersededBy": "live GitHub main ref and pull-request collection",
   "historicalChange": {
     "base": "085df3bd9139876edfe69f5a175dedecf685128f",
@@ -724,11 +726,12 @@
       {
         "number": 96,
         "title": "fix(conscience): verify signed reconciliation history",
-        "head": "a8111c584943fff180a23dd824e9a8cebd4b186a",
+        "head": "3c76a5b19a81cf83dfafe2053b89576b39153bfc",
         "status": "draft",
-        "ciRun": 155,
+        "ciRun": 157,
         "ci": "queued",
-        "independentReview": "pending"
+        "independentReview": "pending",
+        "review": "independent security review pending; Codex review action returned usage-limit response"
       }
     ],
     "openIssues": [
@@ -740,12 +743,11 @@
       "mergedHead": "7a60c032888916457eebf08202b6ba043a247a03",
       "mergeCommit": "814bbad7c45e13c883069ffd34a7c8e4ee4649d7",
       "followupPR": 96,
-      "followupHead": "a8111c584943fff180a23dd824e9a8cebd4b186a",
+      "followupHead": "3c76a5b19a81cf83dfafe2053b89576b39153bfc",
       "followupStatus": "draft",
       "local": {
         "node": "v24.15.0",
         "npm": "11.12.1",
-        "install": "npm ci --include=prod --include=dev",
         "tests": 385,
         "passed": 375,
         "failed": 0,
@@ -756,7 +758,7 @@
         "npmAudit": "0 vulnerabilities"
       },
       "ci": {
-        "run": 155,
+        "run": 157,
         "result": "queued"
       },
       "independentReview": "pending; historical P1 threads on #48/#52 remain open"
