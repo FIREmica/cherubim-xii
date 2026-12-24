@@ -1,18 +1,23 @@
 import { test, expect } from '@playwright/test';
 
 test('CHX-012 standalone resource page samples only after an observer requests it', async ({ page }) => {
-  const passphrase = 'chx012-observability-synthetic-passphrase';
+  const passphrase = 'manifestacion-synthetic-demo-passphrase';
   const pageErrors = [];
   const stateRequests = [];
   page.on('pageerror', error => pageErrors.push(error.message));
   page.on('request', request => {
     if (new URL(request.url()).pathname === '/api/state') stateRequests.push(request.url());
   });
-  const setup = await page.request.post('/api/setup', {
-    headers: { Origin: 'http://127.0.0.1:3187' },
-    data: { passphrase }
-  });
-  expect(setup.status()).toBe(201);
+  const status = await page.request.get('/api/status');
+  expect(status.ok()).toBeTruthy();
+  const configured = Boolean((await status.json()).configured);
+  if (!configured) {
+    const setup = await page.request.post('/api/setup', {
+      headers: { Origin: 'http://127.0.0.1:3187' },
+      data: { passphrase }
+    });
+    expect(setup.status()).toBe(201);
+  }
   const mainPage = await page.request.get('/');
   expect(await mainPage.text()).toContain('href="/observability"');
 
