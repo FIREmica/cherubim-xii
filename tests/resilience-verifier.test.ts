@@ -10,6 +10,7 @@ import {IntegrityStore} from '../src/persistence/integrity.js';
 import {Conscience,type Policy} from '../src/conscience/engine.js';
 import {canonical,digest,fingerprint,type Signed} from '../src/genesis/model.js';
 import {verifyAccountingEvidence} from '../src/resilience/verify.js';
+import type {UsageEvidence} from '../src/conscience/accounting.js';
 function key(){const k=generateKeyPairSync('ed25519');return{pem:k.publicKey.export({type:'spki',format:'pem'}).toString(),signed:<T>(payload:T):Signed<T>=>({payload,signature:sign(null,Buffer.from(canonical(payload)),k.privateKey).toString('base64')})};}
 test('verificador separado rechaza modificación, eliminación, truncamiento, orden, duplicación, sustitución, firma y referencia ausente',async()=>{
  const dir=mkdtempSync(join(tmpdir(),'chx-verifier-')),root=key(),human=key(),other=key(),raw=new SQLiteStore(join(dir,'state.sqlite')),store=new IntegrityStore(raw,join(dir,'references'),fingerprint(root.pem));
@@ -23,5 +24,86 @@ test('verificador separado rechaza modificación, eliminación, truncamiento, or
   assert.throws(()=>verifyAccountingEvidence(other.signed(proof.payload),root.pem,minimum));assert.throws(()=>verifyAccountingEvidence(proof,root.pem,{...minimum,revision:minimum.revision+1}));assert.throws(()=>verifyAccountingEvidence(proof,root.pem,undefined as never));
   const cli=resolve('dist/src/resilience/verify-cli.js');assert.notEqual(spawnSync(process.execPath,[cli],{windowsHide:true}).status,0);assert.notEqual(spawnSync(process.execPath,[cli,'accounting',join(dir,'missing.json'),join(dir,'missing.pem'),join(dir,'missing-reference.json')],{windowsHide:true}).status,0);
   if(process.env['CHX009R_EVIDENCE_DIR']){const out=resolve(process.env['CHX009R_EVIDENCE_DIR']!);if(!out.startsWith(resolve('var')+sep))throw new Error('Destino ajeno');mkdirSync(out,{recursive:true});writeFileSync(join(out,'ACCOUNTING-0001.json'),JSON.stringify(proof)+'\n');writeFileSync(join(out,'ACCOUNTING_ROOT.public.pem'),root.pem);writeFileSync(join(out,'ACCOUNTING_REFERENCE.json'),JSON.stringify(minimum)+'\n');writeFileSync(join(out,'ADVERSARIAL-0001.json'),JSON.stringify(root.signed({schema:'CHX009R-ADVERSARIAL-1',simulated:true,mutationsRejected:mutations.length,wrongSignerRejected:true,missingReferenceRejected:true,missingResultRejected:true,heldSimulatedTokens:40,realModelCalls:0,additionalRuntimeTokens:0}))+'\n');}
+ }finally{await store.close();rmSync(dir,{recursive:true,force:true});}
+});
+
+test('el verificador independiente rechaza grants válidos pero insuficientes o ligados a otra misión',async()=>{
+ const dir=mkdtempSync(join(tmpdir(),'chx-verifier-grant-')),root=key(),human=key(),raw=new SQLiteStore(join(dir,'state.sqlite')),store=new IntegrityStore(raw,join(dir,'references'),fingerprint(root.pem));
+ try{
+  const policy:Policy={kind:'ai-policy',version:1,ledgerId:'grant-boundary',provider:'llama-cpp',endpoint:'http://127.0.0.1:11435',model:'simulated-only',authorityPublicKey:human.pem,maxInputTokens:32,maxOutputTokens:8,globalTokens:40,missionTokens:40,agentTokens:40,maxCalls:1,timeoutMs:1000,expiresAt:Date.now()+60000};
+  const engine=new Conscience(store,'grant-boundary',root.pem,{id:'llama-cpp',endpoint:policy.endpoint,async generate(){throw new Error('simulated lost receipt');}});
+  await engine.initialize(root.signed(policy));
+  const grant={kind:'ai-grant' as const,missionId:'CONSCIENCIA-BOUNDARY',policyHash:digest(policy),agents:['CHX-11'],tokenLimit:40,perAgentLimit:40,expiresAt:policy.expiresAt-1,nonce:randomUUID()};
+  await engine.authorize(human.signed(grant));
+  await engine.infer({id:'boundary-call',missionId:grant.missionId,agentId:'CHX-11',evidence:{id:'FIX-BOUNDARY',text:'mock only'}});
+  const proof=await engine.evidence(root.signed),minimum=await store.reference('grant-boundary');
+  const forge=(changes:Partial<typeof grant>)=>{
+   const payload=structuredClone(proof.payload),mission=payload.state.missions[grant.missionId]!;
+   mission.grant=human.signed({...mission.grant.payload,...changes});
+   const{events:_events,stateHash:_stateHash,...projection}=payload.state;
+   payload.state.stateHash=digest(projection);
+   const point={...minimum,stateHash:digest(payload.state)};
+   payload.integrity=point;
+   return{proof:root.signed(payload),point};
+  };
+  const underMission=forge({tokenLimit:1,perAgentLimit:40});
+  assert.throws(()=>verifyAccountingEvidence(underMission.proof,root.pem,underMission.point),'must reject reservation above signed mission budget');
+  const underAgent=forge({tokenLimit:40,perAgentLimit:1});
+  assert.throws(()=>verifyAccountingEvidence(underAgent.proof,root.pem,underAgent.point),'must reject reservation above signed agent budget');
+  const wrongMission=forge({missionId:'CONSCIENCIA-OTHER'});
+  assert.throws(()=>verifyAccountingEvidence(wrongMission.proof,root.pem,wrongMission.point),'must reject a grant bound to another mission');
+  const invalidPolicy=structuredClone(proof.payload),invalidPolicyPayload={...invalidPolicy.state.policy.payload,maxCalls:0};
+  invalidPolicy.state.policy=root.signed(invalidPolicyPayload);
+  const boundMission=invalidPolicy.state.missions[grant.missionId]!;
+  boundMission.grant=human.signed({...boundMission.grant.payload,policyHash:digest(invalidPolicyPayload)});
+  const{events:_events,stateHash:_stateHash,...projection}=invalidPolicy.state;
+  invalidPolicy.state.stateHash=digest(projection);
+  const invalidPolicyPoint={...minimum,stateHash:digest(invalidPolicy.state)};
+  invalidPolicy.integrity=invalidPolicyPoint;
+  assert.throws(()=>verifyAccountingEvidence(root.signed(invalidPolicy),root.pem,invalidPolicyPoint),'must reject an invalid root-signed policy');
+ }finally{await store.close();rmSync(dir,{recursive:true,force:true});}
+});
+
+test('el verificador independiente valida tipo, modelo y nonce de la evidencia de conciliacion',async()=>{
+ const dir=mkdtempSync(join(tmpdir(),'chx-verifier-reconciliation-')),root=key(),human=key(),raw=new SQLiteStore(join(dir,'state.sqlite')),store=new IntegrityStore(raw,join(dir,'references'),fingerprint(root.pem));
+ try{
+  const policy:Policy={kind:'ai-policy',version:1,ledgerId:'reconciliation-boundary',provider:'llama-cpp',endpoint:'http://127.0.0.1:11435',model:'simulated-only',authorityPublicKey:human.pem,maxInputTokens:32,maxOutputTokens:8,globalTokens:40,missionTokens:40,agentTokens:40,maxCalls:1,timeoutMs:1000,expiresAt:Date.now()+60000};
+  const engine=new Conscience(store,'reconciliation-boundary',root.pem,{id:'llama-cpp',endpoint:policy.endpoint,async generate(){throw new Error('simulated lost receipt');}});
+  await engine.initialize(root.signed(policy));
+  const grant={kind:'ai-grant' as const,missionId:'CONSCIENCIA-RECONCILE',policyHash:digest(policy),agents:['CHX-11'],tokenLimit:40,perAgentLimit:40,expiresAt:policy.expiresAt-1,nonce:randomUUID()};
+  await engine.authorize(human.signed(grant));
+  const request={id:'reconcile-call',missionId:grant.missionId,agentId:'CHX-11',evidence:{id:'FIX-RECONCILE',text:'mock only'}};
+  await engine.infer(request);
+  const evidence:UsageEvidence={kind:'usage-evidence',callId:request.id,requestHash:digest(request),model:policy.model,type:'receipt',usage:{inputTokens:10,outputTokens:1},receiptHash:digest('synthetic receipt')};
+  const justificationHash=digest('synthetic human justification');
+  const command={kind:'reconcile' as const,callId:request.id,evidence:human.signed(evidence),justificationHash,nonce:randomUUID()};
+  await engine.reconcile(human.signed(command));
+  const original=await engine.evidence(root.signed),minimum=await store.reference('reconciliation-boundary');
+  assert.equal(verifyAccountingEvidence(original,root.pem,minimum).knownTokens,11);
+  const forge=(changes:Partial<typeof evidence>,commandChanges:Record<string,unknown>={})=>{
+   const payload=structuredClone(original.payload),state=payload.state;
+   const signedEvidence=human.signed({...evidence,...changes});
+   state.reconciliations![0]=human.signed({...command,...commandChanges,evidence:signedEvidence});
+   const entry=state.accounting!.entries.find(item=>item.kind==='reconciliation'&&item.callId===request.id)!;
+   entry.evidenceHash=digest([signedEvidence,justificationHash]);
+   let previous='ROOT';
+   for(const item of state.accounting!.entries){
+    const{hash:_hash,...body}=item;
+    item.previous=previous;
+    item.hash=digest({...body,previous});
+    previous=item.hash;
+   }
+   const{events:_events,stateHash:_stateHash,...projection}=state;
+   state.stateHash=digest(projection);
+   const point={...minimum,stateHash:digest(state)};
+   payload.integrity=point;
+   return{proof:root.signed(payload),point};
+  };
+  const falseNotStarted=forge({type:'not-started'});
+  assert.throws(()=>verifyAccountingEvidence(falseNotStarted.proof,root.pem,falseNotStarted.point),'must reject positive usage labelled not-started');
+  const wrongModel=forge({model:'different-model'});
+  assert.throws(()=>verifyAccountingEvidence(wrongModel.proof,root.pem,wrongModel.point),'must reject a receipt for a different model');
+  const missingNonce=forge(evidence,{nonce:'missing-from-state'});
+  assert.throws(()=>verifyAccountingEvidence(missingNonce.proof,root.pem,missingNonce.point),'must reject reconciliation whose nonce is not in the state');
  }finally{await store.close();rmSync(dir,{recursive:true,force:true});}
 });
